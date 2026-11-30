@@ -11,12 +11,12 @@ draw_set_alpha(1);
 scr_dialog_draw_bg(_dx, dlg_y, dlg_w, dlg_h);
 scr_dialog_draw_speaker(_dx, dlg_y, dlg_w, dlg_h, _ln[0]);
 
-var _tx = _dx + 15 * (dlg_w / 580) + 8;
+var _tx = scr_dialog_text_x(_dx, dlg_w);
 var _ty = scr_dialog_body_top(_dx, dlg_y, dlg_w, dlg_h);
 var _ps = 72;
 if (_ln[0] == "Джастин:") scr_dialog_draw_portrait(_dx, dlg_y, dlg_w, dlg_h, _by1, spr_justin_portrait, _ps);
 else                      scr_dialog_draw_portrait(_dx, dlg_y, dlg_w, dlg_h, _by1, spr_max_portrait, _ps);
-var _tw = (_dx + 565 * (dlg_w / 580) - 8 - _ps) - _tx - 16;
+var _tw = ((round(_dx + dlg_w) - 30) - _ps) - _tx - 16;
 
 draw_set_font(fnt_ui);
 draw_set_halign(fa_left);

@@ -4,7 +4,7 @@ draw_set_alpha(1);
 // Фон
 scr_dialog_draw_bg(win_x, win_y, win_w, win_h);
 
-var tx = win_x + 15 * (win_w / 580) + 8;
+var tx = scr_dialog_text_x(win_x, win_w);
 var ty = scr_dialog_body_top(win_x, win_y, win_w, win_h);
 
 // Имя говорящего — жирным, в бирке

@@ -22,7 +22,7 @@ switch (_p.who) {
 var _pframe = (_p.who == "jack") ? (current_time div 250) mod sprite_get_number(_spr) : 0;   // Джо — анимированный портрет продавца семян
 var _text_w = scr_dialog_draw_portrait(win_x, win_y, win_w, win_h, btn_y1, _spr, portrait_size, _pframe);
 
-var tx = win_x + 15 * (win_w / 580) + 8;
+var tx = scr_dialog_text_x(win_x, win_w);
 var ty = scr_dialog_body_top(win_x, win_y, win_w, win_h);
 draw_set_font(fnt_ui);
 draw_set_halign(fa_left);

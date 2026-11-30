@@ -7,7 +7,7 @@ draw_set_color(c_white);
 // Фон
 scr_dialog_draw_bg(win_x, win_y, win_w, win_h);
 
-var tx = win_x + 15 * (win_w / 580) + 8;
+var tx = scr_dialog_text_x(win_x, win_w);
 var ty = scr_dialog_body_top(win_x, win_y, win_w, win_h);
 
 // Имя говорящего — жирным, в бирке
@@ -19,7 +19,7 @@ draw_set_valign(fa_top);
 var _text_max_w = win_w - (tx - win_x) - 16;
 if (speaker == "Джастин:") {
     var _portrait_size = 90;
-    var _portrait_x1   = win_x + 565 * (win_w / 580) - 8 - _portrait_size;
+    var _portrait_x1   = (round(win_x + win_w) - 30) - _portrait_size;
     scr_dialog_draw_portrait(win_x, win_y, win_w, win_h, btn_y1, spr_justin_portrait, _portrait_size);
     _text_max_w = _portrait_x1 - tx - 16;
 }

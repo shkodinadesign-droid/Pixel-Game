@@ -249,7 +249,7 @@ if (show_morning_dialog) {
 
     // Портрет Макса — справа (почти во весь квадрат отведённой под него области)
     var _portrait_size = 108;
-    var _portrait_x1 = _win_x + 565 * (_win_w / 580) - 8 - _portrait_size;
+    var _portrait_x1 = (round(_win_x + _win_w) - 30) - _portrait_size;
     scr_dialog_draw_portrait(_win_x, _win_y, _win_w, _win_h, _btn_y1, spr_max_portrait, _portrait_size);
 
     // Текст

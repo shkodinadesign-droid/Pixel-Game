@@ -50,7 +50,7 @@ if (shop_state >= 1 && shop_state <= 3) {
     scr_dialog_draw_bg(dx, dy, dw, dh);
     scr_dialog_draw_speaker(dx, dy, dw, dh, _speaker);
 
-    var tx = dx + 15 * (dw / 580) + 8;
+    var tx = scr_dialog_text_x(dx, dw);
     var ty = scr_dialog_body_top(dx, dy, dw, dh);
     var _text_max_w = dw - (tx - dx) - 16;
 
@@ -62,7 +62,7 @@ if (shop_state >= 1 && shop_state <= 3) {
     // Портрет Майли — только в её репликах
     if (_speaker == npc_speaker) {
         var _portrait_size = 72;
-        var _portrait_x1   = dx + 565 * (dw / 580) - 8 - _portrait_size;
+        var _portrait_x1   = (round(dx + dw) - 30) - _portrait_size;
         scr_dialog_draw_portrait(dx, dy, dw, dh, _by1, npc_portrait, _portrait_size, ((current_time div 250) mod 2 == 0) ? 0 : 1);   // говорит: улыбка <-> смех
         _text_max_w = _portrait_x1 - tx - 16;
     }
@@ -88,7 +88,7 @@ if (shop_state == 5) {
     scr_dialog_draw_bg(dx, dy, dw, dh);
     scr_dialog_draw_speaker(dx, dy, dw, dh, npc_speaker);
 
-    var tx5 = dx + 15 * (dw / 580) + 8;
+    var tx5 = scr_dialog_text_x(dx, dw);
     var ty5 = scr_dialog_body_top(dx, dy, dw, dh);
 
     var _bx1 = dx + dw - btn_w - dpad;
@@ -97,7 +97,7 @@ if (shop_state == 5) {
     var _by2 = _by1 + btn_h;
 
     var _portrait_size5 = 72;
-    var _portrait_x1_5  = dx + 565 * (dw / 580) - 8 - _portrait_size5;
+    var _portrait_x1_5  = (round(dx + dw) - 30) - _portrait_size5;
     scr_dialog_draw_portrait(dx, dy, dw, dh, _by1, npc_portrait, _portrait_size5, ((current_time div 250) mod 2 == 0) ? 0 : 1);
     var _text_max_w5 = _portrait_x1_5 - tx5 - 16;
 
