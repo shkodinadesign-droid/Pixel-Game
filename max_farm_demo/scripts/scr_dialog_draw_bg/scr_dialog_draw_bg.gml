@@ -87,7 +87,8 @@ function scr_dialog_draw_speaker(_win_x, _win_y, _win_w, _win_h, _name)
 }
 
 /// @func scr_dialog_portrait_pixel(_sprite)
-/// @desc Гладкие портреты 200x200 -> пиксельные 56x56 (spr_*_face), как у Джо: в целом масштабе, без «кривых» пикселей.
+/// @desc Большие портреты 200x200 -> портреты для диалогов spr_*_face (в целом масштабе, без «кривых» пикселей).
+///       spr_max_face — гладкий 112x112, 5 кадров от GPT: 0 спокойно, 1 говорит, 2 думает, 3 удивлена, 4 подмигивает.
 
 function scr_dialog_portrait_pixel(_sprite)
 {
@@ -167,8 +168,8 @@ function ui_font_fit(_text, _max_w) {
 // и считается заранее: если всё-таки не влезает, окно растёт вниз, а не текст вылезает за рамку.
 // Кнопка шире, с полями вокруг надписи и нормальным отступом от рамки.
 // ======================================================================
-#macro DIALOG_W         660    // ширина окна
-#macro DIALOG_H         240    // стандартная высота окна
+#macro DIALOG_W         700    // ширина окна
+#macro DIALOG_H         252    // стандартная высота окна (портрет 128 с полями)
 #macro DIALOG_Y         20     // окно сверху экрана
 #macro DIALOG_LINE_H    24     // строка текста
 #macro DIALOG_BTN_H     40     // высота кнопки
@@ -177,7 +178,7 @@ function ui_font_fit(_text, _max_w) {
 #macro DIALOG_BTN_R     32     // кнопка от правого края окна
 #macro DIALOG_BTN_B     28     // кнопка от нижнего края окна
 #macro DIALOG_TEXT_GAP  10     // зазор между текстом и кнопкой
-#macro DIALOG_PORTRAIT  80     // размер плашки портрета (как в последовательных диалогах)
+#macro DIALOG_PORTRAIT  128    // плашка портрета: гладкий 112 px — 1:1, пиксельный 56 px — ×2
 
 /// @func dialog_wrap(_s, _w)
 /// @desc Перенос строки по словам под ширину _w (текущим шрифтом). "\n" — принудительный перенос.
@@ -273,8 +274,29 @@ function dialog_std_layout(_rows_n, _label, _y = DIALOG_Y)
 ///       _text_off — отступ текста слева (100, если слева нарисована иконка). _hint — янтарная подсказка "> ..." в конце.
 function dialog_draw_simple(_speaker, _lines, _label, _portrait = -1, _pframe = 0, _text_off = 32, _hint = "", _y = DIALOG_Y)
 {
+    // Портрет по имени, если окно его не задало: Макс, Мэгги и Джастин — во всех своих репликах
+    if (_portrait == -1) {
+        if (string_pos("Макс", _speaker) == 1)              _portrait = spr_max_portrait;
+        else if (string_pos("Мэгги", _speaker) > 0)         _portrait = spr_grandma_maggie_portrait;
+        else if (string_pos("Джастин", _speaker) == 1)      _portrait = spr_justin_portrait;
+    }
     var _has_p = (_portrait != -1);
     var _tw    = dialog_text_w(_has_p, _text_off);
+
+    // Анимация портрета (Макс, Мэгги и другие spr_*_face с кадрами): на новой реплике персонаж «говорит»
+    // (кадры 0 <-> 1) примерно столько, сколько читается текст (45 мс на букву, от 1 до 4 с), потом спокойно смотрит.
+    var _all = "";
+    for (var _i = 0; _i < array_length(_lines); _i++) if (is_string(_lines[_i])) _all += _lines[_i];
+    var _key = _speaker + "|" + _all;
+    if (!variable_instance_exists(id, "dlg_talk_key") || dlg_talk_key != _key) {
+        dlg_talk_key = _key; dlg_talk_t0 = current_time;
+        dlg_talk_ms  = clamp(string_length(_all) * 45, 1000, 4000);
+    }
+    if (_has_p && _pframe == 0) {
+        var _face = scr_dialog_portrait_pixel(_portrait);
+        if (_face != _portrait && sprite_get_number(_face) >= 2 && current_time - dlg_talk_t0 < dlg_talk_ms)
+            _pframe = ((current_time - dlg_talk_t0) div 170) mod 2;
+    }
     var _rows  = dialog_rows(_lines, _tw);
     var _hrows = (_hint != "") ? dialog_rows(["> " + _hint], _tw) : [];
     dialog_std_layout(array_length(_rows) + array_length(_hrows), _label, _y);
