@@ -1,11 +1,9 @@
 // ===== ТОБИ (STEP) =====
 depth = -y;
-var _gw  = display_get_gui_width();
-var _dx  = (_gw - dlg_w) / 2;
-var _bx1 = _dx + dlg_w - btn_w - dlg_pad, _by1 = dlg_y + dlg_h - btn_h - dlg_pad;
+// кнопку окна диалога ставит dialog_draw_simple в Draw GUI (btn_x1..btn_y2)
 var _mx  = device_mouse_x_to_gui(0), _my = device_mouse_y_to_gui(0);
 var _clk = mouse_check_button(mb_left);
-var _adv = (!_click_prev && _clk && _mx >= _bx1 && _mx <= _bx1 + btn_w && _my >= _by1 && _my <= _by1 + btn_h)
+var _adv = (!_click_prev && _clk && _mx >= btn_x1 && _mx <= btn_x2 && _my >= btn_y1 && _my <= btn_y2)
         || keyboard_check_pressed(vk_return) || keyboard_check_pressed(vk_space);
 _click_prev = _clk;
 

@@ -36,80 +36,19 @@ var _gui_h = display_get_gui_height();
 var _mx = device_mouse_x_to_gui(0);
 var _my = device_mouse_y_to_gui(0);
 
-// ===== ДИАЛОГ (фазы 1-3) =====
+// ===== ДИАЛОГ (фазы 1-3) — стандартное окно (scr_dialog_draw_bg) =====
+var _talk_frame = ((current_time div 250) mod 2 == 0) ? 0 : 1;   // говорит: улыбка <-> смех
 if (shop_state >= 1 && shop_state <= 3) {
-    dx = (_gui_w - dw) / 2;
-
     var _ln = intro_lines[clamp(shop_state - 1, 0, array_length(intro_lines) - 1)];
-    var _speaker = _ln[0], _l1 = _ln[1], _l2 = _ln[2];
-
-    gpu_set_blendmode(bm_normal);
-    draw_set_alpha(1);
-
-    // Фон + бирка с именем — общий шаблон, как у остальных персонажей
-    scr_dialog_draw_bg(dx, dy, dw, dh);
-    scr_dialog_draw_speaker(dx, dy, dw, dh, _speaker);
-
-    var tx = scr_dialog_text_x(dx, dw);
-    var ty = scr_dialog_body_top(dx, dy, dw, dh);
-    var _text_max_w = dw - (tx - dx) - 16;
-
-    var _bx1 = dx + dw - btn_w - dpad;
-    var _by1 = dy + dh - btn_h - dpad;
-    var _bx2 = _bx1 + btn_w;
-    var _by2 = _by1 + btn_h;
-
-    // Портрет Майли — только в её репликах
-    if (_speaker == npc_speaker) {
-        var _portrait_size = 72;
-        var _portrait_x1   = (round(dx + dw) - 30) - _portrait_size;
-        scr_dialog_draw_portrait(dx, dy, dw, dh, _by1, npc_portrait, _portrait_size, ((current_time div 250) mod 2 == 0) ? 0 : 1);   // говорит: улыбка <-> смех
-        _text_max_w = _portrait_x1 - tx - 16;
-    }
-
-    draw_set_font(fnt_ui);
-    draw_set_halign(fa_left);
-    draw_set_valign(fa_top);
-    draw_set_color(c_black);
-    draw_text_ext(tx, ty, _l1, -1, _text_max_w); ty += dlh;
-    draw_text_ext(tx, ty, _l2, -1, _text_max_w);
-
-    var _hover = (_mx >= _bx1 && _mx <= _bx2 && _my >= _by1 && _my <= _by2);
-    scr_dialog_draw_button(_bx1, _by1, _bx2, _by2, "Далее", _hover);
+    var _speaker = _ln[0];
+    // Портрет продавца — только в его репликах
+    dialog_draw_simple(_speaker, [_ln[1], _ln[2]], "Далее",
+                       (_speaker == npc_speaker) ? npc_portrait : -1, _talk_frame);
 }
 
 // ===== КОРОТКИЙ ДИАЛОГ (фаза 5) — повторный визит =====
 if (shop_state == 5) {
-    dx = (_gui_w - dw) / 2;
-
-    gpu_set_blendmode(bm_normal);
-    draw_set_alpha(1);
-
-    scr_dialog_draw_bg(dx, dy, dw, dh);
-    scr_dialog_draw_speaker(dx, dy, dw, dh, npc_speaker);
-
-    var tx5 = scr_dialog_text_x(dx, dw);
-    var ty5 = scr_dialog_body_top(dx, dy, dw, dh);
-
-    var _bx1 = dx + dw - btn_w - dpad;
-    var _by1 = dy + dh - btn_h - dpad;
-    var _bx2 = _bx1 + btn_w;
-    var _by2 = _by1 + btn_h;
-
-    var _portrait_size5 = 72;
-    var _portrait_x1_5  = (round(dx + dw) - 30) - _portrait_size5;
-    scr_dialog_draw_portrait(dx, dy, dw, dh, _by1, npc_portrait, _portrait_size5, ((current_time div 250) mod 2 == 0) ? 0 : 1);
-    var _text_max_w5 = _portrait_x1_5 - tx5 - 16;
-
-    draw_set_font(fnt_ui);
-    draw_set_halign(fa_left);
-    draw_set_valign(fa_top);
-    draw_set_color(c_black);
-    draw_text_ext(tx5, ty5, repeat_line, -1, _text_max_w5);
-
-    var _hover5 = (device_mouse_x_to_gui(0) >= _bx1 && device_mouse_x_to_gui(0) <= _bx2
-               && device_mouse_y_to_gui(0) >= _by1 && device_mouse_y_to_gui(0) <= _by2);
-    scr_dialog_draw_button(_bx1, _by1, _bx2, _by2, "Далее", _hover5);
+    dialog_draw_simple(npc_speaker, [repeat_line], "Далее", npc_portrait, _talk_frame);
 }
 
 // ===== МАГАЗИН (фаза 4) — книга как у ящика хранения: слева товары продавца, справа инвентарь Макс =====

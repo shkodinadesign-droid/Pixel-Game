@@ -29,14 +29,10 @@ portrait_size = 80;
 
 _click_prev = mouse_check_button(mb_left);
 
-/// Пересчитать размеры окна под текущую страницу
+/// Пересчитать размеры окна под текущую страницу (стандартное окно, см. dialog_std_layout)
 seq_layout = function() {
-    var _n = max(1, array_length(pages[page].lines));
-    win_h  = max(50 + _n * line_h + 50, 50 + 2 * line_h + 50);
-    btn_x1 = win_x + win_w - btn_w - pad;
-    btn_y1 = win_y + win_h - btn_h - pad;
-    btn_x2 = btn_x1 + btn_w;
-    btn_y2 = btn_y1 + btn_h;
     btn_label = (page < array_length(pages) - 1) ? "Далее" : "Хорошо";
+    var _rows = dialog_rows(pages[page].lines, dialog_text_w(true));
+    dialog_std_layout(array_length(_rows), btn_label);
     layout_page = page;
 };

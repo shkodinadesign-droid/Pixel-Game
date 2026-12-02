@@ -40,102 +40,23 @@ if (room == rm_farm && variable_global_exists("tutorial_farm_step")) {
                 _line2 = "чтобы они быстрее росли!";
                 break;
         }
-        var _tw    = 580;
-        var _tpad  = 14;
-        var _tlh   = 24;
-        var _lines = (_line2 != "") ? 2 : 1;
-        var _th    = 46 + _lines * _tlh + 44; // +44 место под кнопку
-        var _tx    = (_gui_w - _tw) / 2;
-        var _ty    = _gui_h - _th - 70;
-
-        gpu_set_blendmode(bm_normal);
-        scr_dialog_draw_bg(_tx, _ty, _tw, _th);
-
-        scr_dialog_draw_speaker(_tx, _ty, _tw, _th, "Макс:");
-        draw_set_halign(fa_left);
-        draw_set_valign(fa_top);
-
-        var _body_ty = scr_dialog_body_top(_tx, _ty, _tw, _th);
-        draw_set_font(fnt_ui);
-        draw_set_color(c_black);
-        draw_text(_tx + 80, _body_ty, _line1);
-        if (_line2 != "") draw_text(_tx + 80, _body_ty + _tlh, _line2);
-
-        // Кнопка
-        var _bw = 110; var _bh = 28;
-        var _bx1 = _tx + _tw - _bw - _tpad;
-        var _by1 = _ty + _th - _bh - 8;
-        var _bx2 = _bx1 + _bw; var _by2 = _by1 + _bh;
-        var _mhov = (device_mouse_x_to_gui(0) >= _bx1 && device_mouse_x_to_gui(0) <= _bx2
-                  && device_mouse_y_to_gui(0) >= _by1 && device_mouse_y_to_gui(0) <= _by2);
-        scr_dialog_draw_button(_bx1, _by1, _bx2, _by2, _btn_label, _mhov);
-
-        draw_set_halign(fa_left);
-        draw_set_valign(fa_top);
-        draw_set_color(c_white);
-        draw_set_alpha(1);
+        // Стандартное окно внизу экрана (scr_dialog_draw_bg)
+        dialog_draw_simple("Макс:", [_line1, _line2], _btn_label, -1, 0, 32, "", _gui_h - DIALOG_H - 70);
     }
 }
 
 // --- Попап: все фрукты собраны ---
 if (variable_global_exists("show_fruit_done_popup") && global.show_fruit_done_popup) {
-    var _tw   = 580; var _tpad = 14; var _tlh = 24;
-    var _th   = 46 + 2 * _tlh + 44;
-    var _tx   = (_gui_w - _tw) / 2;
-    var _ty   = _gui_h - _th - 70;
-
-    gpu_set_blendmode(bm_normal);
-    scr_dialog_draw_bg(_tx, _ty, _tw, _th);
-
-    scr_dialog_draw_speaker(_tx, _ty, _tw, _th, "Макс:");
-    draw_set_halign(fa_left); draw_set_valign(fa_top);
-
-    var _body_ty = scr_dialog_body_top(_tx, _ty, _tw, _th);
-    draw_set_font(fnt_ui);
-    draw_set_color(c_black);
-    draw_text(_tx + 80, _body_ty,         "Отлично! Собрала все фрукты -");
-    draw_text(_tx + 80, _body_ty + _tlh,  "интересно что с них можно приготовить?");
-
-    var _bw = 110; var _bh = 28;
-    var _bx1 = _tx + _tw - _bw - _tpad;
-    var _by1 = _ty + _th - _bh - 8;
-    var _bx2 = _bx1 + _bw; var _by2 = _by1 + _bh;
-    var _hov = (device_mouse_x_to_gui(0) >= _bx1 && device_mouse_x_to_gui(0) <= _bx2
-             && device_mouse_y_to_gui(0) >= _by1 && device_mouse_y_to_gui(0) <= _by2);
-    scr_dialog_draw_button(_bx1, _by1, _bx2, _by2, "Далее", _hov);
-    draw_set_halign(fa_left); draw_set_valign(fa_top);
-    draw_set_color(c_white); draw_set_alpha(1);
+    dialog_draw_simple("Макс:", ["Отлично! Собрала все фрукты -", "интересно что с них можно приготовить?"],
+                       "Далее", -1, 0, 32, "", _gui_h - DIALOG_H - 70);
 }
 
 // --- Диалог Макса: нужно собрать яблоки и груши ---
 if (show_fruit_quest_dlg) {
-    var _ftw  = 580; var _ftpad = 14; var _ftlh = 24;
-    var _fth  = 46 + 3 * _ftlh + 44;
-    var _ftx  = (_gui_w - _ftw) / 2;
-    var _fty  = _gui_h - _fth - 70;
-
-    gpu_set_blendmode(bm_normal);
-    scr_dialog_draw_bg(_ftx, _fty, _ftw, _fth);
-
-    scr_dialog_draw_speaker(_ftx, _fty, _ftw, _fth, "Макс:");
-    draw_set_halign(fa_left); draw_set_valign(fa_top);
-
-    var _fbody_ty = scr_dialog_body_top(_ftx, _fty, _ftw, _fth);
-    draw_set_font(fnt_ui);
-    draw_set_color(c_black);
-    draw_text(_ftx + 80, _fbody_ty,               "Кажется нужно ещё собрать яблоки и груши -");
-    draw_text(_ftx + 80, _fbody_ty + _ftlh,       "и проверить что с них можно приготовить.");
-    draw_text(_ftx + 80, _fbody_ty + _ftlh * 2,   "Кажется бабуля будет рада яблочному пирогу по её рецепту =)");
-
-    var _fbw = 110; var _fbh = 28;
-    var _fbx1 = _ftx + _ftw - _fbw - _ftpad;
-    var _fby1 = _fty + _fth - _fbh - 8;
-    var _fbx2 = _fbx1 + _fbw; var _fby2 = _fby1 + _fbh;
-    var _fhov = (device_mouse_x_to_gui(0) >= _fbx1 && device_mouse_x_to_gui(0) <= _fbx2
-              && device_mouse_y_to_gui(0) >= _fby1 && device_mouse_y_to_gui(0) <= _fby2);
-    scr_dialog_draw_button(_fbx1, _fby1, _fbx2, _fby2, "Хорошо!", _fhov);
-    draw_set_halign(fa_left); draw_set_valign(fa_top);
-    draw_set_color(c_white); draw_set_alpha(1);
+    dialog_draw_simple("Макс:", ["Кажется нужно ещё собрать яблоки и груши -",
+                                "и проверить что с них можно приготовить.",
+                                "Кажется бабуля будет рада яблочному пирогу по её рецепту =)"],
+                       "Хорошо!", -1, 0, 32, "", _gui_h - DIALOG_H - 70);
 }
 
 // Подсказки «[E] Войти» у сарая больше нет — вход шагом в сторону двери (scr_doors)
@@ -222,90 +143,18 @@ if (show_time_ui && sleep_fade < 0.5) {
 
 // --- Утренний диалог Дня 2 ---
 if (show_morning_dialog) {
-    var _gui_w  = display_get_gui_width();
-    var _gui_h  = display_get_gui_height();
-    var _win_w  = 620;
-    var _pad    = 8;
-    var _line_h = 24;
-    var _win_h  = 50 + 4 * _line_h + 50;
-    var _win_x  = (_gui_w - _win_w) / 2;
-    var _win_y  = 20;
-    var _sp_col = make_color_rgb(255, 210, 100);
-    var _btn_w  = 120;
-    var _btn_h  = 30;
-    var _btn_x1 = _win_x + _win_w - _btn_w - _pad;
-    var _btn_y1 = _win_y + _win_h - _btn_h - _pad;
-    var _btn_x2 = _btn_x1 + _btn_w;
-    var _btn_y2 = _btn_y1 + _btn_h;
-
-    gpu_set_blendmode(bm_normal);
-    draw_set_alpha(1);
-
-    // Фон
-    scr_dialog_draw_bg(_win_x, _win_y, _win_w, _win_h);
-
-    // Имя — жирным, в бирке
-    scr_dialog_draw_speaker(_win_x, _win_y, _win_w, _win_h, "Макс:");
-
-    // Портрет Макса — справа (почти во весь квадрат отведённой под него области)
-    var _portrait_size = 108;
-    var _portrait_x1 = (round(_win_x + _win_w) - 30) - _portrait_size;
-    scr_dialog_draw_portrait(_win_x, _win_y, _win_w, _win_h, _btn_y1, spr_max_portrait, _portrait_size);
-
-    // Текст
-    var _tx = _win_x + 100;
-    var _ty = scr_dialog_body_top(_win_x, _win_y, _win_w, _win_h);
-    var _text_max_w = _portrait_x1 - _tx - 16;
-    draw_set_font(fnt_ui);
-    draw_set_halign(fa_left);
-    draw_set_valign(fa_top);
-    draw_set_color(c_black);
-    draw_text_ext(_tx, _ty, "Пожалуй надо подкрепиться!", -1, _text_max_w); _ty += _line_h;
-    draw_text_ext(_tx, _ty, "Я помню, бабуля варила вкуснейшее кофе -", -1, _text_max_w); _ty += _line_h;
-    draw_text_ext(_tx, _ty, "попробую сварить его сама.", -1, _text_max_w); _ty += _line_h;
-    draw_set_color(make_color_rgb(150, 105, 10));
-    draw_text_ext(_tx, _ty, "> Зёрна в сарае", -1, _text_max_w);
-
-    // Кнопка
-    var _mx  = device_mouse_x_to_gui(0);
-    var _my  = device_mouse_y_to_gui(0);
-    var _hov = (_mx >= _btn_x1 && _mx <= _btn_x2 && _my >= _btn_y1 && _my <= _btn_y2);
-    scr_dialog_draw_button(_btn_x1, _btn_y1, _btn_x2, _btn_y2, "Далее", _hov);
-    draw_set_halign(fa_left);
-    draw_set_valign(fa_top);
-    draw_set_color(c_white);
-    draw_set_alpha(1);
+    // Стандартное окно с портретом Макс; последняя строка — янтарная подсказка
+    dialog_draw_simple("Макс:", ["Пожалуй надо подкрепиться!",
+                                "Я помню, бабуля варила вкуснейшее кофе -",
+                                "попробую сварить его сама."],
+                       "Далее", spr_max_portrait, 0, 32, "Зёрна в сарае");
 }
 
 // --- Подсказка Макс после ухода Джастина (картофель в сарае) ---
 if (room == rm_bakery && variable_global_exists("show_potato_hint") && global.show_potato_hint) {
-    var _tw   = 580; var _tpad = 14; var _tlh = 24;
-    var _th   = 46 + 2 * _tlh + 44;
-    var _tx   = (_gui_w - _tw) / 2;
-    var _ty   = _gui_h - _th - 70;
-    var _scol = make_color_rgb(255, 210, 100);
-
-    gpu_set_blendmode(bm_normal);
-    scr_dialog_draw_bg(_tx, _ty, _tw, _th);
-
-    scr_dialog_draw_speaker(_tx, _ty, _tw, _th, "Макс:");
-    draw_set_halign(fa_left); draw_set_valign(fa_top);
-
-    var _body_ty = scr_dialog_body_top(_tx, _ty, _tw, _th);
-    draw_set_font(fnt_ui);
-    draw_set_color(c_black);
-    draw_text(_tx + 80, _body_ty,          "Чтобы приготовить картофельный пирог нужно найти картофель -");
-    draw_text(_tx + 80, _body_ty + _tlh,   "кажется я помню что картофель был у бабули в сарае!");
-
-    var _bw = 110; var _bh = 28;
-    var _bx1 = _tx + _tw - _bw - _tpad;
-    var _by1 = _ty + _th - _bh - 8;
-    var _bx2 = _bx1 + _bw; var _by2 = _by1 + _bh;
-    var _hov = (device_mouse_x_to_gui(0) >= _bx1 && device_mouse_x_to_gui(0) <= _bx2
-             && device_mouse_y_to_gui(0) >= _by1 && device_mouse_y_to_gui(0) <= _by2);
-    scr_dialog_draw_button(_bx1, _by1, _bx2, _by2, "Далее", _hov);
-    draw_set_halign(fa_left); draw_set_valign(fa_top);
-    draw_set_color(c_white); draw_set_alpha(1);
+    dialog_draw_simple("Макс:", ["Чтобы приготовить картофельный пирог нужно найти картофель -",
+                                "кажется я помню что картофель был у бабули в сарае!"],
+                       "Далее", -1, 0, 32, "", _gui_h - DIALOG_H - 70);
 }
 
 // --- Майли: спрайт в мире + диалог ---
@@ -390,24 +239,9 @@ if (miley_active && room == rm_bakery) {
                 _mbtn_lbl = "Пока!";
                 break;
         }
-        var _mlines = (_mline2 != "") ? 2 : 1;
-        var _mgw    = display_get_gui_width();
-        var _mww    = 600;
-        var _mpad   = 14;
-        var _mlh    = 24;
-        var _mwh    = 50 + _mlines * _mlh + 50;
-        var _mwx    = (_mgw - _mww) / 2;
-        var _mwy    = 20;
-        var _mbw    = 120;
-        var _mbh    = 30;
-        var _mbx1   = _mwx + _mww - _mbw - _mpad;
-        var _mby1   = _mwy + _mwh - _mbh - _mpad;
-        var _mbx2   = _mbx1 + _mbw;
-        var _mby2   = _mby1 + _mbh;
-
-        gpu_set_blendmode(bm_normal);
-        draw_set_alpha(1);
-        scr_dialog_draw_bg(_mwx, _mwy, _mww, _mwh);
+        // Стандартное окно (scr_dialog_draw_bg); текст правее портрета/кружки слева
+        dialog_draw_simple(_mspeaker, [_mline1, _mline2], _mbtn_lbl, -1, 0, 100);
+        var _mwx = win_x, _mwy = win_y, _mwh = win_h;
 
         // Слева: портрет Майли в её репликах (говорит — улыбка <-> смех), в репликах Макс — иконка кружки кофе
         var _mcx = _mwx + 52;
@@ -436,23 +270,6 @@ if (miley_active && room == rm_bakery) {
         draw_set_alpha(1);
         }
 
-        // Имя — жирным, в бирке
-        scr_dialog_draw_speaker(_mwx, _mwy, _mww, _mwh, _mspeaker);
-
-        // Текст
-        var _mtx = _mwx + 100;
-        var _mty = scr_dialog_body_top(_mwx, _mwy, _mww, _mwh);
-        draw_set_font(fnt_ui);
-        draw_set_halign(fa_left);
-        draw_set_valign(fa_top);
-        draw_set_color(c_black);
-        if (_mline1 != "") { draw_text_ext(_mtx, _mty, _mline1, -1, _mww-120); _mty += _mlh; }
-        if (_mline2 != "") draw_text_ext(_mtx, _mty, _mline2, -1, _mww-120);
-
-        // Кнопка
-        var _mhov = (device_mouse_x_to_gui(0) >= _mbx1 && device_mouse_x_to_gui(0) <= _mbx2
-                  && device_mouse_y_to_gui(0) >= _mby1 && device_mouse_y_to_gui(0) <= _mby2);
-        scr_dialog_draw_button(_mbx1, _mby1, _mbx2, _mby2, _mbtn_lbl, _mhov);
         draw_set_halign(fa_left);
         draw_set_valign(fa_top);
         draw_set_color(c_white);

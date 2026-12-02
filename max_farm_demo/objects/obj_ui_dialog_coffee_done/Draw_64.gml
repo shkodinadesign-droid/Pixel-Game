@@ -1,11 +1,8 @@
 // ===== ДИАЛОГ: КОФЕ ГОТОВ (DRAW GUI) =====
+// Стандартное окно (dialog_draw_simple), текст правее иконки; иконка рисуется поверх бумаги.
 
-gpu_set_blendmode(bm_normal);
-draw_set_alpha(1);
 cup_anim++;
-
-// Фон и рамка диалога
-scr_dialog_draw_bg(win_x, win_y, win_w, win_h);
+dialog_draw_simple(speaker, [line1, line2], btn_label, -1, 0, 100);
 
 // ==============================================
 // КРУЖКА С КОФЕ (левая часть диалога)
@@ -51,33 +48,5 @@ draw_rectangle(_cx - 16, _cy - 13, _cx + 16, _cy - 7, false);
 draw_set_color(make_color_rgb(60, 35, 10));
 draw_ellipse(_cx - 16, _cy - 15, _cx + 16, _cy - 9, false);
 
-// ==============================================
-// ТЕКСТ (правее кружки)
-// ==============================================
-var tx = win_x + 100;
-var ty = scr_dialog_body_top(win_x, win_y, win_w, win_h);
-
-// Имя говорящего — жирным, в бирке
-scr_dialog_draw_speaker(win_x, win_y, win_w, win_h, speaker);
-draw_set_halign(fa_left);
-draw_set_valign(fa_top);
-
-draw_set_font(fnt_ui);
-draw_set_color(c_black);
-if (line1 != "") { draw_text(tx, ty, line1); ty += line_h; }
-if (line2 != "") { draw_text(tx, ty, line2); }
-
-// ==============================================
-// КНОПКА "ДАЛЕЕ"
-// ==============================================
-var mx = device_mouse_x_to_gui(0);
-var my = device_mouse_y_to_gui(0);
-var hover = (mx >= btn_x1 && mx <= btn_x2 && my >= btn_y1 && my <= btn_y2);
-
-scr_dialog_draw_button(btn_x1, btn_y1, btn_x2, btn_y2, btn_label, hover);
-
-draw_set_font(-1);
-draw_set_halign(fa_left);
-draw_set_valign(fa_top);
-draw_set_color(c_white);
 draw_set_alpha(1);
+draw_set_color(c_white);

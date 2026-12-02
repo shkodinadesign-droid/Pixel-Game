@@ -46,6 +46,7 @@ dx = 0; // вычисляется в Draw_64
 dy = 20;
 btn_w = 120;
 btn_h = 30;
+btn_x1 = -1; btn_y1 = -1; btn_x2 = -1; btn_y2 = -1;   // окно диалога: ставит dialog_draw_simple
 _click_prev = false;
 
 // Товары магазина (идентично chest item_defs); наследник может задать свои

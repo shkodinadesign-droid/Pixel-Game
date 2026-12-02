@@ -140,11 +140,11 @@ function scr_dialog_draw_button(_x1, _y1, _x2, _y2, _label, _hover)
     draw_set_color(make_color_rgb(45, 105, 40));
     draw_roundrect_ext(_x1, _y1, _x2, _y2, 16, 16, true);
 
-    draw_set_font(fnt_ui);
+    draw_set_font(dialog_btn_font());   // крупнее и жирнее, ширину считает dialog_btn_w
     draw_set_halign(fa_center);
     draw_set_valign(fa_middle);
     draw_set_color(c_white);
-    draw_text((_x1 + _x2) / 2, (_y1 + _y2) / 2, _label);
+    draw_text(round((_x1 + _x2) / 2), round((_y1 + _y2) / 2), _label);
 }
 
 
@@ -158,4 +158,152 @@ function ui_font_fit(_text, _max_w) {
         if (string_width(_text) <= _max_w) return _fonts[i];
     }
     return fnt_ui;
+}
+
+
+// ======================================================================
+// СТАНДАРТНОЕ ОКНО ДИАЛОГА (2026-12-02)
+// Все окна одной ширины и одной высоты (имя + 4 строки + кнопка). Текст переносится по словам
+// и считается заранее: если всё-таки не влезает, окно растёт вниз, а не текст вылезает за рамку.
+// Кнопка шире, с полями вокруг надписи и нормальным отступом от рамки.
+// ======================================================================
+#macro DIALOG_W         660    // ширина окна
+#macro DIALOG_H         240    // стандартная высота окна
+#macro DIALOG_Y         20     // окно сверху экрана
+#macro DIALOG_LINE_H    24     // строка текста
+#macro DIALOG_BTN_H     40     // высота кнопки
+#macro DIALOG_BTN_MIN_W 160    // кнопка не уже этого
+#macro DIALOG_BTN_PADX  32     // поля слева/справа от надписи на кнопке
+#macro DIALOG_BTN_R     32     // кнопка от правого края окна
+#macro DIALOG_BTN_B     28     // кнопка от нижнего края окна
+#macro DIALOG_TEXT_GAP  10     // зазор между текстом и кнопкой
+#macro DIALOG_PORTRAIT  80     // размер плашки портрета (как в последовательных диалогах)
+
+/// @func dialog_wrap(_s, _w)
+/// @desc Перенос строки по словам под ширину _w (текущим шрифтом). "\n" — принудительный перенос.
+function dialog_wrap(_s, _w)
+{
+    var _out = [];
+    var _paras = string_split(_s, "\n");
+    for (var p = 0; p < array_length(_paras); p++) {
+        var _words = string_split(_paras[p], " ");
+        var _cur = "";
+        for (var i = 0; i < array_length(_words); i++) {
+            var _try = (i == 0) ? _words[i] : _cur + " " + _words[i];
+            if (i > 0 && _cur != "" && string_width(_try) > _w) {
+                array_push(_out, _cur);
+                _cur = _words[i];
+            } else {
+                _cur = _try;
+            }
+        }
+        array_push(_out, _cur);
+    }
+    return _out;
+}
+
+/// @func dialog_rows(_lines, _w)
+/// @desc Все непустые реплики -> строки экрана с переносами (шрифт fnt_ui)
+function dialog_rows(_lines, _w)
+{
+    draw_set_font(fnt_ui);
+    var _rows = [];
+    for (var i = 0; i < array_length(_lines); i++) {
+        var _l = _lines[i];
+        if (!is_string(_l) || _l == "") continue;
+        var _w2 = dialog_wrap(_l, _w);
+        for (var j = 0; j < array_length(_w2); j++) array_push(_rows, _w2[j]);
+    }
+    return _rows;
+}
+
+/// @func dialog_draw_rows(_x, _y, _rows, _col)
+/// @desc Рисует готовые строки, возвращает Y под последней
+function dialog_draw_rows(_x, _y, _rows, _col = c_black)
+{
+    draw_set_font(fnt_ui);
+    draw_set_halign(fa_left);
+    draw_set_valign(fa_top);
+    draw_set_color(_col);
+    for (var i = 0; i < array_length(_rows); i++) {
+        draw_text(_x, _y, _rows[i]);
+        _y += DIALOG_LINE_H;
+    }
+    return _y;
+}
+
+/// @func dialog_btn_font()
+function dialog_btn_font() { return fnt_dialog_ru_bold; }
+
+/// @func dialog_btn_w(_label)
+function dialog_btn_w(_label)
+{
+    draw_set_font(dialog_btn_font());
+    return max(DIALOG_BTN_MIN_W, string_width(_label) + DIALOG_BTN_PADX * 2);
+}
+
+/// @func dialog_text_w(_has_portrait, _text_off)
+/// @desc Ширина текста в стандартном окне: от _text_off до портрета (или до правой рамки)
+function dialog_text_w(_has_portrait, _text_off = 32)
+{
+    return _has_portrait ? DIALOG_W - _text_off - 30 - DIALOG_PORTRAIT - 16
+                         : DIALOG_W - _text_off - 32;
+}
+
+/// @func dialog_std_layout(_rows_n, _label, _y)
+/// @desc Ставит в вызывающем объекте win_x/win_y/win_w/win_h и btn_w/btn_h/btn_x1/btn_y1/btn_x2/btn_y2.
+///       _rows_n — сколько строк текста (после переносов). Окно стандартной высоты, растёт только если не влезает.
+function dialog_std_layout(_rows_n, _label, _y = DIALOG_Y)
+{
+    win_w = DIALOG_W;
+    win_h = max(DIALOG_H, (DIALOG_TAG_H + 8) + _rows_n * DIALOG_LINE_H + DIALOG_TEXT_GAP + DIALOG_BTN_H + DIALOG_BTN_B);
+    win_x = round((display_get_gui_width() - win_w) / 2);
+    win_y = _y;
+    btn_w  = dialog_btn_w(_label);
+    btn_h  = DIALOG_BTN_H;
+    btn_x2 = win_x + win_w - DIALOG_BTN_R;
+    btn_x1 = btn_x2 - btn_w;
+    btn_y2 = win_y + win_h - DIALOG_BTN_B;
+    btn_y1 = btn_y2 - btn_h;
+}
+
+/// @func dialog_draw_simple(_speaker, _lines, _label, _portrait, _pframe, _text_off, _hint, _y)
+/// @desc Стандартное окно целиком: рамка, имя, портрет справа (если есть), текст с переносами, кнопка.
+///       Ставит win_* и btn_* вызывающего объекта — Step берёт оттуда координаты кнопки.
+///       _text_off — отступ текста слева (100, если слева нарисована иконка). _hint — янтарная подсказка "> ..." в конце.
+function dialog_draw_simple(_speaker, _lines, _label, _portrait = -1, _pframe = 0, _text_off = 32, _hint = "", _y = DIALOG_Y)
+{
+    var _has_p = (_portrait != -1);
+    var _tw    = dialog_text_w(_has_p, _text_off);
+    var _rows  = dialog_rows(_lines, _tw);
+    var _hrows = (_hint != "") ? dialog_rows(["> " + _hint], _tw) : [];
+    dialog_std_layout(array_length(_rows) + array_length(_hrows), _label, _y);
+
+    gpu_set_blendmode(bm_normal);
+    draw_set_alpha(1);
+    scr_dialog_draw_bg(win_x, win_y, win_w, win_h);
+    scr_dialog_draw_speaker(win_x, win_y, win_w, win_h, _speaker);
+    if (_has_p) scr_dialog_draw_portrait(win_x, win_y, win_w, win_h, btn_y1, _portrait, DIALOG_PORTRAIT, _pframe);
+
+    var _ty = dialog_draw_rows(win_x + _text_off, scr_dialog_body_top(win_x, win_y, win_w, win_h), _rows, c_black);
+    if (_hint != "") dialog_draw_rows(win_x + _text_off, _ty, _hrows, make_color_rgb(150, 105, 10));
+
+    var _mx = device_mouse_x_to_gui(0), _my = device_mouse_y_to_gui(0);
+    scr_dialog_draw_button(btn_x1, btn_y1, btn_x2, btn_y2, _label,
+                           _mx >= btn_x1 && _mx <= btn_x2 && _my >= btn_y1 && _my <= btn_y2);
+
+    draw_set_font(-1);
+    draw_set_halign(fa_left);
+    draw_set_valign(fa_top);
+    draw_set_color(c_white);
+    draw_set_alpha(1);
+}
+
+/// @func dialog_btn_hit()
+/// @desc Мышь над кнопкой стандартного окна (btn_x1..btn_y2 вызывающего объекта, ставит dialog_std_layout)
+function dialog_btn_hit()
+{
+    if (!variable_instance_exists(id, "btn_x1")) return false;
+    var _mx = device_mouse_x_to_gui(0), _my = device_mouse_y_to_gui(0);
+    return (_mx >= btn_x1 && _mx <= btn_x2 && _my >= btn_y1 && _my <= btn_y2);
 }

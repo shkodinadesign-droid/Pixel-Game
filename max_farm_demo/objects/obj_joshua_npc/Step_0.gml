@@ -31,12 +31,8 @@ if (shop_state == 0 && !global.control_locked && instance_exists(obj_max)) {
 
 // Короткий диалог (фаза 5) — повторный визит
 if (shop_state == 5) {
-    var _gui_w = display_get_gui_width();
-    dx = (_gui_w - dw) / 2;
-    var _bx1 = dx + dw - btn_w - dpad;
-    var _by1 = dy + dh - btn_h - dpad;
-    var _bx2 = _bx1 + btn_w;
-    var _by2 = _by1 + btn_h;
+    // кнопку окна ставит dialog_draw_simple в Draw GUI (btn_x1..btn_y2)
+    var _bx1 = btn_x1, _by1 = btn_y1, _bx2 = btn_x2, _by2 = btn_y2;
 
     var _advance = (_click_press && _mx >= _bx1 && _mx <= _bx2 && _my >= _by1 && _my <= _by2)
         || keyboard_check_pressed(vk_return)
@@ -52,12 +48,8 @@ if (shop_state == 5) {
 
 // Диалог (фазы 1-3)
 if (shop_state >= 1 && shop_state <= 3) {
-    var _gui_w = display_get_gui_width();
-    dx = (_gui_w - dw) / 2;
-    var _bx1 = dx + dw - btn_w - dpad;
-    var _by1 = dy + dh - btn_h - dpad;
-    var _bx2 = _bx1 + btn_w;
-    var _by2 = _by1 + btn_h;
+    // кнопку окна ставит dialog_draw_simple в Draw GUI (btn_x1..btn_y2)
+    var _bx1 = btn_x1, _by1 = btn_y1, _bx2 = btn_x2, _by2 = btn_y2;
 
     var _advance = (_click_press && _mx >= _bx1 && _mx <= _bx2 && _my >= _by1 && _my <= _by2)
         || keyboard_check_pressed(vk_return)

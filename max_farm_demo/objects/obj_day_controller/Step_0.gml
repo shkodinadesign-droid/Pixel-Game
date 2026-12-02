@@ -8,18 +8,7 @@ if (keyboard_check_pressed(vk_f1)) show_debug_flags = !show_debug_flags;
 var _ts = global.tutorial_farm_step;
 if (room == rm_farm && (_ts == 1 || _ts == 3 || _ts == 5)) {
     if (mouse_check_button_pressed(mb_left)) {
-        var _gui_w2 = display_get_gui_width();
-        var _gui_h2 = display_get_gui_height();
-        var _tw2 = 580;
-        var _lines2 = 2; // все диалоги на 2 строки
-        var _th2 = 46 + _lines2 * 24 + 44;
-        var _tx2 = (_gui_w2 - _tw2) / 2;
-        var _ty2 = _gui_h2 - _th2 - 70;
-        var _bw2 = 110; var _bh2 = 28;
-        var _bx1 = _tx2 + _tw2 - _bw2 - 14;
-        var _by1 = _ty2 + _th2 - _bh2 - 8;
-        var _mx = device_mouse_x_to_gui(0); var _my = device_mouse_y_to_gui(0);
-        if (_mx >= _bx1 && _mx <= _bx1 + _bw2 && _my >= _by1 && _my <= _by1 + _bh2) {
+        if (dialog_btn_hit()) {   // кнопку ставит dialog_draw_simple в Draw GUI
             global.tutorial_farm_step++; // 1→2, 3→4, 5→6
         }
     }
@@ -54,12 +43,7 @@ if (room == rm_farm && global.fruit_quest_started && !global.fruit_quest_done
 // --- Кнопка "Далее" попапа про фрукты ---
 if (variable_global_exists("show_fruit_done_popup") && global.show_fruit_done_popup) {
     if (mouse_check_button_pressed(mb_left)) {
-        var _gui_w2 = display_get_gui_width(); var _gui_h2 = display_get_gui_height();
-        var _tw2 = 580; var _th2 = 46 + 2 * 24 + 44;
-        var _tx2 = (_gui_w2 - _tw2) / 2; var _ty2 = _gui_h2 - _th2 - 70;
-        var _bx1 = _tx2 + _tw2 - 110 - 14; var _by1 = _ty2 + _th2 - 28 - 8;
-        var _mx2 = device_mouse_x_to_gui(0); var _my2 = device_mouse_y_to_gui(0);
-        if (_mx2 >= _bx1 && _mx2 <= _bx1 + 110 && _my2 >= _by1 && _my2 <= _by1 + 28) {
+        if (dialog_btn_hit()) {
             global.show_fruit_done_popup = false;
         }
     }
@@ -68,13 +52,7 @@ if (variable_global_exists("show_fruit_done_popup") && global.show_fruit_done_po
 // --- Кнопка "Далее" подсказки про картофель ---
 if (room == rm_bakery && variable_global_exists("show_potato_hint") && global.show_potato_hint) {
     if (mouse_check_button_pressed(mb_left)) {
-        var _gui_w2 = display_get_gui_width();
-        var _gui_h2 = display_get_gui_height();
-        var _tw2 = 580; var _th2 = 46 + 2 * 24 + 44;
-        var _tx2 = (_gui_w2 - _tw2) / 2; var _ty2 = _gui_h2 - _th2 - 70;
-        var _bx1 = _tx2 + _tw2 - 110 - 14; var _by1 = _ty2 + _th2 - 28 - 8;
-        var _mx2 = device_mouse_x_to_gui(0); var _my2 = device_mouse_y_to_gui(0);
-        if (_mx2 >= _bx1 && _mx2 <= _bx1 + 110 && _my2 >= _by1 && _my2 <= _by1 + 28) {
+        if (dialog_btn_hit()) {
             global.show_potato_hint = false;
         }
     }
@@ -266,15 +244,8 @@ if (!show_fruit_quest_dlg
 
 // Кнопка диалога о фруктах
 if (show_fruit_quest_dlg) {
-    var _fgw = display_get_gui_width();
-    var _fgh = display_get_gui_height();
-    var _ftw = 580; var _fth = 46 + 3 * 24 + 44;
-    var _ftx = (_fgw - _ftw) / 2; var _fty = _fgh - _fth - 70;
-    var _fbx1 = _ftx + _ftw - 110 - 14; var _fby1 = _fty + _fth - 28 - 8;
-    var _fmx = device_mouse_x_to_gui(0); var _fmy = device_mouse_y_to_gui(0);
     var _fclk = mouse_check_button(mb_left);
-    var _fadv = (!fruit_quest_dlg_click_prev && _fclk &&
-                 _fmx >= _fbx1 && _fmx <= _fbx1 + 110 && _fmy >= _fby1 && _fmy <= _fby1 + 28)
+    var _fadv = (!fruit_quest_dlg_click_prev && _fclk && dialog_btn_hit())
              || keyboard_check_pressed(vk_return)
              || keyboard_check_pressed(vk_space);
     fruit_quest_dlg_click_prev = _fclk;
@@ -358,27 +329,8 @@ if (day_index == 2 && hour >= 6 && !day2_morning_shown && room == rm_farm) {
 // Обработка кнопки встроенного утреннего диалога
 if (show_morning_dialog) {
     morning_dlg_cup_anim++;
-    var _gui_w  = display_get_gui_width();
-    var _gui_h  = display_get_gui_height();
-    var _win_w  = 620;
-    var _pad    = 14;
-    var _line_h = 24;
-    var _win_h  = 50 + 4 * _line_h + 50;
-    var _win_x  = (_gui_w - _win_w) / 2;
-    var _win_y  = 20;
-    var _btn_w  = 120;
-    var _btn_h  = 30;
-    var _btn_x1 = _win_x + _win_w - _btn_w - _pad;
-    var _btn_y1 = _win_y + _win_h - _btn_h - _pad;
-    var _btn_x2 = _btn_x1 + _btn_w;
-    var _btn_y2 = _btn_y1 + _btn_h;
-
-    var _mx  = device_mouse_x_to_gui(0);
-    var _my  = device_mouse_y_to_gui(0);
     var _clk = mouse_check_button(mb_left);
-    var _adv = (!morning_dlg_click_prev && _clk &&
-                _mx >= _btn_x1 && _mx <= _btn_x2 &&
-                _my >= _btn_y1 && _my <= _btn_y2)
+    var _adv = (!morning_dlg_click_prev && _clk && dialog_btn_hit())
              || keyboard_check_pressed(vk_return)
              || keyboard_check_pressed(vk_space);
     morning_dlg_click_prev = _clk;
@@ -513,19 +465,8 @@ if (miley_active && room == rm_bakery) {
         // --- Диалог шаги 1–2: Майли просит кофе, Макс соглашается ---
         case "talking":
             if (miley_dlg_show) {
-                var _mlines  = (miley_dlg_step == 2) ? 1 : 2;
-                var _mwin_h  = 50 + _mlines * 24 + 50;
-                var _mwin_x  = (display_get_gui_width() - 600) / 2;
-                var _mbtn_x1 = _mwin_x + 600 - 120 - 14;
-                var _mbtn_y1 = 20 + _mwin_h - 30 - 14;
-                var _mbtn_x2 = _mbtn_x1 + 120;
-                var _mbtn_y2 = _mbtn_y1 + 30;
-                var _mmx  = device_mouse_x_to_gui(0);
-                var _mmy  = device_mouse_y_to_gui(0);
                 var _mclk = mouse_check_button(mb_left);
-                var _madv = (!miley_dlg_click_prev && _mclk &&
-                             _mmx >= _mbtn_x1 && _mmx <= _mbtn_x2 &&
-                             _mmy >= _mbtn_y1 && _mmy <= _mbtn_y2)
+                var _madv = (!miley_dlg_click_prev && _mclk && dialog_btn_hit())
                           || keyboard_check_pressed(vk_return)
                           || keyboard_check_pressed(vk_space);
                 miley_dlg_click_prev = _mclk;
@@ -597,19 +538,8 @@ if (miley_active && room == rm_bakery) {
         // --- Диалог шаги 3–4: спасибо и прощание ---
         case "thanks":
             if (miley_dlg_show) {
-                var _tlines  = 1;
-                var _twin_h  = 50 + _tlines * 24 + 50;
-                var _twin_x  = (display_get_gui_width() - 600) / 2;
-                var _tbtn_x1 = _twin_x + 600 - 120 - 14;
-                var _tbtn_y1 = 20 + _twin_h - 30 - 14;
-                var _tbtn_x2 = _tbtn_x1 + 120;
-                var _tbtn_y2 = _tbtn_y1 + 30;
-                var _tmx  = device_mouse_x_to_gui(0);
-                var _tmy  = device_mouse_y_to_gui(0);
                 var _tclk = mouse_check_button(mb_left);
-                var _tadv = (!miley_dlg_click_prev && _tclk &&
-                             _tmx >= _tbtn_x1 && _tmx <= _tbtn_x2 &&
-                             _tmy >= _tbtn_y1 && _tmy <= _tbtn_y2)
+                var _tadv = (!miley_dlg_click_prev && _tclk && dialog_btn_hit())
                           || keyboard_check_pressed(vk_return)
                           || keyboard_check_pressed(vk_space);
                 miley_dlg_click_prev = _tclk;

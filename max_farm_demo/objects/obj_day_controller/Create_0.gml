@@ -334,3 +334,6 @@ if (!instance_exists(obj_ambience)) instance_create_depth(0, 0, -100, obj_ambien
 
 // Сюжетные предметы (ключ, фото) — в хотбар, когда Макс появится (нужно для тестового старта)
 quest_sync_done = false;
+
+// Кнопка текущего окна диалога (ставит dialog_draw_simple в Draw GUI, проверяет dialog_btn_hit в Step)
+btn_x1 = -1; btn_y1 = -1; btn_x2 = -1; btn_y2 = -1;

@@ -42,10 +42,7 @@ if (advance) {
                     btn_label   = "Пока!";
                     break;
             }
-            var _lines = (line3 != "") ? 3 : ((line2 != "") ? 2 : 1);
-            win_h  = 50 + _lines * 24 + 50;
-            btn_y1 = win_y + win_h - btn_h - pad;
-            btn_y2 = btn_y1 + btn_h;
+            // размер окна и кнопку пересчитывает dialog_draw_simple в Draw GUI
         }
     } else {
         // Финал — Мэгги уходит, разблокируем управление
