@@ -30,7 +30,7 @@ if (sprite_exists(spr_splash_logo)) {
     draw_set_halign(fa_center);
     draw_set_valign(fa_middle);
     draw_set_color(c_white);
-    draw_text(gw * 0.5, gh * 0.5, "NANO KITTY LABS");
+    text_draw(gw * 0.5, gh * 0.5, "NANO KITTY LABS");
 }
 
 // --- ЧЁРНЫЙ FADE-СЛОЙ СВЕРХУ ---

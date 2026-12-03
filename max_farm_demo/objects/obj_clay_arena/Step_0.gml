@@ -25,7 +25,7 @@ if (hit_t > 0) {
                 place_max(480);
                 for (var i = 0; i < array_length(stay_rocks); i++) instance_destroy(stay_rocks[i]);
                 stay_rocks = []; wave_i = 0; start_wave(); break;
-            case "p3": place_max(233); clay_y = F; clay_delay = 60; break;
+            case "p3": reset_p3(); break;
         }
         parts = [];
         global.hearts = global.hearts_max;                // сердечки снова полные
@@ -43,13 +43,13 @@ switch (state) {
         }
         if (_m.x > 70) {
             state = "closing"; t = 0;
-            slab = side_solid(0, 400, WALL_L, 401, "barrier");
+            slab = side_solid(0, OY + 400, WALL_L, OY + 401, "barrier");
             audio_play_sound(snd_stone_slide, 0, false);
         }
         break;
     case "closing":
         t += 1; slab_k = min(1, t / 50);
-        if (instance_exists(slab)) slab.y2 = lerp(401, F, slab_k);
+        if (instance_exists(slab)) slab.y2 = lerp(OY + 401, F, slab_k);
         if (t == 50) shake = 4;
         if (t >= 50) state = "lump";
         break;
@@ -102,20 +102,26 @@ switch (state) {
             if (t mod 4 == 0) add_parts(gx, F - gr * 2 + 4, 2, make_color_rgb(120, 86, 60), 2.5);   // осыпается земля
             if (t >= SPIN_TIME[roll_i]) { sub = "roll"; t = 0; g_shake = 0; }
         } else if (sub == "roll") {
-            gx += dir * ROLL_SPD[roll_i];
-            g_ang -= dir * ROLL_SPD[roll_i] / gr * 57;
+            var _spd = ROLL_SPD[roll_i] + (bounced ? 0.6 : 0);
+            gx += dir * _spd;
+            g_ang -= dir * _spd / gr * 57;
             if (t mod 6 == 0) add_parts(gx - dir * gr, F - 4, 1, make_color_rgb(110, 80, 58), 1.5);
             if (gx <= WALL_L + gr || gx >= WALL_R - gr) {
                 gx = clamp(gx, WALL_L + gr, WALL_R - gr);
-                sub = "stun"; t = 0; shake = 7;
+                shake = 7;
                 audio_play_sound(snd_rock_land, 0, false);
                 add_parts(gx + dir * gr, F - gr, 12, make_color_rgb(120, 86, 60), 3);
+                if (ROLL_BOUNCE[roll_i] && !bounced) {    // отскок — сразу обратно, чуть быстрее
+                    bounced = true; dir = -dir; t = 0;
+                } else {
+                    sub = "stun"; t = 0;
+                }
             }
         } else if (sub == "stun") {
             _hit_r = 0;                                   // оглушён — не опасен
-            if (t >= 130) {
-                roll_i += 1; t = 0;
-                if (roll_i >= 3) {
+            if (t >= STUN_TIME[roll_i]) {
+                roll_i += 1; t = 0; bounced = false;
+                if (roll_i >= array_length(ROLL_SPD)) {
                     state = "p1_end"; t = 0;
                 } else {
                     sub = "spin"; dir = -dir;
@@ -148,46 +154,15 @@ switch (state) {
             g_arm_up = (wave_t < -25) ? clamp((wave_t + 50) / 15, 0, 1) : max(0, g_arm_up - 0.2);
             if (wave_t == -25) {
                 shake = 8; audio_play_sound(snd_rock_land, 0, false);
-                for (var k = 0; k < 14; k++) add_parts(random_range(60, 900), 26, 1, make_color_rgb(140, 120, 110), 0.6);   // пыль с потолка
+                for (var k = 0; k < 14; k++) add_parts(random_range(60, 900), ARENA_TOP + 2, 1, make_color_rgb(140, 120, 110), 0.6);   // пыль с потолка
             }
         }
         // запуск запланированных камней
         for (var i = 0; i < array_length(wave_sched); i++) {
             var s = wave_sched[i];
-            if (s.at == wave_t) {
-                var _x = (s.x < 0) ? clamp(_mx, 130, 890) : s.x;
-                array_push(rocks, { x: _x, y: 0, vy: 0, st: "warn", t: 0, warn: s.warn, stay: s.stay, gy: side_ground_below(_x - ROCK_W / 2, _x + ROCK_W / 2, 30, true) });
-            }
+            if (s.at == wave_t) add_rock((s.x < 0) ? clamp(_mx, 130, 890) : s.x, s.warn, s.stay);
         }
-        // камни
-        var _alive = false;
-        for (var i = 0; i < array_length(rocks); i++) {
-            var r = rocks[i];
-            if (r.st == "gone") continue;
-            _alive = true;
-            r.t += 1;
-            if (r.st == "warn") {
-                if (r.t >= r.warn) { r.st = "fall"; r.y = 24 - ROCK_H; r.vy = 2; }
-            } else if (r.st == "fall") {
-                r.vy = min(r.vy + 0.7, 15); r.y += r.vy;
-                var _g = side_ground_below(r.x - ROCK_W / 2, r.x + ROCK_W / 2, 30, true);
-                // по Макс
-                if (r.x - ROCK_W / 2 + 4 < _m.x + SIDE_BW && r.x + ROCK_W / 2 - 4 > _m.x && r.y + 4 < _m.y + SIDE_BH && r.y + ROCK_H > _m.y + 6) hurt();
-                if (r.y + ROCK_H >= _g) {
-                    r.y = _g - ROCK_H; shake = max(shake, 4);
-                    audio_play_sound(snd_rock_land, 0, false);
-                    add_parts(r.x, _g - 4, 8, make_color_rgb(120, 110, 120), 2.5);
-                    if (r.stay) {
-                        array_push(stay_rocks, side_solid(r.x - ROCK_W / 2, r.y, r.x + ROCK_W / 2, r.y + ROCK_H, "rock"));
-                        r.st = "gone";
-                        // глыба легла на Макс — вытолкнуть наверх
-                        if (side_box_hit(_m.x, _m.y)) _m.y = r.y - SIDE_BH;
-                    } else { r.st = "crumble"; r.t = 0; }
-                }
-            } else if (r.st == "crumble") {
-                if (r.t >= 18) r.st = "gone";
-            }
-        }
+        var _alive = rocks_step();
         // волна закончилась
         if (wave_t > 0 && !_alive && wave_t > wave_sched[array_length(wave_sched) - 1].at + 5) {
             wave_wait += 1;
@@ -212,15 +187,20 @@ switch (state) {
         break;
     case "talk3": break;
     case "p3":
+        rocks_step();                                     // две глыбы-ступени падают в начале фазы
         if (clay_delay > 0) {
             clay_delay -= 1;
             if (clay_delay mod 6 == 0) add_parts(random_range(80, 900), F - 2, 1, make_color_rgb(150, 100, 70), 1.2);   // глина сочится из трещин
         } else {
-            clay_y = max(CLAY_TOP, clay_y - CLAY_SPD);
+            // идёт за Макс: обычно 0.6 px/кадр, а если та ушла далеко вверх — догоняет (до 2.6)
+            var _gap = clay_y - (_m.y + SIDE_BH);
+            clay_y = max(CLAY_TOP, clay_y - (CLAY_SPD + clamp((_gap - 120) / 80, 0, 2)));
+            if (irandom(5) == 0) add_parts(random_range(40, 920), clay_y, 1, make_color_rgb(150, 110, 80), 1.4);   // брызги
         }
+        if (_m.on_ground && _m.y + SIDE_BH <= OY + 1) clay_cp = true;   // выбралась из зала в шахту
         if (_m.y + SIDE_BH > clay_y + 6) hurt(true);       // глина накрыла — подъём заново
-        // наверху у выхода — победа
-        if (_m.on_ground && _m.y + SIDE_BH <= 145 && _m.x >= 806) {
+        // на самом верху у выхода — победа
+        if (_m.on_ground && _m.y + SIDE_BH <= SUMMIT + 1 && _m.x >= 806) {
             state = "win_still"; t = 0; _m.frozen = true;
         }
         break;
@@ -256,11 +236,16 @@ switch (state) {
         break;
     case "done":
         gx = 480; gr = 30; g_eye = 1; g_arm = 1; g_mood = "calm";
-        // выход наверху справа — дальше второе испытание (ещё не придумано)
-        if (_m.x >= WALL_R - SIDE_BW - 2 && _m.y + SIDE_BH <= 145 && exit_warn_cd <= 0 && !global.control_locked) {
-            exit_warn_cd = 240;
-            _m.x = WALL_R - SIDE_BW - 30;
-            dialog_seq_start([forest_page("max", ["Проход уходит дальше, вглубь...", "Наверное, там второе испытание.", "Сначала переведу дух."])], "");
+        // выход наверху справа — второе испытание, ледяной зал (вид сверху, вход снизу)
+        if (_m.x >= WALL_R - SIDE_BW - 2 && _m.y + SIDE_BH <= SUMMIT + 1 && !global.control_locked) {
+            leaving = true;
+            global.next_spawn_tag = undefined;
+            global.next_spawn_x   = 464;   // obj_max: origin — левый верх, ноги на +47
+            global.next_spawn_y   = 430;
+            global.spawn_facing   = "up";
+            global.control_locked = true;
+            room_goto(rm_trial_2_ice);
+            exit;
         }
         // назад, в проход с хранителем
         if (_m.x <= 0 && !global.control_locked && (keyboard_check(vk_left) || keyboard_check(ord("A")))) {

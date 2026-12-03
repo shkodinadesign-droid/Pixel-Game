@@ -41,7 +41,7 @@ if (show_sleep_hint) {
 
     // Текст
     draw_set_color(sleep_available ? c_white : c_gray);
-    draw_text(cx, cy, txt);
+    text_draw(cx, cy, txt);
 
     // Сброс
     draw_set_halign(fa_left);

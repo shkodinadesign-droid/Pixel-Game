@@ -21,8 +21,8 @@ draw_set_font(fnt_dialog_ru_bold);
 draw_set_halign(fa_center);
 draw_set_valign(fa_middle);
 draw_set_color(make_color_rgb(70, 40, 15));
-draw_text(chest_cx,  title_y, "Ящик");
-draw_text(player_cx, title_y, "Инвентарь");
+text_draw(chest_cx,  title_y, "Ящик");
+text_draw(player_cx, title_y, "Инвентарь");
 
 // side: 0 = ящик, 1 = инвентарь
 for (var _side = 0; _side < 2; _side++) {
@@ -64,7 +64,7 @@ for (var _side = 0; _side < 2; _side++) {
                 draw_set_halign(fa_center);
                 draw_set_valign(fa_middle);
                 draw_set_color(c_white);
-                draw_text(_sx + slot_size - 4, _sy + slot_size - 4, string(_qty));
+                text_draw(_sx + slot_size - 4, _sy + slot_size - 4, string(_qty));
             }
         }
     }
@@ -75,9 +75,9 @@ draw_set_font(fnt_ui);
 draw_set_halign(fa_center);
 draw_set_valign(fa_middle);
 draw_set_color(make_color_rgb(130, 100, 70));
-draw_text(chest_cx,  hint_y, "Клик - взять");
-draw_text(player_cx, hint_y, "Клик - положить");
-draw_text(player_cx, panel_y + 343, "[E] закрыть");
+text_draw(chest_cx,  hint_y, "Клик - взять");
+text_draw(player_cx, hint_y, "Клик - положить");
+text_draw(player_cx, panel_y + 343, "[E] закрыть");
 
 // Сброс
 draw_set_halign(fa_left);

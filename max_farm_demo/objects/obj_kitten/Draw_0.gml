@@ -45,7 +45,7 @@ if (instance_exists(obj_max)) {
         draw_set_halign(fa_center);
         draw_set_valign(fa_bottom);
         draw_set_color(make_color_rgb(255, 220, 80));
-        draw_text(x, y - 36, kitten_name);
+        text_draw(x, y - 36, kitten_name);
         draw_set_alpha(1);
     }
 }

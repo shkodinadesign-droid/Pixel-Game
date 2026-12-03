@@ -9,7 +9,7 @@ if (place_meeting(x, y, obj_max)) {
     draw_set_alpha(0.35);
     draw_rectangle(x-40, yy-14, x+40, yy+2, false);
     draw_set_alpha(1);
-    draw_text(x, yy, txt);
+    text_draw(x, yy, txt);
     draw_set_halign(fa_left);
     draw_set_valign(fa_top);
 }

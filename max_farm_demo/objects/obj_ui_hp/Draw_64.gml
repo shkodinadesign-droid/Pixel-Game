@@ -7,7 +7,7 @@ if (!instance_exists(obj_max)) exit;
 // Скрываем в помещениях
 if (room == rm_bakery || room == rm_joshua_shop || room == rm_butcher_shop ||
     room == rm_house_inside || room == room_barn || room == rm_maggie_house || room == rm_secret_room
-    || room == rm_cave || room == rm_cave_arena || room == rm_mystic_forest) exit;   // там — сердечки (hearts_draw)
+    || room == rm_cave || room == rm_cave_arena || room == rm_mystic_forest || room == rm_trial_2_ice) exit;   // там — сердечки (hearts_draw)
 
 // Плавное появление
 hp_alpha = min(hp_alpha + 0.03, 1);
@@ -53,7 +53,7 @@ draw_set_font(fnt_ui);
 draw_set_halign(fa_left);
 draw_set_valign(fa_middle);
 draw_set_color(make_color_rgb(255, 235, 110));
-draw_text(_bx + _bar_w + 5, _y + _bar_h / 2, string(_player.hp));
+text_draw(_bx + _bar_w + 5, _y + _bar_h / 2, string(_player.hp));
 
 draw_set_alpha(1);
 draw_set_halign(fa_left);

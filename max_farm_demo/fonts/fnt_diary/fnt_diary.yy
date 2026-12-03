@@ -1,7 +1,7 @@
 {
   "$GMFont":"",
   "%Name":"fnt_diary",
-  "AntiAlias":0,
+  "AntiAlias":1,
   "applyKerning":0,
   "ascender":12,
   "ascenderOffset":2,
@@ -43,5 +43,5 @@
     "path":"texturegroups/Default",
   },
   "TTFName":"",
-  "usesSDF":false,
+  "usesSDF":true,
 }

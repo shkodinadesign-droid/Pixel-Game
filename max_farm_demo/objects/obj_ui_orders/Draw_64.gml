@@ -17,7 +17,7 @@ draw_set_font(fnt_ui);
 draw_set_halign(fa_center);
 draw_set_valign(fa_top);
 draw_set_color(make_color_rgb(80, 50, 20));
-draw_text(panel_x + panel_w / 2, panel_y + 10, "ЗАКАЗЫ ДНЯ");
+text_draw(panel_x + panel_w / 2, panel_y + 10, "ЗАКАЗЫ ДНЯ");
 
 var mx = device_mouse_x_to_gui(0);
 var my = device_mouse_y_to_gui(0);
@@ -53,7 +53,7 @@ for (var i = 0; i < _count; i++) {
     draw_set_halign(fa_left);
     draw_set_valign(fa_top);
     draw_set_color(_text_col);
-    draw_text(panel_x + 20, _cy + 8, _order.npc_name);
+    text_draw(panel_x + 20, _cy + 8, _order.npc_name);
 
     // Товар и наличие
     var _item_info = storage_get_item_info(_order.item_id);
@@ -63,12 +63,12 @@ for (var i = 0; i < _count; i++) {
     draw_set_font(fnt_ui);
     draw_set_color(_order.fulfilled ? make_color_rgb(120, 110, 100)
                                     : (_can ? make_color_rgb(40, 110, 40) : make_color_rgb(150, 50, 40)));
-    draw_text(panel_x + 20, _cy + 28,
+    text_draw(panel_x + 20, _cy + 28,
               _item_name + ": " + string(_have) + "/" + string(_order.amount));
 
     // Награда
     draw_set_color(_order.fulfilled ? make_color_rgb(120, 110, 100) : make_color_rgb(155, 110, 10));
-    draw_text(panel_x + 20, _cy + 48, "Награда: " + string(_order.reward) + " монет");
+    text_draw(panel_x + 20, _cy + 48, "Награда: " + string(_order.reward) + " монет");
 
     if (_order.fulfilled) {
         // Зачёркивающая линия
@@ -93,7 +93,7 @@ for (var i = 0; i < _count; i++) {
         draw_set_halign(fa_center);
         draw_set_valign(fa_middle);
         draw_set_color(_can ? make_color_rgb(240, 255, 235) : make_color_rgb(170, 160, 150));
-        draw_text(_bx + btn_w / 2, _by + btn_h / 2, "Выполнить");
+        text_draw(_bx + btn_w / 2, _by + btn_h / 2, "Выполнить");
     }
 }
 
@@ -102,7 +102,7 @@ if (_count == 0) {
     draw_set_halign(fa_center);
     draw_set_valign(fa_middle);
     draw_set_color(make_color_rgb(130, 100, 70));
-    draw_text(panel_x + panel_w / 2, panel_y + panel_h / 2, "Нет заказов на сегодня");
+    text_draw(panel_x + panel_w / 2, panel_y + panel_h / 2, "Нет заказов на сегодня");
 }
 
 // Подсказка закрытия
@@ -110,7 +110,7 @@ draw_set_font(fnt_ui);
 draw_set_halign(fa_right);
 draw_set_valign(fa_top);
 draw_set_color(make_color_rgb(130, 100, 70));
-draw_text(panel_x + panel_w - 12, panel_y + 10, "[E] закрыть");
+text_draw(panel_x + panel_w - 12, panel_y + 10, "[E] закрыть");
 
 // Сброс
 draw_set_halign(fa_left);

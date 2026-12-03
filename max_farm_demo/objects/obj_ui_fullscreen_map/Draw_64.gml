@@ -53,7 +53,7 @@ draw_set_color(make_color_rgb(252, 230, 188)); draw_set_alpha(0.92);           /
 draw_roundrect_ext(_nx[_hi] - _tw, _ty - _th - 4, _nx[_hi] + _tw, _ty + 2, 8, 8, false);
 draw_set_alpha(1); draw_set_color(_col_red);
 draw_roundrect_ext(_nx[_hi] - _tw, _ty - _th - 4, _nx[_hi] + _tw, _ty + 2, 8, 8, true);
-draw_text(_nx[_hi], _ty, _yt);
+text_draw(_nx[_hi], _ty, _yt);
 
 // "Сейчас нужно: ..." — в плашку рисунка
 var _goal = "Сейчас нужно: " + forest_current_goal();
@@ -62,7 +62,7 @@ draw_set_font(fnt_ui);
 draw_set_halign(fa_center);
 draw_set_valign(fa_middle);
 draw_set_color(_col_ink);
-draw_text_ext((_bx1 + _bx2) / 2, (_by1 + _by2) / 2, _goal, 17, _bx2 - _bx1);
+text_draw_ext((_bx1 + _bx2) / 2, (_by1 + _by2) / 2, _goal, 17, _bx2 - _bx1);
 // подсказка управления уже нарисована на карте
 
 draw_set_halign(fa_left);

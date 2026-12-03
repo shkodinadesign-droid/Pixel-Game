@@ -11,7 +11,7 @@ if (variable_instance_exists(id, "carrot_pop_timer") && carrot_pop_timer > 0) {
     draw_set_valign(fa_bottom);
     var pop_x = display_get_gui_width() / 2;
     var pop_y = display_get_gui_height() - 70 + carrot_pop_dy;
-    draw_text(pop_x, pop_y, carrot_pop_text);
+    text_draw(pop_x, pop_y, carrot_pop_text);
     draw_set_alpha(1);
     draw_set_halign(fa_left);
     draw_set_valign(fa_top);
@@ -34,7 +34,7 @@ if (variable_instance_exists(id, "item_pop_timer") && item_pop_timer > 0) {
     draw_set_font(fnt_ui);
     draw_set_halign(fa_left);
     draw_set_valign(fa_middle);
-    draw_text(_px - 4, _py - 8, item_pop_text);
+    text_draw(_px - 4, _py - 8, item_pop_text);
     draw_set_alpha(1);
     draw_set_halign(fa_left);
     draw_set_valign(fa_top);

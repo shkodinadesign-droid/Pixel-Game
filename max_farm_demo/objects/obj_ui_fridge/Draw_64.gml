@@ -23,8 +23,8 @@ draw_set_font(fnt_dialog_ru_bold);
 draw_set_halign(fa_center);
 draw_set_valign(fa_middle);
 draw_set_color(_txt_dark);
-draw_text(fridge_cx, title_y, "Холодильник");
-draw_text(player_cx, title_y, "Инвентарь");
+text_draw(fridge_cx, title_y, "Холодильник");
+text_draw(player_cx, title_y, "Инвентарь");
 
 for (var _side = 0; _side < 2; _side++) {
     var _gx = (_side == 0) ? fridge_grid_x : player_grid_x;
@@ -66,7 +66,7 @@ for (var _side = 0; _side < 2; _side++) {
                 draw_set_halign(fa_center);
                 draw_set_valign(fa_middle);
                 draw_set_color(c_white);
-                draw_text(_sx + slot_size - 4, _sy + slot_size - 4, string(_qty));
+                text_draw(_sx + slot_size - 4, _sy + slot_size - 4, string(_qty));
             }
 
             // Название — под ячейкой
@@ -74,7 +74,7 @@ for (var _side = 0; _side < 2; _side++) {
             draw_set_halign(fa_center);
             draw_set_valign(fa_top);
             draw_set_color(_txt_dark);
-            draw_text(_sx + slot_size / 2, _sy + slot_size + 8, _def.name);
+            text_draw(_sx + slot_size / 2, _sy + slot_size + 8, _def.name);
         }
     }
 }
@@ -84,9 +84,9 @@ draw_set_font(fnt_ui);
 draw_set_halign(fa_center);
 draw_set_valign(fa_middle);
 draw_set_color(_txt_mid);
-draw_text(fridge_cx, hint_y, "Клик - взять");
-draw_text(player_cx, hint_y, "Клик - положить");
-draw_text(player_cx, panel_y + 343, "[E] закрыть");
+text_draw(fridge_cx, hint_y, "Клик - взять");
+text_draw(player_cx, hint_y, "Клик - положить");
+text_draw(player_cx, panel_y + 343, "[E] закрыть");
 
 // Сброс
 draw_set_halign(fa_left);

@@ -7,7 +7,7 @@ if (instance_exists(_m) && global.has_lantern) {
     cave_light_circle(_lx, _ly, 80, make_color_rgb(40, 30, 14));
 }
 cave_deco_lights(flick);
-if (state == "done") cave_light_circle(944, 120, 90, make_color_rgb(70, 80, 110));   // из открытого выхода тянет прохладой
+if (state == "done") cave_light_circle(944, SUMMIT - 30, 90, make_color_rgb(70, 80, 110));   // из открытого выхода тянет прохладой
 cave_light_end(light_surf);
 side_draw_edges(0.45);
 cave_deco_glow(flick);
@@ -43,7 +43,7 @@ for (var i = 0; i < array_length(rocks); i++) {
     if (r.st == "warn") {
         draw_set_color(make_color_rgb(210, 190, 170)); draw_set_alpha(0.8);
         for (var k = 0; k < 8; k++) {
-            var _py = 24 + ((flick * 5 + k * 47) mod max(1, r.gy - 30));
+            var _py = ARENA_TOP + ((flick * 5 + k * 47) mod max(1, r.gy - ARENA_TOP - 6));
             draw_point(r.x - 4 + (k mod 3) * 4, _py);
         }
     }

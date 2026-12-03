@@ -12,6 +12,7 @@ switch (_p.who) {
     case "jack":   _spr = spr_joe_portrait_anim;       break;   // Джо
     case "keeper": _spr = spr_keeper_portrait;         break;
     case "clay":   _spr = spr_clay_guardian_portrait;  break;
+    case "sign":   _spr = -1;                          break;   // надпись / сообщение — без портрета
 }
 var _pframe = (_p.who == "jack") ? (current_time div 250) mod sprite_get_number(_spr) : 0;   // Джо — анимированный портрет продавца семян
 

@@ -83,7 +83,7 @@ function scr_dialog_draw_speaker(_win_x, _win_y, _win_w, _win_h, _name)
     draw_set_color(c_black);
     draw_set_halign(fa_left);
     draw_set_valign(fa_middle);
-    draw_text(_r[0] + 8, (_r[1] + _r[3]) / 2, _name);
+    text_draw(_r[0] + 8, (_r[1] + _r[3]) / 2, _name);
 }
 
 /// @func scr_dialog_portrait_pixel(_sprite)
@@ -96,6 +96,7 @@ function scr_dialog_portrait_pixel(_sprite)
         case spr_max_portrait:            return spr_max_face;
         case spr_grandma_maggie_portrait: return spr_maggie_face;
         case spr_justin_portrait:         return spr_justin_face;
+        case spr_toby_portrait_anim:      return spr_toby_face;      // гладкий 112, вместо пиксельного 56
         case spr_keeper_portrait:         return spr_keeper_face;
         case spr_clay_guardian_portrait:  return spr_clay_guardian_face;
     }
@@ -145,7 +146,7 @@ function scr_dialog_draw_button(_x1, _y1, _x2, _y2, _label, _hover)
     draw_set_halign(fa_center);
     draw_set_valign(fa_middle);
     draw_set_color(c_white);
-    draw_text(round((_x1 + _x2) / 2), round((_y1 + _y2) / 2), _label);
+    text_draw(round((_x1 + _x2) / 2), round((_y1 + _y2) / 2), _label);
 }
 
 
@@ -227,7 +228,7 @@ function dialog_draw_rows(_x, _y, _rows, _col = c_black)
     draw_set_valign(fa_top);
     draw_set_color(_col);
     for (var i = 0; i < array_length(_rows); i++) {
-        draw_text(_x, _y, _rows[i]);
+        text_draw(_x, _y, _rows[i]);
         _y += DIALOG_LINE_H;
     }
     return _y;
@@ -274,11 +275,12 @@ function dialog_std_layout(_rows_n, _label, _y = DIALOG_Y)
 ///       _text_off — отступ текста слева (100, если слева нарисована иконка). _hint — янтарная подсказка "> ..." в конце.
 function dialog_draw_simple(_speaker, _lines, _label, _portrait = -1, _pframe = 0, _text_off = 32, _hint = "", _y = DIALOG_Y)
 {
-    // Портрет по имени, если окно его не задало: Макс, Мэгги и Джастин — во всех своих репликах
+    // Портрет по имени, если окно его не задало: Макс, Мэгги, Джастин и Тоби — во всех своих репликах
     if (_portrait == -1) {
         if (string_pos("Макс", _speaker) == 1)              _portrait = spr_max_portrait;
         else if (string_pos("Мэгги", _speaker) > 0)         _portrait = spr_grandma_maggie_portrait;
         else if (string_pos("Джастин", _speaker) == 1)      _portrait = spr_justin_portrait;
+        else if (string_pos("Тоби", _speaker) == 1)         _portrait = spr_toby_portrait_anim;
     }
     var _has_p = (_portrait != -1);
     var _tw    = dialog_text_w(_has_p, _text_off);

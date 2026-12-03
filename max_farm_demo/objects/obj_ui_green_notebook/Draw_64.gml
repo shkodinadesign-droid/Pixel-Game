@@ -26,8 +26,8 @@ draw_set_font(fnt_ui); draw_set_halign(fa_left); draw_set_valign(fa_top); draw_s
 
 // номера страниц внизу
 draw_set_alpha(0.5); draw_set_halign(fa_center);
-draw_text(bx + bw / 4, by + bh - 22, string(spread * 2 + 1));
-draw_text(_mid + bw / 4, by + bh - 22, string(spread * 2 + 2));
+text_draw(bx + bw / 4, by + bh - 22, string(spread * 2 + 1));
+text_draw(_mid + bw / 4, by + bh - 22, string(spread * 2 + 2));
 draw_set_alpha(1); draw_set_halign(fa_left);
 
 var _ty = _top;
@@ -35,7 +35,7 @@ switch (spread) {
     case 0:
         // левая: рисунок Меча героя
         draw_set_halign(fa_center);
-        draw_text(bx + bw / 4, _top, "Меч героя");
+        text_draw(bx + bw / 4, _top, "Меч героя");
         var _cx = bx + bw / 4 + 10, _cy = by + bh / 2 + 20;
         draw_set_color(_ink);
         draw_line_width(_cx - 80, _cy + 40, _cx + 60, _cy - 70, 3);                      // клинок
@@ -44,22 +44,22 @@ switch (spread) {
         draw_circle(_cx - 99, _cy + 55, 3, false);
         forest_draw_sign(_cx - 49, _cy + 24, 0.9);                                       // знак прежнего хозяина на гарде
         draw_set_color(_ink);
-        draw_text(bx + bw / 4, by + bh - 52, "(рисунок по памяти)");
+        text_draw(bx + bw / 4, by + bh - 52, "(рисунок по памяти)");
         draw_set_halign(fa_left);
         // правая: начало записи
         _ty = _top;
-        draw_text_ext(_rx, _ty, txt_jack_1, line_h, page_w); _ty += string_height_ext(txt_jack_1, line_h, page_w) + 12;
-        draw_text_ext(_rx, _ty, txt_jack_2, line_h, page_w);
+        text_draw_ext(_rx, _ty, txt_jack_1, line_h, page_w); _ty += string_height_ext(txt_jack_1, line_h, page_w) + 12;
+        text_draw_ext(_rx, _ty, txt_jack_2, line_h, page_w);
         break;
 
     case 1:
         // левая: продолжение
         _ty = _top;
-        draw_text_ext(_lx, _ty, txt_jack_3, line_h, page_w); _ty += string_height_ext(txt_jack_3, line_h, page_w) + 12;
-        draw_text_ext(_lx, _ty, txt_jack_4, line_h, page_w);
+        text_draw_ext(_lx, _ty, txt_jack_3, line_h, page_w); _ty += string_height_ext(txt_jack_3, line_h, page_w) + 12;
+        text_draw_ext(_lx, _ty, txt_jack_4, line_h, page_w);
         // правая: конец записи
         _ty = _top;
-        draw_text_ext(_rx, _ty, txt_jack_5, line_h, page_w); _ty += string_height_ext(txt_jack_5, line_h, page_w) + 10;
+        text_draw_ext(_rx, _ty, txt_jack_5, line_h, page_w); _ty += string_height_ext(txt_jack_5, line_h, page_w) + 10;
         // неразборчивый набросок скал
         var _sx = _rx + 40, _sy = _ty + 70;
         draw_set_color(_ink);
@@ -71,16 +71,16 @@ switch (spread) {
         // тропинка-закорючка и крестик
         for (var k = 0; k < 6; k++) draw_line(_sx + 60 + k * 14, _sy + 16 + ((k mod 2) ? 4 : 0), _sx + 67 + k * 14, _sy + 16 + ((k mod 2) ? 0 : 4));
         draw_line(_sx + 80, _sy - 10, _sx + 88, _sy - 2); draw_line(_sx + 88, _sy - 10, _sx + 80, _sy - 2);
-        draw_set_alpha(0.6); draw_text(_sx + 150, _sy + 6, "?"); draw_text(_sx - 14, _sy - 40, "?"); draw_set_alpha(1);
+        draw_set_alpha(0.6); text_draw(_sx + 150, _sy + 6, "?"); text_draw(_sx - 14, _sy - 40, "?"); draw_set_alpha(1);
         // приписка другим цветом
         draw_set_color(make_color_rgb(140, 60, 40));
-        draw_text_ext(_rx, _sy + 34, txt_note, line_h, page_w);
+        text_draw_ext(_rx, _sy + 34, txt_note, line_h, page_w);
         draw_set_color(_ink);
         break;
 
     case 2:
         // левая: рецепт пирога с лунной ягодой
-        draw_text_ext(_lx, _top, txt_recipe, line_h, page_w);
+        text_draw_ext(_lx, _top, txt_recipe, line_h, page_w);
         // правая: пустая, только засушенный листик
         var _px = _mid + bw / 4, _py = by + bh / 2;
         draw_set_color(make_color_rgb(150, 160, 110));

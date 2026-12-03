@@ -193,7 +193,7 @@ function diary_get_quest_list() {
                 });
             }
             if (global.keeper_talk_done) {
-                var _n = global.trial1_done ? 1 : 0;
+                var _n = (global.trial1_done ? 1 : 0) + (global.trial2.door_open ? 1 : 0);
                 array_push(_list, {
                     id: "keeper_trials",
                     text: "Пройти испытания хранителя",
@@ -201,6 +201,23 @@ function diary_get_quest_list() {
                     done: false,
                     category: "main"
                 });
+            }
+            // Второе испытание — ледяные пятнашки: одна цель за раз (по global.trial2)
+            if (global.trial1_done) {
+                var _t2 = global.trial2;
+                var _t2_text = "Разгадать ледяной узор";
+                var _t2_desc = "За верхней площадкой арены стража - ледяной зал. В полу - каменная рамка с ледяными плитами, на стене - табличка с рисунком: луна, горы и ветер.\n\n\"Верни зиме её рисунок - и она отпустит то, что хранит\".\n\nВ середине, подо льдом, - серебряный ключ.";
+                if (_t2.door_open) {
+                    _t2_text = "Пройти к третьему испытанию";
+                    _t2_desc = "Серебряная дверь открыта. Второе испытание пройдено - 2 из 3.\n\nЧто там дальше - пока не видно. Надеюсь, хотя бы потеплее.";
+                } else if (_t2.key_collected) {
+                    _t2_text = "Открыть серебряную дверь";
+                    _t2_desc = "Серебряный ключ у меня. Дверь с серебряным замком - в дальней стене ледяного зала.";
+                } else if (_t2.solved) {
+                    _t2_text = "Забрать серебряный ключ";
+                    _t2_desc = "Узор собран, лёд над ключом раскололся. Ключ лежит в середине рамки - надо подойти и взять.";
+                }
+                array_push(_list, { id: "trial2_ice", text: _t2_text, desc: _t2_desc, done: _t2.door_open, category: "main" });
             }
         }
     }

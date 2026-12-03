@@ -10,7 +10,7 @@ if (hit_t > 0) {
 draw_set_font(fnt_ui); draw_set_halign(fa_center); draw_set_valign(fa_middle);
 if (retry_t > 0) {
     draw_set_alpha(min(1, retry_t / 20)); draw_set_color(make_color_rgb(250, 238, 210));
-    draw_text(_gw / 2, 70, "Ещё раз!");
+    text_draw(_gw / 2, 70, "Ещё раз!");
     draw_set_alpha(1);
 }
 if (banner_t > 0) {
@@ -19,9 +19,9 @@ if (banner_t > 0) {
     draw_roundrect_ext(_gw / 2 - 190, 90, _gw / 2 + 190, 168, 12, 12, false);
     draw_set_alpha(_a); draw_set_color(make_color_rgb(255, 224, 140));
     draw_set_font(fnt_dialog_ru_bold);
-    draw_text(_gw / 2, 118, "Первое испытание пройдено");
+    text_draw(_gw / 2, 118, "Первое испытание пройдено");
     draw_set_font(fnt_ui); draw_set_color(make_color_rgb(250, 238, 210));
-    draw_text(_gw / 2, 146, "Испытания хранителя: 1 из 3");
+    text_draw(_gw / 2, 146, "Испытания хранителя: 1 из 3");
     draw_set_alpha(1);
 }
 draw_set_halign(fa_left); draw_set_valign(fa_top); draw_set_color(c_white);

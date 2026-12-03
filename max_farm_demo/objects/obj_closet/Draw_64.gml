@@ -49,7 +49,7 @@ if (show_hint) {
 
     // Текст (многострочный)
     draw_set_color(c_white);
-    draw_text_ext(cx, cy, txt, line_sep, max_w);
+    text_draw_ext(cx, cy, txt, line_sep, max_w);
 
     // Сброс
     draw_set_halign(fa_left);

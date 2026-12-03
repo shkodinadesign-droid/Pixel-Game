@@ -43,7 +43,7 @@ else if (well_state == "idle" && well_max_near()
     draw_rectangle(_cx - 60, yy - 14, _cx + 60, yy + 2, false);
     draw_set_alpha(1);
     draw_set_color(c_white);
-    draw_text(_cx, yy, "[E] Набрать воду");
+    text_draw(_cx, yy, "[E] Набрать воду");
 }
 
 draw_set_halign(fa_left);

@@ -24,7 +24,7 @@ if (shop_state == 0) {
         draw_set_halign(fa_center);
         draw_set_valign(fa_middle);
         draw_set_color(c_white);
-        draw_text(_px + _pw / 2, _py + _ph / 2, "[E]  Говорить");
+        text_draw(_px + _pw / 2, _py + _ph / 2, "[E]  Говорить");
         draw_set_halign(fa_left);
         draw_set_valign(fa_top);
     }
@@ -69,14 +69,14 @@ if (shop_state == 4) {
     draw_set_valign(fa_middle);
     draw_set_color(_txt_dark);
     ui_font_fit(shop_title, 200);
-    draw_text(shop_left_cx, shop_title_y, shop_title);
+    text_draw(shop_left_cx, shop_title_y, shop_title);
     ui_font_fit("Инвентарь", 200);
-    draw_text(shop_right_cx, shop_title_y, "Инвентарь");
+    text_draw(shop_right_cx, shop_title_y, "Инвентарь");
     draw_set_font(fnt_ui);
     draw_set_color(make_color_rgb(140, 100, 20));
-    draw_text(shop_left_cx,  shop_title_y + 32, "Монеты: " + string(global.coins));
+    text_draw(shop_left_cx,  shop_title_y + 32, "Монеты: " + string(global.coins));
     draw_set_color(_txt_mid);
-    draw_text(shop_right_cx, shop_title_y + 32, "[E] закрыть");
+    text_draw(shop_right_cx, shop_title_y + 32, "[E] закрыть");
 
     // Ячейка: спрайт ячейки дневника, иконка 1:1 (32x32), цена или количество
     var _slot = function(_sx, _sy, _def, _qty, _sel, _price, _mx, _my) {
@@ -95,12 +95,12 @@ if (shop_state == 4) {
         if (_price >= 0) {                         // товар продавца — цена в правом верхнем углу
             draw_set_halign(fa_right); draw_set_valign(fa_top);
             draw_set_color(make_color_rgb(140, 100, 20));
-            draw_text(_sx + shop_slot_size - 3, _sy + 1, string(_price));
+            text_draw(_sx + shop_slot_size - 3, _sy + 1, string(_price));
         } else if (_qty > 0) {                     // вещь Макс — бейдж количества
             draw_sprite(spr_ui_count_badge, 0, _sx + shop_slot_size - 12, _sy + shop_slot_size - 12);
             draw_set_halign(fa_center); draw_set_valign(fa_middle);
             draw_set_color(c_white);
-            draw_text(_sx + shop_slot_size - 4, _sy + shop_slot_size - 4, string(_qty));
+            text_draw(_sx + shop_slot_size - 4, _sy + shop_slot_size - 4, string(_qty));
         }
         draw_set_halign(fa_left); draw_set_valign(fa_top);
     };
@@ -120,18 +120,18 @@ if (shop_state == 4) {
         var _by = shop_bar_y;
         draw_set_font(fnt_ui); draw_set_halign(fa_center); draw_set_valign(fa_top);
         draw_set_color(_txt);
-        draw_text(_cx, _by, _name);
+        text_draw(_cx, _by, _name);
         draw_sprite((_qty > 1) ? spr_ui_arrow_left_normal : spr_ui_arrow_left_disabled, 0, _cx - 104, _by + 20);
         draw_sprite(spr_ui_arrow_right_normal, 0, _cx - 60, _by + 20);
         draw_set_valign(fa_middle);
-        draw_text(_cx - 72, _by + 30, string(_qty));
+        text_draw(_cx - 72, _by + 30, string(_qty));
         var _bx = _cx + 8, _bh = (_mx >= _bx && _mx < _bx + 96 && _my >= _by + 17 && _my < _by + 43);
         draw_sprite_ext(_ok ? spr_ui_recipe_category_active : spr_ui_recipe_category_inactive, 0, _bx, _by + 17, 1, 1, 0, c_white, (_ok && _bh) ? 0.85 : 1);
         draw_set_color(_ok ? make_color_rgb(60, 35, 10) : make_color_rgb(150, 120, 90));
-        draw_text(_bx + 48, _by + 30, _label);
+        text_draw(_bx + 48, _by + 30, _label);
         draw_set_valign(fa_top);
         draw_set_color(_ok ? make_color_rgb(140, 100, 20) : make_color_rgb(180, 60, 60));
-        draw_text(_cx, _by + 46, string(_qty) + " шт = " + string(_total) + " монет");
+        text_draw(_cx, _by + 46, string(_qty) + " шт = " + string(_total) + " монет");
         draw_set_halign(fa_left);
     };
     if (shop_selected >= 0) {
@@ -139,14 +139,14 @@ if (shop_state == 4) {
         _bar(shop_left_cx, _it.name, shop_buy_qty, _it.price * shop_buy_qty, global.coins >= _it.price * shop_buy_qty, "Купить", _mx, _my, _txt_dark);
     } else {
         draw_set_font(fnt_ui); draw_set_halign(fa_center); draw_set_valign(fa_middle); draw_set_color(_txt_mid);
-        draw_text(shop_left_cx, shop_bar_y + 30, "Выбери товар");
+        text_draw(shop_left_cx, shop_bar_y + 30, "Выбери товар");
     }
     if (sell_selected >= 0) {
         var _si = sell_items[sell_selected];
         _bar(shop_right_cx, _si.name, sell_qty, _si.price * sell_qty, inventory_get_amount(_si.id) >= sell_qty, "Продать", _mx, _my, _txt_dark);
     } else {
         draw_set_font(fnt_ui); draw_set_halign(fa_center); draw_set_valign(fa_middle); draw_set_color(_txt_mid);
-        draw_text(shop_right_cx, shop_bar_y + 30, "Выбери, что продать");
+        text_draw(shop_right_cx, shop_bar_y + 30, "Выбери, что продать");
     }
 }
 

@@ -18,7 +18,7 @@ if ((variable_global_exists("coins") && global.coins > 0) || global.coins_anim_t
     draw_set_halign(fa_center);
     draw_set_valign(fa_middle);
     draw_set_color(make_color_rgb(130, 85, 5));
-    draw_text(_cx, _cy + 9, "C");
+    text_draw(_cx, _cy + 9, "C");
 
     // --- Счётчик ---
     var _amount = global.coins_anim_current;
@@ -26,7 +26,7 @@ if ((variable_global_exists("coins") && global.coins > 0) || global.coins_anim_t
     draw_set_halign(fa_left);
     draw_set_valign(fa_top);
     draw_set_color(make_color_rgb(255, 235, 110));
-    draw_text(_cx + 15, _cy + 1, string(_amount));
+    text_draw(_cx + 15, _cy + 1, string(_amount));
 
     draw_set_alpha(1);
     draw_set_halign(fa_left);

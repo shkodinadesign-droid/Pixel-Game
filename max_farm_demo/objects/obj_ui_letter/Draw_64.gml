@@ -45,7 +45,7 @@ draw_set_valign(fa_top);
 draw_set_font(fnt_ui);
 draw_set_color(c_black);
 for (var i = 0; i < array_length(lines); i++) {
-    draw_text_ext(tx, ty, lines[i], -1, text_max_w);
+    text_draw_ext(tx, ty, lines[i], -1, text_max_w);
     ty += string_height_ext(lines[i], -1, text_max_w) + 6;
 }
 
@@ -63,7 +63,7 @@ if (hint_text != "") {
 
     draw_set_font(fnt_ui);
     draw_set_color(make_color_rgb(110, 80, 10));
-    draw_text_ext(tx, ty, _hint_full, -1, text_max_w);
+    text_draw_ext(tx, ty, _hint_full, -1, text_max_w);
 }
 
 // --- КНОПКА «ЗАКРЫТЬ» ---

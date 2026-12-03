@@ -45,7 +45,7 @@ if (sprite_exists(photo_spr)) {
 // подпись под фото
 draw_set_font(fnt_ui); draw_set_halign(fa_center); draw_set_valign(fa_middle);
 draw_set_color(make_color_rgb(250, 238, 210));
-draw_text(px + pw / 2, py + ph + 18, caption);
+text_draw(px + pw / 2, py + ph + 18, caption);
 
 // кнопка
 var _mx = device_mouse_x_to_gui(0), _my = device_mouse_y_to_gui(0);

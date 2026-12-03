@@ -17,7 +17,7 @@ draw_set_font(fnt_ui);
 draw_set_halign(fa_center);
 draw_set_valign(fa_top);
 draw_set_color(make_color_rgb(80, 50, 20));
-draw_text(panel_x + panel_w / 2, panel_y + 10, "ВИТРИНА");
+text_draw(panel_x + panel_w / 2, panel_y + 10, "ВИТРИНА");
 
 // Разделитель по центру
 draw_set_color(make_color_rgb(160, 120, 70));
@@ -28,8 +28,8 @@ draw_set_font(fnt_ui);
 draw_set_halign(fa_left);
 draw_set_valign(fa_top);
 draw_set_color(make_color_rgb(100, 65, 25));
-draw_text(inv_list_x, panel_y + 38, "Инвентарь [E]");
-draw_text(vit_col_x, panel_y + 38, "На витрине");
+text_draw(inv_list_x, panel_y + 38, "Инвентарь [E]");
+text_draw(vit_col_x, panel_y + 38, "На витрине");
 
 var mx = device_mouse_x_to_gui(0);
 var my = device_mouse_y_to_gui(0);
@@ -58,7 +58,7 @@ while (_key != undefined) {
         draw_set_halign(fa_left);
         draw_set_valign(fa_middle);
         draw_set_color(_hover ? make_color_rgb(60, 130, 60) : make_color_rgb(50, 30, 10));
-        draw_text(inv_list_x + 6, _iy + (item_h - 2) / 2, _name + " x" + string(_amt));
+        text_draw(inv_list_x + 6, _iy + (item_h - 2) / 2, _name + " x" + string(_amt));
 
         _idx++;
     }
@@ -70,7 +70,7 @@ if (_idx == 0) {
     draw_set_halign(fa_left);
     draw_set_valign(fa_top);
     draw_set_color(make_color_rgb(130, 100, 70));
-    draw_text(inv_list_x + 4, inv_list_y + 8, "Инвентарь пуст");
+    text_draw(inv_list_x + 4, inv_list_y + 8, "Инвентарь пуст");
 }
 
 // ---- Правая колонка: витрина ----
@@ -88,9 +88,9 @@ while (_vkey != undefined) {
     draw_set_halign(fa_left);
     draw_set_valign(fa_top);
     draw_set_color(make_color_rgb(40, 100, 40));
-    draw_text(vit_col_x + 4, _vy + 6, _name + " x" + string(_entry.amount));
+    text_draw(vit_col_x + 4, _vy + 6, _name + " x" + string(_entry.amount));
     draw_set_color(make_color_rgb(120, 100, 60));
-    draw_text(vit_col_x + 4, _vy + 20, string(_entry.price) + " мон./шт.");
+    text_draw(vit_col_x + 4, _vy + 20, string(_entry.price) + " мон./шт.");
 
     _vidx++;
     _vkey = ds_map_find_next(global.vitrina_items, _vkey);
@@ -101,7 +101,7 @@ if (_vidx == 0) {
     draw_set_halign(fa_left);
     draw_set_valign(fa_top);
     draw_set_color(make_color_rgb(130, 100, 70));
-    draw_text(vit_col_x + 4, vit_col_y + 8, "Витрина пуста");
+    text_draw(vit_col_x + 4, vit_col_y + 8, "Витрина пуста");
 }
 
 // Ожидают монеты
@@ -109,7 +109,7 @@ draw_set_font(fnt_ui);
 draw_set_halign(fa_left);
 draw_set_valign(fa_top);
 draw_set_color(make_color_rgb(160, 120, 20));
-draw_text(vit_col_x + 4, panel_y + panel_h - 56, "Ожидает: " + string(global.coins_pending) + " монет");
+text_draw(vit_col_x + 4, panel_y + panel_h - 56, "Ожидает: " + string(global.coins_pending) + " монет");
 
 // Кнопка "Забрать монеты"
 var _can_collect = (global.coins_pending > 0);
@@ -126,7 +126,7 @@ draw_set_font(fnt_ui);
 draw_set_halign(fa_center);
 draw_set_valign(fa_middle);
 draw_set_color(_can_collect ? make_color_rgb(255, 245, 220) : make_color_rgb(180, 165, 145));
-draw_text(btn_x + btn_w / 2, btn_y + btn_h / 2,
+text_draw(btn_x + btn_w / 2, btn_y + btn_h / 2,
           "Забрать " + string(global.coins_pending) + " монет");
 
 // Подсказка закрытия
@@ -134,7 +134,7 @@ draw_set_font(fnt_ui);
 draw_set_halign(fa_right);
 draw_set_valign(fa_top);
 draw_set_color(make_color_rgb(130, 100, 70));
-draw_text(panel_x + panel_w - 12, panel_y + 10, "[E] закрыть");
+text_draw(panel_x + panel_w - 12, panel_y + 10, "[E] закрыть");
 
 // Сброс
 draw_set_halign(fa_left);

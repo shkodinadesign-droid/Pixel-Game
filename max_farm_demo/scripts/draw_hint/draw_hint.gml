@@ -40,6 +40,6 @@ function draw_hint(_text, _x, _y, _triangle)
     draw_set_halign(fa_center);
     draw_set_valign(fa_middle);
     draw_set_color(c_white);
-    draw_text((bx1+bx2)*0.5, (by1+by2)*0.5, text);
+    text_draw((bx1+bx2)*0.5, (by1+by2)*0.5, text);
 }
    

@@ -27,17 +27,17 @@ var ty = win_y + pad;
 // Имя говорящего — выделено тёплым цветом
 draw_set_font(fnt_ui);
 draw_set_color(make_color_rgb(220, 170, 80));
-draw_text(tx, ty, speaker);
+text_draw(tx, ty, speaker);
 ty += line_h * 1.5;
 
 // Основной текст — мягкий белый
 draw_set_font(fnt_ui);
 draw_set_color(make_color_rgb(235, 225, 210));
-draw_text(tx, ty, line1); ty += line_h;
-draw_text(tx, ty, line2); ty += line_h;
-draw_text(tx, ty, line3); ty += line_h;
-draw_text(tx, ty, line4); ty += line_h;
-draw_text(tx, ty, line5);
+text_draw(tx, ty, line1); ty += line_h;
+text_draw(tx, ty, line2); ty += line_h;
+text_draw(tx, ty, line3); ty += line_h;
+text_draw(tx, ty, line4); ty += line_h;
+text_draw(tx, ty, line5);
 
 // Кнопка закрытия
 var mx = device_mouse_x_to_gui(0);
@@ -59,7 +59,7 @@ draw_set_font(fnt_ui);
 draw_set_halign(fa_center);
 draw_set_valign(fa_middle);
 draw_set_color(hover ? make_color_rgb(20, 14, 8) : make_color_rgb(235, 225, 210));
-draw_text((btn_x1 + btn_x2) / 2, (btn_y1 + btn_y2) / 2, "Закрыть [E]");
+text_draw((btn_x1 + btn_x2) / 2, (btn_y1 + btn_y2) / 2, "Закрыть [E]");
 
 // Сброс
 draw_set_font(-1);

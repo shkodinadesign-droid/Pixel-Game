@@ -22,6 +22,29 @@ def runs(mask, gap=5):
         p = c
     out.append((s, p)); return out
 
+def key_background(A, tol=40):
+    """Фон одного цвета (белый/шахматка/чёрный) -> прозрачный: заливка от краёв листа по близким к фону цветам."""
+    rgb = A[..., :3].astype(int)
+    edge = np.concatenate([rgb[:4].reshape(-1, 3), rgb[-4:].reshape(-1, 3), rgb[:, :4].reshape(-1, 3), rgb[:, -4:].reshape(-1, 3)])
+    bg = np.median(edge, 0)
+    d = np.abs(rgb - bg).max(-1)
+    lab, _ = ndimage.label(d < tol)
+    border = np.unique(np.concatenate([lab[0], lab[-1], lab[:, 0], lab[:, -1]]))
+    out = A.copy()
+    hole = np.isin(lab, border[border > 0])
+    # замкнутые «окна» фона (между рогами и капюшоном): почти точно цвет фона и не крошечные
+    lab2, n2 = ndimage.label(d < 16)
+    if n2:
+        sizes = ndimage.sum(np.ones_like(lab2), lab2, range(1, n2 + 1))
+        big = np.where(sizes > 150)[0] + 1
+        hole |= np.isin(lab2, big)
+    out[hole, 3] = 0
+    # мягкий край: пиксели у фона, похожие на фон, частично прозрачны
+    ring = ndimage.binary_dilation(hole, iterations=2) & ~hole
+    out[ring, 3] = np.clip(d[ring] * 255 // (tol * 3), 0, 255)
+    print('фон убран, цвет', bg.astype(int))
+    return out
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('sheet'); ap.add_argument('sprite')
@@ -29,6 +52,8 @@ def main():
     ap.add_argument('--preview')
     a = ap.parse_args()
     im = Image.open(a.sheet).convert('RGBA'); A = np.array(im)
+    if A[..., 3].min() == 255:                                         # лист без прозрачности: убрать сплошной фон
+        A = key_background(A)
     A[A[..., 3] < 40] = 0                                              # GPT оставляет почти прозрачную «кайму» от фона
     m = A[..., 3] > 128
     rows = np.where(m.any(1))[0]; top, bottom = rows.min(), rows.max()

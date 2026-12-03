@@ -34,7 +34,7 @@ ui_font_fit(tab_names[current_tab], 200);   // шрифт по ширине ме
 draw_set_halign(fa_center);
 draw_set_valign(fa_middle);
 draw_set_color(_txt_dark);
-draw_text(book_x + ui_title[0], book_y + ui_title[1], tab_names[current_tab]);
+text_draw(book_x + ui_title[0], book_y + ui_title[1], tab_names[current_tab]);
 draw_set_halign(fa_left);
 draw_set_valign(fa_top);
 
@@ -151,7 +151,7 @@ switch (current_tab) {
                     draw_set_halign(fa_center);
                     draw_set_valign(fa_middle);
                     draw_set_color(c_white);
-                    draw_text(_sx + slot_size - 4, _sy + slot_size - 4, string(inv_items[_idx][2]));
+                    text_draw(_sx + slot_size - 4, _sy + slot_size - 4, string(inv_items[_idx][2]));
                     draw_set_halign(fa_left);
                     draw_set_valign(fa_top);
                 }
@@ -175,10 +175,10 @@ switch (current_tab) {
             var _ix = _pv_x + 108, _iw = _sh_x1 - 12 - _ix;
             draw_set_font(fnt_dialog_ru_bold);
             draw_set_color(_txt_dark);
-            draw_text_ext(_ix, _pv_y, inv_items[selected_item][3], -1, _iw);
+            text_draw_ext(_ix, _pv_y, inv_items[selected_item][3], -1, _iw);
             draw_set_font(fnt_ui);
             draw_set_color(make_color_rgb(55, 35, 15));
-            draw_text_ext(_ix, _pv_y + 26, inv_items[selected_item][4], 16, _iw);
+            text_draw_ext(_ix, _pv_y + 26, inv_items[selected_item][4], 16, _iw);
 
             var _ql_x = round((_lo_x0 + _lo_x1) / 2 - 100), _ql_y = _lo_y0 + 4;
             draw_sprite(spr_ui_quantity_label_200x28, 0, _ql_x, _ql_y);
@@ -186,7 +186,7 @@ switch (current_tab) {
             draw_set_halign(fa_center);
             draw_set_valign(fa_middle);
             draw_set_color(_txt_dark);
-            draw_text(_ql_x + 100, _ql_y + 14, "Количество: " + string(inv_items[selected_item][2]));
+            text_draw(_ql_x + 100, _ql_y + 14, "Количество: " + string(inv_items[selected_item][2]));
             draw_set_halign(fa_left);
             draw_set_valign(fa_top);
         } else {
@@ -194,7 +194,7 @@ switch (current_tab) {
             draw_set_halign(fa_center);
             draw_set_valign(fa_middle);
             draw_set_color(_txt_hint);
-            draw_text(_sh_cx, _sh_cy + 10, "Выбери предмет\nиз инвентаря");
+            text_draw(_sh_cx, _sh_cy + 10, "Выбери предмет\nиз инвентаря");
             draw_set_halign(fa_left);
             draw_set_valign(fa_top);
         }
@@ -212,7 +212,7 @@ switch (current_tab) {
                 draw_set_halign(fa_center);
                 draw_set_valign(fa_middle);
                 draw_set_color(_txt_mid);
-                draw_text(_row.x + 160, _row.y + 10, _row.text);
+                text_draw(_row.x + 160, _row.y + 10, _row.text);
                 draw_set_halign(fa_left);
                 draw_set_valign(fa_top);
                 continue;
@@ -232,7 +232,7 @@ switch (current_tab) {
             draw_set_valign(fa_middle);
             draw_set_color(_q.done ? make_color_rgb(140, 115, 90) : make_color_rgb(55, 35, 15));
             var _tw = 222;
-            draw_text_ext(_row.x + 58, _row.y + 28, _q.text, 16, _tw);
+            text_draw_ext(_row.x + 58, _row.y + 28, _q.text, 16, _tw);
             if (_q.done && string_width(_q.text) <= _tw) {
                 draw_line(_row.x + 58, _row.y + 28, _row.x + 58 + string_width(_q.text), _row.y + 28);
             }
@@ -255,19 +255,19 @@ switch (current_tab) {
         if (_sel_q != undefined) {
             draw_set_font(fnt_dialog_ru_bold);
             draw_set_color(_txt_dark);
-            draw_text_ext(_sh_tx, _sh_ty, _sel_q.text, -1, _sh_tw);
+            text_draw_ext(_sh_tx, _sh_ty, _sel_q.text, -1, _sh_tw);
             var _ty2 = _sh_ty + string_height_ext(_sel_q.text, -1, _sh_tw) + 4;
             draw_set_color(make_color_rgb(160, 120, 70));
             draw_line(_sh_tx, _ty2, _sh_tx + _sh_tw, _ty2);
             draw_set_font(fnt_ui);
             draw_set_color(c_black);
-            draw_text_ext(_sh_tx, _ty2 + 8, _sel_q.desc, 16, _sh_tw);
+            text_draw_ext(_sh_tx, _ty2 + 8, _sel_q.desc, 16, _sh_tw);
         } else {
             draw_set_font(fnt_ui);
             draw_set_halign(fa_center);
             draw_set_valign(fa_middle);
             draw_set_color(_txt_hint);
-            draw_text(_sh_cx, _sh_cy + 10, "Выбери задание\nиз списка");
+            text_draw(_sh_cx, _sh_cy + 10, "Выбери задание\nиз списка");
             draw_set_halign(fa_left);
             draw_set_valign(fa_top);
         }
@@ -290,18 +290,18 @@ switch (current_tab) {
             }
             ui_font_fit(_pl.name, 230);   // шрифт по ширине места
             draw_set_color(_txt_dark);
-            draw_text(_px + 58, _py + 8, _pl.name);
+            text_draw(_px + 58, _py + 8, _pl.name);
             draw_sprite(spr_ui_plant_icon_clock, 0, _px + 58, _py + 32);
             draw_set_font(fnt_ui);
             draw_set_color(_txt_mid);
-            draw_text(_px + 78, _py + 32, _pl.grow_text);
+            text_draw(_px + 78, _py + 32, _pl.grow_text);
         }
         if (selected_plant >= 0 && selected_plant < array_length(_plants)) {
             var _sp = _plants[selected_plant];
             ui_font_fit(_sp.name + ": стадии роста", 270);   // шрифт по ширине места
             draw_set_halign(fa_center);
             draw_set_color(_txt_dark);
-            draw_text(_sh_cx, _sh_ty, _sp.name + ": стадии роста");
+            text_draw(_sh_cx, _sh_ty, _sp.name + ": стадии роста");
             draw_set_halign(fa_left);
             // полоска стадий: 4 клетки 44x44 (левый верх клеток внутри спрайта 260x64)
             var _gs_x = round(_sh_cx - 130), _gs_y = _sh_ty + 34;
@@ -320,14 +320,14 @@ switch (current_tab) {
             draw_sprite(spr_ui_plant_icon_clock, 0, _lo_x0 + 10, _lo_y0 + 40);
             draw_set_font(fnt_ui);
             draw_set_color(make_color_rgb(55, 35, 15));
-            draw_text(_lo_x0 + 34, _lo_y0 + 10, "Поливать каждый день");
-            draw_text(_lo_x0 + 34, _lo_y0 + 40, _sp.grow_text);
+            text_draw(_lo_x0 + 34, _lo_y0 + 10, "Поливать каждый день");
+            text_draw(_lo_x0 + 34, _lo_y0 + 40, _sp.grow_text);
         } else {
             draw_set_font(fnt_ui);
             draw_set_halign(fa_center);
             draw_set_valign(fa_middle);
             draw_set_color(_txt_hint);
-            draw_text(_sh_cx, _sh_cy + 10, "Выбери растение\nиз списка");
+            text_draw(_sh_cx, _sh_cy + 10, "Выбери растение\nиз списка");
             draw_set_halign(fa_left);
             draw_set_valign(fa_top);
         }
@@ -349,7 +349,7 @@ switch (current_tab) {
             draw_set_halign(fa_center);
             draw_set_valign(fa_middle);
             draw_set_color(_act ? make_color_rgb(60, 35, 10) : _txt_mid);
-            draw_text(_bx + 56, _by + 13, _categories[_ci].name);
+            text_draw(_bx + 56, _by + 13, _categories[_ci].name);
             draw_set_halign(fa_left);
             draw_set_valign(fa_top);
         }
@@ -401,7 +401,7 @@ switch (current_tab) {
             draw_set_halign(fa_center);
             draw_set_valign(fa_middle);
             draw_set_color(_txt_dark);
-            draw_text(_sh_cx, _df_y + 120 + 18, _sel_r.name);
+            text_draw(_sh_cx, _df_y + 120 + 18, _sel_r.name);
             draw_set_halign(fa_left);
             draw_set_valign(fa_top);
 
@@ -421,9 +421,9 @@ switch (current_tab) {
                 draw_set_font(fnt_ui);
                 draw_set_valign(fa_middle);
                 draw_set_color(make_color_rgb(55, 35, 15));
-                draw_text(_rx + 26, _ry + 12, _ing.name);
+                text_draw(_rx + 26, _ry + 12, _ing.name);
                 draw_set_halign(fa_right);
-                draw_text(_rx + 126, _ry + 12, string(_amt));
+                text_draw(_rx + 126, _ry + 12, string(_amt));
                 draw_set_halign(fa_left);
                 draw_set_valign(fa_top);
             }
@@ -432,7 +432,7 @@ switch (current_tab) {
             draw_set_halign(fa_center);
             draw_set_valign(fa_middle);
             draw_set_color(_txt_hint);
-            draw_text(_sh_cx, _sh_cy + 10, "Выбери рецепт\nиз списка");
+            text_draw(_sh_cx, _sh_cy + 10, "Выбери рецепт\nиз списка");
             draw_set_halign(fa_left);
             draw_set_valign(fa_top);
         }
@@ -475,12 +475,12 @@ switch (current_tab) {
             draw_set_halign(fa_left);
             draw_set_valign(fa_top);
             draw_set_color(make_color_rgb(80, 50, 20));
-            draw_text(content_x + _fr_icon_sz + _fr_gap_x, _row_y, _f.name);
+            text_draw(content_x + _fr_icon_sz + _fr_gap_x, _row_y, _f.name);
 
             // Короткое описание
             draw_set_font(fnt_ui);
             draw_set_color(make_color_rgb(120, 95, 65));
-            draw_text(content_x + _fr_icon_sz + _fr_gap_x, _row_y + _fr_name_h, _f.short_desc);
+            text_draw(content_x + _fr_icon_sz + _fr_gap_x, _row_y + _fr_name_h, _f.short_desc);
             draw_set_halign(fa_left);
             draw_set_valign(fa_top);
         }
@@ -510,7 +510,7 @@ switch (current_tab) {
             draw_set_halign(fa_left);
             draw_set_valign(fa_middle);
             draw_set_color(make_color_rgb(70, 35, 5));
-            draw_text(_fd_x + _fd_portrait_sz + 14, _fd_y + _fd_portrait_sz / 2, _sel_f.name);
+            text_draw(_fd_x + _fd_portrait_sz + 14, _fd_y + _fd_portrait_sz / 2, _sel_f.name);
 
             // Разделитель
             draw_set_color(make_color_rgb(160, 120, 70));
@@ -529,7 +529,7 @@ switch (current_tab) {
             var _paras      = string_split(_sel_f.desc, "\n\n");
             var _py = _desc_y;
             for (var _pi = 0; _pi < array_length(_paras); _pi++) {
-                draw_text_ext(_fd_x, _py, _paras[_pi], _line_sep, _fd_w);
+                text_draw_ext(_fd_x, _py, _paras[_pi], _line_sep, _fd_w);
                 _py += string_height_ext(_paras[_pi], _line_sep, _fd_w) + _para_gap;
             }
         } else {
@@ -539,14 +539,14 @@ switch (current_tab) {
             draw_set_halign(fa_center);
             draw_set_valign(fa_middle);
             draw_set_color(make_color_rgb(160, 130, 100));
-            draw_text(_fd_cx, _fd_cy, "Выбери персонажа\nиз списка");
+            text_draw(_fd_cx, _fd_cy, "Выбери персонажа\nиз списка");
             draw_set_halign(fa_left);
             draw_set_valign(fa_top);
         }
         break;
     case 4: // Приключения
         draw_set_font(fnt_ui);
-        draw_text(content_x, content_y, "Приключения скоро!");
+        text_draw(content_x, content_y, "Приключения скоро!");
         break;
     case 6: // Деньги
         // Иконка монеты
@@ -558,13 +558,13 @@ switch (current_tab) {
         draw_set_halign(fa_center);
         draw_set_valign(fa_middle);
         draw_set_color(make_color_rgb(140, 90, 10));
-        draw_text(content_x + 12, content_y + 12, "C");
+        text_draw(content_x + 12, content_y + 12, "C");
         // Сумма
         draw_set_font(fnt_ui);
         draw_set_halign(fa_left);
         draw_set_valign(fa_top);
         draw_set_color(make_color_rgb(80, 50, 20));
-        draw_text(content_x + 30, content_y + 4, "C - " + string(global.coins));
+        text_draw(content_x + 30, content_y + 4, "C - " + string(global.coins));
         break;
 }
 

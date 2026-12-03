@@ -27,7 +27,7 @@ if (sprite_exists(spr_title_screen)) {
     draw_set_halign(fa_center);
     draw_set_valign(fa_middle);
     draw_set_color(c_black);
-    draw_text(gw * 0.5, gh * 0.5, "spr_title_screen not found");
+    text_draw(gw * 0.5, gh * 0.5, "spr_title_screen not found");
 }
 
 // --- Мигающая подсказка ---
@@ -38,7 +38,7 @@ var blink = 0.5 + 0.5 * sin(t * blink_speed);
 
 draw_set_color(c_white);
 draw_set_alpha(0.25 + 0.75 * blink);
-draw_text(gw * 0.5, gh * 0.9, press_text);
+text_draw(gw * 0.5, gh * 0.9, press_text);
 draw_set_alpha(1);
 
 // --- Fade слой ---

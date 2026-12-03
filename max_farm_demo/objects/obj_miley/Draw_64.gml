@@ -90,11 +90,11 @@ draw_set_font(fnt_ui);
 draw_set_halign(fa_left);
 draw_set_valign(fa_top);
 draw_set_color(_sp_col);
-draw_text(_tx, _ty, _speaker);
+text_draw(_tx, _ty, _speaker);
 _ty += _line_h * 1.5;
 draw_set_color(c_white);
-if (_line1 != "") { draw_text_ext(_tx, _ty, _line1, -1, _win_w - 120); _ty += _line_h; }
-if (_line2 != "") { draw_text_ext(_tx, _ty, _line2, -1, _win_w - 120); }
+if (_line1 != "") { text_draw_ext(_tx, _ty, _line1, -1, _win_w - 120); _ty += _line_h; }
+if (_line2 != "") { text_draw_ext(_tx, _ty, _line2, -1, _win_w - 120); }
 
 // Кнопка
 var _mx  = device_mouse_x_to_gui(0);
@@ -111,7 +111,7 @@ draw_set_font(fnt_ui);
 draw_set_halign(fa_center);
 draw_set_valign(fa_middle);
 draw_set_color(_hov ? c_black : c_white);
-draw_text((_btn_x1+_btn_x2)/2, (_btn_y1+_btn_y2)/2, _btn_lbl);
+text_draw((_btn_x1+_btn_x2)/2, (_btn_y1+_btn_y2)/2, _btn_lbl);
 draw_set_halign(fa_left);
 draw_set_valign(fa_top);
 draw_set_color(c_white);

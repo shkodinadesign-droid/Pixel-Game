@@ -58,7 +58,7 @@ if (has_diary) {
         draw_set_halign(fa_center);
         draw_set_valign(fa_bottom);
         draw_set_color(make_color_rgb(255, 70, 30));
-        draw_text(_dx + 12, cy - 13 + bounce_offset - 10, "!");
+        text_draw(_dx + 12, cy - 13 + bounce_offset - 10, "!");
         draw_set_halign(fa_left);
         draw_set_valign(fa_middle);
         draw_set_color(c_white);
@@ -111,7 +111,7 @@ for (var _i = 0; _i < eff_visible; _i++) {
     // Количество
     if (_e.has_count) {
         draw_set_color(c_white);
-        draw_text(_sx + 30, cy, string(inventory_get_amount(_e.item)));
+        text_draw(_sx + 30, cy, string(inventory_get_amount(_e.item)));
     }
 }
 
@@ -128,7 +128,7 @@ if (can_left) {
     draw_roundrect_ext(_ax - 10, panel_y + 8, _ax + 10, panel_y + panel_h - 8, 3, 3, false);
     draw_set_alpha(1);
     draw_set_color(c_white);
-    draw_text(_ax, cy, "<");
+    text_draw(_ax, cy, "<");
 }
 if (can_right) {
     var _ax = ix + slot_w * hotbar_visible + arrow_w / 2;
@@ -137,7 +137,7 @@ if (can_right) {
     draw_roundrect_ext(_ax - 10, panel_y + 8, _ax + 10, panel_y + panel_h - 8, 3, 3, false);
     draw_set_alpha(1);
     draw_set_color(c_white);
-    draw_text(_ax, cy, ">");
+    text_draw(_ax, cy, ">");
 }
 
 // --- Разделители между слотами ---

@@ -54,10 +54,10 @@ ui_font_fit("Пекарня", 150);   // шрифт по ширине табли
 draw_set_halign(fa_center);
 draw_set_valign(fa_middle);
 draw_set_color(_txt_dark);
-draw_text(title_x, title_y, "Пекарня");
+text_draw(title_x, title_y, "Пекарня");
 draw_set_halign(fa_right);
 draw_set_color(_txt_mid);
-draw_text(close_rx, close_cy, "[E] закрыть");
+text_draw(close_rx, close_cy, "[E] закрыть");
 
 var _r = visible_recipes[selected_recipe];
 var _ing_count = array_length(_r.ingredients);
@@ -131,10 +131,10 @@ if (cook_done) {
     draw_set_halign(fa_center);
     draw_set_valign(fa_middle);
     draw_set_color(make_color_rgb(60, 140, 60));
-    draw_text(frame_cx, frame_y0 + 18, "Готово!");
+    text_draw(frame_cx, frame_y0 + 18, "Готово!");
     draw_set_font(fnt_ui);
     draw_set_color(_txt_dark);
-    draw_text(frame_cx, frame_y0 + 38, "+ " + _res_name);
+    text_draw(frame_cx, frame_y0 + 38, "+ " + _res_name);
 }
 
 // =======================================================
@@ -150,7 +150,7 @@ ui_font_fit(_r.name, 200);   // шрифт по ширине таблички
 draw_set_halign(fa_center);
 draw_set_valign(fa_middle);
 draw_set_color(_txt_dark);
-draw_text(name_x + sprite_get_width(spr_cook_name_plaque) / 2, nav_y + nav_h / 2, _r.name);
+text_draw(name_x + sprite_get_width(spr_cook_name_plaque) / 2, nav_y + nav_h / 2, _r.name);
 
 // Чек-лист: красный квадратик — ещё не в миске, зелёный — добавлен
 for (var i = 0; i < _ing_count; i++) {
@@ -164,7 +164,7 @@ for (var i = 0; i < _ing_count; i++) {
     draw_set_halign(fa_left);
     draw_set_color(_in_bowl ? make_color_rgb(60, 130, 60) : _txt_dark);
     ui_font_fit(_nm + " x" + string(_ing.amount), 250);
-    draw_text(check_tx, _cy2 + 9, _nm + " x" + string(_ing.amount));
+    text_draw(check_tx, _cy2 + 9, _nm + " x" + string(_ing.amount));
 }
 
 // Ячейки ингредиентов
@@ -189,7 +189,7 @@ for (var i = 0; i < _ing_count; i++) {
     draw_set_halign(fa_right);
     draw_set_valign(fa_top);
     draw_set_color(_have >= _needed ? make_color_rgb(60, 130, 60) : make_color_rgb(190, 50, 40));
-    draw_text(_cx + cell_w - 6, _cy + 3 + _oy, string(_have));
+    text_draw(_cx + cell_w - 6, _cy + 3 + _oy, string(_have));
     if (_in_bowl) draw_sprite(spr_cook_check_green, 0, _cx + 4, _cy + 4 + _oy);
 
     // Название под ячейкой
@@ -198,7 +198,7 @@ for (var i = 0; i < _ing_count; i++) {
     draw_set_color(_txt_dark);
     var _cname = (_info2 != undefined) ? _info2.name : _item_id;
     ui_font_fit(_cname, cell_step_x - 8);                     // название под ячейкой — в ширину ячейки
-    draw_text(_cx + cell_w / 2, _cy + cell_h + 2, _cname);
+    text_draw(_cx + cell_w / 2, _cy + cell_h + 2, _cname);
 }
 
 // --- Кнопка "Готовить" — когда всё в миске ---
@@ -222,7 +222,7 @@ if (_all_added && !cook_done) {
     draw_set_halign(fa_center);
     draw_set_valign(fa_middle);
     draw_set_color(_txt_dark);
-    draw_text(btn_x + btn_w / 2, btn_y + btn_h / 2, _cooking ? "Готовится..." : "Готовить");
+    text_draw(btn_x + btn_w / 2, btn_y + btn_h / 2, _cooking ? "Готовится..." : "Готовить");
 }
 
 ds_map_destroy(_ing_color_map);

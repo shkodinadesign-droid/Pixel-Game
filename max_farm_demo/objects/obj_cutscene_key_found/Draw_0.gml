@@ -44,7 +44,7 @@ draw_set_alpha(1);
 if (t > T_RISE && t < T_RISE + 50) {
     draw_set_font(fnt_ui); draw_set_halign(fa_center); draw_set_valign(fa_bottom);
     draw_set_color(make_color_rgb(255, 220, 80));
-    draw_text(mx + 28, my - 6 - hop, "!");
+    text_draw(mx + 28, my - 6 - hop, "!");
     draw_set_halign(fa_left); draw_set_valign(fa_top);
 }
 draw_set_color(c_white);

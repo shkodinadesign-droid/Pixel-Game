@@ -31,7 +31,7 @@ draw_set_font(fnt_dialog_ru_bold);
 draw_set_halign(fa_left);
 draw_set_valign(fa_top);
 draw_set_color(col_title);
-draw_text(_tx, _py1 + 16, "Доска объявлений");
+text_draw(_tx, _py1 + 16, "Доска объявлений");
 
 var _ty = _py1 + 16 + string_height("Д") + 10;
 draw_set_color(col_line);
@@ -56,7 +56,7 @@ for (var i = 0; i < array_length(notes); i++) {
     draw_set_halign(fa_left);
     draw_set_valign(fa_top);
     draw_set_color(col_title);
-    draw_text(_tx, _ty, _n.title);
+    text_draw(_tx, _ty, _n.title);
     if (_n.quest) {
         var _tag_x = _tx + string_width(_n.title) + 10;
         draw_set_font(fnt_ui);
@@ -66,21 +66,21 @@ for (var i = 0; i < array_length(notes); i++) {
         draw_set_color(make_color_rgb(200, 60, 50));
         draw_roundrect_ext(_tag_x, _ty + 2, _tag_x + _tag_w, _ty + 2 + _tag_h, 4, 4, false);
         draw_set_color(c_white);
-        draw_text(_tag_x + 6, _ty + 3, _tag);
+        text_draw(_tag_x + 6, _ty + 3, _tag);
     }
 
     // Автор — справа на строке заголовка
     draw_set_font(fnt_ui);
     draw_set_halign(fa_right);
     draw_set_color(col_author);
-    draw_text(_tx + _tw, _ty + 2, "- " + _n.author);
+    text_draw(_tx + _tw, _ty + 2, "- " + _n.author);
     draw_set_halign(fa_left);
 
     _ty += 26;
 
     // Текст
     draw_set_color(col_text);
-    draw_text_ext(_tx, _ty, _n.text, 18, _text_w);
+    text_draw_ext(_tx, _ty, _n.text, 18, _text_w);
     var _body_h = string_height_ext(_n.text, 18, _text_w);
 
     // Кнопка задания справа от текста
@@ -94,12 +94,12 @@ for (var i = 0; i < array_length(notes); i++) {
             draw_set_halign(fa_center);
             draw_set_valign(fa_middle);
             draw_set_color(make_color_rgb(70, 150, 70));
-            draw_text((qbtn_x1 + qbtn_x2) / 2, (qbtn_y1 + qbtn_y2) / 2, "Выполнено");
+            text_draw((qbtn_x1 + qbtn_x2) / 2, (qbtn_y1 + qbtn_y2) / 2, "Выполнено");
         } else if (global.ivan_quest_started) {
             draw_set_halign(fa_center);
             draw_set_valign(fa_middle);
             draw_set_color(col_author);
-            draw_text((qbtn_x1 + qbtn_x2) / 2, (qbtn_y1 + qbtn_y2) / 2, "Задание взято");
+            text_draw((qbtn_x1 + qbtn_x2) / 2, (qbtn_y1 + qbtn_y2) / 2, "Задание взято");
         } else {
             var _hover = (mx >= qbtn_x1 && mx <= qbtn_x2 && my >= qbtn_y1 && my <= qbtn_y2);
             scr_dialog_draw_button(qbtn_x1, qbtn_y1, qbtn_x2, qbtn_y2, "Взять задание", _hover);

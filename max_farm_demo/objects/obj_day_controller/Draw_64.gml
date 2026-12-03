@@ -75,7 +75,7 @@ if (variable_instance_exists(id, "meggie_diary_msg_timer") && meggie_diary_msg_t
     draw_set_font(fnt_ui);
     draw_set_halign(fa_center); draw_set_valign(fa_middle);
     draw_set_color(c_white);
-    draw_text(_mx2 + _mw / 2, _my2 + _mh / 2, "Мэгги принесла тебе дневник!");
+    text_draw(_mx2 + _mw / 2, _my2 + _mh / 2, "Мэгги принесла тебе дневник!");
     draw_set_alpha(1);
     draw_set_halign(fa_left); draw_set_valign(fa_top);
 }
@@ -129,11 +129,11 @@ if (show_time_ui && sleep_fade < 0.5) {
 
     // День
     draw_set_color(c_yellow);
-    draw_text(_bx + _box_w/2, _by + 15, "День " + string(day_index));
+    text_draw(_bx + _box_w/2, _by + 15, "День " + string(day_index));
 
     // Время
     draw_set_color(c_white);
-    draw_text(_bx + _box_w/2, _by + 35, day_get_time_string());
+    text_draw(_bx + _box_w/2, _by + 35, day_get_time_string());
 
     // Сброс
     draw_set_halign(fa_left);
@@ -188,7 +188,7 @@ if (miley_active && room == rm_bakery) {
         draw_set_valign(fa_middle);
         draw_set_color(miley_dlg_col);
         draw_set_alpha(0.85);
-        draw_text(display_get_gui_width() / 2, 70, "Майли ждёт кофе - сварите латте!");
+        text_draw(display_get_gui_width() / 2, 70, "Майли ждёт кофе - сварите латте!");
         draw_set_alpha(1);
         draw_set_halign(fa_left);
         draw_set_valign(fa_top);
@@ -284,7 +284,7 @@ if (is_sleeping && sleep_fade > 0.3) {
     draw_set_valign(fa_middle);
     draw_set_color(c_white);
     draw_set_alpha(min(1, (sleep_fade - 0.3) * 2));
-    draw_text(_gui_w/2, _gui_h/2, "Zzz...");
+    text_draw(_gui_w/2, _gui_h/2, "Zzz...");
     draw_set_alpha(1);
     draw_set_halign(fa_left);
     draw_set_valign(fa_top);
@@ -308,7 +308,7 @@ if (variable_instance_exists(id, "test_day_value") && test_day_value != 1) {
     draw_set_alpha(1);
     draw_set_color(c_white);
     draw_rectangle(_tb_x, 8, _tb_x + _tb_w, 8 + _tb_h, true);
-    draw_text(_tb_x + 10, 13, _tb_text);
+    text_draw(_tb_x + 10, 13, _tb_text);
     draw_set_color(c_white);
 }
 
@@ -346,7 +346,7 @@ if (variable_instance_exists(id, "show_debug_flags") && show_debug_flags) {
     draw_set_halign(fa_left);
     draw_set_valign(fa_top);
     draw_set_color(c_yellow);
-    draw_text(_px + 6, _py + 4, "F1: день " + string(day_index) + " " + day_get_time_string());
+    text_draw(_px + 6, _py + 4, "F1: день " + string(day_index) + " " + day_get_time_string());
 
     for (var _i = 0; _i < array_length(_flag_names); _i++) {
         var _name = _flag_names[_i];
@@ -367,7 +367,7 @@ if (variable_instance_exists(id, "show_debug_flags") && show_debug_flags) {
                 draw_set_color(c_white);
             }
         }
-        draw_text(_px + 6, _py + 20 + _i * _row_h, _name + " = " + _val_text);
+        text_draw(_px + 6, _py + 20 + _i * _row_h, _name + " = " + _val_text);
     }
     draw_set_color(c_white);
 }

@@ -7,6 +7,9 @@
 #macro FOREST_SPAWN_Y        800
 #macro VILLAGE_FOREST_SPAWN_X 1440  // точка появления в деревне (возврат из леса), левее выхода в лес
 #macro VILLAGE_FOREST_SPAWN_Y 360
+// Второе испытание «Ледяные пятнашки» (obj_trial2_ice): ID плит по строкам, 0 — пустая ячейка
+#macro TRIAL2_GOAL  [1, 2, 3, 4, 0, 5, 6, 7, 8]
+#macro TRIAL2_START [6, 4, 3, 7, 1, 5, 2, 8, 0]   // проверено BFS: кратчайшее решение 12 сдвигов
 
 /// @func forest_episode_init()
 /// @desc Флаги эпизода. Вызывается из obj_day_controller (Create) и из всех функций ниже — на случай,
@@ -31,6 +34,16 @@ function forest_episode_init() {
     if (!variable_global_exists("has_lantern"))           global.has_lantern           = false; // старинный фонарь у входа
     if (!variable_global_exists("keeper_talk_done"))      global.keeper_talk_done      = false; // хранитель рассказал про три испытания
     if (!variable_global_exists("trial1_done"))           global.trial1_done           = false; // первое испытание пройдено
+    // Второе испытание — единственный источник правды о его прогрессе (unsolved -> solved -> key_collected -> door_open)
+    if (!variable_global_exists("trial2")) global.trial2 = {
+        board:            TRIAL2_START,  // текущая раскладка (всегда перестановка 0..8)
+        intro_seen:       false,         // «Бр-р… А снаружи вообще-то лето»
+        key_seen:         false,         // «Вот и ключ…» + «Ого. Они сами скользят…»
+        frozen_hint_seen: false,         // «Всё ещё примёрз…» (центр открыт до решения)
+        solved:           false,         // узор собран, ледяная корка снята
+        key_collected:    false,         // серебряный ключ у Макс (исторический флаг — остаётся после двери)
+        door_open:        false          // серебряная дверь открыта = второе испытание пройдено
+    };
     if (!variable_global_exists("side_view"))             global.side_view             = false; // сейчас комната с видом сбоку
     if (!variable_global_exists("side_spawn"))            global.side_spawn            = "";    // "left"/"right" — откуда входит в комнату пещеры
     // Тайный лес: на середине пути лягушонок даёт волшебный сироп — у Макс 3 сердечка (для испытаний)
@@ -44,7 +57,7 @@ function forest_episode_init() {
 /// @desc Текущая область для отметки "Вы здесь" на карте: "farm" / "village" / "forest"
 function forest_area() {
     if (room == rm_mystic_forest) return "mystic";
-    if (room == rm_cave || room == rm_cave_arena) return "cave";
+    if (room == rm_cave || room == rm_cave_arena || room == rm_trial_2_ice) return "cave";
     if (room == rm_forest_entrance) return "forest";
     if (room == rm_village || room == rm_joshua_shop || room == rm_butcher_shop || room == rm_maggie_house) return "village";
     return "farm";
@@ -56,7 +69,10 @@ function forest_current_goal() {
     forest_episode_init();
     var _a = forest_area();
     if (global.frog_talk_done) {
-        if (global.trial1_done)           return "первое испытание пройдено. Дальше по проходу - второе испытание хранителя.";
+        if (global.trial2.door_open)      return "второе испытание пройдено. Третье - за серебряной дверью (пока закрыто).";
+        if (global.trial2.key_collected)  return "открыть серебряную дверь в ледяном зале.";
+        if (global.trial2.solved)         return "забрать серебряный ключ в середине ледяного узора.";
+        if (global.trial1_done)           return (room == rm_trial_2_ice) ? "разгадать ледяной узор: собрать рисунок с таблички на стене." : "второе испытание - ледяной зал. Выход с верхней площадки арены стража, справа.";
         if (global.keeper_talk_done)      return "пройти испытания хранителя. Проход открыт - вперёд, вглубь пещеры.";
         if (global.cave_entered)          return global.has_lantern ? "идти вглубь пещеры." : "взять старый фонарь на каменном выступе у входа в пещеру.";
         if (global.jack_cave_talk_done) {
@@ -310,6 +326,7 @@ function quest_item_sprite(_id) {
     switch (_id) {
         case "secret_key": return spr_item_secret_key;
         case "old_photo":  return spr_item_old_photo;
+        case "silver_key": return spr_item_silver_key;   // ключ второго испытания — не тот, что от тайной комнаты
     }
     return -1;
 }
@@ -319,6 +336,18 @@ function quest_item_add(_id) {
     if (!variable_global_exists("quest_items")) global.quest_items = [];
     if (!array_contains(global.quest_items, _id)) array_push(global.quest_items, _id);
     quest_items_sync();
+}
+
+/// @func quest_item_remove(_id)
+/// @desc Убрать сюжетный предмет (израсходован): из списка и из хотбара Макс
+function quest_item_remove(_id) {
+    if (variable_global_exists("quest_items")) {
+        for (var _i = array_length(global.quest_items) - 1; _i >= 0; _i--) if (global.quest_items[_i] == _id) array_delete(global.quest_items, _i, 1);
+    }
+    if (instance_exists(obj_max)) with (obj_max) {
+        for (var _i = array_length(hotbar_items) - 1; _i >= 0; _i--) if (hotbar_items[_i].item == _id) array_delete(hotbar_items, _i, 1);
+        hotbar_scroll = clamp(hotbar_scroll, 0, max(0, array_length(hotbar_items) - hotbar_visible));
+    }
 }
 
 /// @func quest_items_sync()
@@ -360,6 +389,6 @@ function furniture_remark_draw(_txt) {
     draw_set_alpha(0.8); draw_set_color(c_black);
     draw_roundrect_ext(_x - _tw / 2, _y - _th / 2, _x + _tw / 2, _y + _th / 2, 6, 6, false);
     draw_set_alpha(1); draw_set_color(c_white);
-    draw_text_ext(_x, _y, _txt, -1, _mw);
+    text_draw_ext(_x, _y, _txt, -1, _mw);
     draw_set_halign(fa_left); draw_set_valign(fa_top); draw_set_color(c_white);
 }
