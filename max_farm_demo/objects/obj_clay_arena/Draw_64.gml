@@ -15,12 +15,11 @@ if (retry_t > 0) {
 }
 if (banner_t > 0) {
     var _a = min(1, banner_t / 30, (240 - banner_t) / 20);
-    draw_set_alpha(_a * 0.8); draw_set_color(c_black);
-    draw_roundrect_ext(_gw / 2 - 190, 90, _gw / 2 + 190, 168, 12, 12, false);
-    draw_set_alpha(_a); draw_set_color(make_color_rgb(255, 224, 140));
+    ui_plate(_gw / 2 - 190, 90, _gw / 2 + 190, 168, _a);
+    draw_set_alpha(_a); draw_set_color(make_color_rgb(150, 90, 20));
     draw_set_font(fnt_dialog_ru_bold);
     text_draw(_gw / 2, 118, "Первое испытание пройдено");
-    draw_set_font(fnt_ui); draw_set_color(make_color_rgb(250, 238, 210));
+    draw_set_font(fnt_ui); draw_set_color(UI_PLATE_INK);
     text_draw(_gw / 2, 146, "Испытания хранителя: 1 из 3");
     draw_set_alpha(1);
 }

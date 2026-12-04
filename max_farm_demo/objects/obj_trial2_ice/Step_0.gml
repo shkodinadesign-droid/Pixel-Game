@@ -35,18 +35,31 @@ if (door_t >= 0 && door_t < 999) {
 
 // ---------- РЕЖИМ ГОЛОВОЛОМКИ ----------
 if (mode == "puzzle") {
-    if (instance_exists(obj_ui_dialog_seq)) exit;
+    if (instance_exists(obj_ui_dialog_seq)) { dlg_cd = 2; exit; }
+    if (dlg_cd > 0) { dlg_cd -= 1; exit; }
+    if (hint_t > 0) hint_t -= 1;
+    // застряли — Макс один раз предлагает подсказку
+    if (!help_said && moves_n >= 40 && is_undefined(anim)) {
+        help_said = true;
+        say(["Хм. Кажется, я хожу по кругу.", "Может, начать с луны в углу? Или нажать [H] - подсказка."]);
+        exit;
+    }
     var _ok  = keyboard_check_pressed(ord("E")) || keyboard_check_pressed(vk_enter);
     var _esc = keyboard_check_pressed(vk_escape) || keyboard_check_pressed(vk_backspace);
     if (confirm_reset) {                                           // «Сбросить узор?»
         if (_ok) {
-            T2.board = TRIAL2_START; cur = 7; confirm_reset = false;
+            T2.board = TRIAL2_START; cur = 7; confirm_reset = false; hint_t = 0;
             audio_play_sound(snd_stone_slide, 0, false, 0.4, 0, 1.2);
         } else if (_esc || keyboard_check_pressed(ord("N"))) confirm_reset = false;
         exit;
     }
     if (_esc) { if (is_undefined(anim)) leave_puzzle(); else exit_pending = true; exit; }
     if (keyboard_check_pressed(ord("R")) && is_undefined(anim)) { confirm_reset = true; exit; }
+    if (keyboard_check_pressed(ord("H")) && is_undefined(anim)) {    // подсказка: курсор на нужную плиту и мигание
+        hint_cell = next_hint();
+        if (hint_cell >= 0) { cur = hint_cell; hint_t = 90; audio_play_sound(snd_ui_click, 0, false, 0.4, 0, 1.8); }
+        exit;
+    }
     // курсор
     var _cx = cur mod 3, _cy = cur div 3;
     if (keyboard_check_pressed(vk_left)  || keyboard_check_pressed(ord("A"))) _cx = max(0, _cx - 1);
@@ -83,11 +96,9 @@ if (_fy > FLOOR_Y2 + 14 && _fx > ENT_X1 && _fx < ENT_X2 && !global.control_locke
     room_goto(rm_cave_arena);
     exit;
 }
-// открытая дверь: третьего испытания ещё нет — безопасная точка
-if (T2.door_open && _fy < FLOOR_Y1 - 6 && abs(_fx - DOOR_X) < 26 && doorway_cd <= 0 && !global.control_locked) {
-    doorway_cd = 120;
-    with (obj_max) y += 18;
-    dialog_seq_start([{ who: "sign", speaker: "Проход:", lines: ["Продолжение испытаний появится позже."] }], "");
+// открытая дверь: проход в коридор третьего испытания (вид сбоку). Само отпирание не переносит Макс.
+if (T2.door_open && _fy < FLOOR_Y1 - 6 && abs(_fx - DOOR_X) < 26 && !global.control_locked) {
+    trial3_goto(rm_trial3_corridor, "left");
     exit;
 }
 

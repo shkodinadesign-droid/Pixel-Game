@@ -99,6 +99,7 @@ function scr_dialog_portrait_pixel(_sprite)
         case spr_toby_portrait_anim:      return spr_toby_face;      // гладкий 112, вместо пиксельного 56
         case spr_keeper_portrait:         return spr_keeper_face;
         case spr_clay_guardian_portrait:  return spr_clay_guardian_face;
+        case spr_tish:                    return spr_tish_face;       // утконос Тиш: 0 дружелюбный, 1 хитрый, 2 испуган
     }
     return _sprite;
 }
@@ -138,9 +139,9 @@ function scr_dialog_draw_portrait(_win_x, _win_y, _win_w, _win_h, _btn_y1, _spri
 function scr_dialog_draw_button(_x1, _y1, _x2, _y2, _label, _hover)
 {
     draw_set_color(_hover ? make_color_rgb(110, 195, 100) : make_color_rgb(80, 165, 70));
-    draw_roundrect_ext(_x1, _y1, _x2, _y2, 16, 16, false);
+    draw_roundrect_ext(_x1, _y1, _x2, _y2, 12, 12, false);
     draw_set_color(make_color_rgb(45, 105, 40));
-    draw_roundrect_ext(_x1, _y1, _x2, _y2, 16, 16, true);
+    draw_roundrect_ext(_x1, _y1, _x2, _y2, 12, 12, true);
 
     draw_set_font(dialog_btn_font());   // крупнее и жирнее, ширину считает dialog_btn_w
     draw_set_halign(fa_center);
@@ -173,9 +174,9 @@ function ui_font_fit(_text, _max_w) {
 #macro DIALOG_H         252    // стандартная высота окна (портрет 128 с полями)
 #macro DIALOG_Y         20     // окно сверху экрана
 #macro DIALOG_LINE_H    24     // строка текста
-#macro DIALOG_BTN_H     40     // высота кнопки
-#macro DIALOG_BTN_MIN_W 160    // кнопка не уже этого
-#macro DIALOG_BTN_PADX  32     // поля слева/справа от надписи на кнопке
+#macro DIALOG_BTN_H     34     // высота кнопки
+#macro DIALOG_BTN_MIN_W 124    // кнопка не уже этого
+#macro DIALOG_BTN_PADX  24     // поля слева/справа от надписи на кнопке
 #macro DIALOG_BTN_R     32     // кнопка от правого края окна
 #macro DIALOG_BTN_B     28     // кнопка от нижнего края окна
 #macro DIALOG_TEXT_GAP  10     // зазор между текстом и кнопкой
@@ -330,4 +331,25 @@ function dialog_btn_hit()
     if (!variable_instance_exists(id, "btn_x1")) return false;
     var _mx = device_mouse_x_to_gui(0), _my = device_mouse_y_to_gui(0);
     return (_mx >= btn_x1 && _mx <= btn_x2 && _my >= btn_y1 && _my <= btn_y2);
+}
+
+// ======================================================================
+// ПЛАШКА ПОДСКАЗКИ (2026-12-04): вместо полупрозрачного чёрного прямоугольника с белым текстом —
+// бумага в деревянной рамке, как бирка с именем в окне диалога. Текст на ней — UI_PLATE_INK.
+// ======================================================================
+#macro UI_PLATE_INK  make_color_rgb(60, 38, 20)
+#macro UI_PLATE_SOFT make_color_rgb(130, 100, 70)    // второстепенный текст / недоступно
+
+/// @func ui_plate(_x1, _y1, _x2, _y2, _a)
+function ui_plate(_x1, _y1, _x2, _y2, _a = 1)
+{
+    _x1 = round(_x1); _y1 = round(_y1); _x2 = round(_x2); _y2 = round(_y2);
+    var _r = min(10, (_y2 - _y1) div 2);
+    draw_set_alpha(_a * 0.35); draw_set_color(c_black);                         // мягкая тень
+    draw_roundrect_ext(_x1 + 2, _y1 + 3, _x2 + 2, _y2 + 3, _r, _r, false);
+    draw_set_alpha(_a);
+    draw_set_color(make_color_rgb(60, 38, 20));  draw_roundrect_ext(_x1, _y1, _x2, _y2, _r, _r, false);
+    draw_set_color(make_color_rgb(120, 85, 50)); draw_roundrect_ext(_x1 + 2, _y1 + 2, _x2 - 2, _y2 - 2, max(2, _r - 2), max(2, _r - 2), false);
+    draw_set_color(DIALOG_PAPER);                draw_roundrect_ext(_x1 + 4, _y1 + 4, _x2 - 4, _y2 - 4, max(2, _r - 4), max(2, _r - 4), false);
+    draw_set_color(UI_PLATE_INK);
 }

@@ -13,8 +13,10 @@ switch (_p.who) {
     case "keeper": _spr = spr_keeper_portrait;         break;
     case "clay":   _spr = spr_clay_guardian_portrait;  break;
     case "sign":   _spr = -1;                          break;   // надпись / сообщение — без портрета
+    case "tish":   _spr = spr_tish;                    break;   // Тиш — временный спрайт
 }
 var _pframe = (_p.who == "jack") ? (current_time div 250) mod sprite_get_number(_spr) : 0;   // Джо — анимированный портрет продавца семян
+if (variable_struct_exists(_p, "face")) _pframe = _p.face;                                   // выражение лица на этой странице (Тиш)
 
 // Стандартное окно: рамка, имя, портрет, текст с переносами, кнопка (scr_dialog_draw_bg)
 dialog_draw_simple(_p.speaker, _p.lines, btn_label, _spr, _pframe);

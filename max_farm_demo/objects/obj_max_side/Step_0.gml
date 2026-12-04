@@ -6,6 +6,7 @@ var _jp = !_lock && (keyboard_check_pressed(vk_space) || keyboard_check_pressed(
 var _jh = keyboard_check(vk_space) || keyboard_check(vk_up) || keyboard_check(ord("W"));
 
 hsp = (_r - _l) * MOVE;
+if (auto_move != 0) hsp = auto_move;
 if (hsp != 0) facing = sign(hsp);
 
 coyote = on_ground ? 6 : max(0, coyote - 1);

@@ -16,12 +16,12 @@ book_spr    = asset_get_index("spr_green_notebook_spread");
 spread_pics = [spr_green_notebook_sword, spr_green_notebook_cave, -1];
 
 spread  = 0;
-SPREADS = 3;
+SPREADS = 2;          // 3-й разворот (рецепт пирога с лунной ягодой) откроется позже — пока скрыт
 
 bw = 620; bh = 360;
 bx = (display_get_gui_width() - bw) / 2;
 by = (display_get_gui_height() - bh) / 2 - 16;
-btn_w = 140; btn_h = 30;
+btn_w = 124; btn_h = 30;
 btn_y1 = by + bh + 12;
 btn_x1 = bx + bw - btn_w - 20;   // «Дальше» / «Закрыть»
 back_x1 = bx + 20;               // «Назад»

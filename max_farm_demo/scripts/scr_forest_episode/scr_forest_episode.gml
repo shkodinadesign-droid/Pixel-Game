@@ -9,7 +9,7 @@
 #macro VILLAGE_FOREST_SPAWN_Y 360
 // Второе испытание «Ледяные пятнашки» (obj_trial2_ice): ID плит по строкам, 0 — пустая ячейка
 #macro TRIAL2_GOAL  [1, 2, 3, 4, 0, 5, 6, 7, 8]
-#macro TRIAL2_START [6, 4, 3, 7, 1, 5, 2, 8, 0]   // проверено BFS: кратчайшее решение 12 сдвигов
+#macro TRIAL2_START [2, 3, 5, 1, 7, 8, 4, 6, 0]   // проверено BFS: кратчайшее решение 8 сдвигов (было 12 — слишком тяжело)
 
 /// @func forest_episode_init()
 /// @desc Флаги эпизода. Вызывается из obj_day_controller (Create) и из всех функций ниже — на случай,
@@ -51,13 +51,14 @@ function forest_episode_init() {
     if (!variable_global_exists("hearts_max"))            global.hearts_max            = 0;
     if (!variable_global_exists("hearts"))                global.hearts                = 0;
     if (!variable_global_exists("control_locked"))        global.control_locked        = false;
+    trial3_init();                                         // третье испытание — Тиш и Меч героя (scr_trial3)
 }
 
 /// @func forest_area()
 /// @desc Текущая область для отметки "Вы здесь" на карте: "farm" / "village" / "forest"
 function forest_area() {
     if (room == rm_mystic_forest) return "mystic";
-    if (room == rm_cave || room == rm_cave_arena || room == rm_trial_2_ice) return "cave";
+    if (room == rm_cave || room == rm_cave_arena || room == rm_trial_2_ice || room == rm_trial3_corridor || room == rm_trial3_tish || room == rm_trial3_sword) return "cave";
     if (room == rm_forest_entrance) return "forest";
     if (room == rm_village || room == rm_joshua_shop || room == rm_butcher_shop || room == rm_maggie_house) return "village";
     return "farm";
@@ -69,7 +70,7 @@ function forest_current_goal() {
     forest_episode_init();
     var _a = forest_area();
     if (global.frog_talk_done) {
-        if (global.trial2.door_open)      return "второе испытание пройдено. Третье - за серебряной дверью (пока закрыто).";
+        if (global.trial2.door_open)      return trial3_goal();
         if (global.trial2.key_collected)  return "открыть серебряную дверь в ледяном зале.";
         if (global.trial2.solved)         return "забрать серебряный ключ в середине ледяного узора.";
         if (global.trial1_done)           return (room == rm_trial_2_ice) ? "разгадать ледяной узор: собрать рисунок с таблички на стене." : "второе испытание - ледяной зал. Выход с верхней площадки арены стража, справа.";
@@ -119,7 +120,7 @@ function map_open(_owns_lock) {
 
 /// @func forest_page(_who, _lines)
 /// @desc Страница диалога для dialog_seq_start: _who = "max" / "frog"
-function forest_page(_who, _lines) {
+function forest_page(_who, _lines, _face = -1) {
     var _name = "Макс:";
     switch (_who) {
         case "frog":   _name = "Лягушонок:"; break;
@@ -127,7 +128,9 @@ function forest_page(_who, _lines) {
         case "jack":   _name = "Джо:";       break;   // Джо — продавец семян (в сценарии — «Джек»)
         case "keeper": _name = "Хранитель:"; break;
         case "clay":   _name = "Страж:";     break;
+        case "tish":   _name = "Тиш:";       break;
     }
+    if (_face >= 0) return { who: _who, speaker: _name, lines: _lines, face: _face };   // кадр портрета
     return { who: _who, speaker: _name, lines: _lines };
 }
 
@@ -326,7 +329,8 @@ function quest_item_sprite(_id) {
     switch (_id) {
         case "secret_key": return spr_item_secret_key;
         case "old_photo":  return spr_item_old_photo;
-        case "silver_key": return spr_item_silver_key;   // ключ второго испытания — не тот, что от тайной комнаты
+        case "silver_key": return spr_item_silver_key;
+        case "hero_sword": return spr_item_hero_sword;   // Меч героя (третье испытание) — сюжетный предмет, боевой системы пока нет   // ключ второго испытания — не тот, что от тайной комнаты
     }
     return -1;
 }
@@ -386,9 +390,8 @@ function furniture_remark_draw(_txt) {
     var _th = string_height_ext(_txt, -1, _mw) + _pad * 2;
     var _x = clamp((x - _cx) / _cw * _gw, _tw / 2 + 8, _gw - _tw / 2 - 8);
     var _y = clamp((y - sprite_height - 18 - _cy) / _ch * _gh, _th / 2 + 8, _gh - _th / 2 - 8);
-    draw_set_alpha(0.8); draw_set_color(c_black);
-    draw_roundrect_ext(_x - _tw / 2, _y - _th / 2, _x + _tw / 2, _y + _th / 2, 6, 6, false);
-    draw_set_alpha(1); draw_set_color(c_white);
+    ui_plate(_x - _tw / 2 - 4, _y - _th / 2 - 2, _x + _tw / 2 + 4, _y + _th / 2 + 2);
+    draw_set_alpha(1); draw_set_color(UI_PLATE_INK);
     text_draw_ext(_x, _y, _txt, -1, _mw);
     draw_set_halign(fa_left); draw_set_valign(fa_top); draw_set_color(c_white);
 }

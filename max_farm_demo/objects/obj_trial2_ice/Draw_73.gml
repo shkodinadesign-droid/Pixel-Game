@@ -19,6 +19,23 @@ if (solve_t >= 0 && solve_t < 999) {
     gpu_set_blendmode(bm_normal);
 }
 
+// плиты на своём месте — мягкое голубое свечение (видно, что узор собирается)
+if (!T2.solved) {
+    var _g = TRIAL2_GOAL;
+    gpu_set_blendmode(bm_add);
+    for (var i = 0; i < 9; i++) {
+        if (T2.board[i] == 0 || T2.board[i] != _g[i]) continue;
+        if (!is_undefined(anim) && anim.id == T2.board[i]) continue;          // ещё едет
+        draw_sprite_ext(spr_trial2_ice_tiles, T2.board[i] - 1, cell_x(i), cell_y(i), 1, 1, 0, make_color_rgb(70, 110, 170), 0.35 + 0.1 * sin(flick / 20 + i));
+    }
+    gpu_set_blendmode(bm_normal);
+}
+// подсказка [H]: нужная плита мигает
+if (mode == "puzzle" && hint_t > 0 && hint_cell >= 0 && is_undefined(anim) && ((hint_t div 10) mod 2 == 0)) {
+    draw_set_alpha(0.45); draw_set_color(make_color_rgb(255, 240, 170));
+    draw_rectangle(cell_x(hint_cell) + 1, cell_y(hint_cell) + 1, cell_x(hint_cell) + 30, cell_y(hint_cell) + 30, false);
+    draw_set_alpha(1);
+}
 // режим головоломки: допустимые клетки (рядом с пустотой) и курсор
 if (mode == "puzzle") {
     var _e = board_index_of(0);

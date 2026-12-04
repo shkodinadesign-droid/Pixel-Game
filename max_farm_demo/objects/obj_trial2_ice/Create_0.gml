@@ -120,6 +120,7 @@ try_move = function(_cell) {
     var _b = T2.board;                      // массив — сразу (источник правды), картинка догоняет
     _b[@ _e] = _id; _b[@ _cell] = 0;
     anim = { id: _id, from: _cell, to: _e, t: 0 };
+    moves_n += 1; hint_t = 0;
     audio_play_sound(snd_stone_slide, 0, false, 0.35, 0, 1.6);    // скользящий лёд
     return true;
 };
@@ -130,6 +131,50 @@ enter_puzzle = function() {
 leave_puzzle = function() {
     mode = "walk"; confirm_reset = false; exit_pending = false;
     if (owns_lock) { owns_lock = false; global.control_locked = false; }
+};
+// --- помощь игроку: счётчик ходов, подсказка [H] (ход из настоящего кратчайшего решения) ---
+moves_n   = 0;            // сдвигов за этот заход в комнату
+help_said = false;        // Макс уже предложила подсказку
+hint_cell = -1;           // клетка, которую подсвечиваем
+hint_t    = 0;
+dlg_cd    = 0;            // пара кадров после закрытия реплики — то же нажатие E не двигает плиту
+GP = [4, 0, 1, 2, 3, 5, 6, 7, 8];                 // где стоит плита v в собранном узоре (0 — центр)
+manh = function(_b) {
+    var _s = 0;
+    for (var i = 0; i < 9; i++) { var _v = _b[i]; if (_v != 0) { var _g = GP[_v]; _s += abs((i mod 3) - (_g mod 3)) + abs((i div 3) - (_g div 3)); } }
+    return _s;
+};
+ida_first = -1;
+/// IDA* с манхэттенским расстоянием; возвращает -1 если нашли решение, иначе новый порог
+ida_dfs = function(_b, _e, _g, _bound, _prev, _h) {
+    var _f = _g + _h;
+    if (_f > _bound) return _f;
+    if (_h == 0) return -1;
+    var _mn = 1000, _er = _e div 3, _ec = _e mod 3;
+    for (var d = 0; d < 4; d++) {
+        var _r = _er + ((d == 0) ? 1 : ((d == 1) ? -1 : 0)), _c = _ec + ((d == 2) ? 1 : ((d == 3) ? -1 : 0));
+        if (_r < 0 || _r > 2 || _c < 0 || _c > 2) continue;
+        var _n = _r * 3 + _c;
+        if (_n == _prev) continue;
+        var _v = _b[_n], _gv = GP[_v];
+        var _dh = (abs(_ec - (_gv mod 3)) + abs(_er - (_gv div 3))) - (abs(_c - (_gv mod 3)) + abs(_r - (_gv div 3)));
+        _b[@ _e] = _v; _b[@ _n] = 0;
+        if (_g == 0) ida_first = _n;
+        var _t = ida_dfs(_b, _n, _g + 1, _bound, _e, _h + _dh);
+        _b[@ _n] = _v; _b[@ _e] = 0;
+        if (_t == -1) return -1;
+        if (_t < _mn) _mn = _t;
+    }
+    return _mn;
+};
+/// какую плиту сдвинуть следующей (индекс клетки) или -1
+next_hint = function() {
+    var _b = array_create(9, 0); array_copy(_b, 0, T2.board, 0, 9);
+    var _h = manh(_b); if (_h == 0) return -1;
+    var _e = 0; for (var i = 0; i < 9; i++) if (_b[i] == 0) _e = i;
+    var _bound = _h;
+    repeat (40) { var _t = ida_dfs(_b, _e, 0, _bound, -1, _h); if (_t == -1) return ida_first; _bound = _t; }
+    return -1;
 };
 on_solved = function() {
     T2.solved = true;

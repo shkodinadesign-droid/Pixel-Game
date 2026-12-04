@@ -16,14 +16,12 @@ var _pw = 200; var _ph = 28;
 var _px = _sx - _pw / 2;
 var _py = _sy - 50;
 
-draw_set_alpha(0.88);
-draw_set_color(c_black);
-draw_roundrect_ext(_px, _py, _px + _pw, _py + _ph, 6, 6, false);
+ui_plate(_px, _py, _px + _pw, _py + _ph);
 draw_set_alpha(1);
 draw_set_font(fnt_ui);
 draw_set_halign(fa_center);
 draw_set_valign(fa_middle);
-draw_set_color(c_white);
+draw_set_color(UI_PLATE_INK);
 text_draw(_px + _pw / 2, _py + _ph / 2, "[E]  Положить пуддинг");
 draw_set_halign(fa_left);
 draw_set_valign(fa_top);

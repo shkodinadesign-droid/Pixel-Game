@@ -38,11 +38,9 @@ else if (well_state == "idle" && well_max_near()
     draw_set_font(fnt_ui);
     draw_set_halign(fa_center);
     draw_set_valign(fa_bottom);
-    draw_set_alpha(0.35);
-    draw_set_color(c_black);
-    draw_rectangle(_cx - 60, yy - 14, _cx + 60, yy + 2, false);
+    ui_plate(_cx - 66, yy - 20, _cx + 66, yy + 6);
     draw_set_alpha(1);
-    draw_set_color(c_white);
+    draw_set_color(UI_PLATE_INK);
     text_draw(_cx, yy, "[E] Набрать воду");
 }
 

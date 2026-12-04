@@ -6,7 +6,7 @@ if (!on_ground)    { _spr = _walk; _fr = 1; }
 else if (hsp != 0) { _spr = _walk; _fr = anim_t; }
 var _a = (hurt_t > 0 && (hurt_t div 4) mod 2 == 0) ? 0.35 : 1;
 // фонарь на поясе сзади — маленький, руки свободны (рисуем до Макс, чтобы он был за ней)
-if (global.has_lantern) {
+if (global.has_lantern && !global.lantern_away) {   // во время кражи фонарь рисует сцена
     var _lx = cave_lantern_x(id), _ly = cave_lantern_y(id);
     draw_set_color(make_color_rgb(60, 44, 30)); draw_rectangle(_lx - 2, _ly - 3, _lx + 2, _ly + 3, false);
     draw_set_color(make_color_rgb(255, 214 + irandom(20), 130)); draw_rectangle(_lx - 1, _ly - 2, _lx + 1, _ly + 2, false);

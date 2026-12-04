@@ -34,13 +34,11 @@ if (show_sleep_hint) {
     cy = clamp(cy, th/2 + 8, gui_h - th/2 - 8);
 
     // Фон
-    draw_set_alpha(0.8);
-    draw_set_color(c_black);
-    draw_roundrect_ext(cx - tw/2, cy - th/2, cx + tw/2, cy + th/2, 6, 6, false);
+    ui_plate(cx - tw/2 - 4, cy - th/2 - 2, cx + tw/2 + 4, cy + th/2 + 2);
     draw_set_alpha(1);
 
     // Текст
-    draw_set_color(sleep_available ? c_white : c_gray);
+    draw_set_color(sleep_available ? UI_PLATE_INK : UI_PLATE_SOFT);
     text_draw(cx, cy, txt);
 
     // Сброс
