@@ -24,7 +24,7 @@ if (!is_undefined(anim)) {
 if (solve_t >= 0 && solve_t < 999) {
     solve_t += 1;
     if (solve_t == 1 || solve_t == 12) audio_play_sound(snd_ui_click, 0, false, 0.6, 0, (solve_t == 1) ? 2.2 : 2.8);   // звон
-    if (solve_t == 40) { audio_play_sound(snd_rock_land, 0, false, 0.3, 0, 2.0); add_parts(cell_x(4) + 16, cell_y(4) + 16, 14, make_color_rgb(210, 236, 255)); }
+    if (solve_t == 41) { audio_play_sound(snd_rock_land, 0, false, 0.3, 0, 2.0); add_parts(cell_x(4) + 16, cell_y(4) + 16, 14, make_color_rgb(210, 236, 255)); }
     if (solve_t == 90) { solve_t = 999; say(["Получилось! И пальцы ещё на месте."]); }
 }
 // --- дверь: приоткрывается -> открыта, потом реплика ---

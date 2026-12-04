@@ -3,7 +3,7 @@
 // справа в дальней стене серебряная дверь. Врагов, урона и таймера нет.
 // Прогресс — ТОЛЬКО global.trial2 (scr_forest_episode): board, intro_seen, key_seen, frozen_hint_seen,
 // solved, key_collected, door_open. Здесь — временное (курсор, анимация, режим ввода).
-// Графика пока временная (tools/village/b41_trial2_placeholders.py), имена — по списку ассетов.
+// Графика: tools/village/b42_trial2_final_art.py (вся финальная, art_incoming/trial2_ice_v1).
 forest_episode_init();
 T2 = global.trial2;
 
@@ -12,7 +12,7 @@ clock_prev = global.clock_paused;
 global.clock_paused = true;
 
 // --- раскладка комнаты (960x540) ---
-FLOOR_X1 = 224; FLOOR_X2 = 736; FLOOR_Y1 = 176; FLOOR_Y2 = 500;
+FLOOR_X1 = 224; FLOOR_X2 = 736; FLOOR_Y1 = 176; FLOOR_Y2 = 496;   // кратно сетке тайлов 32
 ENT_X1 = 448; ENT_X2 = 512;                       // проход вниз (назад в арену)
 BX = 296; BY = 232;                               // поле 128x128 в полу
 CX = BX + 16; CY = BY + 16;                       // внутренний квадрат 96x96, ячейки 32x32
@@ -53,15 +53,35 @@ doorway_cd = 0;
 flick      = 0;
 parts      = [];          // искры, снежинки
 light_surf = -1;
-// замёрзший мох и иней по краям (позиции постоянные)
-frost = [];
-random_set_seed(2207);
-for (var i = 0; i < 70; i++) {
-    var _x = choose(irandom_range(FLOOR_X1 + 4, FLOOR_X1 + 40), irandom_range(FLOOR_X2 - 40, FLOOR_X2 - 4), irandom_range(FLOOR_X1, FLOOR_X2));
-    var _y = (_x > FLOOR_X1 + 40 && _x < FLOOR_X2 - 40) ? choose(irandom_range(FLOOR_Y1 + 2, FLOOR_Y1 + 20), irandom_range(FLOOR_Y2 - 20, FLOOR_Y2 - 2)) : irandom_range(FLOOR_Y1, FLOOR_Y2);
-    array_push(frost, { x: _x, y: _y, k: irandom(2) });
+// --- тайлы пещеры (spr_trial2_ice_cave, 16 кадров по атласу 4x4) ---
+// Двойная сетка: маска «пол/скала» — клетки 32x32 от (0,16), так что пол ровно 224..736 x 176..496.
+// Тайл рисуется в каждой вершине маски (сдвиг -16) и выбирается по четвертям СЗ,СВ,ЮВ,ЮЗ:
+// 1 — скала. Кромка стены приходится ровно на границу пола (и на невидимые стены).
+is_floor_px = function(_x, _y) {
+    return (_x >= FLOOR_X1 && _x < FLOOR_X2 && _y >= FLOOR_Y1 && _y < FLOOR_Y2)
+        || (_x >= ENT_X1 && _x < ENT_X2 && _y >= FLOOR_Y2);
+};
+var _rock = function(_i, _j) { return !is_floor_px(_i * 32 + 16, 16 + _j * 32 + 16); };
+// индекс = СЗ*8 + СВ*4 + ЮВ*2 + ЮЗ -> кадр атласа
+var _map = [-1, 15, 14, 6, 13, -1, 5, 10, 12, 7, -1, 11, 4, 8, 9, 3];
+cave_tiles = [];
+for (var _j = 0; _j <= 17; _j++) for (var _i = 0; _i <= 30; _i++) {
+    var _k = _rock(_i - 1, _j - 1) * 8 + _rock(_i, _j - 1) * 4 + _rock(_i, _j) * 2 + _rock(_i - 1, _j);
+    var _f = _map[_k];
+    if (_k == 0) { var _h = (_i * 7 + _j * 13 + _i * _j) mod 11; _f = (_h < 7) ? 0 : ((_h < 9) ? 1 : 2); }   // пол: A, иногда трещина или иней
+    if (_f < 0) _f = 3;                                    // диагональных случаев в этой комнате нет
+    array_push(cave_tiles, [_i * 32 - 16, _j * 32, _f]);
 }
-randomize();
+// декор: сосульки и висячий мох — на кромке дальней стены (origin сверху), кристаллы и мох — у стен и в углах.
+// Не трогать: табличку (304..416), дверь (576..640), поле (296..424 x 232..360), проход вниз (448..512).
+var _ty = FLOOR_Y1 + 2;
+decor = [
+    [spr_trial2_icicles_02, 252, _ty], [spr_trial2_icicles_01, 444, _ty], [spr_trial2_icicles_03, 520, _ty],
+    [spr_trial2_frozen_moss_02, 668, _ty], [spr_trial2_icicles_02, 708, _ty],
+    [spr_trial2_crystal_01, 240, 214], [spr_trial2_crystal_02, 718, 230],
+    [spr_trial2_frozen_moss_01, 706, 330], [spr_trial2_frozen_moss_01, 254, 412],
+    [spr_trial2_crystal_02, 244, 488], [spr_trial2_crystal_01, 420, 488], [spr_trial2_crystal_01, 716, 486],
+];
 snd_amb = audio_play_sound(snd_cave_ambience, 0, true, 0);
 audio_sound_gain(snd_amb, 0.35, 1500);
 depth = 250;              // над чёрным фоновым слоем комнаты (300), под Макс (-y)

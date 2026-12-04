@@ -1,0 +1,464 @@
+{
+  "name": "PixelGame Ice Cave Tiles",
+  "version": "0.1",
+  "status": "first_art_pass_for_room_assembly",
+  "tile_size": [
+    32,
+    32
+  ],
+  "format": "PNG RGBA",
+  "pixel_export": "nearest-neighbor",
+  "atlas": {
+    "file": "ts_trial2_ice_cave.png",
+    "size": [
+      128,
+      128
+    ],
+    "columns": 4,
+    "rows": 4,
+    "margin": 0,
+    "spacing": 0
+  },
+  "atlas_empty_first": {
+    "file": "ts_trial2_ice_cave_empty_first.png",
+    "size": [
+      128,
+      160
+    ],
+    "columns": 4,
+    "rows": 5,
+    "empty_indices": [
+      0,
+      17,
+      18,
+      19
+    ],
+    "first_content_index": 1,
+    "margin": 0,
+    "spacing": 0
+  },
+  "entries": [
+    {
+      "id": "floor_stone_a",
+      "description_ru": "Каменный пол A",
+      "file": "tiles/01_floor_stone_a.png",
+      "size": [
+        32,
+        32
+      ],
+      "atlas_cell": [
+        0,
+        0
+      ],
+      "atlas_rect": [
+        0,
+        0,
+        32,
+        32
+      ],
+      "atlas_with_empty_first_index": 1,
+      "source_crop": [
+        3,
+        3,
+        311,
+        311
+      ]
+    },
+    {
+      "id": "floor_stone_b",
+      "description_ru": "Каменный пол B, трещина",
+      "file": "tiles/02_floor_stone_b.png",
+      "size": [
+        32,
+        32
+      ],
+      "atlas_cell": [
+        1,
+        0
+      ],
+      "atlas_rect": [
+        32,
+        0,
+        32,
+        32
+      ],
+      "atlas_with_empty_first_index": 2,
+      "source_crop": [
+        317,
+        3,
+        624,
+        311
+      ]
+    },
+    {
+      "id": "floor_frost",
+      "description_ru": "Каменный пол с инеем",
+      "file": "tiles/03_floor_frost.png",
+      "size": [
+        32,
+        32
+      ],
+      "atlas_cell": [
+        2,
+        0
+      ],
+      "atlas_rect": [
+        64,
+        0,
+        32,
+        32
+      ],
+      "atlas_with_empty_first_index": 3,
+      "source_crop": [
+        630,
+        3,
+        937,
+        311
+      ]
+    },
+    {
+      "id": "wall_mass",
+      "description_ru": "Тёмная скальная масса",
+      "file": "tiles/04_wall_mass.png",
+      "size": [
+        32,
+        32
+      ],
+      "atlas_cell": [
+        3,
+        0
+      ],
+      "atlas_rect": [
+        96,
+        0,
+        32,
+        32
+      ],
+      "atlas_with_empty_first_index": 4,
+      "source_crop": [
+        943,
+        3,
+        1251,
+        311
+      ]
+    },
+    {
+      "id": "wall_n",
+      "description_ru": "Северная стена, камень сверху",
+      "file": "tiles/05_wall_n.png",
+      "size": [
+        32,
+        32
+      ],
+      "atlas_cell": [
+        0,
+        1
+      ],
+      "atlas_rect": [
+        0,
+        32,
+        32,
+        32
+      ],
+      "atlas_with_empty_first_index": 5,
+      "source_crop": [
+        3,
+        317,
+        311,
+        624
+      ]
+    },
+    {
+      "id": "wall_e",
+      "description_ru": "Восточная стена, камень справа",
+      "file": "tiles/06_wall_e.png",
+      "size": [
+        32,
+        32
+      ],
+      "atlas_cell": [
+        1,
+        1
+      ],
+      "atlas_rect": [
+        32,
+        32,
+        32,
+        32
+      ],
+      "atlas_with_empty_first_index": 6,
+      "source_crop": [
+        317,
+        317,
+        624,
+        624
+      ]
+    },
+    {
+      "id": "wall_s",
+      "description_ru": "Южная стена, камень снизу",
+      "file": "tiles/07_wall_s.png",
+      "size": [
+        32,
+        32
+      ],
+      "atlas_cell": [
+        2,
+        1
+      ],
+      "atlas_rect": [
+        64,
+        32,
+        32,
+        32
+      ],
+      "atlas_with_empty_first_index": 7,
+      "source_crop": [
+        630,
+        317,
+        937,
+        624
+      ]
+    },
+    {
+      "id": "wall_w",
+      "description_ru": "Западная стена, камень слева",
+      "file": "tiles/08_wall_w.png",
+      "size": [
+        32,
+        32
+      ],
+      "atlas_cell": [
+        3,
+        1
+      ],
+      "atlas_rect": [
+        96,
+        32,
+        32,
+        32
+      ],
+      "atlas_with_empty_first_index": 8,
+      "source_crop": [
+        943,
+        317,
+        1251,
+        624
+      ]
+    },
+    {
+      "id": "outer_nw",
+      "description_ru": "Внешний северо-западный угол, пол внизу справа",
+      "file": "tiles/09_outer_nw.png",
+      "size": [
+        32,
+        32
+      ],
+      "atlas_cell": [
+        0,
+        2
+      ],
+      "atlas_rect": [
+        0,
+        64,
+        32,
+        32
+      ],
+      "atlas_with_empty_first_index": 9,
+      "source_crop": [
+        3,
+        630,
+        311,
+        937
+      ]
+    },
+    {
+      "id": "outer_ne",
+      "description_ru": "Внешний северо-восточный угол, пол внизу слева",
+      "file": "tiles/10_outer_ne.png",
+      "size": [
+        32,
+        32
+      ],
+      "atlas_cell": [
+        1,
+        2
+      ],
+      "atlas_rect": [
+        32,
+        64,
+        32,
+        32
+      ],
+      "atlas_with_empty_first_index": 10,
+      "source_crop": [
+        317,
+        630,
+        624,
+        937
+      ]
+    },
+    {
+      "id": "outer_se",
+      "description_ru": "Внешний юго-восточный угол, пол вверху слева",
+      "file": "tiles/11_outer_se.png",
+      "size": [
+        32,
+        32
+      ],
+      "atlas_cell": [
+        2,
+        2
+      ],
+      "atlas_rect": [
+        64,
+        64,
+        32,
+        32
+      ],
+      "atlas_with_empty_first_index": 11,
+      "source_crop": [
+        630,
+        630,
+        937,
+        937
+      ]
+    },
+    {
+      "id": "outer_sw",
+      "description_ru": "Внешний юго-западный угол, пол вверху справа",
+      "file": "tiles/12_outer_sw.png",
+      "size": [
+        32,
+        32
+      ],
+      "atlas_cell": [
+        3,
+        2
+      ],
+      "atlas_rect": [
+        96,
+        64,
+        32,
+        32
+      ],
+      "atlas_with_empty_first_index": 12,
+      "source_crop": [
+        943,
+        630,
+        1251,
+        937
+      ]
+    },
+    {
+      "id": "inner_nw",
+      "description_ru": "Внутренний угол: камень только вверху слева",
+      "file": "tiles/13_inner_nw.png",
+      "size": [
+        32,
+        32
+      ],
+      "atlas_cell": [
+        0,
+        3
+      ],
+      "atlas_rect": [
+        0,
+        96,
+        32,
+        32
+      ],
+      "atlas_with_empty_first_index": 13,
+      "source_crop": [
+        3,
+        943,
+        311,
+        1251
+      ]
+    },
+    {
+      "id": "inner_ne",
+      "description_ru": "Внутренний угол: камень только вверху справа",
+      "file": "tiles/14_inner_ne.png",
+      "size": [
+        32,
+        32
+      ],
+      "atlas_cell": [
+        1,
+        3
+      ],
+      "atlas_rect": [
+        32,
+        96,
+        32,
+        32
+      ],
+      "atlas_with_empty_first_index": 14,
+      "source_crop": [
+        317,
+        943,
+        624,
+        1251
+      ]
+    },
+    {
+      "id": "inner_se",
+      "description_ru": "Внутренний угол: камень только внизу справа",
+      "file": "tiles/15_inner_se.png",
+      "size": [
+        32,
+        32
+      ],
+      "atlas_cell": [
+        2,
+        3
+      ],
+      "atlas_rect": [
+        64,
+        96,
+        32,
+        32
+      ],
+      "atlas_with_empty_first_index": 15,
+      "source_crop": [
+        630,
+        943,
+        937,
+        1251
+      ]
+    },
+    {
+      "id": "inner_sw",
+      "description_ru": "Внутренний угол: камень только внизу слева",
+      "file": "tiles/16_inner_sw.png",
+      "size": [
+        32,
+        32
+      ],
+      "atlas_cell": [
+        3,
+        3
+      ],
+      "atlas_rect": [
+        96,
+        96,
+        32,
+        32
+      ],
+      "atlas_with_empty_first_index": 16,
+      "source_crop": [
+        943,
+        943,
+        1251,
+        1251
+      ]
+    }
+  ],
+  "integration_notes_ru": [
+    "Ручная раскладка; правила автотайлинга не настроены.",
+    "Альфа у тайлов местности непрозрачная; прозрачные ячейки есть только в версии атласа с пустым первым слотом.",
+    "Это первый художественный проход. В углах есть небольшие отличия контура и оттенка на стыках; перед финальным импортом нужна пиксельная подгонка.",
+    "Проверены размеры файлов и пробная сборка из тайлов. Проверка внутри проекта GameMaker не выполнялась."
+  ]
+}
