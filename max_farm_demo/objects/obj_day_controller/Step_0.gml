@@ -194,6 +194,18 @@ if (variable_instance_exists(id, "_need_secret_room_start") && _need_secret_room
     exit;
 }
 
+// Тест-старт: сразу во второе испытание (TEST_FROM_TRIAL2) — как выход из арены стража
+if (variable_instance_exists(id, "_need_trial2_start") && _need_trial2_start) {
+    _need_trial2_start = false;
+    global.next_spawn_tag = undefined;
+    global.next_spawn_x   = 464;
+    global.next_spawn_y   = 430;
+    global.spawn_facing   = "up";
+    global.control_locked = true;
+    room_goto(rm_trial_2_ice);
+    exit;
+}
+
 // Тест-старт: сразу в пещеру (TEST_FROM_CAVE)
 if (variable_instance_exists(id, "_need_cave_start") && _need_cave_start) {
     _need_cave_start = false;

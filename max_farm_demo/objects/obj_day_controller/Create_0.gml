@@ -23,6 +23,9 @@ var TEST_FROM_SECRET_KEY = false;
 // Только при TEST_DAY = 5: true — тетрадь прочитана, Джо рассказал про пещеру; старт сразу у входа в пещеру
 // (вид сбоку): фонарь -> хранитель -> первое испытание (глиняный страж). Обычно false.
 var TEST_FROM_CAVE = true;
+// Только при TEST_DAY = 5 и TEST_FROM_CAVE: true — фонарь, хранитель, сироп лягушонка и первое испытание (страж)
+// уже пройдены; старт сразу в ледяном зале у поля второго испытания («Ледяные пятнашки»). Обычно false.
+var TEST_FROM_TRIAL2 = true;
 // Только при TEST_DAY = 4: true — день 4, но лягушонок, Мэгги и тайник уже пройдены, ключ и фото в хотбаре;
 // старт прямо в тайной комнате бабушки Сони (первый осмотр комнаты -> зелёная тетрадь -> Джо -> пещера).
 var TEST_DAY4_SECRET_ROOM = true;
@@ -181,6 +184,17 @@ if (_apply_test && TEST_DAY >= 4) {
             global.jack_cave_talk_done = true;
             _need_cave_start = true;          // Step: первым кадром — в пещеру
             _need_house_start = false;        // иначе вторым кадром уводил домой
+            if (TEST_FROM_TRIAL2) {
+                global.cave_entered     = true;
+                global.has_lantern      = true;
+                global.keeper_talk_done = true;
+                global.frog_syrup_done  = true;
+                global.hearts_max       = 3;
+                global.hearts           = 3;
+                global.trial1_done      = true;
+                _need_cave_start   = false;
+                _need_trial2_start = true;    // Step: первым кадром — в ледяной зал
+            }
         }
     } else if (TEST_FROM_PUDDING_LETTER) {
         // Письмо 7 (рецепт пуддинга) ещё не прочитано — "!" на почтовом ящике

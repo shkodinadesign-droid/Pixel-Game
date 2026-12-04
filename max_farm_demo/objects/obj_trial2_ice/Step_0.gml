@@ -38,11 +38,16 @@ if (mode == "puzzle") {
     if (instance_exists(obj_ui_dialog_seq)) { dlg_cd = 2; exit; }
     if (dlg_cd > 0) { dlg_cd -= 1; exit; }
     if (hint_t > 0) hint_t -= 1;
-    // застряли — Макс один раз предлагает подсказку
-    if (!help_said && moves_n >= 40 && is_undefined(anim)) {
+    // застряли (12 сдвигов или минута) — Макс один раз говорит, и дальше нужная плита мигает сама после каждого хода
+    puzzle_t += 1;
+    if (!help_said && (moves_n >= 12 || puzzle_t >= 3600) && is_undefined(anim)) {
         help_said = true;
-        say(["Хм. Кажется, я хожу по кругу.", "Может, начать с луны в углу? Или нажать [H] - подсказка."]);
+        say(["Хм. Кажется, я хожу по кругу.", "Подскажу себе: мигает та плита, которую надо сдвинуть."]);
         exit;
+    }
+    if (help_said && hint_t == 0 && is_undefined(anim)) {
+        hint_cell = next_hint();
+        if (hint_cell >= 0) { hint_t = 100000; cur = hint_cell; }   // мигает и рамка на ней, пока не сдвинут (try_move сбрасывает hint_t)
     }
     var _ok  = keyboard_check_pressed(ord("E")) || keyboard_check_pressed(vk_enter);
     var _esc = keyboard_check_pressed(vk_escape) || keyboard_check_pressed(vk_backspace);
