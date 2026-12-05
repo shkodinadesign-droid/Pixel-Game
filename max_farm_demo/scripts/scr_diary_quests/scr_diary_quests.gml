@@ -259,6 +259,7 @@ function diary_get_quest_list() {
         });
     }
 
+    ch2_quests(_list);                       // «Геройские будни» — после Меча героя (scr_chapter2)
     return _list;
 }
 

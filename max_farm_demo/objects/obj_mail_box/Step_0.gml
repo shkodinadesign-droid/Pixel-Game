@@ -12,7 +12,7 @@ if (instance_exists(obj_day_controller)) {
 // ищем самое раннее непрочитанное письмо, чей день уже наступил
 for (var i = 0; i < array_length(letter_db); i++) {
     var _lt = letter_db[i];
-    if (_lt.trigger_day <= _day) {
+    if (_lt.trigger_day <= _day && letter_ready(_lt)) {
         var _read = false;
         for (var j = 0; j < array_length(global.letters_read); j++) {
             if (global.letters_read[j] == _lt.id) {
@@ -55,6 +55,11 @@ if (pending_action != "" && !instance_exists(obj_ui_letter)) {
             var _d = instance_create_layer(0, 0, _dlyr, obj_diary);
             _d.current_tab = 0;
         }
+    }
+    if (pending_action == "ch2_letter") {                 // «Геройские будни» — письмо Сони прочитано
+        ch2_init();
+        global.ch2.letter_read = true;
+        dialog_seq_start([forest_page("max", ["Ладно. Часть сокровищ - на семена.", "Посмотрим, что у Джо появилось."])], "");
     }
     if (pending_action == "pudding_quest_start") {
         if (!variable_global_exists("pudding_quest")) global.pudding_quest = false;

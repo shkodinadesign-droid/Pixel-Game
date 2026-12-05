@@ -80,7 +80,8 @@ for (var _i = 0; _i < eff_visible; _i++) {
     // Подсветка выбранного семени или лопаты
     var _highlight = (_e.is_seed && selected_seed == _e.item)
                   || (_e.item == "shovel"       && selected_shovel)
-                  || (_e.item == "watering_can" && selected_watering_can);
+                  || (_e.item == "watering_can" && selected_watering_can)
+                  || (selected_food != "" && _e.item == selected_food);       // выбранная еда (второй щелчок — съесть)
     if (_highlight) {
         draw_set_color(make_color_rgb(255, 220, 50));
         draw_set_alpha(0.9);
@@ -151,6 +152,25 @@ for (var _i = 1; _i < eff_visible; _i++) {
 if (has_diary) {
     draw_set_color(make_color_rgb(160, 120, 60));
     draw_line_width(panel_x + slot_w, panel_y + 4, panel_x + slot_w, panel_y + panel_h - 4, 2);
+}
+
+// --- Еда: подсказка над панелью («Геройские будни», scr_chapter2) ---
+if (food_msg_t > 0) food_msg_t -= 1;
+if (food_ate_t > 0) food_ate_t -= 1;
+var _ftxt = "";
+if (food_ate_t > 0)            _ftxt = "Ням! Здоровье " + food_ate_txt;
+else if (food_msg_t > 0)       _ftxt = "Я пока не голодна.";
+else if (selected_food != "") {
+    var _fi = storage_get_item_info(selected_food);
+    var _fn = (is_struct(_fi) && variable_struct_exists(_fi, "name")) ? _fi.name : selected_food;
+    _ftxt = ((selected_food == "flask_water") ? "Выпить: " : "Съесть: ") + _fn + " (+" + string(food_heal(selected_food)) + " здоровья) - щёлкни ещё раз";
+}
+if (_ftxt != "") {
+    draw_set_font(fnt_ui); draw_set_halign(fa_center); draw_set_valign(fa_middle);
+    var _fw = string_width(_ftxt) + 24;
+    ui_plate(gui_w / 2 - _fw / 2, panel_y - 36, gui_w / 2 + _fw / 2, panel_y - 8);
+    draw_set_alpha(1); draw_set_color(UI_PLATE_INK);
+    text_draw(gui_w / 2, panel_y - 22, _ftxt);
 }
 
 // --- Сброс ---

@@ -81,6 +81,7 @@ function plant_crop(seed_type = "carrot") {
             }
         }
         has_seed = true;
+        ch2_new = ch2_active() && global.ch2.seeds_bought;   // посажено после покупки у Джо («Новые посадки»)
         covered  = true; // автоматически — шага "закопать" нет
         // Отмечаем посев для задания дневника
         if (seed_type == "carrot")     { if (!variable_global_exists("grain_planted"))      global.grain_planted      = false; global.grain_planted      = true; }
@@ -104,6 +105,11 @@ function water_cell() {
     show_debug_message("[WATER] covered=" + string(covered) + " has_seed=" + string(has_seed) + " dug=" + string(dug) + " at (" + string(cell_cx) + "," + string(cell_cy) + ")");
     if (!covered) { show_debug_message("[WATER] SKIPPED — covered=false"); exit; }
     watered = true;
+    // «Геройские будни»: новая посадка после покупки семян у Джо полита — задание «Новые посадки» (scr_chapter2)
+    if (variable_instance_exists(id, "ch2_new") && ch2_new && ch2_active() && !global.ch2.planted_watered) {
+        global.ch2.planted_watered = true;
+        ch2_diary_new();
+    }
     soil_update_sprite();
     audio_play_sound(snd_water_can, 1, false, 0.6);
     show_debug_message("[WATER] ✔ at (" + string(cell_cx) + "," + string(cell_cy) + ")");

@@ -55,9 +55,15 @@ switch (well_state) {
         if (_k2 >= 1) {
             bucket_dy = 0;
             well_state = "drip"; well_t = 0;
-            inventory_add("water", 1);
             var _hud = instance_find(obj_ui_inventory, 0);
-            if (_hud != noone) with (_hud) show_item_pop(spr_water_bucket, "+1");
+            if (inventory_get_amount("flask") > 0) {        // «Геройские будни»: сначала наполнить флягу Мэгги
+                inventory_remove("flask", 1);
+                inventory_add("flask_water", 1);
+                if (_hud != noone) with (_hud) show_item_pop(spr_flask_water_icon, "+1");
+            } else {
+                inventory_add("water", 1);
+                if (_hud != noone) with (_hud) show_item_pop(spr_water_bucket, "+1");
+            }
         }
         break;
 

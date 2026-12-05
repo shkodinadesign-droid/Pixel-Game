@@ -6,6 +6,11 @@ state = global.frog_syrup_done ? "gone" : "hidden";   // hidden -> run -> talk -
 home_x = x; home_y = y;
 TRIGGER_X = 640;           // Макс прошла поворот тропы
 t = 0;
+// «Геройские будни»: Макс вышла из пещеры с Мечом героя — лягушонок спешит к ней по тропе (один раз)
+if (ch2_active() && !global.ch2.frog_met) {
+    state = "ch2_wait";
+    x = 1380; y = 300;           // ниже по тропе от выхода из пещеры (Макс появляется у 1504,196)
+}
 sprite_index = spr_frog_idle_down;
 image_speed = 0.12;
 alpha = 0;

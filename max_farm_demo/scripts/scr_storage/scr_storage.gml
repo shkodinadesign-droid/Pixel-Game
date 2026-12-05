@@ -249,14 +249,15 @@ function storage_init() {
         name: "Морковный маффин",
         category: "baked",
         sell_price: 10,
-        grow_days: 0
+        grow_days: 0,
+        icon: spr_carrot_muffin_icon
     });
     ds_map_add(global.item_database, "apple_bun", {
         name: "Булочки с яблоками",
         category: "baked",
         sell_price: 10,
         grow_days: 0,
-        icon: asset_get_index("spr_apple_bun_icon")
+        icon: spr_apple_bun_icon
     });
     ds_map_add(global.item_database, "pear_bun", {
         name: "Булочки с грушей",
@@ -284,7 +285,7 @@ function storage_init() {
         category: "baked",
         sell_price: 10,
         grow_days: 0,
-        icon: asset_get_index("spr_pizza_icon")
+        icon: spr_pizza_icon
     });
 
     ds_map_add(global.item_database, "pudding", {
@@ -294,6 +295,21 @@ function storage_init() {
         grow_days: 0,
         col: make_color_rgb(255, 220, 140),
         icon: spr_pudding_icon
+    });
+    // --- «Геройские будни»: фляга от Мэгги (наполнить у колодца на ферме; иконки временные) ---
+    ds_map_add(global.item_database, "flask", {
+        name: "Фляга (пустая)",
+        category: "other",
+        sell_price: 0,
+        grow_days: 0,
+        icon: spr_flask_icon
+    });
+    ds_map_add(global.item_database, "flask_water", {
+        name: "Фляга с водой",
+        category: "other",
+        sell_price: 0,
+        grow_days: 0,
+        icon: spr_flask_water_icon
     });
 
     // === ХРАНИЛИЩЕ САРАЯ (по категориям) ===
@@ -468,7 +484,18 @@ function hotbar_add_item(item_id) {
         case "onion_seed":         _spr = spr_onion_seed_icon;   _is_seed = true; break;
         case "cheese":             _spr = -1; break;   // иконок пока нет
         case "butter":             _spr = -1; break;
-        case "pudding":            _spr = -1; break;
+        case "pudding":            _spr = spr_pudding_icon;       break;
+        // готовые блюда — их можно съесть (два щелчка по ячейке, scr_chapter2 food_eat)
+        case "potato_pie":         _spr = spr_potatoes_pie;       break;
+        case "carrot_pie":         _spr = spr_carrot_pie;         break;
+        case "carrot_muffin":      _spr = spr_carrot_muffin_icon; break;
+        case "apple_bun":          _spr = spr_apple_bun_icon;     break;
+        case "pizza":              _spr = spr_pizza_icon;         break;
+        case "pear_bun":           _spr = -1; break;   // иконок пока нет
+        case "apple_jam":          _spr = -1; break;
+        case "pear_jam":           _spr = -1; break;
+        case "flask":              _spr = spr_flask_icon;         break;
+        case "flask_water":        _spr = spr_flask_water_icon;   break;
         default: return; // неизвестный предмет — не добавляем
     }
     array_push(_max.hotbar_items, { item: item_id, spr: _spr, is_seed: _is_seed, has_count: true });

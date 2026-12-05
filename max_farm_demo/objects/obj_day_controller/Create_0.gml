@@ -25,7 +25,10 @@ var TEST_FROM_SECRET_KEY = false;
 var TEST_FROM_CAVE = true;
 // Только при TEST_DAY = 5 и TEST_FROM_CAVE: true — фонарь, хранитель, сироп лягушонка и первое испытание (страж)
 // уже пройдены; старт сразу в ледяном зале у поля второго испытания («Ледяные пятнашки»). Обычно false.
-var TEST_FROM_TRIAL2 = true;
+var TEST_FROM_TRIAL2 = false;
+// Только при TEST_DAY = 5 и TEST_FROM_CAVE: true — все три испытания пройдены, Меч героя у Макс (Тиш спасён);
+// старт у выхода из пещеры в тайном лесу — глава «Геройские будни» (лягушонок -> Мэгги -> дом -> Джо...). Обычно false.
+var TEST_FROM_SWORD = true;
 // Только при TEST_DAY = 4: true — день 4, но лягушонок, Мэгги и тайник уже пройдены, ключ и фото в хотбаре;
 // старт прямо в тайной комнате бабушки Сони (первый осмотр комнаты -> зелёная тетрадь -> Джо -> пещера).
 var TEST_DAY4_SECRET_ROOM = true;
@@ -194,6 +197,26 @@ if (_apply_test && TEST_DAY >= 4) {
                 global.trial1_done      = true;
                 _need_cave_start   = false;
                 _need_trial2_start = true;    // Step: первым кадром — в ледяной зал
+            }
+            if (TEST_FROM_SWORD) {
+                global.cave_entered     = true;
+                global.has_lantern      = true;
+                global.keeper_talk_done = true;
+                global.frog_syrup_done  = true;
+                global.hearts_max       = 3;
+                global.hearts           = 3;
+                global.trial1_done      = true;
+                global.trial2.solved = true; global.trial2.key_collected = true; global.trial2.door_open = true;
+                global.trial2.intro_seen = true; global.trial2.key_seen = true;
+                global.trial3.stage = "rewarded"; global.trial3.tish_outcome = "rescued";
+                global.trial3.keeper_talk_seen = true; global.trial3.sword_received = true;
+                global.trial3.tish_intro_seen = true; global.trial3.theft_done = true;
+                array_push(global.quest_items, "hero_sword");
+                // в пекарне не мешают старые визиты: Майли и пицца Тоби уже были
+                global.miley_visited = true; global.toby_order_taken = true; global.toby_pizza_done = true;
+                _need_cave_start   = false;
+                _need_trial2_start = false;
+                _need_sword_start  = true;    // Step: первым кадром — к выходу из пещеры в тайном лесу
             }
         }
     } else if (TEST_FROM_PUDDING_LETTER) {

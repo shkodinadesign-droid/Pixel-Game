@@ -44,3 +44,10 @@ if (!variable_global_exists("diary_has_new"))  global.diary_has_new  = false; //
 if (!variable_global_exists("diary_was_read")) global.diary_was_read = true;
 
 
+
+
+// «Геройские будни»: еда из хотбара (scr_chapter2 food_eat) — первый щелчок выбирает, второй съедает
+selected_food = "";
+food_msg_t    = 0;     // «Я не голодна» над панелью
+food_ate_t    = 0;     // «+N» после еды
+food_ate_txt  = "";

@@ -194,6 +194,18 @@ if (variable_instance_exists(id, "_need_secret_room_start") && _need_secret_room
     exit;
 }
 
+// Тест-старт: Меч героя уже у Макс (TEST_FROM_SWORD) — как выход из зала меча в тайный лес
+if (variable_instance_exists(id, "_need_sword_start") && _need_sword_start) {
+    _need_sword_start = false;
+    global.next_spawn_tag = undefined;
+    global.next_spawn_x   = 1504;
+    global.next_spawn_y   = 196;
+    global.spawn_facing   = "down";
+    global.control_locked = true;
+    room_goto(rm_mystic_forest);
+    exit;
+}
+
 // Тест-старт: сразу во второе испытание (TEST_FROM_TRIAL2) — как выход из арены стража
 if (variable_instance_exists(id, "_need_trial2_start") && _need_trial2_start) {
     _need_trial2_start = false;
@@ -401,14 +413,24 @@ if (room == rm_bakery && !instance_exists(obj_toby) && !miley_active
            && (hour >= 17 || day_index > global.toby_order_day) && inventory_get_amount(ITEM_PIZZA) > 0) {
         _visit = "pickup";
     }
+    // «Геройские будни» (scr_chapter2): заказ пирога после новых посадок, потом Джастин за кофе
+    var _who = "toby";
+    if (_visit == "" && ch2_active()) {
+        var C2 = global.ch2;
+        if (C2.toby == "none" && C2.planted_watered)                                     _visit = "pie_order";
+        else if (C2.toby == "ordered" && inventory_get_amount("potato_pie") > 0)         _visit = "pie_pickup";
+        else if (C2.toby == "done" && (C2.justin == "none" || C2.justin == "waiting")) { _visit = "coffee"; _who = "justin"; }
+    }
     if (_visit != "") {
         toby_timer++;
         if (toby_timer >= 180) {                                   // ~3 с после того, как всё готово
             toby_timer = 0;
-            instance_create_depth(236, 788, -400, obj_toby, { visit: _visit });
+            instance_create_depth(236, 788, -400, obj_toby, { visit: _visit, who: _who });
         }
     } else toby_timer = 0;
 }
+
+ch2_step();   // «Геройские будни»: Кекс дома, финальная реплика (scr_chapter2)
 
 // --- Напоминание посадить семена (День 1, полдень) ---
 if (day_index == 1 && hour >= 12 && !seed_reminder_shown) {

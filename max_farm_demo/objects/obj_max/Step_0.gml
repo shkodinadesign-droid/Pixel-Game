@@ -173,12 +173,14 @@ if (mouse_check_button_pressed(mb_left)) {
         // Слоты предметов
         else {
             var _clicked = false;
+            var _food_click = "";
             for (var _i = 0; _i < _eff_vis; _i++) {
                 var _idx = hotbar_scroll + _i;
                 if (_idx >= _total) break;
                 var _slot_x = _ix + _sw * _i;
                 if (_gx >= _slot_x && _gx < _slot_x + _sw) {
                     var _e = hotbar_items[_idx];
+                    _food_click = _e.item;
                     if (_e.is_seed) {
                         selected_seed         = (selected_seed == _e.item) ? "" : _e.item;
                         selected_shovel       = false;
@@ -191,6 +193,16 @@ if (mouse_check_button_pressed(mb_left)) {
                         selected_watering_can = !selected_watering_can;
                         selected_seed         = "";
                         selected_shovel       = false;
+                    } else if (food_heal(_e.item) > 0) {
+                        // Еда и фляга с водой: первый щелчок — выбрать (подсказка над панелью), второй — съесть
+                        selected_seed         = "";
+                        selected_shovel       = false;
+                        selected_watering_can = false;
+                        if (selected_food == _e.item && !global.control_locked) {
+                            if (hp >= hp_max) food_msg_t = 90;                 // «Я не голодна»
+                            else if (food_eat(_e.item)) { food_ate_t = 60; food_ate_txt = "+" + string(food_heal(_e.item)); }
+                            selected_food = "";
+                        } else selected_food = _e.item;
                     } else {
                         selected_seed         = "";
                         selected_shovel       = false;
@@ -205,6 +217,7 @@ if (mouse_check_button_pressed(mb_left)) {
                 }
             }
             if (!_clicked) selected_seed = "";
+            if (!_clicked || food_heal(_food_click) <= 0) selected_food = "";   // щёлкнули не по еде — выбор еды снят
         }
     }
 }

@@ -290,6 +290,9 @@ function forest_on_dialog_finished(_event) {
             global.diary_has_new      = true;
             global.diary_was_read     = false;
             break;
+        default:
+            ch2_on_event(_event);              // «Геройские будни» (scr_chapter2)
+            break;
     }
 }
 

@@ -146,6 +146,11 @@ if (shop_state == 4) {
                 if (global.coins >= _total) {
                     global.coins -= _total;
                     inventory_add(_item.id, shop_buy_qty);
+                    // «Геройские будни»: после письма Сони — семена у Джо (задание «Новые посадки», scr_chapter2)
+                    if (stock_key == "joe_inventory" && string_pos("_seed", _item.id) > 0 && ch2_active() && global.ch2.letter_read && !global.ch2.seeds_bought) {
+                        global.ch2.seeds_bought = true;
+                        ch2_diary_new();
+                    }
                     shop_selected = -1;
                     shop_buy_qty  = 1;
                     rebuild_sell_items();

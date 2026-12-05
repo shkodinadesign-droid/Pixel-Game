@@ -50,6 +50,15 @@ if (cook_done && cook_done_timer > 0) {
         if (!variable_global_exists("coffee_made")) global.coffee_made = false;
         global.coffee_made = true;
 
+        // Кофе для Джастина («Геройские будни») — отдаём ему, Макс не пьёт
+        if (variable_global_exists("justin_waiting_for_coffee") && global.justin_waiting_for_coffee) {
+            global.justin_waiting_for_coffee = false;
+            global.justin_coffee_ready       = true;
+            if (variable_struct_exists(_r, "result")) inventory_remove(_r.result.item, _r.result.amount);
+            global.control_locked            = false;
+            instance_destroy();
+            exit;
+        }
         // Кофе для Майли — пропускаем анимацию питья Макс
         if (variable_global_exists("miley_waiting_for_coffee") && global.miley_waiting_for_coffee) {
             global.miley_waiting_for_coffee = false;
