@@ -6,6 +6,8 @@
   "inheritCreationOrder":false,
   "inheritLayers":false,
   "instanceCreationOrder":[
+    {"name":"inst_VLT_000","path":"rooms/rm_village/rm_village.yy",},
+
     {"name":"inst_MAGGIEVIL1","path":"rooms/rm_village/rm_village.yy",},
     {"name":"inst_MGHDOOR1","path":"rooms/rm_village/rm_village.yy",},
     {"name":"inst_JOE_SELLER","path":"rooms/rm_village/rm_village.yy",},
@@ -134,6 +136,7 @@
   "isDnd":false,
   "layers":[
     {"$GMRInstanceLayer":"","%Name":"enter","depth":0,"effectEnabled":true,"effectType":null,"gridX":32,"gridY":32,"hierarchyFrozen":false,"inheritLayerDepth":false,"inheritLayerSettings":false,"inheritSubLayers":true,"inheritVisibility":true,"instances":[
+        {"$GMRInstance":"v4","%Name":"inst_VLT_000","colour":4294967295,"frozen":false,"hasCreationCode":false,"ignore":false,"imageIndex":0,"imageSpeed":1.0,"inheritCode":false,"inheritedItemId":null,"inheritItemSettings":false,"isDnd":false,"name":"inst_VLT_000","objectId":{"name":"obj_village_to_lower_town","path":"objects/obj_village_to_lower_town/obj_village_to_lower_town.yy",},"properties":[],"resourceType":"GMRInstance","resourceVersion":"2.0","rotation":0.0,"scaleX":1.0,"scaleY":1.0,"x":0.0,"y":0.0,},
         {"$GMRInstance":"v4","%Name":"inst_BUTCHER_ENTRANCE","colour":4294967295,"frozen":false,"hasCreationCode":false,"ignore":false,"imageIndex":0,"imageSpeed":1.0,"inheritCode":false,"inheritedItemId":null,"inheritItemSettings":false,"isDnd":false,"name":"inst_BUTCHER_ENTRANCE","objectId":{"name":"obj_butcher_entrance","path":"objects/obj_butcher_entrance/obj_butcher_entrance.yy",},"properties":[],"resourceType":"GMRInstance","resourceVersion":"2.0","rotation":0.0,"scaleX":1.0,"scaleY":1.0,"x":1386.0,"y":288.0,},
         {"$GMRInstance":"v4","%Name":"inst_94745A7","colour":4294967295,"frozen":false,"hasCreationCode":false,"ignore":false,"imageIndex":0,"imageSpeed":1.0,"inheritCode":false,"inheritedItemId":null,"inheritItemSettings":false,"isDnd":false,"name":"inst_94745A7","objectId":{"name":"obj_joshua_shop_entrance","path":"objects/obj_joshua_shop_entrance/obj_joshua_shop_entrance.yy",},"properties":[],"resourceType":"GMRInstance","resourceVersion":"2.0","rotation":0.0,"scaleX":1.0,"scaleY":1.0,"x":955.0,"y":320.0,},
       ],"layers":[],"name":"enter","properties":[],"resourceType":"GMRInstanceLayer","resourceVersion":"2.0","userdefinedDepth":false,"visible":true,},
@@ -342,6 +345,10 @@
           4,19,8,37,17,-46,-2147483648,4,23,8,9,21,-46,-2147483648,4,19,39,10,17,-46,-2147483648,4,23,9,8,17,-46,
           -2147483648,4,19,61,14,17,-46,-2147483648,4,19,61,9,21,-42,-2147483648,
         ],"TileDataFormat":1,},"tilesetId":{"name":"tls_village_river","path":"tilesets/tls_village_river/tls_village_river.yy",},"userdefinedDepth":false,"visible":true,"x":0,"y":0,},
+    {"$GMRTileLayer":"","%Name":"lower_road","depth":639,"effectEnabled":true,"effectType":null,"gridX":32,"gridY":32,"hierarchyFrozen":false,"inheritLayerDepth":false,"inheritLayerSettings":false,"inheritSubLayers":true,"inheritVisibility":true,"layers":[],"name":"lower_road","properties":[],"resourceType":"GMRTileLayer","resourceVersion":"2.0","tiles":{"SerialiseHeight":23,"SerialiseWidth":50,"TileCompressedData":[
+          -878,-2147483648,5,52,53,55,44,45,-45,-2147483648,5,5,6,54,10,11,-45,-2147483648,5,5,6,55,10,11,-45,-2147483648,5,5,6,56,10,11,-45,-2147483648,5,5,6,56,10,11,
+          -45,-2147483648,5,5,6,55,10,11,-17,-2147483648,
+        ],"TileDataFormat":1,},"tilesetId":{"name":"tls_lower_town","path":"tilesets/tls_lower_town/tls_lower_town.yy",},"userdefinedDepth":false,"visible":true,"x":0,"y":0,},
     {"$GMRTileLayer":"","%Name":"village_sand_32","depth":645,"effectEnabled":true,"effectType":null,"gridX":32,"gridY":32,"hierarchyFrozen":false,"inheritLayerDepth":false,"inheritLayerSettings":false,"inheritSubLayers":true,"inheritVisibility":true,"layers":[],"name":"village_sand_32","properties":[],"resourceType":"GMRTileLayer","resourceVersion":"2.0","tiles":{"SerialiseHeight":23,"SerialiseWidth":50,"TileCompressedData":[
           -370,-2147483648,-2,19,16,20,19,21,22,19,21,19,19,23,23,21,19,19,21,19,19,-32,-2147483648,15,19,20,20,
           19,23,19,23,19,19,-2147483648,22,21,21,20,20,-3,22,-22,-2147483648,-3,19,-7,-2147483648,1,19,-39,-2147483648,
