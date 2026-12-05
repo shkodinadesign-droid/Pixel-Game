@@ -27,6 +27,7 @@ switch (state) {
         else {
             sprite_index = spr_frog_happy; state = "talk";
             global.control_locked = false;
+            max_joy();                                           // «Ура! У меня есть Меч героя!»
             dialog_seq_start([
                 forest_page("max",  ["Ура! У меня есть Меч героя! Настоящий!", "Теперь я смогу пройти дальше в волшебный лес!"]),
                 forest_page("frog", ["Макс! Ты вернулась! И... это же он?", "Ты нашла меч?"]),

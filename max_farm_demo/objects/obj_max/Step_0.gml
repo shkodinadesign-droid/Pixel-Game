@@ -7,11 +7,56 @@ if (sit_chair != noone) {
     sit_chair = noone;
 }
 
+// ---------- сон в кровати (obj_bed): лежит, пока темнеет и снова светлеет, потом встаёт там, где легла ----------
+if (sleep_bed != noone) {
+    var _dc = instance_find(obj_day_controller, 0);
+    if (room != sleep_room) {                                  // ночная сцена увела в другую комнату
+        sleep_bed = noone; sprite_index = spr_max_idle_down; direction_facing = "down"; image_index = 0;
+    } else if (_dc == noone || (!_dc.is_sleeping && _dc.sleep_fade <= 0)) {
+        x = sleep_x; y = sleep_y; sleep_bed = noone;
+        sprite_index = spr_max_idle_down; direction_facing = "down"; image_index = 0;
+    } else {
+        sprite_index = spr_max_sleep; image_speed = 0; image_index = 0;
+        exit;
+    }
+}
+
+// ---------- полив / копание: замах -> рабочая фаза (эффект на грядке один раз) -> снова стойка ----------
+if (act != "") {
+    act_t += 1;
+    image_speed = 0;
+    image_index = (act_t < ACT_WORK) ? 0 : 1;
+    if (act_t == ACT_WORK && instance_exists(act_soil)) {
+        if (act == "dig") { with (act_soil) dig_cell(); }
+        else max_water(act_soil);
+    }
+    if (act_t < ACT_END) exit;
+    act = ""; act_soil = noone; image_index = 0;
+    direction_facing = (act_side < 0) ? "left" : "right";
+    sprite_index = (act_side < 0) ? spr_max_idle_left : spr_max_idle_right;
+}
+
+// ---------- радость (max_joy): сжимает кулачки, потом подпрыгивает с поднятыми руками ----------
+if (joy_t > 0) {
+    joy_t -= 1;
+    var _jk = JOY_LEN - joy_t;
+    sprite_index = spr_max_joy; image_speed = 0;
+    image_index = (_jk < 16) ? 0 : ((((_jk - 16) div 12) mod 2 == 0) ? 1 : 0);
+    if (joy_t == 0) { sprite_index = spr_max_idle_down; direction_facing = "down"; image_index = 0; }
+    exit;
+}
+
 
 if (global.control_locked) {
+    if (sprite_index == spr_max_drink_strip4) exit;            // пьёт кофе — анимацию ведёт кофемашина / пекарня
     // Остановить анимацию — не ходить на месте
     image_speed = 0;
     image_index = 0;
+    // говорит в диалоге и смотрит на игрока — поза под реплику (dialog_draw_simple: global.max_talk_*)
+    if (direction_facing == "down" && variable_global_exists("max_talk_t") && current_time - global.max_talk_t < 200) {
+        sprite_index = spr_max_gesture; image_index = global.max_talk_gesture;
+        exit;
+    }
     switch (direction_facing) {
         case "down":  sprite_index = spr_max_idle_down;  break;
         case "up":    sprite_index = spr_max_idle_up;    break;
@@ -225,18 +270,11 @@ if (mouse_check_button_pressed(mb_left)) {
 // действия на грядке (E / Space)
 if ((keyboard_check_pressed(ord("E")) || keyboard_check_pressed(vk_space)) && soil_here != noone) {
     if (selected_shovel && !soil_here.dug) {
-        // Лопата: вскопать
-        with (soil_here) dig_cell();
+        // Лопата: вскопать — анимация, грядка копается в рабочей фазе (см. верх Step)
+        max_act_start("dig", soil_here);
     } else if (selected_watering_can && soil_here.has_seed) {
-        // Лейка: полить
-        var _was_watered = soil_here.watered;
-        with (soil_here) water_cell();
-        if (soil_here.watered && !_was_watered) {
-            var fx_layer = layer_get_id("layer_soil");
-            if (fx_layer == -1) fx_layer = layer_get_id("Instances_3");
-            if (fx_layer == -1) fx_layer = layer;
-            instance_create_layer(soil_here.x, soil_here.y, fx_layer, obj_water_fx);
-        }
+        // Лейка: полить — анимация, полив в рабочей фазе
+        max_act_start("water", soil_here);
     } else if (selected_seed != "" && soil_here.dug && !soil_here.has_seed) {
         // Семя: посадить в вскопанную грядку
         var _seed_type = "";
@@ -300,7 +338,7 @@ if (state == "idle") {
         case "right": sprite_index = spr_max_idle_right; break;
     }
     image_speed = 0;
-    image_index = 0;
+    image_index = (current_time div 900) mod 2;            // стоит и дышит (2 кадра)
 }
 
 // ---------- глубина (сортировка по подошве, как в Stardew Valley) ----------

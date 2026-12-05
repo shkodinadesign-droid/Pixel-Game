@@ -51,3 +51,39 @@ selected_food = "";
 food_msg_t    = 0;     // «Я не голодна» над панелью
 food_ate_t    = 0;     // «+N» после еды
 food_ate_txt  = "";
+
+
+// ===== Новая Макс (tools/village/b47_max_v2.py): действия, радость, сон =====
+// Маска столкновений — по ступням (spr_max_idle_down, задана в объекте): широкие позы 64x48 её не меняют.
+act      = "";        // "water" / "dig" — идёт действие с инструментом
+act_t    = 0;
+act_soil = noone;
+act_side = 1;         // 1 — грядка справа, -1 — слева
+#macro ACT_WORK 14    // кадр, с которого рабочая фаза (эффект на грядке)
+#macro ACT_END  38
+joy_t    = 0;
+#macro JOY_LEN  70
+sleep_bed = noone; sleep_room = -1; sleep_x = 0; sleep_y = 0;
+
+/// начать полив / копание: поза по стороне грядки
+max_act_start = function(_kind, _soil) {
+    act = _kind; act_t = 0; act_soil = _soil;
+    var _sx = variable_instance_exists(_soil, "cell_cx") ? _soil.cell_cx : _soil.x;
+    var _mx = (bbox_left + bbox_right) * 0.5;
+    if (abs(_sx - _mx) < 4) act_side = (direction_facing == "left") ? -1 : 1;
+    else act_side = (_sx > _mx) ? 1 : -1;
+    if (_kind == "dig") sprite_index = (act_side > 0) ? spr_max_dig_right   : spr_max_dig_left;
+    else                sprite_index = (act_side > 0) ? spr_max_water_right : spr_max_water_left;
+    image_index = 0; image_speed = 0;
+};
+/// полить грядку (эффект воды — как раньше)
+max_water = function(_s) {
+    var _was = _s.watered;
+    with (_s) water_cell();
+    if (_s.watered && !_was) {
+        var _fl = layer_get_id("layer_soil");
+        if (_fl == -1) _fl = layer_get_id("Instances_3");
+        if (_fl == -1) _fl = layer;
+        instance_create_layer(_s.x, _s.y, _fl, obj_water_fx);
+    }
+};

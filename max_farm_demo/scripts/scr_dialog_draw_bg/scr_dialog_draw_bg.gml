@@ -114,7 +114,9 @@ function scr_dialog_draw_portrait(_win_x, _win_y, _win_w, _win_h, _btn_y1, _spri
     var _sw = sprite_get_width(_sprite);
     var _sc = max(1, floor((_size - 16) / _sw));
     if (_sw > _size - 16) _sc = (_size - 16) / _sw;           // запасной вариант для крупных картинок
-    var _box = round(_sw * _sc) + 16;
+    var _pad = 8;
+    if (_sc == 1 && _sw * 2 <= _size) { _sc = 2; _pad = 0; }  // пиксельный 64 px (новая Макс) — x2, плашка та же 128
+    var _box = round(_sw * _sc) + _pad * 2;
 
     var _px2  = round(_win_x + _win_w) - 30;
     var _px1  = _px2 - _box;
@@ -127,7 +129,7 @@ function scr_dialog_draw_portrait(_win_x, _win_y, _win_w, _win_h, _btn_y1, _spri
     draw_set_color(make_color_rgb(120, 85, 50));
     draw_roundrect_ext(_px1, _py1, _px2, _py2, 10, 10, true);
 
-    draw_sprite_ext(_sprite, _frame, _px1 + 8 + sprite_get_xoffset(_sprite) * _sc, _py1 + 8 + sprite_get_yoffset(_sprite) * _sc,
+    draw_sprite_ext(_sprite, _frame, _px1 + _pad + sprite_get_xoffset(_sprite) * _sc, _py1 + _pad + sprite_get_yoffset(_sprite) * _sc,
                     _sc, _sc, 0, c_white, 1);   // _frame — кадр анимированного портрета
 
     return _px1 - scr_dialog_text_x(_win_x, _win_w) - 16;
@@ -295,9 +297,18 @@ function dialog_draw_simple(_speaker, _lines, _label, _portrait = -1, _pframe = 
         dlg_talk_key = _key; dlg_talk_t0 = current_time;
         dlg_talk_ms  = clamp(string_length(_all) * 45, 1000, 4000);
     }
+    // Макс: выражение по смыслу реплики (0 спокойно, 1 радость, 2 задумалась, 3 удивлена, 4 подмигивает) и поза
+    // в мире под эту реплику (obj_max: spr_max_gesture, когда она смотрит на игрока)
+    var _expr = -1;
+    if (_portrait == spr_max_portrait) {
+        _expr = max_expression(_all);
+        global.max_talk_t = current_time;
+        global.max_talk_gesture = [0, 2, 0, 3, 1][_expr];       // спокойно / руки в стороны / спокойно / чёлка / показывает
+    }
     if (_has_p && _pframe == 0) {
         var _face = scr_dialog_portrait_pixel(_portrait);
-        if (_face != _portrait && sprite_get_number(_face) >= 2 && current_time - dlg_talk_t0 < dlg_talk_ms)
+        if (_expr > 0) _pframe = _expr;
+        else if (_face != _portrait && sprite_get_number(_face) >= 2 && current_time - dlg_talk_t0 < dlg_talk_ms)
             _pframe = ((current_time - dlg_talk_t0) div 170) mod 2;
     }
     var _rows  = dialog_rows(_lines, _tw);
@@ -352,4 +363,25 @@ function ui_plate(_x1, _y1, _x2, _y2, _a = 1)
     draw_set_color(make_color_rgb(120, 85, 50)); draw_roundrect_ext(_x1 + 2, _y1 + 2, _x2 - 2, _y2 - 2, max(2, _r - 2), max(2, _r - 2), false);
     draw_set_color(DIALOG_PAPER);                draw_roundrect_ext(_x1 + 4, _y1 + 4, _x2 - 4, _y2 - 4, max(2, _r - 4), max(2, _r - 4), false);
     draw_set_color(UI_PLATE_INK);
+}
+
+
+/// @func max_expression(_text)
+/// @desc Выражение Макс по реплике: 3 удивление (?!, «Ой», «Ого», «Подожди»), 2 задумчивость («Хм», «Кажется»,
+///       «Интересно», «Может», вопрос с многоточием), 4 подмигивание («=)», «;)»), 1 радость («!», «Ура», «Спасибо»), иначе 0.
+function max_expression(_t) {
+    var _l = string_lower(_t);
+    if (string_pos("?!", _t) > 0 || string_pos("!?", _t) > 0 || string_pos("ой", _l) == 1 || string_pos("ого", _l) == 1
+    ||  string_pos("подожди", _l) > 0 || string_pos("ничего себе", _l) > 0) return 3;
+    if (string_pos("хм", _l) == 1 || string_pos("кажется", _l) > 0 || string_pos("интересно", _l) > 0 || string_pos("может", _l) == 1
+    || (string_pos("...", _t) > 0 && string_pos("?", _t) > 0)) return 2;
+    if (string_pos("=)", _t) > 0 || string_pos(";)", _t) > 0) return 4;
+    if (string_pos("!", _t) > 0 || string_pos("ура", _l) == 1 || string_pos("спасибо", _l) > 0) return 1;
+    return 0;
+}
+
+/// @func max_joy()
+/// @desc Макс радуется: кулачки -> прыжок с поднятыми руками (~1.2 с, obj_max)
+function max_joy() {
+    if (instance_exists(obj_max)) with (obj_max) joy_t = JOY_LEN;
 }

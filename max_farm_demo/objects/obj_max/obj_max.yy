@@ -36,6 +36,6 @@
     "name":"spr_max_idle_up",
     "path":"sprites/spr_max_idle_up/spr_max_idle_up.yy",
   },
-  "spriteMaskId":null,
+  "spriteMaskId":{"name":"spr_max_idle_down","path":"sprites/spr_max_idle_down/spr_max_idle_down.yy",},
   "visible":true,
 }

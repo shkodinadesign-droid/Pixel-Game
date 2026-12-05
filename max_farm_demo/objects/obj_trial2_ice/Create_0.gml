@@ -182,5 +182,6 @@ on_solved = function() {
     T2.board  = TRIAL2_GOAL;
     leave_puzzle();
     solve_t = 0;
+    max_joy();                                                   // узор собран — Макс радуется
     global.diary_has_new = true; global.diary_was_read = false;
 };

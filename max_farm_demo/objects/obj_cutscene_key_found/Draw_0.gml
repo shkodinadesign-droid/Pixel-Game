@@ -7,7 +7,8 @@ draw_ellipse(mx + 16 - _sw, my + 45, mx + 16 + _sw, my + 49, false);
 draw_set_alpha(1);
 
 // Макс
-draw_sprite(spr_max_idle_down, floor(t / 12) mod sprite_get_number(spr_max_idle_down), mx, my - hop);
+if (t >= T_RISE) draw_sprite(spr_max_joy, (hop > 2) ? 1 : 0, mx, my - hop);    // радуется: кулачки / прыжок с руками вверх
+else            draw_sprite(spr_max_idle_down, 0, mx, my);
 
 // мягкое сияние за ключом
 var _glow = (t < T_RISE) ? t / T_RISE : 1;

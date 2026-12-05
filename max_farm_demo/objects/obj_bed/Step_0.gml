@@ -20,6 +20,13 @@ sleep_available = can_sleep;
 // Запуск сна
 if (near && can_sleep && keyboard_check_pressed(ord("E"))) {
     if (instance_exists(obj_day_controller)) {
-        obj_day_controller.day_go_to_sleep();
+        if (obj_day_controller.day_go_to_sleep()) {
+            // Макс ложится на кровать головой на подушку (spr_max_sleep), встанет после рассвета там же (obj_max Step)
+            with (obj_max) {
+                sleep_bed = other.id; sleep_room = room; sleep_x = x; sleep_y = y;
+                x = other.x - 12; y = other.y - 79;
+                sprite_index = spr_max_sleep; image_speed = 0; image_index = 0;
+            }
+        }
     }
 }
