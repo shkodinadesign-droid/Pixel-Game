@@ -7,7 +7,6 @@
   "inheritLayers":false,
   "instanceCreationOrder":[
     {"name":"inst_VLT_000","path":"rooms/rm_village/rm_village.yy",},
-
     {"name":"inst_MAGGIEVIL1","path":"rooms/rm_village/rm_village.yy",},
     {"name":"inst_MGHDOOR1","path":"rooms/rm_village/rm_village.yy",},
     {"name":"inst_JOE_SELLER","path":"rooms/rm_village/rm_village.yy",},
@@ -346,8 +345,8 @@
           -2147483648,4,19,61,14,17,-46,-2147483648,4,19,61,9,21,-42,-2147483648,
         ],"TileDataFormat":1,},"tilesetId":{"name":"tls_village_river","path":"tilesets/tls_village_river/tls_village_river.yy",},"userdefinedDepth":false,"visible":true,"x":0,"y":0,},
     {"$GMRTileLayer":"","%Name":"lower_road","depth":639,"effectEnabled":true,"effectType":null,"gridX":32,"gridY":32,"hierarchyFrozen":false,"inheritLayerDepth":false,"inheritLayerSettings":false,"inheritSubLayers":true,"inheritVisibility":true,"layers":[],"name":"lower_road","properties":[],"resourceType":"GMRTileLayer","resourceVersion":"2.0","tiles":{"SerialiseHeight":23,"SerialiseWidth":50,"TileCompressedData":[
-          -878,-2147483648,5,52,53,55,44,45,-45,-2147483648,5,5,6,54,10,11,-45,-2147483648,5,5,6,55,10,11,-45,-2147483648,5,5,6,56,10,11,-45,-2147483648,5,5,6,56,10,11,
-          -45,-2147483648,5,5,6,55,10,11,-17,-2147483648,
+          -878,-2147483648,5,52,53,55,44,45,-45,-2147483648,5,5,6,54,10,11,-45,-2147483648,5,5,6,55,10,11,-45,
+          -2147483648,5,5,6,56,10,11,-45,-2147483648,5,5,6,56,10,11,-45,-2147483648,5,5,6,55,10,11,-17,-2147483648,
         ],"TileDataFormat":1,},"tilesetId":{"name":"tls_lower_town","path":"tilesets/tls_lower_town/tls_lower_town.yy",},"userdefinedDepth":false,"visible":true,"x":0,"y":0,},
     {"$GMRTileLayer":"","%Name":"village_sand_32","depth":645,"effectEnabled":true,"effectType":null,"gridX":32,"gridY":32,"hierarchyFrozen":false,"inheritLayerDepth":false,"inheritLayerSettings":false,"inheritSubLayers":true,"inheritVisibility":true,"layers":[],"name":"village_sand_32","properties":[],"resourceType":"GMRTileLayer","resourceVersion":"2.0","tiles":{"SerialiseHeight":23,"SerialiseWidth":50,"TileCompressedData":[
           -370,-2147483648,-2,19,16,20,19,21,22,19,21,19,19,23,23,21,19,19,21,19,19,-32,-2147483648,15,19,20,20,
