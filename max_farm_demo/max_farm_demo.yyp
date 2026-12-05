@@ -1322,6 +1322,8 @@
     {"id":{"name":"spr_max_dig_left","path":"sprites/spr_max_dig_left/spr_max_dig_left.yy",},},
     {"id":{"name":"spr_max_sleep","path":"sprites/spr_max_sleep/spr_max_sleep.yy",},},
     {"id":{"name":"spr_max_gesture","path":"sprites/spr_max_gesture/spr_max_gesture.yy",},},
+    {"id":{"name":"spr_bee","path":"sprites/spr_bee/spr_bee.yy",},},
+    {"id":{"name":"obj_lt_bees","path":"objects/obj_lt_bees/obj_lt_bees.yy",},},
   ],
   "resourceType":"GMProject",
   "resourceVersion":"2.0",
