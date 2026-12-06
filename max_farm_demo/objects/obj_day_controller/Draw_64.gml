@@ -161,6 +161,7 @@ if (room == rm_bakery && variable_global_exists("show_potato_hint") && global.sh
 if (miley_active && room == rm_bakery) {
     var _cam_x = camera_get_view_x(view_camera[0]);
     var _cam_y = camera_get_view_y(view_camera[0]);
+    var _zs    = display_get_gui_width() / camera_get_view_width(view_camera[0]);   // приближение камеры (1 или 2)
     // Спрайты spr_miley_* (48x48, начало — низ по центру). miley_x/y — левый верх прежнего спрайта 32x48
     // (при miley_xscale = -1 он рисовался отражённым влево), отсюда низ по центру: x + 16 * xscale, y + 48.
     var _mspr = spr_miley_idle_left, _mfr = 0;
@@ -179,7 +180,7 @@ if (miley_active && room == rm_bakery) {
             _mspr = (miley_xscale < 0) ? spr_miley_idle_left : spr_miley_idle_right;
             _mfr  = ((current_time div 150) mod 24 == 0) ? 1 : 0;
     }
-    draw_sprite(_mspr, _mfr, miley_x + 16 * miley_xscale - _cam_x, miley_y + 48 - _cam_y);
+    draw_sprite_ext(_mspr, _mfr, (miley_x + 16 * miley_xscale - _cam_x) * _zs, (miley_y + 48 - _cam_y) * _zs, _zs, _zs, 0, c_white, 1);
 
     // --- Подсказка: Майли ждёт кофе ---
     if (miley_state == "waiting_for_coffee") {
@@ -199,16 +200,16 @@ if (miley_active && room == rm_bakery) {
     if (miley_mug_t >= 0 && miley_mug_t <= 1.0) {
         var _cam_mx = camera_get_view_x(view_camera[0]);
         var _cam_my = camera_get_view_y(view_camera[0]);
-        var _mx_s   = lerp(miley_mug_sx, miley_mug_ex, miley_mug_t) - _cam_mx;
-        var _my_s   = lerp(miley_mug_sy, miley_mug_ey, miley_mug_t) - _cam_my - sin(miley_mug_t * pi) * 36;
-        // Рисуем кружку
+        var _mx_s   = (lerp(miley_mug_sx, miley_mug_ex, miley_mug_t) - _cam_mx) * _zs;
+        var _my_s   = (lerp(miley_mug_sy, miley_mug_ey, miley_mug_t) - _cam_my - sin(miley_mug_t * pi) * 36) * _zs;
+        // Рисуем кружку (размеры — в пикселях мира, x приближение)
         draw_set_alpha(1);
         draw_set_color(make_color_rgb(240, 228, 208));
-        draw_roundrect_ext(_mx_s - 10, _my_s - 8, _mx_s + 10, _my_s + 8, 3, 3, false);
+        draw_roundrect_ext(_mx_s - 10 * _zs, _my_s - 8 * _zs, _mx_s + 10 * _zs, _my_s + 8 * _zs, 3 * _zs, 3 * _zs, false);
         draw_set_color(make_color_rgb(60, 35, 10));
-        draw_roundrect_ext(_mx_s - 8, _my_s - 6, _mx_s + 8, _my_s - 1, 2, 2, false);
+        draw_roundrect_ext(_mx_s - 8 * _zs, _my_s - 6 * _zs, _mx_s + 8 * _zs, _my_s - 1 * _zs, 2 * _zs, 2 * _zs, false);
         draw_set_color(make_color_rgb(200, 165, 105));
-        draw_ellipse(_mx_s + 8, _my_s - 4, _mx_s + 14, _my_s + 4, true);
+        draw_ellipse(_mx_s + 8 * _zs, _my_s - 4 * _zs, _mx_s + 14 * _zs, _my_s + 4 * _zs, true);
         draw_set_color(c_white);
     }
 
