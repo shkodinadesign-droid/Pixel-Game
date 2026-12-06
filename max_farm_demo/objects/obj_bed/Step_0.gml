@@ -24,7 +24,7 @@ if (near && can_sleep && keyboard_check_pressed(ord("E"))) {
             // Макс ложится на кровать головой на подушку (spr_max_sleep), встанет после рассвета там же (obj_max Step)
             with (obj_max) {
                 sleep_bed = other.id; sleep_room = room; sleep_x = x; sleep_y = y;
-                x = other.x - 12; y = other.y - 79;
+                x = other.x - 31; y = other.y - 83;               // кадр сна 64x48: голова на подушке кровати
                 sprite_index = spr_max_sleep; image_speed = 0; image_index = 0;
             }
         }
