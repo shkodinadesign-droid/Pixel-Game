@@ -12,18 +12,18 @@
   "edgeFiltering":false,
   "For3D":false,
   "frames":[
-    {"$GMSpriteFrame":"v1","%Name":"5e823488-de0a-4a6f-8309-798d43f5f8c1","name":"5e823488-de0a-4a6f-8309-798d43f5f8c1","resourceType":"GMSpriteFrame","resourceVersion":"2.0",},
+    {"$GMSpriteFrame":"v1","%Name":"2103c670-6487-4bab-9d80-7fcfb6003cd8","name":"2103c670-6487-4bab-9d80-7fcfb6003cd8","resourceType":"GMSpriteFrame","resourceVersion":"2.0",},
   ],
   "gridX":0,
   "gridY":0,
   "height":56,
   "HTile":false,
   "layers":[
-    {"$GMImageLayer":"","%Name":"550f656a-c6be-41dd-b710-b161b4b9e2bf","blendMode":0,"displayName":"default","isLocked":false,"name":"550f656a-c6be-41dd-b710-b161b4b9e2bf","opacity":100.0,"resourceType":"GMImageLayer","resourceVersion":"2.0","visible":true,},
+    {"$GMImageLayer":"","%Name":"d8517b7a-a077-4cb6-b6c7-8c371a4f6ad2","blendMode":0,"displayName":"default","isLocked":false,"name":"d8517b7a-a077-4cb6-b6c7-8c371a4f6ad2","opacity":100.0,"resourceType":"GMImageLayer","resourceVersion":"2.0","visible":true,},
   ],
   "name":"spr_maggie_idle_up",
   "nineSlice":null,
-  "origin":0,
+  "origin":9,
   "parent":{
     "name":"idle",
     "path":"folders/Sprites/characters/Maggie/idle.yy",
@@ -63,16 +63,14 @@
     "playbackSpeedType":0,
     "resourceType":"GMSequence",
     "resourceVersion":"2.0",
-    "seqHeight":56.0,
-    "seqWidth":32.0,
     "showBackdrop":true,
     "showBackdropImage":false,
     "timeUnits":1,
     "tracks":[
       {"$GMSpriteFramesTrack":"","builtinName":0,"events":[],"inheritsTrackColour":true,"interpolation":1,"isCreationTrack":false,"keyframes":{"$KeyframeStore<SpriteFrameKeyframe>":"","Keyframes":[
             {"$Keyframe<SpriteFrameKeyframe>":"","Channels":{
-                "0":{"$SpriteFrameKeyframe":"","Id":{"name":"5e823488-de0a-4a6f-8309-798d43f5f8c1","path":"sprites/spr_maggie_idle_up/spr_maggie_idle_up.yy",},"resourceType":"SpriteFrameKeyframe","resourceVersion":"2.0",},
-              },"Disabled":false,"id":"7c308905-73ca-4c40-8184-c8b0a3497754","IsCreationKey":false,"Key":0.0,"Length":1.0,"resourceType":"Keyframe<SpriteFrameKeyframe>","resourceVersion":"2.0","Stretch":false,},
+                "0":{"$SpriteFrameKeyframe":"","Id":{"name":"2103c670-6487-4bab-9d80-7fcfb6003cd8","path":"sprites/spr_maggie_idle_up/spr_maggie_idle_up.yy",},"resourceType":"SpriteFrameKeyframe","resourceVersion":"2.0",},
+              },"Disabled":false,"id":"e25b108a-699d-49a1-a864-8e83f2d2badb","IsCreationKey":false,"Key":0.0,"Length":1.0,"resourceType":"Keyframe<SpriteFrameKeyframe>","resourceVersion":"2.0","Stretch":false,},
           ],"resourceType":"KeyframeStore<SpriteFrameKeyframe>","resourceVersion":"2.0",},"modifiers":[],"name":"frames","resourceType":"GMSpriteFramesTrack","resourceVersion":"2.0","spriteId":null,"trackColour":0,"tracks":[],"traits":0,},
     ],
     "visibleRange":null,
