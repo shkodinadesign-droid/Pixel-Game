@@ -49,4 +49,5 @@ save('spr_max_sit_down2',[s],(16,-9),30)
 save('spr_max_sleep',[rd('actions/sleep/max_sleep_01')],(0,0),30)
 save('spr_max_gesture',[rd('dialogue/gestures/max_rest'),rd('dialogue/gestures/max_present'),
                         rd('dialogue/gestures/max_open_arms'),rd('dialogue/gestures/max_brush_bangs')],(16,0),30)
-save('spr_max_face',[rd(f'dialogue/portraits/max_{n}') for n in ['neutral','happy','thinking','surprised','wink']],(0,0),1)
+# 12-07: портрет оставлен прежний (112x112 x5) по просьбе автора; стойка — b50_max_idle_straight.py
+# save('spr_max_face',[rd(f'dialogue/portraits/max_{n}') for n in ['neutral','happy','thinking','surprised','wink']],(0,0),1)
