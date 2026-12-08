@@ -99,6 +99,7 @@ function scr_dialog_portrait_pixel(_sprite)
         case spr_toby_portrait_anim:      return spr_toby_face;      // гладкий 112, вместо пиксельного 56
         case spr_keeper_portrait:         return spr_keeper_face;
         case spr_clay_guardian_portrait:  return spr_clay_guardian_face;
+        case spr_doctor_portrait_anim:    return spr_doctor_face;    // гладкий 112: 0 спокоен, 1 рад, 2 задумался, 3 удивлён, 4 подмигивает
         case spr_tish:                    return spr_tish_face;       // утконос Тиш: 0 дружелюбный, 1 хитрый, 2 испуган
     }
     return _sprite;
