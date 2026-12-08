@@ -244,6 +244,7 @@ if (mouse_check_button_pressed(mb_left)) {
                         selected_shovel       = false;
                         selected_watering_can = false;
                         if (selected_food == _e.item && !global.control_locked) {
+                            food_med = item_is_medicine(_e.item);              // аптечка / снадобье — «применить»
                             if (hp >= hp_max) food_msg_t = 90;                 // «Я не голодна»
                             else if (food_eat(_e.item)) { food_ate_t = 60; food_ate_txt = "+" + string(food_heal(_e.item)); }
                             selected_food = "";

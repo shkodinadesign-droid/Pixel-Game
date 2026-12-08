@@ -136,6 +136,8 @@ if (shop_state == 4) {
                 _my >= _qty_y && _my < _qty_y + 20) {
                 shop_buy_qty++;
             }
+            var _is_recipe = variable_struct_exists(_item, "recipe");
+            if (_is_recipe) shop_buy_qty = 1;                          // рецепт — один раз
 
             var _btn_x = _bar_cx + 8;
             var _btn_w = 96; var _btn_h = 26;
@@ -145,7 +147,8 @@ if (shop_state == 4) {
                 var _total = _item.price * shop_buy_qty;
                 if (global.coins >= _total) {
                     global.coins -= _total;
-                    inventory_add(_item.id, shop_buy_qty);
+                    if (!_is_recipe) inventory_add(_item.id, shop_buy_qty);
+                    on_buy(_item, shop_buy_qty);
                     // «Геройские будни»: после письма Сони — семена у Джо (задание «Новые посадки», scr_chapter2)
                     if (stock_key == "joe_inventory" && string_pos("_seed", _item.id) > 0 && ch2_active() && global.ch2.letter_read && !global.ch2.seeds_bought) {
                         global.ch2.seeds_bought = true;

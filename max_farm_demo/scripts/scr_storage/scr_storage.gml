@@ -312,6 +312,14 @@ function storage_init() {
         icon: spr_flask_water_icon
     });
 
+    // --- Доктор и котелок Сони (scr_chapter2, раздел «снадобья»; иконки временные — b51_doctor_icons.py) ---
+    // Продажа — дёшево: купить компоненты, сварить и продать не выгодно (сценарий, уточнения для Клода)
+    ds_map_add(global.item_database, "medkit",        { name: "Аптечка",              category: "other", sell_price: 5, grow_days: 0, icon: spr_medkit_icon });
+    ds_map_add(global.item_database, "plantain_balm", { name: "Снадобье подорожника", category: "other", sell_price: 3, grow_days: 0, icon: spr_plantain_balm_icon });
+    ds_map_add(global.item_database, "plantain",      { name: "Подорожник",           category: "other", sell_price: 1, grow_days: 0, icon: spr_plantain_icon });
+    ds_map_add(global.item_database, "pharm_alcohol", { name: "Аптечный спирт",       category: "other", sell_price: 1, grow_days: 0, icon: spr_pharm_alcohol_icon });
+    ds_map_add(global.item_database, "wax",           { name: "Воск",                 category: "other", sell_price: 1, grow_days: 0, icon: spr_wax_icon });
+
     // === ХРАНИЛИЩЕ САРАЯ (по категориям) ===
     global.barn_storage = ds_map_create();
     for (var i = 0; i < array_length(global.storage_categories); i++) {
@@ -496,6 +504,12 @@ function hotbar_add_item(item_id) {
         case "pear_jam":           _spr = -1; break;
         case "flask":              _spr = spr_flask_icon;         break;
         case "flask_water":        _spr = spr_flask_water_icon;   break;
+        // доктор и котелок: аптечка и снадобье применяются двумя щелчками, как еда
+        case "medkit":             _spr = spr_medkit_icon;        break;
+        case "plantain_balm":      _spr = spr_plantain_balm_icon; break;
+        case "plantain":           _spr = spr_plantain_icon;      break;
+        case "pharm_alcohol":      _spr = spr_pharm_alcohol_icon; break;
+        case "wax":                _spr = spr_wax_icon;           break;
         default: return; // неизвестный предмет — не добавляем
     }
     array_push(_max.hotbar_items, { item: item_id, spr: _spr, is_seed: _is_seed, has_count: true });

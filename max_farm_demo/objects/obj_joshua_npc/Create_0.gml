@@ -18,6 +18,9 @@ if (!variable_instance_exists(id, "intro_lines")) intro_lines = [
 ];
 // Вызывается, когда Макс снова заговаривает с продавцом (E), перед коротким диалогом — может поменять repeat_line
 if (!variable_instance_exists(id, "on_talk")) on_talk = function() {};
+// Вызывается после покупки (_item — товар из shop_items, _qty — сколько). Товар с полем recipe — рецепт:
+// покупается один раз, в рюкзак не кладётся (наследник сам отмечает изученным и убирает из витрины)
+if (!variable_instance_exists(id, "on_buy")) on_buy = function(_item, _qty) {};
 if (!variable_instance_exists(id, "talk_radius")) talk_radius = 160;   // с какого расстояния E начинает разговор
 
 // Сбросить блокировку при входе в магазин (spawn_controller здесь не стоит)

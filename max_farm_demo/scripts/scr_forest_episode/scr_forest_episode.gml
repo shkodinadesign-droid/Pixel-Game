@@ -129,6 +129,7 @@ function forest_page(_who, _lines, _face = -1) {
         case "keeper": _name = "Хранитель:"; break;
         case "clay":   _name = "Страж:";     break;
         case "tish":   _name = "Тиш:";       break;
+        case "doctor": _name = "Доктор:";    break;   // доктор в лечебнице нижнего города
     }
     if (_face >= 0) return { who: _who, speaker: _name, lines: _lines, face: _face };   // кадр портрета
     return { who: _who, speaker: _name, lines: _lines };

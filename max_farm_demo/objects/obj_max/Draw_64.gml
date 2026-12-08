@@ -158,12 +158,13 @@ if (has_diary) {
 if (food_msg_t > 0) food_msg_t -= 1;
 if (food_ate_t > 0) food_ate_t -= 1;
 var _ftxt = "";
-if (food_ate_t > 0)            _ftxt = "Ням! Здоровье " + food_ate_txt;
-else if (food_msg_t > 0)       _ftxt = "Я пока не голодна.";
+var _med = variable_instance_exists(id, "food_med") && food_med;
+if (food_ate_t > 0)            _ftxt = (_med ? "Так-то лучше! Здоровье " : "Ням! Здоровье ") + food_ate_txt;
+else if (food_msg_t > 0)       _ftxt = _med ? "Я и так в порядке." : "Я пока не голодна.";
 else if (selected_food != "") {
     var _fi = storage_get_item_info(selected_food);
     var _fn = (is_struct(_fi) && variable_struct_exists(_fi, "name")) ? _fi.name : selected_food;
-    _ftxt = ((selected_food == "flask_water") ? "Выпить: " : "Съесть: ") + _fn + " (+" + string(food_heal(selected_food)) + " здоровья) - щёлкни ещё раз";
+    _ftxt = ((selected_food == "flask_water") ? "Выпить: " : (item_is_medicine(selected_food) ? "Применить: " : "Съесть: ")) + _fn + " (+" + string(food_heal(selected_food)) + " здоровья) - щёлкни ещё раз";
 }
 if (_ftxt != "") {
     draw_set_font(fnt_ui); draw_set_halign(fa_center); draw_set_valign(fa_middle);

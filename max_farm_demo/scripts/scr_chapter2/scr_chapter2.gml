@@ -47,6 +47,8 @@ function food_heal(_id) {
         case "apple_jam":     return 10;
         case "pear_jam":      return 10;
         case "flask_water":   return 10;   // вода из фляги
+        case "medkit":        return 50;   // аптечка доктора — удобно, но дорого
+        case "plantain_balm": return 25;   // снадобье подорожника из котелка — дешевле, если сварить самой
     }
     return 0;
 }
@@ -86,6 +88,8 @@ function letter_ready(_lt) {
 
 // ---------- события диалогов (forest_on_dialog_finished -> default) ----------
 function ch2_on_event(_event) {
+    if (potions_on_event(_event)) return;                    // доктор и котелок — не зависят от главы
+    if (_event == "ch2_maggie_clinic") { potions_init(); global.potions.maggie_hint = true; _event = "ch2_maggie"; }
     if (!ch2_active()) return;
     var C = global.ch2;
     switch (_event) {
@@ -149,6 +153,7 @@ function ch2_step() {
 
 // ---------- задания в дневнике ----------
 function ch2_quests(_list) {
+    potions_quests(_list);                                   // доктор и котелок (дополнительная ветка)
     if (!ch2_active()) return;
     var C = global.ch2;
     if (!C.frog_met) return;
@@ -212,5 +217,129 @@ function ch2_quests(_list) {
             done: false,
             category: "main"
         });
+    }
+}
+
+
+// =====================================================================================================
+// ===== ДОКТОР И КОТЕЛОК СОНИ (сценарий, разделы 10-11) =====
+// Доктор — obj_clinic_doctor в rm_clinic_reception (магазин как у Джо, родитель obj_joshua_npc).
+// Рецепты покупаются у доктора один раз (global.potions.recipes), котелок — obj_secret_potion_table в тайной
+// комнате, окно — obj_ui_cauldron. Это дополнительная ветка: не условие похода в лес.
+// Имя «доктор Леон», воск, числа здоровья и цены — предложения сценария, можно менять.
+
+function potions_init() {
+    if (!variable_global_exists("potions")) global.potions = {
+        maggie_hint:  false,   // Мэгги подсказала про больницу (меняет реплику Макс при знакомстве)
+        doctor_met:   false,   // знакомство с доктором прошло
+        recipes:      {},      // изученные рецепты: { plantain_balm: true }
+        cauldron_seen: false,  // Макс впервые открыла котелок с рецептом
+        first_brew:   false    // первое снадобье сварено — задание «Котелок Сони» выполнено
+    };
+}
+function recipe_known(_id) { potions_init(); return variable_struct_exists(global.potions.recipes, _id); }
+function recipe_learn(_id) {
+    potions_init();
+    if (recipe_known(_id)) return;
+    global.potions.recipes[$ _id] = true;
+    ch2_diary_new();
+}
+
+/// Рецепты котелка (по порядку появления). needs: [[id предмета, сколько], ...]
+function potion_recipes() {
+    return [
+        { id: "plantain_balm", name: "Снадобье подорожника", icon: spr_plantain_balm_icon,
+          desc: "Наружный бальзам. Применить: +25 здоровья сразу.",
+          needs: [["plantain", 1], ["pharm_alcohol", 1], ["wax", 1]] }
+    ];
+}
+function potion_can_brew(_r) {
+    for (var i = 0; i < array_length(_r.needs); i++) if (inventory_get_amount(_r.needs[i][0]) < _r.needs[i][1]) return false;
+    return true;
+}
+function potion_brew(_r) {
+    if (!potion_can_brew(_r)) return false;
+    for (var i = 0; i < array_length(_r.needs); i++) inventory_remove(_r.needs[i][0], _r.needs[i][1]);
+    inventory_add(_r.id, 1);
+    return true;
+}
+/// Предмет применяется, а не съедается (подсказка над панелью)
+function item_is_medicine(_id) { return _id == "medkit" || _id == "plantain_balm"; }
+
+/// Котелок в тайной комнате доступен: есть рецепт и комната открыта
+function cauldron_ready() { forest_episode_init(); potions_init(); return global.secret_room_opened && array_length(variable_struct_get_names(global.potions.recipes)) > 0; }
+
+/// Знакомство с доктором (E у стойки) — страницы диалога; в конце открывается магазин ("doctor_intro")
+function doctor_intro_pages() {
+    potions_init();
+    var _ask = global.potions.maggie_hint
+        ? ["Да. Я уже готовлю для горожан. А теперь ещё собираюсь", "ходить в лес. Мэгги сказала, у вас можно купить аптечки."]
+        : ["Да. Я уже готовлю для горожан. А теперь ещё собираюсь", "ходить в лес. У вас можно купить что-нибудь для походной аптечки?"];
+    return [
+        forest_page("doctor", ["Ты, должно быть, Макс?", "Соня рассказывала, что её внучка хочет стать кондитером."]),
+        forest_page("max",    _ask),
+        forest_page("doctor", ["Можно. Готовые аптечки здесь. А ещё у меня есть травы", "и рецепты снадобий. Соня тоже любила их собирать."]),
+        forest_page("max",    ["У неё в доме остался старый котелок.", "Я как раз думала, для чего он."]),
+        forest_page("doctor", ["Тогда можешь начать с подорожникового снадобья.", "Вот рецепт, а нужные ингредиенты найдёшь у меня."], 2),
+        forest_page("max",    ["Похоже, бабушка оставила мне ещё больше рецептов,", "чем я думала."])
+    ];
+}
+
+/// События диалогов доктора и котелка (из ch2_on_event)
+function potions_on_event(_event) {
+    potions_init();
+    switch (_event) {
+        case "doctor_intro":
+            global.potions.doctor_met = true;
+            ch2_diary_new();
+            with (obj_clinic_doctor) { shop_items = doctor_stock(); shop_state = 4; global.control_locked = true; rebuild_sell_items(); }
+            return true;
+        case "cauldron_first":
+            global.potions.cauldron_seen = true;
+            if (!instance_exists(obj_ui_cauldron)) instance_create_depth(0, 0, -10000, obj_ui_cauldron);
+            return true;
+        case "cauldron_done":
+            ch2_diary_new();
+            return true;
+    }
+    return false;
+}
+
+/// Витрина доктора: изученные рецепты не показываются
+function doctor_stock() {
+    var _all = [
+        { id: "medkit",          spr: spr_medkit_icon,          col: make_color_rgb(236,232,222), name: "Аптечка",           price: 15 },
+        { id: "plantain",        spr: spr_plantain_icon,        col: make_color_rgb(96,160,70),   name: "Подорожник",        price: 2  },
+        { id: "pharm_alcohol",   spr: spr_pharm_alcohol_icon,   col: make_color_rgb(200,226,236), name: "Аптечный спирт",    price: 3  },
+        { id: "wax",             spr: spr_wax_icon,             col: make_color_rgb(240,200,90),  name: "Воск",              price: 2  },
+        { id: "recipe_plantain", spr: spr_recipe_plantain_icon, col: make_color_rgb(244,232,200), name: "Рецепт: снадобье подорожника", price: 20, recipe: "plantain_balm" }
+    ];
+    var _out = [];
+    for (var i = 0; i < array_length(_all); i++)
+        if (!variable_struct_exists(_all[i], "recipe") || !recipe_known(_all[i].recipe)) array_push(_out, _all[i]);
+    return _out;
+}
+
+/// Задания в дневнике (из ch2_quests)
+function potions_quests(_list) {
+    potions_init();
+    var P = global.potions;
+    var _mk = function(_ok) { return _ok ? "[x] " : "[ ] "; };
+    if (P.maggie_hint && !P.doctor_met) {
+        array_push(_list, { id: "pot_clinic", text: "Аптечка в дорогу",
+            desc: "Мэгги говорит: если понадобятся аптечки, загляни в деревенскую больницу в нижней части города. Там есть аптечная стойка.\n\nЭто не обязательно для похода - но с запасом спокойнее.",
+            done: false, category: "side" });
+    }
+    if (recipe_known("plantain_balm")) {
+        var _r = potion_recipes()[0], _items = "";
+        for (var i = 0; i < array_length(_r.needs); i++) {
+            var _n = _r.needs[i], _info = storage_get_item_info(_n[0]);
+            _items += _mk(inventory_get_amount(_n[0]) >= _n[1] || P.first_brew) + (is_struct(_info) ? _info.name : _n[0]) + "\n";
+        }
+        forest_episode_init();
+        array_push(_list, { id: "pot_cauldron", text: "Котелок Сони",
+            desc: "Доктор продал мне рецепт подорожникового снадобья. В бабушкиной тайной комнате стоит котелок - попробую сварить в нём.\n\n"
+                + _items + _mk(global.secret_room_opened) + "Попасть в тайную комнату\n" + _mk(P.first_brew) + "Сварить снадобье в котелке",
+            done: P.first_brew, category: "side" });
     }
 }
