@@ -6,7 +6,7 @@ if (who == "justin") {
     if (state == "enter" || state == "leave") {
         if (move_v) _js = (vdir < 0) ? spr_justin_idle_walk_up_strip4 : spr_justin_walk_down;
         else        _js = (face < 0) ? spr_justin_idle_walk_left_strip4 : spr_justin_idle_walk_rightt_strip4;
-        _jf = (current_time div 150) mod sprite_get_number(_js);
+        _jf = (current_time div (600 div sprite_get_number(_js))) mod sprite_get_number(_js);
     } else if (state == "wait" || state == "talk") {
         _js = spr_justin_idle_down; _jf = 0;   // у прилавка, лицом к Макс
     }

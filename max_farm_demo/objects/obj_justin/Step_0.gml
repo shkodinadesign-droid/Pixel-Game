@@ -54,7 +54,7 @@ switch (cscene_step) {
                 wp2_reached = true;
             } else {
                 // Дошёл до прилавка — стоит спиной к игроку
-                sprite_index = spr_justin_idle_walk_up_strip4;
+                sprite_index = spr_justin_idle_up;
                 image_speed = 0;
                 image_index = 0;
                 cscene_step = 3;
