@@ -198,6 +198,7 @@ if (variable_instance_exists(id, "_need_secret_room_start") && _need_secret_room
 if (variable_instance_exists(id, "_need_maggie_start") && _need_maggie_start) {
     _need_maggie_start = false;
     if (inventory_get_amount("flask") + inventory_get_amount("flask_water") < 1) inventory_add("flask", 1);   // фляга от Мэгги
+    global.coins = max(global.coins, 60);   // хватит на рецепт доктора (20) + ингредиенты (7) + аптечку (15)
     global.next_spawn_tag = undefined;
     global.next_spawn_x   = 423;
     global.next_spawn_y   = 626;
