@@ -60,7 +60,7 @@ function forest_area() {
     if (room == rm_mystic_forest) return "mystic";
     if (room == rm_cave || room == rm_cave_arena || room == rm_trial_2_ice || room == rm_trial3_corridor || room == rm_trial3_tish || room == rm_trial3_sword) return "cave";
     if (room == rm_forest_entrance) return "forest";
-    if (room == rm_village || room == rm_joshua_shop || room == rm_butcher_shop || room == rm_maggie_house) return "village";
+    if (room == rm_village || room == rm_joshua_shop || room == rm_butcher_shop || room == rm_maggie_house || room == rm_justin_house) return "village";
     return "farm";
 }
 
@@ -130,6 +130,7 @@ function forest_page(_who, _lines, _face = -1) {
         case "clay":   _name = "Страж:";     break;
         case "tish":   _name = "Тиш:";       break;
         case "doctor": _name = "Доктор:";    break;   // доктор в лечебнице нижнего города
+        case "justin": _name = "Джастин:";   break;
     }
     if (_face >= 0) return { who: _who, speaker: _name, lines: _lines, face: _face };   // кадр портрета
     return { who: _who, speaker: _name, lines: _lines };

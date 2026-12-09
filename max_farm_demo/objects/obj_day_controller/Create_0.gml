@@ -29,6 +29,9 @@ var TEST_FROM_TRIAL2 = false;
 // Только при TEST_DAY = 5 и TEST_FROM_CAVE: true — все три испытания пройдены, Меч героя у Макс (Тиш спасён);
 // старт у выхода из пещеры в тайном лесу — глава «Геройские будни» (лягушонок -> Мэгги -> дом -> Джо...). Обычно false.
 var TEST_FROM_SWORD = true;
+// Только при TEST_FROM_SWORD: true — лягушонок и Мэгги в «Геройских буднях» уже пройдены (фляга в рюкзаке);
+// старт в деревне перед дверью Мэгги — сразу реплика «пора зайти к Джастину» -> дом Джастина. Обычно false.
+var TEST_FROM_MAGGIE_CH2 = true;
 // Только при TEST_DAY = 4: true — день 4, но лягушонок, Мэгги и тайник уже пройдены, ключ и фото в хотбаре;
 // старт прямо в тайной комнате бабушки Сони (первый осмотр комнаты -> зелёная тетрадь -> Джо -> пещера).
 var TEST_DAY4_SECRET_ROOM = true;
@@ -217,6 +220,14 @@ if (_apply_test && TEST_DAY >= 4) {
                 _need_cave_start   = false;
                 _need_trial2_start = false;
                 _need_sword_start  = true;    // Step: первым кадром — к выходу из пещеры в тайном лесу
+                if (TEST_FROM_MAGGIE_CH2) {
+                    ch2_init(); potions_init();
+                    global.ch2.frog_met    = true;
+                    global.ch2.maggie_done = true;
+                    global.potions.maggie_hint = true;
+                    _need_sword_start  = false;
+                    _need_maggie_start = true;  // Step: первым кадром — в деревню, перед дверью Мэгги
+                }
             }
         }
     } else if (TEST_FROM_PUDDING_LETTER) {

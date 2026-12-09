@@ -194,6 +194,19 @@ if (variable_instance_exists(id, "_need_secret_room_start") && _need_secret_room
     exit;
 }
 
+// Тест-старт: Мэгги в «Геройских буднях» пройдена (TEST_FROM_MAGGIE_CH2) — как выход из дома Мэгги
+if (variable_instance_exists(id, "_need_maggie_start") && _need_maggie_start) {
+    _need_maggie_start = false;
+    if (inventory_get_amount("flask") + inventory_get_amount("flask_water") < 1) inventory_add("flask", 1);   // фляга от Мэгги
+    global.next_spawn_tag = undefined;
+    global.next_spawn_x   = 423;
+    global.next_spawn_y   = 626;
+    global.spawn_facing   = "down";
+    global.control_locked = true;
+    room_goto(rm_village);
+    exit;
+}
+
 // Тест-старт: Меч героя уже у Макс (TEST_FROM_SWORD) — как выход из зала меча в тайный лес
 if (variable_instance_exists(id, "_need_sword_start") && _need_sword_start) {
     _need_sword_start = false;
@@ -413,13 +426,13 @@ if (room == rm_bakery && !instance_exists(obj_toby) && !miley_active
            && (hour >= 17 || day_index > global.toby_order_day) && inventory_get_amount(ITEM_PIZZA) > 0) {
         _visit = "pickup";
     }
-    // «Геройские будни» (scr_chapter2): заказ пирога после новых посадок, потом Джастин за кофе
+    // «Геройские будни» (scr_chapter2): заказ пирога после новых посадок
     var _who = "toby";
     if (_visit == "" && ch2_active()) {
         var C2 = global.ch2;
         if (C2.toby == "none" && C2.planted_watered)                                     _visit = "pie_order";
         else if (C2.toby == "ordered" && inventory_get_amount("potato_pie") > 0)         _visit = "pie_pickup";
-        else if (C2.toby == "done" && (C2.justin == "none" || C2.justin == "waiting")) { _visit = "coffee"; _who = "justin"; }
+        // Джастин за кофе больше не приходит — Макс сама идёт к нему домой (obj_justin_home, scr_chapter2)
     }
     if (_visit != "") {
         toby_timer++;
