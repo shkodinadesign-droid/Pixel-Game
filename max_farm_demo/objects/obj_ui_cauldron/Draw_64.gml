@@ -1,134 +1,130 @@
-// ===== КОТЕЛОК СОНИ (DRAW GUI) — фиолетовая версия окна готовки =====
-var mx = device_mouse_x_to_gui(0), my = device_mouse_y_to_gui(0);
-var _ink = make_color_rgb(62, 32, 78), _mid = make_color_rgb(120, 92, 140), _ok_c = make_color_rgb(70, 130, 80);
+// ===== КОТЕЛОК СОНИ — КНИГА ЗЕЛИЙ (DRAW GUI) — разметка как у вкладки «Инвентарь» дневника =====
+var _mx = device_mouse_x_to_gui(0), _my = device_mouse_y_to_gui(0);
+var _ink  = make_color_rgb(58, 30, 70);      // тёмно-сливовый текст
+var _mid  = make_color_rgb(110, 80, 125);
+var _hint = make_color_rgb(150, 125, 165);
 
-draw_set_alpha(0.55); draw_set_color(c_black);
+draw_set_alpha(0.5); draw_set_color(c_black);
 draw_rectangle(0, 0, display_get_gui_width(), display_get_gui_height(), false);
 draw_set_alpha(1);
-draw_sprite(spr_cauldron_bg, 0, panel_x, panel_y);
+draw_sprite(spr_potion_book_bg, 0, book_x, book_y);
 
-ui_font_fit("Котелок Сони", 150);
+var _cl_x = book_x + ui_close[0], _cl_y = book_y + ui_close[1];
+draw_sprite((_mx >= _cl_x && _mx < _cl_x + 30 && _my >= _cl_y && _my < _cl_y + 30) ? spr_ui_close_hover : spr_ui_close_normal, 0, _cl_x, _cl_y);
+
+// табличка
+ui_font_fit("Котелок Сони", 200);
 draw_set_halign(fa_center); draw_set_valign(fa_middle); draw_set_color(_ink);
-text_draw(title_x, title_y, "Котелок Сони");
-draw_set_halign(fa_right); draw_set_color(_mid);
-text_draw(close_rx, close_cy, "[E] закрыть");
+text_draw(book_x + ui_title[0], book_y + ui_title[1], "Котелок Сони");
+draw_set_halign(fa_left); draw_set_valign(fa_top);
 
-var _icon = function(_item_id, _cx, _cy, _a) {
-    var _s = ingredient_icon(_item_id);
-    if (_s == -1) return;
-    var _sw = sprite_get_width(_s), _sh = sprite_get_height(_s), _sc = (max(_sw, _sh) <= 40) ? 1 : 36 / max(_sw, _sh);
-    draw_sprite_ext(_s, 0, round(_cx - _sw * _sc / 2) + sprite_get_xoffset(_s) * _sc, round(_cy - _sh * _sc / 2) + sprite_get_yoffset(_s) * _sc, _sc, _sc, 0, c_white, _a);
+// иконка 32x32 1:1 (крупные — уменьшить до 36) по центру квадрата _size
+var _icon = function(_spr, _x, _y, _size, _a = 1) {
+    if (!sprite_exists(_spr)) return;
+    var _m = max(sprite_get_width(_spr), sprite_get_height(_spr)), _sc = (_m <= 40) ? 1 : 36 / _m;
+    draw_sprite_ext(_spr, 0, _x + (_size - sprite_get_width(_spr) * _sc) / 2 + sprite_get_xoffset(_spr) * _sc,
+                    _y + (_size - sprite_get_height(_spr) * _sc) / 2 + sprite_get_yoffset(_spr) * _sc, _sc, _sc, 0, c_white, _a);
+};
+var _badge = function(_x, _y, _n) {
+    draw_sprite(spr_potion_badge, 0, _x - 12, _y - 12);
+    draw_set_font(fnt_ui); draw_set_halign(fa_center); draw_set_valign(fa_middle); draw_set_color(c_white);
+    text_draw(_x - 4, _y - 4, string(_n));
+    draw_set_halign(fa_left); draw_set_valign(fa_top);
 };
 
-if (array_length(recipes) == 0) {
-    draw_set_halign(fa_center); draw_set_color(_mid); draw_set_font(fnt_ui);
-    text_draw(panel_x + 430, panel_y + 200, "Нужен какой-нибудь рецепт.");
-    draw_sprite(spr_cauldron_big, 0, round(frame_cx - 68), pot_y);
-    draw_set_halign(fa_left); draw_set_valign(fa_top); draw_set_font(-1); draw_set_color(c_white);
-    exit;
+// --- левая страница: инвентарь зелий 5x4 ---
+var _gx = book_x + ui_inv[0], _gy = book_y + ui_inv[1], _cs = ui_inv[2], _st = ui_inv[2] + ui_inv[3];
+for (var i = 0; i < 20; i++) {
+    var _sx = _gx + (i mod 5) * _st, _sy = _gy + (i div 5) * _st;
+    if (i >= array_length(items)) { draw_sprite(spr_potion_slot_empty, 0, _sx, _sy); continue; }
+    var _hov = (_mx >= _sx && _mx < _sx + _cs && _my >= _sy && _my < _sy + _cs);
+    draw_sprite((i == selected_item) ? spr_potion_slot_selected : (_hov ? spr_potion_slot_hover : spr_potion_slot_item), 0, _sx, _sy);
+    _icon(potion_icon(items[i].id), _sx, _sy, _cs);
+    _badge(_sx + _cs, _sy + _cs, items[i].qty);
 }
-var _r = recipes[selected_recipe], _cnt = array_length(_r.ingredients);
-var _all_in = (_cnt > 0);
-for (var i = 0; i < _cnt; i++) if (!array_contains(pot_items, _r.ingredients[i].item)) _all_in = false;
-var _stage = brew_done ? 4 : ((brew_anim > 0) ? 3 : (_all_in ? 2 : 1));
+if (array_length(items) == 0) {
+    draw_set_font(fnt_ui); draw_set_halign(fa_center); draw_set_color(_hint);
+    text_draw(book_x + ui_title[0], book_y + 270, "Пусто. Ингредиенты для снадобий\nпродаёт доктор.");
+    draw_set_halign(fa_left);
+}
+if (array_length(recipes) > 1) {
+    draw_sprite(spr_ui_arrow_left_normal,  0, book_x + ui_arrows[0], book_y + ui_arrows[2]);
+    draw_sprite(spr_ui_arrow_right_normal, 0, book_x + ui_arrows[1], book_y + ui_arrows[2]);
+}
 
-// ===== ЛЕВАЯ РАМКА — КОТЕЛОК =====
-var _tick = current_time div 16, _ay = 0;
-if (_stage >= 2) {                                        // свечение варева
-    var _ga = (_stage == 3) ? 0.28 + 0.14 * sin(current_time / 110) : 0.14;
-    draw_set_alpha(_ga); draw_set_color(make_color_rgb(210, 120, 240));
-    draw_ellipse(frame_cx - 86, mouth_y - 70, frame_cx + 86, mouth_y + 60, false);
+// --- правый лист ---
+var _sh_x0 = book_x + ui_sheet[0], _sh_y0 = book_y + ui_sheet[1], _sh_x1 = book_x + ui_sheet[2], _sh_y1 = book_y + ui_sheet[3];
+var _sh_cx = (_sh_x0 + _sh_x1) / 2;
+if (array_length(recipes) == 0) exit;
+var _r = recipes[selected_recipe];
+var _pv_x = _sh_x0 + 12, _pv_y = _sh_y0 + 30, _ix = _pv_x + 108, _iw = _sh_x1 - 12 - _ix;
+
+if (brew_anim > 0 || brew_done) {
+    // котелок кипит / готово
+    var _lit = brew_done || ((current_time div 200) mod 2 == 0);
+    var _bob = brew_done ? 0 : round(sin(current_time / 120) * 2);
+    var _cs2 = 0.75, _cw = sprite_get_width(spr_cauldron_big) * _cs2;
+    var _cy = _sh_y0 + 40;
+    draw_sprite_ext(_lit ? spr_cauldron_big_lit : spr_cauldron_big, 0, _sh_cx - _cw / 2, _cy + _bob, _cs2, _cs2, 0, c_white, 1);
+    for (var i = 0; i < array_length(bubbles); i++) {
+        var _b = bubbles[i];
+        draw_set_alpha(min(1, _b.life / 20)); draw_set_color(make_color_rgb(225, 160, 235));
+        draw_circle(_b.x, _b.y + _bob, _b.r, true);
+    }
     draw_set_alpha(1);
-}
-if (_stage == 3) _ay = ((_tick div 6) mod 2 == 0) ? 0 : -1;      // котелок «кипит»
-if (_stage == 2) _ay = ((_tick div 20) mod 2 == 0) ? 0 : -1;
-draw_sprite((_stage >= 2) ? spr_cauldron_big_lit : spr_cauldron_big, 0, round(frame_cx - 68), pot_y + _ay);
-for (var i = 0; i < array_length(bubbles); i++) {
-    var _b = bubbles[i];
-    draw_set_alpha(clamp(_b.life / 25, 0, 1));
-    draw_set_color((_stage >= 2) ? make_color_rgb(240, 180, 250) : make_color_rgb(170, 120, 180));
-    draw_circle(round(_b.x + sin((_b.y + i * 7) / 9) * 2), round(_b.y), _b.r, true);
-}
-draw_set_alpha(1);
-// стадии точками внизу рамки
-for (var i = 1; i <= 4; i++) {
-    var _dx = frame_cx + (i - 2.5) * 16, _dy = frame_y1 - 14;
-    draw_set_color(make_color_rgb(110, 70, 130)); draw_circle(_dx, _dy, 5, false);
-    draw_set_color((i == _stage) ? make_color_rgb(200, 120, 230) : make_color_rgb(240, 230, 248)); draw_circle(_dx, _dy, 4, false);
-}
-// полёт и всплески
-for (var i = 0; i < array_length(fly_anims); i++) {
-    var _fa = fly_anims[i];
-    _icon(_fa.item_id, lerp(_fa.sx, mouth_x, _fa.t), lerp(_fa.sy, mouth_y, _fa.t) - sin(_fa.t * pi) * 45, 1);
-}
-for (var i = 0; i < array_length(splash_anims); i++) {
-    var _sa = splash_anims[i];
-    draw_set_alpha((1 - _sa.t) * 0.7); draw_set_color(make_color_rgb(230, 160, 245));
-    draw_ellipse(_sa.x - lerp(6, 46, _sa.t), _sa.y - lerp(2, 12, _sa.t), _sa.x + lerp(6, 46, _sa.t), _sa.y + lerp(2, 12, _sa.t), true);
-    draw_set_alpha(1);
-}
-// «Готово!» — снадобье над котелком
-if (brew_done) {
-    var _s = _r.icon, _bob = ((_tick div 12) mod 2 == 0) ? 0 : -2;
-    if (sprite_exists(_s)) draw_sprite_ext(_s, 0, round(frame_cx - 32), frame_y0 + 52 + _bob, 2, 2, 0, c_white, 1);
-    draw_set_font(fnt_dialog_ru_bold); draw_set_halign(fa_center); draw_set_valign(fa_middle);
-    draw_set_color(_ok_c); text_draw(frame_cx, frame_y0 + 18, "Готово!");
-    draw_set_font(fnt_ui); draw_set_color(_ink); text_draw(frame_cx, frame_y0 + 38, "+ " + _r.name);
+    draw_set_font(fnt_dialog_ru_bold); draw_set_halign(fa_center); draw_set_color(_ink);
+    if (brew_done) {
+        var _iy = _sh_y0 + 16 - abs(sin(current_time / 200)) * 4;
+        draw_sprite_ext(_r.icon, 0, _sh_cx - 32, _iy, 2, 2, 0, c_white, 1);
+        text_draw(_sh_cx, _sh_y1 - 34, "Готово! +1 " + _r.name);
+    } else {
+        text_draw(_sh_cx, _sh_y1 - 34, "Варится" + string_copy("...", 1, 1 + (current_time div 300) mod 3));
+    }
+    draw_set_halign(fa_left);
+} else if (selected_item >= 0) {
+    // выбранный предмет — как в дневнике
+    var _it = items[selected_item], _info = storage_get_item_info(_it.id);
+    draw_sprite(spr_potion_preview, 0, _pv_x, _pv_y);
+    var _bspr = potion_icon(_it.id);
+    if (sprite_exists(_bspr)) {
+        var _bsc = max(1, floor(72 / max(sprite_get_width(_bspr), sprite_get_height(_bspr))));
+        draw_sprite_ext(_bspr, 0, _pv_x + (96 - sprite_get_width(_bspr) * _bsc) / 2, _pv_y + (96 - sprite_get_height(_bspr) * _bsc) / 2, _bsc, _bsc, 0, c_white, 1);
+    }
+    draw_set_font(fnt_dialog_ru_bold); draw_set_color(_ink);
+    text_draw_ext(_ix, _pv_y, is_struct(_info) ? _info.name : _it.id, -1, _iw);
+    draw_set_font(fnt_ui); draw_set_color(_ink);
+    text_draw_ext(_ix, _pv_y + 26, _it.desc, 16, _iw);
+} else {
+    // рецепт
+    draw_sprite(spr_potion_preview, 0, _pv_x, _pv_y);
+    draw_sprite_ext(_r.icon, 0, _pv_x + 16, _pv_y + 16, 2, 2, 0, c_white, 1);
+    draw_set_font(fnt_dialog_ru_bold); draw_set_color(_ink);
+    text_draw_ext(_ix, _pv_y, _r.name, -1, _iw);
+    draw_set_font(fnt_ui);
+    text_draw_ext(_ix, _pv_y + 26, "Рецепт доктора.\n" + _r.desc, 16, _iw);
 }
 
-// ===== ПРАВАЯ КОЛОНКА — РЕЦЕПТ =====
-var _can_nav = array_length(recipes) > 1 && brew_anim == 0 && !brew_done;
-draw_sprite_ext(spr_cauldron_btn_left,  0, nav_l_x, nav_y, 1, 1, 0, c_white, _can_nav ? 1 : 0.5);
-draw_sprite_ext(spr_cauldron_btn_right, 0, nav_r_x, nav_y, 1, 1, 0, c_white, _can_nav ? 1 : 0.5);
-draw_sprite(spr_cauldron_name_plaque, 0, name_x, nav_y);
-ui_font_fit(_r.name, 200);
-draw_set_halign(fa_center); draw_set_valign(fa_middle); draw_set_color(_ink);
-text_draw(name_x + sprite_get_width(spr_cauldron_name_plaque) / 2, nav_y + nav_h / 2, _r.name);
+// --- под листом: ингредиенты рецепта и кнопка ---
+var _ok = potion_can_brew(_r), _busy = (brew_anim > 0 || brew_done);
+for (var k = 0; k < array_length(_r.needs); k++) {
+    var _id = _r.needs[k][0], _have = inventory_get_amount(_id), _enough = _have >= _r.needs[k][1];
+    var _x = ing_x + k * ing_step;
+    draw_sprite(_enough ? spr_potion_slot_item : spr_potion_slot_empty, 0, _x, ing_y);
+    _icon(potion_icon(_id), _x, ing_y, 48, _enough ? 1 : 0.45);
+    if (!_enough) {                                            // не хватает — красный крестик в углу
+        draw_set_color(make_color_rgb(190, 60, 70));
+        draw_line_width(_x + 36, ing_y + 4, _x + 44, ing_y + 12, 2);
+        draw_line_width(_x + 44, ing_y + 4, _x + 36, ing_y + 12, 2);
+    }
+}
+var _bh = (_mx >= btn_x && _mx < btn_x + btn_w && _my >= btn_y && _my < btn_y + btn_h);
+draw_sprite_ext((_ok && !_busy) ? spr_potion_btn : spr_potion_btn_off, 0, btn_x, btn_y, 1, 1, 0, c_white, (_ok && !_busy && _bh) ? 0.85 : 1);
+draw_set_font(fnt_ui); draw_set_halign(fa_center); draw_set_valign(fa_middle);
+draw_set_color((_ok && !_busy) ? _ink : _hint);
+text_draw(btn_x + btn_w / 2, btn_y + btn_h / 2, "Варить");
+draw_set_valign(fa_top);
+draw_set_color(_ok ? _mid : make_color_rgb(170, 70, 90));
+text_draw((book_x + ui_low[0] + book_x + ui_low[2]) / 2, ing_y + 58,
+          _busy ? "" : (_ok ? "Всё есть - можно варить." : "Не хватает - загляни к доктору."));
 
-for (var i = 0; i < _cnt; i++) {
-    var _ing = _r.ingredients[i], _in = array_contains(pot_items, _ing.item), _cy2 = check_y + i * check_dy;
-    draw_sprite(_in ? spr_cook_check_green : spr_cook_check_red, 0, check_x, _cy2);
-    var _info = storage_get_item_info(_ing.item), _nm = (_info != undefined) ? _info.name : _ing.item;
-    draw_set_halign(fa_left); draw_set_color(_in ? _ok_c : _ink);
-    ui_font_fit(_nm + " x" + string(_ing.amount), 250);
-    text_draw(check_tx, _cy2 + 9, _nm + " x" + string(_ing.amount));
-}
-// что делает снадобье — под чек-листом
-draw_set_font(fnt_ui); draw_set_halign(fa_left); draw_set_valign(fa_top); draw_set_color(_mid);
-text_draw_ext(check_x, check_y + _cnt * check_dy + 6, _r.desc, -1, 300);
-
-for (var i = 0; i < _cnt; i++) {
-    var _cx = cells_x + (i mod cells_cols) * cell_step_x, _cy = cell_area_y + (i div cells_cols) * cell_step_y;
-    var _id = _r.ingredients[i].item, _need = _r.ingredients[i].amount, _have = inventory_get_amount(_id);
-    var _in = array_contains(pot_items, _id), _fly = false;
-    for (var j = 0; j < array_length(fly_anims); j++) if (fly_anims[j].item_id == _id) _fly = true;
-    var _can = (!_in && !_fly && _have >= _need);
-    var _oy = (hover_cell == i && _can) ? -3 : 0, _a = (_in || _fly) ? 0.4 : 1;
-    draw_sprite_ext(spr_cauldron_cell, 0, _cx, _cy + _oy, 1, 1, 0, c_white, _a);
-    _icon(_id, _cx + cell_w / 2, _cy + cell_h / 2 + 2 + _oy, _a);
-    draw_set_font(fnt_dialog_ru_bold); draw_set_halign(fa_right); draw_set_valign(fa_top);
-    draw_set_color(_have >= _need ? _ok_c : make_color_rgb(190, 50, 40));
-    text_draw(_cx + cell_w - 6, _cy + 3 + _oy, string(_have));
-    if (_in) draw_sprite(spr_cook_check_green, 0, _cx + 4, _cy + 4 + _oy);
-    var _info2 = storage_get_item_info(_id), _cn = (_info2 != undefined) ? _info2.name : _id;
-    draw_set_halign(fa_center); draw_set_color(_ink);
-    ui_font_fit(_cn, cell_step_x - 8);
-    text_draw(_cx + cell_w / 2, _cy + cell_h + 2, _cn);
-}
-// подсказка, где взять недостающее
-var _missing = false;
-for (var i = 0; i < _cnt; i++) if (!array_contains(pot_items, _r.ingredients[i].item) && inventory_get_amount(_r.ingredients[i].item) < _r.ingredients[i].amount) _missing = true;
-if (_missing && !brew_done && brew_anim == 0) {
-    draw_set_font(fnt_ui); draw_set_halign(fa_center); draw_set_valign(fa_middle); draw_set_color(_mid);
-    text_draw(panel_x + 430, panel_y + 430, "Не хватает - загляни к доктору.");
-}
-
-// кнопка «Варить»
-if (_all_in && !brew_done) {
-    var _hov = (mx >= btn_x && mx < btn_x + btn_w && my >= btn_y && my < btn_y + btn_h), _brewing = (brew_anim > 0);
-    draw_sprite(spr_cauldron_btn, 0, btn_x, btn_y);
-    if (_hov || _brewing) { draw_set_alpha(0.3); draw_set_color(c_white); draw_roundrect_ext(btn_x + 4, btn_y + 4, btn_x + btn_w - 4, btn_y + btn_h - 4, 4, 4, false); draw_set_alpha(1); }
-    draw_set_font(fnt_dialog_ru_bold); draw_set_halign(fa_center); draw_set_valign(fa_middle); draw_set_color(_ink);
-    text_draw(btn_x + btn_w / 2, btn_y + btn_h / 2, _brewing ? "Варится..." : "Варить");
-}
-draw_set_halign(fa_left); draw_set_valign(fa_top); draw_set_font(-1); draw_set_color(c_white); draw_set_alpha(1);
+draw_set_font(-1); draw_set_halign(fa_left); draw_set_valign(fa_top); draw_set_color(c_white); draw_set_alpha(1);

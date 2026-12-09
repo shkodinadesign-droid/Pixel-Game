@@ -1,5 +1,6 @@
 // Мысль Макса над мебелью; с рецептом — подсказка открыть котелок
 if (near_player) {
-    if (cauldron_ready()) furniture_remark_draw("[E] Котелок Сони");
+    if (cauldron_can_open()) furniture_remark_draw("[E] Котелок Сони");
+    else if (cauldron_ready()) furniture_remark_draw("Рецепт у меня есть. Теперь нужны\nподорожник, аптечный спирт и воск -\nвсё это продаёт доктор.");
     else furniture_remark_draw("О боже, что же это за зелье такое?\nМожет, и у меня когда-нибудь получится\nсварить что-то волшебное...\nНужен какой-нибудь рецепт.");
 }

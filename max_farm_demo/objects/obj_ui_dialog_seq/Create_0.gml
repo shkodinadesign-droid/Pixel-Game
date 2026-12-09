@@ -25,13 +25,14 @@ btn_w  = 140;
 btn_h  = 30;
 btn_x1 = 0; btn_y1 = 0; btn_x2 = 0; btn_y2 = 0;
 btn_label = "Далее";
+if (!variable_instance_exists(id, "last_label")) last_label = "Хорошо";   // кнопка последней страницы
 portrait_size = 80;
 
 _click_prev = mouse_check_button(mb_left);
 
 /// Пересчитать размеры окна под текущую страницу (стандартное окно, см. dialog_std_layout)
 seq_layout = function() {
-    btn_label = (page < array_length(pages) - 1) ? "Далее" : "Хорошо";
+    btn_label = (page < array_length(pages) - 1) ? "Далее" : last_label;   // last_label — dialog_seq_start(..., _last)
     var _rows = dialog_rows(pages[page].lines, dialog_text_w(true));
     dialog_std_layout(array_length(_rows), btn_label);
     layout_page = page;

@@ -138,8 +138,9 @@ function forest_page(_who, _lines, _face = -1) {
 
 /// @func dialog_seq_start(_pages, _on_finish, _owns_lock)
 /// @desc Диалог из нескольких страниц (obj_ui_dialog_seq). _on_finish — событие для forest_on_dialog_finished.
-function dialog_seq_start(_pages, _on_finish, _owns_lock = false) {
+function dialog_seq_start(_pages, _on_finish, _owns_lock = false, _last = "Хорошо") {
     var _d = instance_create_depth(0, 0, -9999, obj_ui_dialog_seq);
+    _d.last_label = _last;                                   // надпись кнопки на последней странице
     _d.pages     = _pages;
     _d.on_finish = _on_finish;
     if (_owns_lock) _d.owns_lock = true;

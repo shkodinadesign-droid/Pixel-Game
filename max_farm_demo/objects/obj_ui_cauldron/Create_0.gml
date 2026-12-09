@@ -1,52 +1,41 @@
-// ===== КОТЕЛОК СОНИ — ОКНО ВАРКИ (CREATE) =====
-// Как окно готовки (obj_ui_bakery), только фиолетовое (tools/village/b52_cauldron_ui.py — spr_cook_* перекрашены).
-// Слева — котелок, справа — изученный рецепт (стрелки, если рецептов несколько), чек-лист и ячейки ингредиентов:
-// щелчок по ячейке — ингредиент летит в котелок; всё внутри — кнопка «Варить» -> свечение и пузырьки -> «Готово!».
-// Компоненты списываются, снадобье — в рюкзак. Первое снадобье: окно закрывается, реплика Макс, задание выполнено.
+// ===== КОТЕЛОК СОНИ — КНИГА ЗЕЛИЙ (CREATE) =====
+// Как вкладка «Инвентарь» дневника (obj_diary), только фиолетовая (tools/village/b53_potion_book.py):
+// слева — сетка 5x4 с инвентарём зелий (подорожник, всё купленное у доктора, сваренные снадобья: potion_items),
+// справа на белом листе — выбранный предмет; без выбора — изученный рецепт. Под листом — ингредиенты рецепта
+// и кнопка «Варить»: на листе кипит котелок -> «Готово!», компоненты списываются, снадобье — в рюкзак.
+// Первое снадобье: книга закрывается, реплика Макс, задание «Котелок Сони» выполнено.
 potions_init();
 owns_lock = !global.control_locked;
 global.control_locked = true;
+audio_play_sound(snd_book_open, 1, false, 0.6);
 
-// изученные рецепты (potion_recipes, scr_chapter2) -> формат окна готовки: ingredients [{item, amount}]
+// изученные рецепты (potion_recipes, scr_chapter2)
 recipes = [];
 var _all = potion_recipes();
-for (var i = 0; i < array_length(_all); i++) {
-    if (!recipe_known(_all[i].id)) continue;
-    var _ing = [];
-    for (var k = 0; k < array_length(_all[i].needs); k++) array_push(_ing, { item: _all[i].needs[k][0], amount: _all[i].needs[k][1] });
-    array_push(recipes, { id: _all[i].id, name: _all[i].name, desc: _all[i].desc, icon: _all[i].icon, src: _all[i], ingredients: _ing });
-}
+for (var i = 0; i < array_length(_all); i++) if (recipe_known(_all[i].id)) array_push(recipes, _all[i]);
 selected_recipe = 0;
 
-// Подложка 629x477 — разметка как у obj_ui_bakery
+// книга 836x470 по центру — разметка как у obj_diary (пиксели подложки)
 var gui_w = display_get_gui_width(), gui_h = display_get_gui_height();
-panel_w = sprite_get_width(spr_cauldron_bg);
-panel_h = sprite_get_height(spr_cauldron_bg);
-panel_x = round((gui_w - panel_w) / 2);
-panel_y = round((gui_h - panel_h) / 2);
-title_x  = panel_x + 164; title_y = panel_y + 57;
-close_rx = panel_x + 575; close_cy = panel_y + 46;
-frame_x0 = panel_x + 49;  frame_y0 = panel_y + 107;
-frame_x1 = panel_x + 235; frame_y1 = panel_y + 394;
-frame_cx = (frame_x0 + frame_x1) / 2;
-frame_cy = panel_y + 232;
-nav_y = panel_y + 76; nav_l_x = panel_x + 276; nav_r_x = panel_x + 560; name_x = panel_x + 324; nav_w = 33; nav_h = 31;
-check_x = panel_x + 277; check_y = panel_y + 118; check_dy = 23; check_tx = panel_x + 308;
-cell_w = 82; cell_h = 62; cell_step_x = 104; cell_step_y = 89; cells_cols = 3;
-cells_x = panel_x + 282; cell_area_y = panel_y + 244;
-btn_w = sprite_get_width(spr_cauldron_btn); btn_h = sprite_get_height(spr_cauldron_btn);
-btn_x = round(frame_cx - btn_w / 2); btn_y = frame_y1 - btn_h - 28;
+book_w = sprite_get_width(spr_potion_book_bg);
+book_h = sprite_get_height(spr_potion_book_bg);
+book_x = round((gui_w - book_w) / 2);
+book_y = round((gui_h - book_h) / 2);
+ui_close = [790, 14];                 // крестик 30x30
+ui_title = [236, 108];                // центр таблички
+ui_sheet = [455, 98, 750, 283];       // белый лист
+ui_low   = [450, 298, 770, 390];      // под листом
+ui_inv   = [97, 150, 48, 6];          // сетка 5x4: x, y, ячейка, промежуток
+ui_arrows = [126, 326, 391];          // стрелки рецептов (если их несколько): x левой, x правой, y
 
-// котелок 136x120 по центру рамки; ингредиенты падают в горловину
-pot_y   = frame_cy - 70;
-mouth_x = frame_cx; mouth_y = pot_y + 28;
+// под листом: ячейки ингредиентов и кнопка
+ing_x = book_x + 462; ing_y = book_y + 304; ing_step = 54;
+btn_w = sprite_get_width(spr_potion_btn); btn_h = sprite_get_height(spr_potion_btn);
+btn_x = book_x + 660; btn_y = book_y + 315;
 
-pot_items  = [];      // уже в котелке
-fly_anims  = [];
-splash_anims = [];
-bubbles    = [];
-hover_cell = -1;
+selected_item = -1;   // -1 — на листе рецепт
+items = [];           // заполняется в Step: [{id, qty}]
+bubbles = [];
 _click_prev = true;
 brew_anim = 0;  BREW_LEN = 120;
 brew_done = false; brew_done_timer = 0;
-made_count = 0;       // сколько сварено за это открытие

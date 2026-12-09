@@ -320,6 +320,21 @@ function potion_recipes() {
           needs: [["plantain", 1], ["pharm_alcohol", 1], ["wax", 1]] }
     ];
 }
+/// Инвентарь зелий в книге котелка (obj_ui_cauldron): [id, описание] — подорожник, покупки у доктора, снадобья
+function potion_items() {
+    return [
+        ["plantain",      "Листья подорожника.\nОснова для заживляющих снадобий.\n\nПродаёт доктор."],
+        ["pharm_alcohol", "Аптечный спирт.\nВытягивает из трав всё полезное.\n\nПродаёт доктор."],
+        ["wax",           "Пчелиный воск.\nДелает из снадобья густой бальзам.\n\nПродаёт доктор."],
+        ["plantain_balm", "Снадобье подорожника.\nПрименить: +25 здоровья сразу.\n\nДва щелчка в нижней панели."],
+        ["medkit",        "Аптечка доктора.\nПрименить: +50 здоровья сразу.\n\nДва щелчка в нижней панели."]
+    ];
+}
+/// Иконка предмета из базы (-1, если нет)
+function potion_icon(_id) {
+    var _info = storage_get_item_info(_id);
+    return (is_struct(_info) && variable_struct_exists(_info, "icon")) ? _info.icon : -1;
+}
 function potion_can_brew(_r) {
     for (var i = 0; i < array_length(_r.needs); i++) if (inventory_get_amount(_r.needs[i][0]) < _r.needs[i][1]) return false;
     return true;
@@ -335,6 +350,14 @@ function item_is_medicine(_id) { return _id == "medkit" || _id == "plantain_balm
 
 /// Котелок в тайной комнате доступен: есть рецепт и комната открыта
 function cauldron_ready() { forest_episode_init(); potions_init(); return global.secret_room_opened && array_length(variable_struct_get_names(global.potions.recipes)) > 0; }
+/// Книгу котелка можно открыть: есть рецепт и куплены все ингредиенты хотя бы для одного (после первого снадобья — всегда)
+function cauldron_can_open() {
+    if (!cauldron_ready()) return false;
+    if (global.potions.first_brew) return true;
+    var _r = potion_recipes();
+    for (var i = 0; i < array_length(_r); i++) if (recipe_known(_r[i].id) && potion_can_brew(_r[i])) return true;
+    return false;
+}
 
 /// Знакомство с доктором (E у стойки) — страницы диалога; в конце открывается магазин ("doctor_intro")
 function doctor_intro_pages() {
