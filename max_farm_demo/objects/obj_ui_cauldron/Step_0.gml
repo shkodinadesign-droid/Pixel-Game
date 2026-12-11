@@ -1,92 +1,86 @@
-// ===== КОТЕЛОК СОНИ — КНИГА ЗЕЛИЙ (STEP) =====
+// ===== КОТЕЛОК СОНИ (STEP) =====
 var mx = device_mouse_x_to_gui(0), my = device_mouse_y_to_gui(0);
 var click_now = mouse_check_button(mb_left), click_press = (click_now && !_click_prev);
 _click_prev = click_now;
 
-// инвентарь зелий: только то, что есть в рюкзаке
-items = [];
-var _ids = potion_items();
-for (var i = 0; i < array_length(_ids); i++) {
-    var _q = inventory_get_amount(_ids[i][0]);
-    if (_q > 0) array_push(items, { id: _ids[i][0], qty: _q, desc: _ids[i][1] });
-}
-if (selected_item >= array_length(items)) selected_item = -1;
-
-// пузырьки котелка на листе (во время варки)
-var _pcx = book_x + (ui_sheet[0] + ui_sheet[2]) / 2, _pmy = book_y + ui_sheet[1] + 62;
-if (brew_anim > 0 && random(1) < 0.6)
-    array_push(bubbles, { x: _pcx + random_range(-36, 36), y: _pmy, r: irandom_range(2, 4), v: random_range(0.4, 1.2), life: irandom_range(30, 55) });
+// пузырьки над варевом (во время варки — гуще)
+var _rate = (brew_anim > 0) ? 0.7 : (array_length(pot_items) > 0 ? 0.15 : 0.04);
+if (random(1) < _rate) array_push(bubbles, { x: mouth_x + random_range(-40, 40), y: mouth_y, r: irandom_range(2, 5), v: random_range(0.5, 1.5), life: irandom_range(40, 70) });
 for (var i = array_length(bubbles) - 1; i >= 0; i--) {
     bubbles[i].y -= bubbles[i].v; bubbles[i].life--;
     if (bubbles[i].life <= 0) array_delete(bubbles, i, 1);
 }
+for (var i = array_length(fly_anims) - 1; i >= 0; i--) {
+    fly_anims[i].t += 0.055;
+    if (fly_anims[i].t >= 1) {
+        array_push(pot_items, fly_anims[i].item_id);
+        array_push(splash_anims, { x: mouth_x, y: mouth_y, t: 0 });
+        array_delete(fly_anims, i, 1);
+    }
+}
+for (var i = array_length(splash_anims) - 1; i >= 0; i--) { splash_anims[i].t += 0.07; if (splash_anims[i].t >= 1) array_delete(splash_anims, i, 1); }
 
-var _close = function() { if (owns_lock) global.control_locked = false; instance_destroy(); };
+if (array_length(recipes) == 0) {                     // на всякий случай: без рецептов — только закрыть
+    if (keyboard_check_pressed(vk_escape) || keyboard_check_pressed(ord("E")) || click_press) { if (owns_lock) global.control_locked = false; instance_destroy(); }
+    exit;
+}
+var _r = recipes[selected_recipe];
 
 // --- варка ---
 if (brew_anim > 0) {
     brew_anim--;
     if (brew_anim == 0) {
-        if (potion_brew(recipes[selected_recipe])) audio_play_sound(snd_ui_click, 0, false, 0.6, 0, 0.8);
-        brew_done = true; brew_done_timer = 100;
+        if (potion_brew(_r.src)) { made_count++; audio_play_sound(snd_ui_click, 0, false, 0.6, 0, 0.8); }
+        brew_done = true; brew_done_timer = 90;
     }
     exit;
 }
 if (brew_done) {
     brew_done_timer--;
-    if (brew_done_timer <= 0 || click_press) {
-        brew_done = false; bubbles = [];
+    if (brew_done_timer <= 0) {
+        brew_done = false; pot_items = [];
         if (!global.potions.first_brew) {             // первое снадобье — реплика Макс, задание «Котелок Сони»
             global.potions.first_brew = true;
-            _close();
+            if (owns_lock) global.control_locked = false;
+            instance_destroy();
             dialog_seq_start([forest_page("max", ["Получилось! Теперь у меня есть запас", "для следующего похода."])], "cauldron_done");
+            exit;
         }
     }
     exit;
 }
 
-// --- закрыть: Esc, E, крестик, щелчок мимо книги ---
-var _cl_x = book_x + ui_close[0], _cl_y = book_y + ui_close[1];
+// --- стрелки ---
+if (click_press && my >= nav_y && my < nav_y + nav_h && array_length(recipes) > 1) {
+    var _n = array_length(recipes), _new = selected_recipe;
+    if (mx >= nav_l_x && mx < nav_l_x + nav_w) _new = (selected_recipe - 1 + _n) mod _n;
+    if (mx >= nav_r_x && mx < nav_r_x + nav_w) _new = (selected_recipe + 1) mod _n;
+    if (_new != selected_recipe) { selected_recipe = _new; pot_items = []; fly_anims = []; splash_anims = []; exit; }
+}
+
+// --- закрыть ---
 if (keyboard_check_pressed(vk_escape) || keyboard_check_pressed(ord("E"))
-|| (click_press && mx >= _cl_x && mx < _cl_x + 30 && my >= _cl_y && my < _cl_y + 30)
-|| (click_press && (mx < book_x || mx > book_x + book_w || my < book_y || my > book_y + book_h))) {
-    _close();
+|| (click_press && (mx < panel_x || mx > panel_x + panel_w || my < panel_y || my > panel_y + panel_h))) {
+    if (owns_lock) global.control_locked = false;
+    instance_destroy();
     exit;
 }
-if (array_length(recipes) == 0) exit;
 
-// --- стрелки рецептов (когда их больше одного) ---
-if (click_press && array_length(recipes) > 1 && my >= book_y + ui_arrows[2] && my < book_y + ui_arrows[2] + 32) {
-    var _n = array_length(recipes);
-    if (mx >= book_x + ui_arrows[0] && mx < book_x + ui_arrows[0] + 32) { selected_recipe = (selected_recipe - 1 + _n) mod _n; selected_item = -1; exit; }
-    if (mx >= book_x + ui_arrows[1] && mx < book_x + ui_arrows[1] + 32) { selected_recipe = (selected_recipe + 1) mod _n; selected_item = -1; exit; }
-}
-
-// --- сетка: выбрать предмет (повторный щелчок — снова рецепт) ---
-if (click_press) {
-    var _gx = book_x + ui_inv[0], _gy = book_y + ui_inv[1], _st = ui_inv[2] + ui_inv[3];
-    for (var i = 0; i < 20; i++) {
-        var _sx = _gx + (i mod 5) * _st, _sy = _gy + (i div 5) * _st;
-        if (mx >= _sx && mx < _sx + ui_inv[2] && my >= _sy && my < _sy + ui_inv[2]) {
-            if (i < array_length(items)) { selected_item = (selected_item == i) ? -1 : i; audio_play_sound(snd_ui_click, 0, false, 0.4); }
-            exit;
-        }
-    }
-    // щелчок по ячейке ингредиента — показать его на листе
-    var _r = recipes[selected_recipe];
-    for (var k = 0; k < array_length(_r.needs); k++) {
-        var _ix = ing_x + k * ing_step;
-        if (mx >= _ix && mx < _ix + 48 && my >= ing_y && my < ing_y + 48) {
-            for (var i = 0; i < array_length(items); i++) if (items[i].id == _r.needs[k][0]) selected_item = i;
-            exit;
-        }
+// --- ячейки: ингредиент летит в котелок ---
+hover_cell = -1;
+var _cnt = array_length(_r.ingredients), _all_in = (_cnt > 0);
+for (var i = 0; i < _cnt; i++) {
+    var _cx = cells_x + (i mod cells_cols) * cell_step_x, _cy = cell_area_y + (i div cells_cols) * cell_step_y;
+    var _id = _r.ingredients[i].item;
+    var _in = array_contains(pot_items, _id), _fly = false;
+    for (var j = 0; j < array_length(fly_anims); j++) if (fly_anims[j].item_id == _id) _fly = true;
+    if (!_in) _all_in = false;
+    if (mx >= _cx && mx < _cx + cell_w && my >= _cy && my < _cy + cell_h) {
+        hover_cell = i;
+        if (click_press && !_in && !_fly && inventory_get_amount(_id) >= _r.ingredients[i].amount)
+            array_push(fly_anims, { sx: _cx + cell_w / 2, sy: _cy + cell_h / 2, t: 0, item_id: _id });
     }
 }
-
 // --- «Варить» ---
-if (click_press && potion_can_brew(recipes[selected_recipe])
-&&  mx >= btn_x && mx < btn_x + btn_w && my >= btn_y && my < btn_y + btn_h) {
-    selected_item = -1;
+if (_all_in && click_press && mx >= btn_x && mx <= btn_x + btn_w && my >= btn_y && my <= btn_y + btn_h)
     brew_anim = BREW_LEN;
-    audio_play_sound(snd_ui_click, 0, false, 0.6);
-}
