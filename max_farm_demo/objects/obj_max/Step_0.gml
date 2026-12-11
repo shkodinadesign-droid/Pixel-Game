@@ -226,6 +226,7 @@ if (mouse_check_button_pressed(mb_left)) {
                 if (_gx >= _slot_x && _gx < _slot_x + _sw) {
                     var _e = hotbar_items[_idx];
                     _food_click = _e.item;
+                    selected_sprinkler = (_e.item == "sprinkler") ? !selected_sprinkler : false;   // поливалка (scr_chapter2)
                     if (_e.is_seed) {
                         selected_seed         = (selected_seed == _e.item) ? "" : _e.item;
                         selected_shovel       = false;
@@ -269,7 +270,8 @@ if (mouse_check_button_pressed(mb_left)) {
 }
 
 // действия на грядке (E / Space)
-if ((keyboard_check_pressed(ord("E")) || keyboard_check_pressed(vk_space)) && soil_here != noone) {
+if ((keyboard_check_pressed(ord("E")) || keyboard_check_pressed(vk_space)) && soil_here != noone
+&&  !selected_sprinkler && sprinkler_at(soil_here.x, soil_here.y) < 0) {        // на клетке с поливалкой не копаем и не сажаем
     if (selected_shovel && !soil_here.dug) {
         // Лопата: вскопать — анимация, грядка копается в рабочей фазе (см. верх Step)
         max_act_start("dig", soil_here);

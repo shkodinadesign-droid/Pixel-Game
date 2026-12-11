@@ -22,6 +22,7 @@ selected_tool         = Tool.None;
 selected_seed         = "";
 selected_shovel       = false;
 selected_watering_can = false;
+selected_sprinkler    = false;   // поливалка изобретателя в руке — ставит obj_sprinkler_ctrl
 nearest_soil  = noone;            // ближайшая клетка грядки (для хинта)
 facing = [0, 1];               // смотрим вниз (x=0, y=1)
 

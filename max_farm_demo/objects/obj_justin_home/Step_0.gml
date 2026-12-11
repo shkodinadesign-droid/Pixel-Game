@@ -16,8 +16,8 @@ if (ch2_active() && global.ch2.frog_met && global.ch2.justin != "done") {
 
 if (!near_player || !keyboard_check_pressed(ord("E"))) exit;
 if (ch2_active() && global.ch2.justin == "done") {
-    dialog_seq_start([forest_page("justin", ["Поливалки - у изобретателя, аптечка - у доктора.", "Оба в нижней части города."]),
-                      forest_page("justin", ["А я пока дочитаю. Тут как раз", "про пещеры с сокровищами."])], "");
+    prep_init();
+    dialog_seq_start(justin_repeat_pages(), "");          // подсказка по ближайшему незавершённому пункту (scr_chapter2)
 } else {
     dialog_seq_start([forest_page("justin", ["Привет, Макс! Я тут читаю.", "Заходи, если что - чайник на плите."])], "");
 }

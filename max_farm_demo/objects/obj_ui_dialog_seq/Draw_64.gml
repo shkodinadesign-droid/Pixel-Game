@@ -16,6 +16,8 @@ switch (_p.who) {
     case "tish":   _spr = spr_tish;                    break;   // Тиш — временный спрайт
     case "doctor": _spr = spr_doctor_portrait_anim;    break;   // доктор -> гладкий spr_doctor_face
     case "justin": _spr = spr_justin_portrait;         break;   // Джастин -> гладкий spr_justin_face
+    case "smith":    _spr = spr_smith_portrait_anim;    break;   // кузнец (нижняя часть города)
+    case "inventor": _spr = spr_inventor_portrait_anim; break;   // изобретатель
 }
 var _pframe = (_p.who == "jack") ? (current_time div 250) mod sprite_get_number(_spr) : 0;   // Джо — анимированный портрет продавца семян
 if (variable_struct_exists(_p, "face")) _pframe = _p.face;                                   // выражение лица на этой странице (Тиш)

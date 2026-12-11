@@ -108,18 +108,20 @@ function justin_home_pages() {
         forest_page("max",    ["У меня похоже. Я уже думаю о лесе, а здесь надо", "полить грядки, собрать урожай, приготовить заказы..."]),
         forest_page("justin", ["Слушай. Кажется, я знаю, как тебе помочь."]),
         forest_page("max",    ["Будешь приходить с лейкой?"]),
-        forest_page("justin", ["Есть идея получше. В нижней части города живёт", "один изобретатель. Он продаёт всякие странные устройства."]),
-        forest_page("justin", ["У него есть поливалки, которые работают сами.", "Утром включается - и поливает грядки вокруг себя."]),
+        forest_page("justin", ["Есть идея получше. В нижней части города живёт один изобретатель.", "Он продаёт всякие странные устройства. У него есть поливалки, которые работают сами."]),
         forest_page("max",    ["Подожди. Я буду в лесу,", "а они будут поливать?"]),
-        forest_page("justin", ["Да. Я видел такую у него во дворе.", "Купить можно - только придётся немного накопить."]),
-        forest_page("justin", ["Зато у тебя останется больше времени", "на походы и готовку."]),
+        forest_page("justin", ["Да. Я видел такую у него во дворе.", "Утром включается - и поливает грядки вокруг себя."]),
+        forest_page("max",    ["И у него можно купить такую же?"]),
+        forest_page("justin", ["Можно. Только придётся немного накопить.", "Зато у тебя останется больше времени на походы и готовку."]),
         forest_page("max",    ["Как мне его найти?"]),
         forest_page("justin", ["Седые волосы во все стороны, огромные усы,", "белый халат и тяжёлые ботинки."]),
         forest_page("justin", ["А мастерскую ты, скорее всего,", "услышишь раньше, чем увидишь."]),
         forest_page("max",    ["Кажется, это будет ещё одно приключение."]),
+        forest_page("justin", ["Только ближе к дому. А когда ферма разрастётся,", "можно будет подумать и о теплице."]),
         forest_page("justin", ["И ещё. Раз уж ты идёшь в лес - загляни к нашему", "доктору. Он тоже в нижней части города."]),
         forest_page("justin", ["У него аптечная стойка. Аптечка в дорогу", "точно не помешает - мало ли кто там водится."]),
-        forest_page("max",    ["Поливалки и аптечка. Записала!", "Спасибо, Джастин."]),
+        forest_page("justin", ["И покажи меч кузнецу. Он тоже в нижней части города.", "Проверит клинок и подгонит его под твою руку."]),
+        forest_page("max",    ["Доктор, кузнец и поливалки. Записала!", "Спасибо, Джастин."]),
         forest_page("justin", ["Потом расскажешь, что было дальше.", "Я теперь с этой книгой не усну."])
     ];
 }
@@ -159,6 +161,17 @@ function ch2_on_event(_event) {
                 rebuild_sell_items();
             }
             break;
+        case "smith_intro":                                  // знакомство с кузнецом -> окно услуги
+            prep_init(); global.prep.smith_met = true;
+            if (!instance_exists(obj_ui_smith)) instance_create_depth(0, 0, -10000, obj_ui_smith);
+            break;
+        case "smith_upgrade":                                // кузнец вернул меч
+            ch2_diary_new();
+            break;
+        case "inventor_intro":                               // знакомство с изобретателем -> его магазин
+            prep_init(); global.prep.inventor_met = true;
+            with (obj_lt_inventor) { shop_items = inventor_stock(); shop_state = 4; global.control_locked = true; rebuild_sell_items(); }
+            break;
         case "ch2_final":
             C.final_done = true;
             ch2_diary_new();
@@ -192,13 +205,12 @@ function ch2_step() {
         }
         exit;
     }
-    // Конец главы: Джастин рассказал про изобретателя, посадки политы, запасы в рюкзаке
-    if (C.justin == "done" && C.planted_watered && !C.final_done && ch2_supplies_ok() && _free) {
+    // Полная готовность (все четыре направления, prep_ready) — реплика Макс один раз; карточка — «Отправиться в волшебный лес»
+    if (!C.final_done && _free && prep_ready()) {
         ch2_t += 1;
         if (ch2_t >= 60) {
             ch2_t = 0;
-            dialog_seq_start([forest_page("max", ["Меч со мной, еда и вода тоже.", "Новые семена посажены... Теперь можно отправляться.",
-                                                  "Интересно, что я найду для первого лесного рецепта?"])], "ch2_final");
+            dialog_seq_start([forest_page("max", ["Еда и вода с собой, снадобья тоже. Меч готов,", "грядки будут поливаться... Теперь можно идти!"])], "ch2_final");
         }
         exit;
     }
@@ -206,83 +218,47 @@ function ch2_step() {
 }
 
 // ---------- задания в дневнике ----------
+// Одна карточка «Подготовиться к лесу» (ТЗ 11.12, раздел 10): сначала Мэгги, потом Джастин, потом четыре направления
+// с ближайшим шагом в каждом. Готово всё — заголовок «Отправиться в волшебный лес»; выполнена — при первом входе.
+// Тоби — обычный заказ (side). Доктор, рецепт и котелок отдельных карточек не создают — они внутри «Лечения».
 function ch2_quests(_list) {
-    potions_quests(_list);                                   // доктор и котелок (дополнительная ветка)
     if (!ch2_active()) return;
     var C = global.ch2;
     if (!C.frog_met) return;
+    prep_init(); potions_init();
     var _mk = function(_ok) { return _ok ? "[x] " : "[ ] "; };
-    array_push(_list, {
-        id: "ch2_hero_days",
-        text: "Геройские будни",
-        desc: "Меч героя у меня! Лягушонок говорит, что теперь я смогу добраться до необычных ингредиентов в глубине леса. Но сначала - подготовиться к дороге.\n\n"
-            + _mk(C.maggie_done) + "Поговорить с Мэгги\n"
-            + _mk(C.letter_read) + "Вернуться домой и проверить хозяйство\n"
-            + _mk(C.justin == "done") + "Рассказать Джастину о приключении",
-        done: C.maggie_done && C.letter_read && C.justin == "done",
-        category: "main"
-    });
-    if (C.maggie_done) {
+    var _desc, _title = "Подготовиться к лесу";
+    if (!C.maggie_done) {
+        _desc = "Меч героя у меня! Лягушонок говорит, что теперь я смогу добраться до необычных ингредиентов в глубине леса. Но сначала - подготовиться к дороге.\n\n"
+              + "Сейчас: поговорить с Мэгги. Она знает, что взять с собой.";
+    } else if (C.justin != "done") {
+        _desc = "Мэгги дала флягу и советы в дорогу.\n\nСейчас: зайти к Джастину и рассказать ему о приключении. Его дом - в деревне.";
+    } else {
         var _food = ch2_food_count(), _water = inventory_get_amount("flask_water") >= 1;
-        array_push(_list, {
-            id: "ch2_supplies",
-            text: "Заполнить запасы",
-            desc: "Мэгги говорит: в лес нужны еда, чтобы подкрепиться и восстановить силы, и вода. И время на обратную дорогу.\n\nОна дала мне флягу - наполню её у колодца на ферме. А из еды приготовлю то, что уже хорошо умею.\n\n"
-                + _mk(_food >= 2) + "Еда в рюкзаке: " + string(min(_food, 2)) + " из 2\n"
-                + _mk(_water) + "Фляга с водой\n\nЕду можно съесть, если устала: щёлкни по ней в нижней панели два раза.",
-            done: _food >= 2 && _water,
-            category: "main"
-        });
+        var _balm = inventory_get_amount("plantain_balm");
+        var _line = function(_ok, _name, _status, _hint) {
+            return (_ok ? "[x] " : "[ ] ") + _name + ": " + _status + (_ok || _hint == "" ? "" : "\n      -> " + _hint) + "\n";
+        };
+        _desc = "Перед лесом всё должно быть готово одновременно.\n\n"
+              + _line(prep_supplies_ok(), "Припасы", "еда " + string(min(_food, 2)) + "/2, фляга с водой " + string(_water ? 1 : 0) + "/1", prep_hint_supplies())
+              + _line(prep_heal_ok(), "Лечение", "снадобье подорожника " + string(min(_balm, PREP_BALMS)) + "/" + string(PREP_BALMS), prep_hint_heal())
+              + _line(prep_sword_ok(), "Меч", prep_sword_ok() ? "улучшен у кузнеца" : "не улучшен", prep_hint_sword())
+              + _line(prep_farm_ok(), "Хозяйство", prep_farm_ok() ? "посадки под автополивом" : "автополив не настроен", prep_hint_farm())
+              + "\nЕду и снадобья можно применить в походе: два щелчка в нижней панели. Аптечки доктора - дополнительно.";
+        if (prep_ready() || global.prep.forest_entered) {
+            _title = "Отправиться в волшебный лес";
+            _desc = "Еда и вода с собой, снадобья тоже. Меч готов, грядки будут поливаться.\n\nТеперь можно идти: тропа за лесной опушкой ведёт в волшебный лес.";
+        }
     }
-    if (C.letter_read) {
-        array_push(_list, {
-            id: "ch2_new_seeds",
-            text: "Новые посадки",
-            desc: "Бабушка пишет: среди лесных тайн не забывать про ферму. У Джо должны быть новые семена - выбрать то, чего я ещё не выращивала.\n\n"
-                + _mk(C.seeds_bought) + "Купить семена у Джо\n"
-                + _mk(C.planted_watered) + "Посадить и полить",
-            done: C.planted_watered,
-            category: "main"
-        });
-    }
+    array_push(_list, { id: "ch2_prep", text: _title, desc: _desc, done: global.prep.forest_entered, category: "main" });
+
     if (C.toby != "none") {
         array_push(_list, {
             id: "ch2_toby_pie",
-            text: "Пирог для Тоби",
-            desc: "Тоби заказал картофельный пирог - для всей семьи.\n\nНужны картофель, молоко, яйцо, мука и дрожжи. Готовить - на рабочем столе в пекарне. Тоби зайдёт сам, когда пирог будет готов.",
+            text: "Заказ: пирог для Тоби",
+            desc: "Тоби заказал картофельный пирог - для всей семьи.\n\nНужны картофель, молоко, яйцо, мука и дрожжи. Готовить - на рабочем столе в пекарне. Тоби зайдёт сам, когда пирог будет готов.\n\nХороший заработок на подготовку к лесу.",
             done: C.toby == "done",
-            category: "main"
-        });
-    }
-    if (C.justin == "done") {
-        potions_init();
-        var _kit = inventory_get_amount("medkit") + inventory_get_amount("plantain_balm") >= 1;
-        array_push(_list, {
-            id: "ch2_sprinklers",
-            text: "Купить поливалки",
-            desc: "Джастин рассказал про изобретателя из нижней части города. У него есть поливалки, которые работают сами: утром включаются и поливают грядки вокруг себя.\n\n"
-                + "Седые волосы во все стороны, огромные усы, белый халат и тяжёлые ботинки. Мастерскую, говорит, я услышу раньше, чем увижу.\n\n"
-                + "Придётся немного накопить.",
-            done: false,
-            category: "main"
-        });
-        array_push(_list, {
-            id: "ch2_medkit",
-            text: "Аптечка для похода",
-            desc: "Джастин советует перед лесом заглянуть к доктору в нижней части города - у него аптечная стойка.\n\n"
-                + _mk(global.potions.doctor_met) + "Познакомиться с доктором\n"
-                + _mk(_kit) + "Аптечка или снадобье в рюкзаке\n\nПрименить в походе: щёлкни по ней в нижней панели два раза.",
-            done: global.potions.doctor_met && _kit,
-            category: "main"
-        });
-    }
-    if (C.final_done) {
-        array_push(_list, {
-            id: "ch2_deep_forest",
-            text: "Глубже в волшебный лес",
-            desc: "Меч со мной, еда и вода тоже. Пора отправляться глубже в волшебный лес - за необычными ингредиентами для первого лесного рецепта.",
-            done: false,
-            category: "main"
+            category: "side"
         });
     }
 }
@@ -358,7 +334,9 @@ function doctor_intro_pages() {
         forest_page("doctor", ["Можно. Готовые аптечки здесь. А ещё у меня есть травы", "и рецепты снадобий. Соня тоже любила их собирать."]),
         forest_page("max",    ["У неё в доме остался старый котелок.", "Я как раз думала, для чего он."]),
         forest_page("doctor", ["Тогда можешь начать с подорожникового снадобья.", "Вот рецепт, а нужные ингредиенты найдёшь у меня."], 2),
-        forest_page("max",    ["Похоже, бабушка оставила мне ещё больше рецептов,", "чем я думала."])
+        forest_page("max",    ["Я могу приготовить его сама?"]),
+        forest_page("doctor", ["В котелке Сони. Возьми рецепт, подорожник,", "аптечный спирт и воск. Список останется у тебя."]),
+        forest_page("max",    ["Тогда попробую. Пригодится для походов."])
     ];
 }
 
@@ -397,26 +375,193 @@ function doctor_stock() {
     return _out;
 }
 
-/// Задания в дневнике (из ch2_quests)
-function potions_quests(_list) {
+// =====================================================================================================
+// ===== ПОДГОТОВКА К ЛЕСУ (ТЗ 11.12, docs/story/PixelGame_Unified_Claude_TZ_RU.md, разделы 2, 5, 10) =====
+// Одна карточка «Подготовиться к лесу»: Мэгги -> Джастин -> четыре направления (припасы, лечение, меч, хозяйство).
+// Первый вход в волшебный лес после меча (obj_forest_to_mystic) — только при полной готовности (prep_gate).
+// Кузнец — obj_lt_smith + окно obj_ui_smith; изобретатель — obj_lt_inventor (магазин); поливалки — global.sprinklers,
+// рисует и ставит obj_sprinkler_ctrl, поливают по утрам (sprinkler_water_all из day_start_new).
+// Числа ниже — настройки: менять здесь.
+
+#macro PREP_BALMS           2     // сколько снадобий подорожника взять в первый поход
+#macro SWORD_UPGRADE_PRICE  25    // первое улучшение меча у кузнеца, монет
+#macro SPRINKLER_PRICE      35    // «Дождик номер один», монет
+#macro SPRINKLER_RADIUS     2     // клеток во все стороны (квадрат 5x5)
+#macro SOIL_CELL            32    // клетка грядки, пикселей
+
+function prep_init() {
+    if (!variable_global_exists("prep")) global.prep = {
+        smith_met:      false,   // знакомство с кузнецом
+        sword_level:    0,       // 0 — как из пещеры, 1 — первое улучшение (подогнан)
+        inventor_met:   false,   // знакомство с изобретателем
+        sprinkler_bought: false, // хоть одна поливалка куплена
+        sprinkler_said: false,   // «Вот теперь мои грядки будут поливаться...» — один раз
+        forest_entered: false    // первый вход в волшебный лес после подготовки — карточка выполнена
+    };
+    if (!variable_global_exists("sprinklers")) global.sprinklers = [];   // [{x, y}] — центры клеток на ферме
+    if (!variable_global_exists("sprinkler_ver"))     global.sprinkler_ver     = 0;   // растёт при каждом изменении списка
+    if (!variable_global_exists("sprinkler_morning")) global.sprinkler_morning = 0;   // кадры брызг после утреннего полива
+}
+
+/// Характеристики меча по уровню (боевой системы пока нет — числа для будущего боя и для окна кузнеца)
+function sword_stats(_lvl) {
+    var _all = [
+        { name: "Меч героя",             damage: 2, swing: "обычный" },
+        { name: "Меч героя (подогнан)",  damage: 3, swing: "быстрее" }
+    ];
+    return _all[clamp(_lvl, 0, array_length(_all) - 1)];
+}
+function sword_level() { prep_init(); return global.prep.sword_level; }
+
+// ---------- поливалки ----------
+function sprinkler_snap(_v) { return round(_v / SOIL_CELL) * SOIL_CELL; }
+function sprinkler_at(_x, _y) {
+    prep_init();
+    for (var i = 0; i < array_length(global.sprinklers); i++)
+        if (global.sprinklers[i].x == _x && global.sprinklers[i].y == _y) return i;
+    return -1;
+}
+/// Клетка (центр _cx,_cy) в зоне хотя бы одной поливалки
+function sprinkler_covers(_cx, _cy) {
+    prep_init();
+    var _r = SPRINKLER_RADIUS * SOIL_CELL + 2;
+    for (var i = 0; i < array_length(global.sprinklers); i++) {
+        var _s = global.sprinklers[i];
+        if (abs(_cx - _s.x) <= _r && abs(_cy - _s.y) <= _r) return true;
+    }
+    return false;
+}
+/// Сколько засаженных грядок вне автополива
+function sprinkler_uncovered() {
+    var _n = 0;
+    with (obj_soil) if (has_seed && !sprinkler_covers(x, y)) _n++;
+    return _n;
+}
+/// Утро: поливалки поливают вскопанные клетки в своей зоне (после высыхания, day_start_new) — Макс может быть где угодно
+function sprinkler_water_all() {
+    prep_init();
+    if (array_length(global.sprinklers) == 0) return;
+    with (obj_soil) if (dug && sprinkler_covers(x, y)) { watered = true; soil_update_sprite(); }
+    global.sprinkler_morning = 180;          // короткая анимация брызг, если Макс на ферме
+}
+
+// ---------- состояние подготовки ----------
+function prep_intro_ok()    { return global.ch2.maggie_done && global.ch2.justin == "done"; }
+function prep_supplies_ok() { return ch2_supplies_ok(); }
+function prep_heal_ok()     { return inventory_get_amount("plantain_balm") >= PREP_BALMS; }
+function prep_sword_ok()    { return sword_level() >= 1; }
+function prep_farm_ok() {
+    var C = global.ch2;
+    return C.letter_read && C.planted_watered && array_length(global.sprinklers) > 0 && sprinkler_uncovered() == 0;
+}
+function prep_ready() {
+    if (!ch2_active()) return false;
+    prep_init();
+    return prep_intro_ok() && prep_supplies_ok() && prep_heal_ok() && prep_sword_ok() && prep_farm_ok();
+}
+
+/// Ближайший шаг каждого направления (для дневника и подсказок)
+function prep_hint_supplies() {
+    var _food = ch2_food_count();
+    if (inventory_get_amount("flask_water") < 1)
+        return (inventory_get_amount("flask") > 0) ? "Наполнить флягу у колодца на ферме" : "Взять флягу у Мэгги";
+    if (_food < 2) return "Приготовить еду в дорогу (" + string(_food) + " из 2)";
+    return "";
+}
+function prep_hint_heal() {
     potions_init();
-    var P = global.potions;
-    var _mk = function(_ok) { return _ok ? "[x] " : "[ ] "; };
-    if (P.maggie_hint && !P.doctor_met && !(variable_global_exists("ch2") && global.ch2.justin == "done")) {   // после Джастина — «Аптечка для похода»
-        array_push(_list, { id: "pot_clinic", text: "Аптечка в дорогу",
-            desc: "Мэгги говорит: если понадобятся аптечки, загляни в деревенскую больницу в нижней части города. Там есть аптечная стойка.\n\nЭто не обязательно для похода - но с запасом спокойнее.",
-            done: false, category: "side" });
-    }
-    if (recipe_known("plantain_balm")) {
-        var _r = potion_recipes()[0], _items = "";
-        for (var i = 0; i < array_length(_r.needs); i++) {
-            var _n = _r.needs[i], _info = storage_get_item_info(_n[0]);
-            _items += _mk(inventory_get_amount(_n[0]) >= _n[1] || P.first_brew) + (is_struct(_info) ? _info.name : _n[0]) + "\n";
-        }
-        forest_episode_init();
-        array_push(_list, { id: "pot_cauldron", text: "Котелок Сони",
-            desc: "Доктор продал мне рецепт подорожникового снадобья. В бабушкиной тайной комнате стоит котелок - попробую сварить в нём.\n\n"
-                + _items + _mk(global.secret_room_opened) + "Попасть в тайную комнату\n" + _mk(P.first_brew) + "Сварить снадобье в котелке",
-            done: P.first_brew, category: "side" });
-    }
+    if (prep_heal_ok()) return "";
+    if (!recipe_known("plantain_balm")) return "Купить рецепт снадобья у доктора (нижняя часть города)";
+    var _r = potion_recipes()[0];
+    if (!potion_can_brew(_r)) return "Купить подорожник, аптечный спирт и воск у доктора";
+    return "Сварить снадобья в котелке Сони (тайная комната)";
+}
+function prep_hint_sword() { return prep_sword_ok() ? "" : "Улучшить меч у кузнеца (нижняя часть города)"; }
+function prep_hint_farm() {
+    var C = global.ch2;
+    if (!C.letter_read)     return "Прочитать письмо Сони (почтовый ящик на ферме)";
+    if (!C.seeds_bought)    return "Купить новые семена у Джо";
+    if (!C.planted_watered) return "Посадить новые семена и полить";
+    if (array_length(global.sprinklers) == 0)
+        return (inventory_get_amount("sprinkler") > 0) ? "Поставить поливалку у грядок" : "Купить поливалку у изобретателя (нижняя часть города)";
+    var _u = sprinkler_uncovered();
+    if (_u > 0) return "Автополив не покрывает часть грядок: " + string(_u);
+    return "";
+}
+
+/// Реплика Макс у входа в лес — по ближайшему недостающему пункту
+function prep_missing_line() {
+    var C = global.ch2;
+    if (!C.maggie_done) return ["Сначала зайду к Мэгги.", "Она знает, что взять с собой."];
+    if (C.justin != "done") return ["Сначала зайду к Джастину.", "Обещала рассказать ему о приключении."];
+    if (ch2_food_count() < 2) return ["Я ещё не собрала еду в дорогу.", "Сначала вернусь на кухню."];
+    if (inventory_get_amount("flask_water") < 1) return ["Фляга пустая.", "Нужно наполнить её у колодца."];
+    if (!prep_heal_ok()) return recipe_known("plantain_balm")
+        ? ["Нужно взять запас подорожникового снадобья.", "Загляну к котелку."]
+        : ["Нужно взять запас подорожникового снадобья.", "Сначала - к доктору за рецептом."];
+    if (!prep_sword_ok()) return ["Сначала подготовлю меч у кузнеца.", "Потом отправлюсь в лес."];
+    if (!C.letter_read || !C.planted_watered) return ["Сначала закончу дела на ферме."];
+    if (array_length(global.sprinklers) == 0) return ["Грядки ещё без полива.", "Сначала установлю поливалку."];
+    if (sprinkler_uncovered() > 0) return ["Поливалка достаёт не до всех грядок.", "Надо поставить её иначе или купить ещё одну."];
+    return ["Кажется, я что-то забыла..."];
+}
+
+/// Вход в волшебный лес (obj_forest_to_mystic): true — можно идти
+function prep_gate() {
+    if (!ch2_active()) return true;
+    prep_init();
+    if (!global.ch2.frog_met || global.prep.forest_entered) return true;
+    if (prep_ready()) { global.prep.forest_entered = true; ch2_diary_new(); return true; }
+    dialog_seq_start([forest_page("max", prep_missing_line())], "");
+    return false;
+}
+
+/// Повторная реплика Джастина — про ближайший незавершённый пункт
+function justin_repeat_pages() {
+    if (prep_ready() || global.prep.forest_entered)
+        return [forest_page("justin", ["Ну что, всё готово?", "Потом расскажешь, что было в лесу!"])];
+    if (!prep_heal_ok())  return [forest_page("justin", ["За рецептами - к доктору.", "Он в нижней части города."])];
+    if (!prep_sword_ok()) return [forest_page("justin", ["Кузнец тоже в нижнем городе.", "Покажи ему меч."])];
+    if (array_length(global.sprinklers) == 0 || sprinkler_uncovered() > 0)
+        return [forest_page("justin", ["Поливалки продаёт изобретатель.", "Его мастерскую трудно не заметить."])];
+    return [forest_page("justin", ["Еда, вода - и можно в путь.", "А я пока дочитаю."])];
+}
+
+// ---------- кузнец ----------
+function smith_intro_pages() {
+    return [
+        forest_page("smith", ["Погоди-ка. Покажешь клинок?"]),
+        forest_page("max",   ["Это Меч героя. Мне пришлось пройти", "три испытания, чтобы его получить."]),
+        forest_page("smith", ["Значит, он тебе непросто достался. Хорошая работа...", "Только рукоять великовата для твоей руки."]),
+        forest_page("max",   ["А вы можете его улучшить?", "Я собираюсь дальше в волшебный лес."]),
+        forest_page("smith", ["Могу. Подгоню рукоять, поправлю кромку, проверю баланс.", "Будет удобнее держать и легче управляться в бою."]),
+        forest_page("max",   ["Он ведь останется тем же мечом?"]),
+        forest_page("smith", ["Конечно. Просто теперь будет лучше подходить тебе.", "Посмотри, сколько стоит работа."])
+    ];
+}
+
+// ---------- изобретатель ----------
+function inventor_intro_pages() {
+    var C = global.ch2;
+    var _hello = (C.justin == "done")
+        ? ["Здравствуйте. Джастин сказал, у вас есть поливалки,", "которые работают сами."]
+        : ["Здравствуйте. Эта штука сама поливает грядки?"];
+    var _p = [
+        forest_page("inventor", ["На грядку! Ботинки уже политы!"]),
+        forest_page("max",      _hello),
+        forest_page("inventor", ["\"Дождик номер один\"!", "Личный маленький дождь для твоего огорода."]),
+        forest_page("max",      ["Мне нужно иногда уходить в лес.", "А грядки сами себя не польют."]),
+        forest_page("inventor", ["Без него - не польют. А с ним будут получать воду", "каждое утро. Даже когда ты далеко."]),
+        forest_page("max",      ["Значит, я смогу уходить", "и не переживать за полив?"]),
+        forest_page("inventor", ["Если правильно поставишь. Видишь, куда долетает вода?", "Всё, что снаружи, придётся поливать самой или поставить ещё одну."]),
+        forest_page("max",      ["Тогда покажите, как выбрать место."]),
+        forest_page("inventor", ["Сначала выбери поливалку. При установке увидишь её зону.", "Расположи так, чтобы твои грядки попадали внутрь."])
+    ];
+    if (global.coins < SPRINKLER_PRICE) array_push(_p,
+        forest_page("max",      ["Мне нужно ещё немного накопить."]),
+        forest_page("inventor", ["Приходи! Только не слишком поздно.", "Я могу успеть придумать поливалку с зонтиком."]));
+    return _p;
+}
+function inventor_stock() {
+    return [{ id: "sprinkler", spr: spr_sprinkler_icon, col: make_color_rgb(176,120,56), name: "Дождик номер один", price: SPRINKLER_PRICE }];
 }

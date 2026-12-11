@@ -319,6 +319,7 @@ function storage_init() {
     ds_map_add(global.item_database, "plantain",      { name: "Подорожник",           category: "other", sell_price: 1, grow_days: 0, icon: spr_plantain_icon });
     ds_map_add(global.item_database, "pharm_alcohol", { name: "Аптечный спирт",       category: "other", sell_price: 1, grow_days: 0, icon: spr_pharm_alcohol_icon });
     ds_map_add(global.item_database, "wax",           { name: "Воск",                 category: "other", sell_price: 1, grow_days: 0, icon: spr_wax_icon });
+    ds_map_add(global.item_database, "sprinkler",     { name: "Дождик номер один",    category: "other", sell_price: 10, grow_days: 0, icon: spr_sprinkler_icon });   // поливалка изобретателя
 
     // === ХРАНИЛИЩЕ САРАЯ (по категориям) ===
     global.barn_storage = ds_map_create();
@@ -510,6 +511,7 @@ function hotbar_add_item(item_id) {
         case "plantain":           _spr = spr_plantain_icon;      break;
         case "pharm_alcohol":      _spr = spr_pharm_alcohol_icon; break;
         case "wax":                _spr = spr_wax_icon;           break;
+        case "sprinkler":          _spr = spr_sprinkler_icon;     break;   // поливалка: выбрать и поставить у грядок (scr_chapter2)
         default: return; // неизвестный предмет — не добавляем
     }
     array_push(_max.hotbar_items, { item: item_id, spr: _spr, is_seed: _is_seed, has_count: true });

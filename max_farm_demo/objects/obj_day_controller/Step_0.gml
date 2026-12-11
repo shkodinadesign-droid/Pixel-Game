@@ -198,7 +198,7 @@ if (variable_instance_exists(id, "_need_secret_room_start") && _need_secret_room
 if (variable_instance_exists(id, "_need_maggie_start") && _need_maggie_start) {
     _need_maggie_start = false;
     if (inventory_get_amount("flask") + inventory_get_amount("flask_water") < 1) inventory_add("flask", 1);   // фляга от Мэгги
-    global.coins = max(global.coins, 60);   // хватит на рецепт доктора (20) + ингредиенты (7) + аптечку (15)
+    global.coins = max(global.coins, 150);  // тест подготовки: рецепт 20 + ингредиенты 2x7 + меч 25 + поливалка 35 + семена
     global.next_spawn_tag = undefined;
     global.next_spawn_x   = 423;
     global.next_spawn_y   = 626;
@@ -683,6 +683,9 @@ function day_start_new() {
         watered = false;
         soil_update_sprite();
     }
+
+    // Поливалки изобретателя поливают свою зону — где бы ни была Макс (scr_chapter2)
+    sprinkler_water_all();
 
     // Рост фруктовых деревьев
     with (obj_fruit_tree) {

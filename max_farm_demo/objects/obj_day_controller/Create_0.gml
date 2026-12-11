@@ -379,6 +379,7 @@ meggie_diary_msg_timer = 0;  // время показа уведомления
 
 // Атмосфера: дождь в день после ночи с лягушонком (обычно 4-й), звуки и светлячки в лесу (постоянный объект)
 if (!instance_exists(obj_ambience)) instance_create_depth(0, 0, -100, obj_ambience);
+if (!instance_exists(obj_sprinkler_ctrl)) instance_create_depth(0, 0, 1350, obj_sprinkler_ctrl);   // поливалки на ферме (постоянный)
 
 // Сюжетные предметы (ключ, фото) — в хотбар, когда Макс появится (нужно для тестового старта)
 quest_sync_done = false;
