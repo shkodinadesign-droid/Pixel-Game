@@ -164,7 +164,7 @@ else if (food_msg_t > 0)       _ftxt = _med ? "Я и так в порядке." 
 else if (selected_food != "") {
     var _fi = storage_get_item_info(selected_food);
     var _fn = (is_struct(_fi) && variable_struct_exists(_fi, "name")) ? _fi.name : selected_food;
-    _ftxt = ((selected_food == "flask_water") ? "Выпить: " : (item_is_medicine(selected_food) ? "Применить: " : "Съесть: ")) + _fn + " (+" + string(food_heal(selected_food)) + " здоровья) - щёлкни ещё раз";
+    _ftxt = (item_is_drink(selected_food) ? "Выпить: " : (item_is_medicine(selected_food) ? "Применить: " : "Съесть: ")) + _fn + " (+" + string(food_heal(selected_food)) + " здоровья) - щёлкни ещё раз";
 }
 if (_ftxt != "") {
     draw_set_font(fnt_ui); draw_set_halign(fa_center); draw_set_valign(fa_middle);

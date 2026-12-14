@@ -53,6 +53,8 @@ function food_heal(_id) {
         case "flask_water":   return 10;   // вода из фляги
         case "medkit":        return 50;   // аптечка доктора — удобно, но дорого
         case "plantain_balm": return 25;   // снадобье подорожника из котелка — дешевле, если сварить самой
+        case "honey_balm":    return 20;   // медовый бальзам со стола травника
+        case "ivan_tea":      return 15;   // иван-чай с мёдом со стола травника
     }
     return 0;
 }
@@ -307,10 +309,18 @@ function potion_brew(_r) {
     return true;
 }
 /// Предмет применяется, а не съедается (подсказка над панелью)
-function item_is_medicine(_id) { return _id == "medkit" || _id == "plantain_balm"; }
+function item_is_medicine(_id) { return _id == "medkit" || _id == "plantain_balm" || _id == "honey_balm"; }
+/// Предмет выпивают («Выпить:»)
+function item_is_drink(_id) { return _id == "flask_water" || _id == "ivan_tea"; }
 
 /// Котелок в тайной комнате доступен: есть рецепт и комната открыта
-function cauldron_ready() { forest_episode_init(); potions_init(); return global.secret_room_opened && array_length(variable_struct_get_names(global.potions.recipes)) > 0; }
+function cauldron_ready() {
+    forest_episode_init(); potions_init();
+    if (!global.secret_room_opened) return false;
+    var _r = potion_recipes();
+    for (var i = 0; i < array_length(_r); i++) if (recipe_known(_r[i].id)) return true;
+    return false;
+}
 /// Книгу котелка можно открыть: есть рецепт и куплены все ингредиенты хотя бы для одного (после первого снадобья — всегда)
 function cauldron_can_open() {
     if (!cauldron_ready()) return false;
@@ -356,6 +366,9 @@ function potions_on_event(_event) {
         case "cauldron_done":
             ch2_diary_new();
             return true;
+        case "bear_intro":                                    // знакомство с медвежонком -> его витрина
+            with (obj_lt_honey_bear) { shop_items = bear_stock(); shop_state = 4; global.control_locked = true; rebuild_sell_items(); }
+            return true;
     }
     return false;
 }
@@ -367,12 +380,54 @@ function doctor_stock() {
         { id: "plantain",        spr: spr_plantain_icon,        col: make_color_rgb(96,160,70),   name: "Подорожник",        price: 2  },
         { id: "pharm_alcohol",   spr: spr_pharm_alcohol_icon,   col: make_color_rgb(200,226,236), name: "Аптечный спирт",    price: 3  },
         { id: "wax",             spr: spr_wax_icon,             col: make_color_rgb(240,200,90),  name: "Воск",              price: 2  },
-        { id: "recipe_plantain", spr: spr_recipe_plantain_icon, col: make_color_rgb(244,232,200), name: "Рецепт: снадобье подорожника", price: 20, recipe: "plantain_balm" }
+        { id: "recipe_plantain", spr: spr_recipe_plantain_icon, col: make_color_rgb(244,232,200), name: "Рецепт: снадобье подорожника", price: 20, recipe: "plantain_balm" },
+        // рецепты для стола травника (мёд и иван-чай — у медвежонка); иконка рецепта пока общая
+        { id: "recipe_ivan_tea",   spr: spr_recipe_plantain_icon, col: make_color_rgb(244,232,200), name: "Рецепт: иван-чай с мёдом", price: 10, recipe: "ivan_tea" },
+        { id: "recipe_honey_balm", spr: spr_recipe_plantain_icon, col: make_color_rgb(244,232,200), name: "Рецепт: медовый бальзам",  price: 15, recipe: "honey_balm" }
     ];
     var _out = [];
     for (var i = 0; i < array_length(_all); i++)
         if (!variable_struct_exists(_all[i], "recipe") || !recipe_known(_all[i].recipe)) array_push(_out, _all[i]);
     return _out;
+}
+
+// ===== МЕДВЕЖОНОК И СТОЛ ТРАВНИКА =====
+// Медвежонок — obj_lt_honey_bear у медовой лавки в нижнем городе (сам нарисован в spr_lt_honey_kiosk), магазин как
+// у доктора. Стол травника — obj_secret_plant_table в тайной комнате, окно obj_ui_herbal (зелёный котелок).
+// Рецепты стола покупаются у доктора, как снадобье подорожника. Цены и числа здоровья — предложения, можно менять.
+
+/// Рецепты стола травника (формат как potion_recipes)
+function herbal_recipes() {
+    return [
+        { id: "ivan_tea", name: "Иван-чай с мёдом", icon: spr_ivan_tea_icon,
+          desc: "Тёплый чай в дорогу. Выпить: +15 здоровья.",
+          needs: [["ivan_chai", 1], ["honey", 1]] },
+        { id: "honey_balm", name: "Медовый бальзам", icon: spr_honey_balm_icon,
+          desc: "Подорожник на мёду. Применить: +20 здоровья.",
+          needs: [["plantain", 1], ["honey", 1]] }
+    ];
+}
+function herbal_known_any() {
+    var _r = herbal_recipes();
+    for (var i = 0; i < array_length(_r); i++) if (recipe_known(_r[i].id)) return true;
+    return false;
+}
+/// Витрина медвежонка
+function bear_stock() {
+    return [
+        { id: "honey",     spr: spr_honey_icon,     col: make_color_rgb(236,170,40), name: "Мёд",        price: 4 },
+        { id: "plantain",  spr: spr_plantain_icon,  col: make_color_rgb(96,160,70),  name: "Подорожник", price: 2 },
+        { id: "ivan_chai", spr: spr_ivan_chai_icon, col: make_color_rgb(214,92,160), name: "Иван-чай",   price: 2 }
+    ];
+}
+/// Знакомство с медвежонком (E у лавки); в конце — витрина ("bear_intro")
+function bear_intro_pages() {
+    return [
+        forest_page("max",  ["Привет! Ого, ты такой маленький,", "а уже бизнесмен =)"]),
+        forest_page("bear", ["Ха-ха! Да, я взрослый!", "Я собираю травы в горах и продаю нашим жителям."]),
+        forest_page("bear", ["Травы целебные - их можно использовать в варке", "лекарств и чая. А рецепт ты можешь купить у доктора =)"]),
+        forest_page("bear", ["Могу предложить свои товары!"])
+    ];
 }
 
 // =====================================================================================================

@@ -39,7 +39,7 @@ if (brew_done) {
     brew_done_timer--;
     if (brew_done_timer <= 0) {
         brew_done = false; pot_items = [];
-        if (!global.potions.first_brew) {             // первое снадобье — реплика Макс, задание «Котелок Сони»
+        if (!herbal && !global.potions.first_brew) {             // первое снадобье — реплика Макс, задание «Котелок Сони»
             global.potions.first_brew = true;
             if (owns_lock) global.control_locked = false;
             instance_destroy();
