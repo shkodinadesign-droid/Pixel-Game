@@ -1,6 +1,8 @@
-// ===== ПОЛИВАЛКА НА ГРЯДКЕ (DRAW) — утром (до 8:00) крутится и брызгает =====
+// ===== ПОЛИВАЛКА НА ГРЯДКЕ (DRAW) — утром (до 8:00) и сразу после установки крутится и брызгает =====
 draw_self();
-var _on = global.sprinkler_morning > 0
+var _fresh = variable_instance_exists(id, "idx") && idx < array_length(global.sprinklers)
+          && variable_struct_exists(global.sprinklers[idx], "spray") && global.sprinklers[idx].spray > 0;
+var _on = _fresh || global.sprinkler_morning > 0
        || (instance_exists(obj_day_controller) && obj_day_controller.hour >= 6 && obj_day_controller.hour < 8);
 if (!_on) exit;
 for (var k = 0; k < 10; k++) {

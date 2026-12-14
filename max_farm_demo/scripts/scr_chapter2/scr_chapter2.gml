@@ -386,6 +386,7 @@ function doctor_stock() {
 #macro PREP_BALMS           2     // сколько снадобий подорожника взять в первый поход
 #macro SWORD_UPGRADE_PRICE  25    // первое улучшение меча у кузнеца, монет
 #macro SPRINKLER_PRICE      35    // «Дождик номер один», монет
+#macro SPRINKLER_FIRST_SPRAY 240  // кадров брызг сразу после установки поливалки
 #macro SPRINKLER_RADIUS     2     // клеток во все стороны (квадрат 5x5)
 #macro SOIL_CELL            32    // клетка грядки, пикселей
 

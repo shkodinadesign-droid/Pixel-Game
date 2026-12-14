@@ -1,6 +1,8 @@
 // ===== ПОЛИВАЛКИ НА ФЕРМЕ — КОНТРОЛЛЕР (STEP) =====
 prep_init();
 if (global.sprinkler_morning > 0) global.sprinkler_morning--;
+for (var i = 0; i < array_length(global.sprinklers); i++)          // брызги сразу после установки
+    if (variable_struct_exists(global.sprinklers[i], "spray") && global.sprinklers[i].spray > 0) global.sprinklers[i].spray--;
 ghost_on = false; ghost_pick = false; ghost_msg = "";
 if (room != rm_farm || !instance_exists(obj_max)) { built_ver = -1; exit; }
 
@@ -8,7 +10,7 @@ if (room != rm_farm || !instance_exists(obj_max)) { built_ver = -1; exit; }
 if (built_ver != global.sprinkler_ver || instance_number(obj_sprinkler) != array_length(global.sprinklers)) {
     with (obj_sprinkler) instance_destroy();
     for (var i = 0; i < array_length(global.sprinklers); i++)
-        instance_create_depth(global.sprinklers[i].x, global.sprinklers[i].y + 10, -101, obj_sprinkler);
+        with (instance_create_depth(global.sprinklers[i].x, global.sprinklers[i].y + 10, -101, obj_sprinkler)) idx = i;
     built_ver = global.sprinkler_ver;
 }
 
@@ -48,8 +50,11 @@ if (ghost_pick) {                                          // снять
     inventory_add("sprinkler", 1);
     audio_play_sound(snd_ui_click, 0, false, 0.6, 0, 0.8);
 } else if (ghost_on && ghost_ok) {                         // поставить
-    array_push(global.sprinklers, { x: ghost_x, y: ghost_y });
+    array_push(global.sprinklers, { x: ghost_x, y: ghost_y, spray: SPRINKLER_FIRST_SPRAY });
     global.sprinkler_ver++;
+    // сразу пробный полив: брызги + вскопанные клетки в зоне этой поливалки становятся политыми
+    var _rr = SPRINKLER_RADIUS * SOIL_CELL + 2, _gx = ghost_x, _gy = ghost_y;
+    with (obj_soil) if (dug && abs(x - _gx) <= _rr && abs(y - _gy) <= _rr) { watered = true; soil_update_sprite(); }
     inventory_remove("sprinkler", 1);
     if (inventory_get_amount("sprinkler") <= 0) _p.selected_sprinkler = false;
     audio_play_sound(snd_water_can, 0, false, 0.5);
