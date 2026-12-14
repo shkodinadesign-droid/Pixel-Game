@@ -230,7 +230,7 @@ function storage_init() {
         source: "beehive",
         sell_price: 2,
         grow_days: 0,
-        icon: spr_honey_icon          // временная иконка (tools/village/b55_bear_herbal.py)
+        icon: spr_honey_icon          // tools/village/b57_honey_herbalist_v1.py
     });
 
     // --- ВЫПЕЧКА ---
@@ -315,7 +315,7 @@ function storage_init() {
         icon: spr_flask_water_icon
     });
 
-    // --- Доктор и котелок Сони (scr_chapter2, раздел «снадобья»; иконки временные — b51_doctor_icons.py) ---
+    // --- Доктор и котелок Сони (scr_chapter2, раздел «снадобья»; иконки автора 12-14 — b56_doctor_icons_v1.py) ---
     // Продажа — дёшево: купить компоненты, сварить и продать не выгодно (сценарий, уточнения для Клода)
     ds_map_add(global.item_database, "medkit",        { name: "Аптечка",              category: "other", sell_price: 5, grow_days: 0, icon: spr_medkit_icon });
     ds_map_add(global.item_database, "plantain_balm", { name: "Снадобье подорожника", category: "other", sell_price: 3, grow_days: 0, icon: spr_plantain_balm_icon });

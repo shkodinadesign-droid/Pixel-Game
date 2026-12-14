@@ -381,9 +381,9 @@ function doctor_stock() {
         { id: "pharm_alcohol",   spr: spr_pharm_alcohol_icon,   col: make_color_rgb(200,226,236), name: "Аптечный спирт",    price: 3  },
         { id: "wax",             spr: spr_wax_icon,             col: make_color_rgb(240,200,90),  name: "Воск",              price: 2  },
         { id: "recipe_plantain", spr: spr_recipe_plantain_icon, col: make_color_rgb(244,232,200), name: "Рецепт: снадобье подорожника", price: 20, recipe: "plantain_balm" },
-        // рецепты для стола травника (мёд и иван-чай — у медвежонка); иконка рецепта пока общая
-        { id: "recipe_ivan_tea",   spr: spr_recipe_plantain_icon, col: make_color_rgb(244,232,200), name: "Рецепт: иван-чай с мёдом", price: 10, recipe: "ivan_tea" },
-        { id: "recipe_honey_balm", spr: spr_recipe_plantain_icon, col: make_color_rgb(244,232,200), name: "Рецепт: медовый бальзам",  price: 15, recipe: "honey_balm" }
+        // рецепты для стола травника (мёд и иван-чай — у медвежонка)
+        { id: "recipe_ivan_tea",   spr: spr_recipe_ivan_tea_icon, col: make_color_rgb(244,232,200), name: "Рецепт: иван-чай с мёдом", price: 10, recipe: "ivan_tea" },
+        { id: "recipe_honey_balm", spr: spr_recipe_honey_balm_icon, col: make_color_rgb(244,232,200), name: "Рецепт: медовый бальзам",  price: 15, recipe: "honey_balm" }
     ];
     var _out = [];
     for (var i = 0; i < array_length(_all); i++)
@@ -420,13 +420,14 @@ function bear_stock() {
         { id: "ivan_chai", spr: spr_ivan_chai_icon, col: make_color_rgb(214,92,160), name: "Иван-чай",   price: 2 }
     ];
 }
-/// Знакомство с медвежонком (E у лавки); в конце — витрина ("bear_intro")
+/// Знакомство с медвежонком (E у лавки); в конце — витрина ("bear_intro").
+/// Лицо (spr_bear_face): 0 спокоен, 1 смеётся, 2 задумался, 3 удивился, 4 подмигивает, 5 показывает мёд
 function bear_intro_pages() {
     return [
         forest_page("max",  ["Привет! Ого, ты такой маленький,", "а уже бизнесмен =)"]),
-        forest_page("bear", ["Ха-ха! Да, я взрослый!", "Я собираю травы в горах и продаю нашим жителям."]),
-        forest_page("bear", ["Травы целебные - их можно использовать в варке", "лекарств и чая. А рецепт ты можешь купить у доктора =)"]),
-        forest_page("bear", ["Могу предложить свои товары!"])
+        forest_page("bear", ["Ха-ха! Да, я взрослый!", "Я собираю травы в горах и продаю нашим жителям."], 1),
+        forest_page("bear", ["Травы целебные - их можно использовать в варке", "лекарств и чая. А рецепт ты можешь купить у доктора =)"], 4),
+        forest_page("bear", ["Могу предложить свои товары!"], 5)
     ];
 }
 
