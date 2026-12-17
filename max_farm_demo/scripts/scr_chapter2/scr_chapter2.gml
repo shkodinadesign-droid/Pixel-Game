@@ -77,9 +77,9 @@ function ch2_food_count() {
     return _n;
 }
 
-/// Запасы для похода: 2 порции еды и полная фляга (считается по тому, что сейчас в рюкзаке)
+/// Запасы для похода: 2 порции еды (фляга с водой — от Мэгги, в условия не входит; 12-17)
 function ch2_supplies_ok() {
-    return ch2_food_count() >= 2 && inventory_get_amount("flask_water") >= 1;
+    return ch2_food_count() >= 2;
 }
 
 // ---------- письмо Сони ----------
@@ -142,7 +142,7 @@ function ch2_on_event(_event) {
             break;
         case "ch2_maggie":
             C.maggie_done = true;
-            inventory_add("flask", 1);                          // пустая фляга — наполнить у колодца
+            inventory_add("flask_water", 1);                    // Мэгги даёт флягу уже с водой; пустую можно наполнить у колодца
             ch2_diary_new();
             break;
         case "ch2_justin_hint":
@@ -207,12 +207,13 @@ function ch2_step() {
         }
         exit;
     }
-    // Полная готовность (все четыре направления, prep_ready) — реплика Макс один раз; карточка — «Отправиться в волшебный лес»
-    if (!C.final_done && _free && prep_ready()) {
+    // Полная готовность (все галочки зелёные, prep_ready): Макс достаёт меч (obj_fx_sword_raise) и говорит, что пора
+    // в первую вылазку; карточка — «Отправиться в волшебный лес». Один раз.
+    if (!C.final_done && _free && prep_ready() && !instance_exists(obj_fx_sword_raise)) {
         ch2_t += 1;
         if (ch2_t >= 60) {
             ch2_t = 0;
-            dialog_seq_start([forest_page("max", ["Еда и вода с собой, снадобья тоже. Меч готов,", "грядки будут поливаться... Теперь можно идти!"])], "ch2_final");
+            instance_create_depth(obj_max.x, obj_max.y, obj_max.depth - 1, obj_fx_sword_raise);
         }
         exit;
     }
@@ -228,37 +229,39 @@ function ch2_quests(_list) {
     var C = global.ch2;
     if (!C.frog_met) return;
     prep_init(); potions_init();
-    var _mk = function(_ok) { return _ok ? "[x] " : "[ ] "; };
-    var _desc, _title = "Подготовиться к лесу";
+    var _desc, _title = "Подготовиться к лесу", _check = [];
     if (!C.maggie_done) {
-        _desc = "Меч героя у меня! Лягушонок говорит, что теперь я смогу добраться до необычных ингредиентов в глубине леса. Но сначала - подготовиться к дороге.\n\n"
-              + "Сейчас: поговорить с Мэгги. Она знает, что взять с собой.";
-    } else if (C.justin != "done") {
-        _desc = "Мэгги дала флягу и советы в дорогу.\n\nСейчас: зайти к Джастину и рассказать ему о приключении. Его дом - в деревне.";
+        _desc = "Меч героя у меня! Пора готовиться к лесу.\n\nПоговорить с Мэгги.";
     } else {
-        var _food = ch2_food_count(), _water = inventory_get_amount("flask_water") >= 1;
-        var _balm = inventory_get_amount("plantain_balm");
-        var _line = function(_ok, _name, _status, _hint) {
-            return (_ok ? "[x] " : "[ ] ") + _name + ": " + _status + (_ok || _hint == "" ? "" : "\n      -> " + _hint) + "\n";
-        };
-        _desc = "Перед лесом всё должно быть готово одновременно.\n\n"
-              + _line(prep_supplies_ok(), "Припасы", "еда " + string(min(_food, 2)) + "/2, фляга с водой " + string(_water ? 1 : 0) + "/1", prep_hint_supplies())
-              + _line(prep_heal_ok(), "Лечение", "снадобье подорожника " + string(min(_balm, PREP_BALMS)) + "/" + string(PREP_BALMS), prep_hint_heal())
-              + _line(prep_sword_ok(), "Меч", prep_sword_ok() ? "улучшен у кузнеца" : "не улучшен", prep_hint_sword())
-              + _line(prep_farm_ok(), "Хозяйство", prep_farm_ok() ? "посадки под автополивом" : "автополив не настроен", prep_hint_farm())
-              + "\nЕду и снадобья можно применить в походе: два щелчка в нижней панели. Аптечки доктора - дополнительно.";
-        if (prep_ready() || global.prep.forest_entered) {
+        // явный чек-лист (пункты автора, 12-17): дневник рисует галочки (obj_diary), подсказка — под первым невыполненным
+        var _food = ch2_food_count(), _balm = inventory_get_amount("plantain_balm");
+        var _sup_hint = prep_hint_supplies();
+        if (_sup_hint == "Приготовить еду в пекарне") _sup_hint = "Готово " + string(min(_food, 2)) + " из 2 - пекарня";
+        var _heal_hint = prep_hint_heal();
+        if (_heal_hint == "Сварить в котелке Сони") _heal_hint = "Готово " + string(min(_balm, PREP_BALMS)) + " из " + string(PREP_BALMS) + " - котелок Сони";
+        var _seeds_ok = C.letter_read && C.seeds_bought && C.planted_watered;
+        _desc  = "";
+        _check = [
+            { ok: C.justin == "done",  text: "Поговорить с Джастином", hint: "Его дом - в деревне" },
+            { ok: prep_supplies_ok(),  text: "Приготовить 2 блюда",    hint: _sup_hint },
+            { ok: prep_heal_ok(),      text: "Сварить 2 зелья",        hint: _heal_hint },
+            { ok: prep_sword_ok(),     text: "Улучшить меч",           hint: prep_hint_sword() },
+            { ok: _seeds_ok,           text: "Посадить новые семена",  hint: _seeds_ok ? "" : prep_hint_farm() },
+            { ok: prep_farm_ok(),      text: "Купить поливалки",       hint: prep_hint_farm() }
+        ];
+        if (C.justin == "done" && (prep_ready() || global.prep.forest_entered)) {
             _title = "Отправиться в волшебный лес";
-            _desc = "Еда и вода с собой, снадобья тоже. Меч готов, грядки будут поливаться.\n\nТеперь можно идти: тропа за лесной опушкой ведёт в волшебный лес.";
+            _desc  = "Всё готово!\n\nЧерез лес - к чаще с пещерой. Тропа за пещерой ведёт в лес магии.";
+            _check = [];
         }
     }
-    array_push(_list, { id: "ch2_prep", text: _title, desc: _desc, done: global.prep.forest_entered, category: "main" });
+    array_push(_list, { id: "ch2_prep", text: _title, desc: _desc, checklist: _check, done: global.prep.forest_entered, category: "main" });
 
     if (C.toby != "none") {
         array_push(_list, {
             id: "ch2_toby_pie",
             text: "Заказ: пирог для Тоби",
-            desc: "Тоби заказал картофельный пирог - для всей семьи.\n\nНужны картофель, молоко, яйцо, мука и дрожжи. Готовить - на рабочем столе в пекарне. Тоби зайдёт сам, когда пирог будет готов.\n\nХороший заработок на подготовку к лесу.",
+            desc: "Картофельный пирог для семьи Тоби.\n\nКартофель, молоко, яйцо, мука, дрожжи. Готовить в пекарне - Тоби зайдёт сам.",
             done: C.toby == "done",
             category: "side"
         });
@@ -520,30 +523,35 @@ function prep_ready() {
 /// Ближайший шаг каждого направления (для дневника и подсказок)
 function prep_hint_supplies() {
     var _food = ch2_food_count();
-    if (inventory_get_amount("flask_water") < 1)
-        return (inventory_get_amount("flask") > 0) ? "Наполнить флягу у колодца на ферме" : "Взять флягу у Мэгги";
-    if (_food < 2) return "Приготовить еду в дорогу (" + string(_food) + " из 2)";
+    if (_food < 2) return "Приготовить еду в пекарне";
     return "";
 }
 function prep_hint_heal() {
     potions_init();
     if (prep_heal_ok()) return "";
-    if (!recipe_known("plantain_balm")) return "Купить рецепт снадобья у доктора (нижняя часть города)";
-    var _r = potion_recipes()[0];
-    if (!potion_can_brew(_r)) return "Купить подорожник, аптечный спирт и воск у доктора";
-    return "Сварить снадобья в котелке Сони (тайная комната)";
+    if (!recipe_known("plantain_balm")) return "Рецепт - у доктора";
+    if (!potion_can_brew(potion_recipes()[0])) return "Купить ингредиенты у доктора";
+    return "Сварить в котелке Сони";
 }
-function prep_hint_sword() { return prep_sword_ok() ? "" : "Улучшить меч у кузнеца (нижняя часть города)"; }
+function prep_hint_sword() { return prep_sword_ok() ? "" : "Кузнец - в нижнем городе"; }
 function prep_hint_farm() {
     var C = global.ch2;
-    if (!C.letter_read)     return "Прочитать письмо Сони (почтовый ящик на ферме)";
-    if (!C.seeds_bought)    return "Купить новые семена у Джо";
-    if (!C.planted_watered) return "Посадить новые семена и полить";
+    if (!C.letter_read)     return "Прочитать письмо Сони";
+    if (!C.seeds_bought)    return "Купить семена у Джо";
+    if (!C.planted_watered) return "Посадить семена и полить";
     if (array_length(global.sprinklers) == 0)
-        return (inventory_get_amount("sprinkler") > 0) ? "Поставить поливалку у грядок" : "Купить поливалку у изобретателя (нижняя часть города)";
+        return (inventory_get_amount("sprinkler") > 0) ? "Поставить поливалку у грядок" : "Поливалка - у изобретателя";
     var _u = sprinkler_uncovered();
-    if (_u > 0) return "Автополив не покрывает часть грядок: " + string(_u);
+    if (_u > 0) return "Без полива грядок: " + string(_u);
     return "";
+}
+
+/// Первая вылазка: страницы после того, как Макс достала меч (obj_fx_sword_raise)
+function ch2_final_pages() {
+    return [
+        forest_page("max", ["Теперь пора в путь!", "Моя первая вылазка в магический лес =)"], 1),
+        forest_page("max", ["Карты у меня нет, но я точно знаю:", "надо идти через лес и через чащу с пещерой."], 2)
+    ];
 }
 
 /// Реплика Макс у входа в лес — по ближайшему недостающему пункту
@@ -552,7 +560,6 @@ function prep_missing_line() {
     if (!C.maggie_done) return ["Сначала зайду к Мэгги.", "Она знает, что взять с собой."];
     if (C.justin != "done") return ["Сначала зайду к Джастину.", "Обещала рассказать ему о приключении."];
     if (ch2_food_count() < 2) return ["Я ещё не собрала еду в дорогу.", "Сначала вернусь на кухню."];
-    if (inventory_get_amount("flask_water") < 1) return ["Фляга пустая.", "Нужно наполнить её у колодца."];
     if (!prep_heal_ok()) return recipe_known("plantain_balm")
         ? ["Нужно взять запас подорожникового снадобья.", "Загляну к котелку."]
         : ["Нужно взять запас подорожникового снадобья.", "Сначала - к доктору за рецептом."];

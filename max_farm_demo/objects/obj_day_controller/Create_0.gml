@@ -32,6 +32,9 @@ var TEST_FROM_SWORD = true;
 // Только при TEST_FROM_SWORD: true — лягушонок и Мэгги в «Геройских буднях» уже пройдены (фляга в рюкзаке);
 // старт в деревне перед дверью Мэгги — сразу реплика «пора зайти к Джастину» -> дом Джастина. Обычно false.
 var TEST_FROM_MAGGIE_CH2 = true;
+// Только при TEST_FROM_MAGGIE_CH2: true — подготовка к лесу вся сделана (Джастин, 2 блюда, 2 снадобья, меч у кузнеца,
+// семена посажены, поливалка стоит); старт на ферме у дома — сразу сцена «Макс достаёт меч» и первая вылазка. Обычно false.
+var TEST_FROM_SORTIE = true;
 // Только при TEST_DAY = 4: true — день 4, но лягушонок, Мэгги и тайник уже пройдены, ключ и фото в хотбаре;
 // старт прямо в тайной комнате бабушки Сони (первый осмотр комнаты -> зелёная тетрадь -> Джо -> пещера).
 var TEST_DAY4_SECRET_ROOM = true;
@@ -227,6 +230,20 @@ if (_apply_test && TEST_DAY >= 4) {
                     global.potions.maggie_hint = true;
                     _need_sword_start  = false;
                     _need_maggie_start = true;  // Step: первым кадром — в деревню, перед дверью Мэгги
+                    if (TEST_FROM_SORTIE) {     // всё к первой вылазке готово (предметы — в Step)
+                        prep_init();
+                        with (global.ch2) {
+                            kex_seen = true; letter_read = true; joe_talk_done = true; seeds_bought = true;
+                            planted_watered = true; justin_hint = true; justin = "done";
+                        }
+                        global.prep.smith_met = true; global.prep.sword_level = 1; global.prep.inventor_met = true;
+                        global.prep.sprinkler_bought = true; global.prep.sprinkler_said = true;
+                        global.sprinklers = [{ x: 224, y: 480 }]; global.sprinkler_ver++;    // у грядок на ферме
+                        global.potions.doctor_met = true; global.potions.recipes[$ "plantain_balm"] = true;
+                        global.potions.cauldron_seen = true; global.potions.first_brew = true;
+                        _need_maggie_start = false;
+                        _need_sortie_start = true;  // Step: первым кадром — на ферму, к дому
+                    }
                 }
             }
         }

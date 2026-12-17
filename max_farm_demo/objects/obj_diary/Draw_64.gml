@@ -262,6 +262,25 @@ switch (current_tab) {
             draw_set_font(fnt_ui);
             draw_set_color(c_black);
             text_draw_ext(_sh_tx, _ty2 + 8, _sel_q.desc, 16, _sh_tw);
+            // чек-лист задания (checklist: [{ok, text, hint}]): галочка + пункт; подсказка — под первым невыполненным
+            if (variable_struct_exists(_sel_q, "checklist") && array_length(_sel_q.checklist) > 0) {
+                var _cy = _ty2 + 8 + ((_sel_q.desc == "") ? 0 : string_height_ext(_sel_q.desc, 16, _sh_tw) + 4), _hint_done = false;
+                draw_set_valign(fa_middle);
+                for (var _ci = 0; _ci < array_length(_sel_q.checklist); _ci++) {
+                    var _it = _sel_q.checklist[_ci];
+                    draw_sprite(_it.ok ? spr_cook_check_green : spr_cook_check_red, 0, _sh_tx, _cy);
+                    draw_set_color(_it.ok ? make_color_rgb(70, 130, 80) : c_black);
+                    text_draw(_sh_tx + 24, _cy + 9, _it.text);
+                    _cy += 18;
+                    if (!_it.ok && !_hint_done && _it.hint != "") {
+                        _hint_done = true;
+                        draw_set_color(make_color_rgb(150, 100, 50));
+                        text_draw(_sh_tx + 24, _cy + 3, "- " + _it.hint);
+                        _cy += 14;
+                    }
+                }
+                draw_set_valign(fa_top);
+            }
         } else {
             draw_set_font(fnt_ui);
             draw_set_halign(fa_center);

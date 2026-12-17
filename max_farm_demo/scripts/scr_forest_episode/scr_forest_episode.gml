@@ -5,6 +5,8 @@
 
 #macro FOREST_SPAWN_X        96     // точка появления в лесу (вход из деревни)
 #macro FOREST_SPAWN_Y        800
+#macro MAGIC_PATH_SPAWN_X    60     // тропа в лес магии (rm_magic_path): появление слева, из чащи с пещерой
+#macro MAGIC_PATH_SPAWN_Y    430
 #macro VILLAGE_FOREST_SPAWN_X 1440  // точка появления в деревне (возврат из леса), левее выхода в лес
 #macro VILLAGE_FOREST_SPAWN_Y 360
 // Второе испытание «Ледяные пятнашки» (obj_trial2_ice): ID плит по строкам, 0 — пустая ячейка
@@ -57,7 +59,7 @@ function forest_episode_init() {
 /// @func forest_area()
 /// @desc Текущая область для отметки "Вы здесь" на карте: "farm" / "village" / "forest"
 function forest_area() {
-    if (room == rm_mystic_forest) return "mystic";
+    if (room == rm_mystic_forest || room == rm_magic_path) return "mystic";
     if (room == rm_cave || room == rm_cave_arena || room == rm_trial_2_ice || room == rm_trial3_corridor || room == rm_trial3_tish || room == rm_trial3_sword) return "cave";
     if (room == rm_forest_entrance) return "forest";
     if (room == rm_village || room == rm_joshua_shop || room == rm_butcher_shop || room == rm_maggie_house || room == rm_justin_house) return "village";

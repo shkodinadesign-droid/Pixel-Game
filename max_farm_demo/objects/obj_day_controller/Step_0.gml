@@ -194,10 +194,26 @@ if (variable_instance_exists(id, "_need_secret_room_start") && _need_secret_room
     exit;
 }
 
+// Тест-старт: подготовка к лесу вся сделана (TEST_FROM_SORTIE) — на ферме у дома; ch2_step сам запустит «Макс достаёт меч»
+if (variable_instance_exists(id, "_need_sortie_start") && _need_sortie_start) {
+    _need_sortie_start = false;
+    if (inventory_get_amount("flask") + inventory_get_amount("flask_water") < 1) inventory_add("flask_water", 1);
+    if (ch2_food_count() < 2) { inventory_add("potato_pie", 1); inventory_add("carrot_muffin", 1); }
+    if (inventory_get_amount("plantain_balm") < PREP_BALMS) inventory_add("plantain_balm", PREP_BALMS - inventory_get_amount("plantain_balm"));
+    global.coins = max(global.coins, 500);
+    global.next_spawn_tag = undefined;
+    global.next_spawn_x   = 454;
+    global.next_spawn_y   = 227;
+    global.spawn_facing   = "down";
+    global.control_locked = true;
+    room_goto(rm_farm);
+    exit;
+}
+
 // Тест-старт: Мэгги в «Геройских буднях» пройдена (TEST_FROM_MAGGIE_CH2) — как выход из дома Мэгги
 if (variable_instance_exists(id, "_need_maggie_start") && _need_maggie_start) {
     _need_maggie_start = false;
-    if (inventory_get_amount("flask") + inventory_get_amount("flask_water") < 1) inventory_add("flask", 1);   // фляга от Мэгги
+    if (inventory_get_amount("flask") + inventory_get_amount("flask_water") < 1) inventory_add("flask_water", 1);   // фляга с водой от Мэгги
     global.coins = max(global.coins, 500);  // тест подготовки (с запасом): меч, поливалка, рецепты доктора, травы и мёд медвежонка
     global.next_spawn_tag = undefined;
     global.next_spawn_x   = 423;
