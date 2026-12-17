@@ -6,5 +6,8 @@ if (!variable_global_get(first_visit_key) && shop_state == 0 && !global.control_
     dialog_seq_start(wshop_intro_pages(), "wshop_intro");
     exit;
 }
+var _coins = global.coins;
 event_inherited();
+if (global.coins < _coins) happy_t = 70;                 // купили — кот радуется
+if (happy_t > 0) happy_t--;
 depth = -y;

@@ -40,6 +40,7 @@ function ch2_diary_new() { global.diary_has_new = true; global.diary_was_read = 
 
 /// Сколько здоровья даёт блюдо Макс (из 100). Не всё сразу: самое сытное — треть.
 function food_heal(_id) {
+    if (item_is_spiced(_id)) return food_heal(spiced_base(_id)) + spice_def(spiced_spice(_id)).heal;   // с приправой — сытнее
     switch (_id) {
         case "pizza":         return 35;
         case "potato_pie":    return 30;
@@ -73,8 +74,60 @@ function food_eat(_id) {
 /// Порций готовой еды в рюкзаке
 function ch2_food_count() {
     var _ids = CH2_FOODS, _n = 0;
+    var _sp = inventory_spiced_foods();
+    for (var k = 0; k < array_length(_sp); k++) array_push(_ids, _sp[k]);   // блюда с приправой — тоже еда
     for (var i = 0; i < array_length(_ids); i++) _n += inventory_get_amount(_ids[i]);
     return _n;
+}
+
+// ---------- приправы кота Мау (лавка в лесу магии, scr_battle) ----------
+// Приправу можно добавить в миску при готовке любого блюда (окно пекарни, obj_ui_bakery) — получится то же блюдо
+// «с приправой»: дороже продаётся и чуть сытнее. Предмет блюда с приправой: "<блюдо>__<метка приправы>",
+// например "apple_bun__lav"; запись в базе предметов создаётся сама (spiced_register).
+#macro SPICE_IDS ["spice_lavender", "spice_ginger", "spice_pepper"]
+function spice_def(_sid) {
+    switch (_sid) {
+        case "spice_lavender": return { id: _sid, tag: "lav", name: "Лунная лаванда",  suffix: "с лунной лавандой",  price: 6,  bonus: 8,  heal: 5,  spr: spr_spice_lavender_icon };
+        case "spice_ginger":   return { id: _sid, tag: "gin", name: "Золотой имбирь",  suffix: "с золотым имбирём",  price: 10, bonus: 14, heal: 8,  spr: spr_spice_ginger_icon };
+        case "spice_pepper":   return { id: _sid, tag: "pep", name: "Драконий перчик", suffix: "с драконьим перчиком", price: 15, bonus: 20, heal: 10, spr: spr_spice_pepper_icon };
+    }
+    return undefined;
+}
+function item_is_spiced(_id) { return is_string(_id) && string_pos("__", _id) > 0; }
+function spiced_base(_id) { var _p = string_pos("__", _id); return (_p > 0) ? string_copy(_id, 1, _p - 1) : _id; }
+/// id приправы по блюду с приправой
+function spiced_spice(_id) {
+    var _tag = string_delete(_id, 1, string_pos("__", _id) + 1), _ids = SPICE_IDS;
+    for (var i = 0; i < array_length(_ids); i++) if (spice_def(_ids[i]).tag == _tag) return _ids[i];
+    return _ids[0];
+}
+function spiced_id(_base, _sid) { return _base + "__" + spice_def(_sid).tag; }
+/// Запись в базе предметов для блюда с приправой: имя «… с лавандой», цена выше, иконка блюда
+function spiced_register(_id) {
+    if (!item_is_spiced(_id) || ds_map_exists(global.item_database, _id)) return;
+    var _b = ds_map_find_value(global.item_database, spiced_base(_id));
+    if (_b == undefined) return;
+    var _s = spice_def(spiced_spice(_id));
+    ds_map_add(global.item_database, _id, { name: _b.name + " " + _s.suffix, category: _b.category,
+        sell_price: (variable_struct_exists(_b, "sell_price") ? _b.sell_price : 10) + _s.bonus, grow_days: 0,
+        icon: variable_struct_exists(_b, "icon") ? _b.icon : -1, spiced: true });
+}
+/// Какие приправы есть у Макс
+function spices_owned() {
+    var _ids = SPICE_IDS, _out = [];
+    for (var i = 0; i < array_length(_ids); i++) if (inventory_get_amount(_ids[i]) > 0) array_push(_out, _ids[i]);
+    return _out;
+}
+/// Блюда с приправой в рюкзаке
+function inventory_spiced_foods() {
+    var _out = [];
+    if (!variable_global_exists("player_inventory")) return _out;
+    var _k = ds_map_find_first(global.player_inventory);
+    repeat (ds_map_size(global.player_inventory)) {
+        if (item_is_spiced(_k) && ds_map_find_value(global.player_inventory, _k) > 0) array_push(_out, _k);
+        _k = ds_map_find_next(global.player_inventory, _k);
+    }
+    return _out;
 }
 
 /// Запасы для похода: 2 порции еды (фляга с водой — от Мэгги, в условия не входит; 12-17)
@@ -369,7 +422,7 @@ function potions_on_event(_event) {
         case "cauldron_done":
             ch2_diary_new();
             return true;
-        case "wshop_intro":                                   // кот Шафран -> бродячая лавка (scr_battle)
+        case "wshop_intro":                                   // кот Мау -> лавка приправ (scr_battle)
             with (obj_wander_shop) { shop_items = wshop_stock(); shop_state = 4; global.control_locked = true; rebuild_sell_items(); }
             return true;
         case "bear_intro":                                    // знакомство с медвежонком -> его витрина

@@ -112,7 +112,7 @@ rebuild_sell_items = function() {
     repeat(ds_map_size(global.player_inventory)) {
         var _qty = ds_map_find_value(global.player_inventory, _key);
         if (_qty > 0) {
-            var _def = ds_map_find_value(global.item_database, _key);
+            var _def = storage_get_item_info(_key);   // и блюда с приправой (scr_chapter2 spiced_register)
             if (_def != undefined) {
                 var _spr = variable_struct_exists(_def, "icon") ? _def.icon : -1;
                 var _nm  = variable_struct_exists(_def, "name") ? _def.name : string(_key);

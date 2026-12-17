@@ -7,7 +7,7 @@ if 'obj_enemy_pufik' in s: print('уже есть'); raise SystemExit
 LINE_RE = r'(?m)^[ \t]*\{"\$GMRInstance":"v4","%Name":"(inst_\w+)"[^\n]*$'
 tpl = next(m.group(0) for m in re.finditer(LINE_RE, s) if '"name":"obj_tree_pine"' in m.group(0))
 new = []
-for i, (obj, x, y) in enumerate([('obj_enemy_pufik', 672, 560), ('obj_enemy_pufik', 608, 880), ('obj_enemy_shish', 640, 1250)]):
+for i, (obj, x, y) in enumerate([('obj_puf', 672, 560), ('obj_enemy_pufik', 608, 880), ('obj_enemy_shish', 640, 1250)]):
     n = f'inst_MPE_{i:02d}'
     l = re.sub(r'"%Name":"inst_\w+"', f'"%Name":"{n}"', tpl); l = re.sub(r'"name":"inst_\w+"', f'"name":"{n}"', l)
     l = l.replace('"objectId":{"name":"obj_tree_pine","path":"objects/obj_tree_pine/obj_tree_pine.yy",}', f'"objectId":{{"name":"{obj}","path":"objects/{obj}/{obj}.yy",}}')

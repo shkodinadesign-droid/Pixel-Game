@@ -326,10 +326,14 @@ function storage_init() {
     ds_map_add(global.item_database, "ivan_chai",     { name: "Иван-чай",             category: "other", sell_price: 1, grow_days: 0, icon: spr_ivan_chai_icon });
     ds_map_add(global.item_database, "ivan_tea",      { name: "Иван-чай с мёдом",     category: "other", sell_price: 3, grow_days: 0, icon: spr_ivan_tea_icon });
     ds_map_add(global.item_database, "honey_balm",    { name: "Медовый бальзам",      category: "other", sell_price: 3, grow_days: 0, icon: spr_honey_balm_icon });
-    // --- Лес магии: волшебные ингредиенты (дарят отпущенные враги, продаёт кот Шафран; scr_battle) ---
+    // --- Лес магии: волшебные ингредиенты (дарят отпущенные враги, кот Мау теперь продаёт приправы; scr_battle) ---
     ds_map_add(global.item_database, "moon_feather",  { name: "Лунное пёрышко",       category: "other", sell_price: 8,  grow_days: 0, icon: spr_opt("spr_moon_feather_icon") });
     ds_map_add(global.item_database, "dew_leaf",      { name: "Росный лист",          category: "other", sell_price: 6,  grow_days: 0, icon: spr_opt("spr_dew_leaf_icon") });
     ds_map_add(global.item_database, "glow_mushroom", { name: "Светящийся гриб",      category: "other", sell_price: 10, grow_days: 0, icon: spr_opt("spr_glow_mushroom_icon") });
+    ds_map_add(global.item_database, "ruby",          { name: "Рубинчик",             category: "other", sell_price: 15, grow_days: 0, icon: spr_ruby_icon });   // из Гилберта, для крафта
+    ds_map_add(global.item_database, "spice_lavender", { name: "Лунная лаванда",  category: "other", sell_price: 3, grow_days: 0, icon: spr_spice_lavender_icon });   // приправы кота Мау
+    ds_map_add(global.item_database, "spice_ginger",   { name: "Золотой имбирь",  category: "other", sell_price: 5, grow_days: 0, icon: spr_spice_ginger_icon });
+    ds_map_add(global.item_database, "spice_pepper",   { name: "Драконий перчик", category: "other", sell_price: 7, grow_days: 0, icon: spr_spice_pepper_icon });
     ds_map_add(global.item_database, "star_pollen",   { name: "Звёздная пыльца",      category: "other", sell_price: 12, grow_days: 0, icon: spr_opt("spr_star_pollen_icon") });
     ds_map_add(global.item_database, "sprinkler",     { name: "Дождик номер один",    category: "other", sell_price: 10, grow_days: 0, icon: spr_sprinkler_icon });   // поливалка изобретателя
 
@@ -445,6 +449,7 @@ function storage_get_category_items(category) {
 /// @func storage_get_item_info(item_id)
 /// @desc Получить информацию о предмете
 function storage_get_item_info(item_id) {
+    if (item_is_spiced(item_id)) spiced_register(item_id);   // блюдо с приправой (scr_chapter2)
     return ds_map_find_value(global.item_database, item_id);
 }
 
@@ -457,6 +462,7 @@ function storage_get_category_name(category) {
 /// @func inventory_add(item_id, amount)
 /// @desc Добавить предмет в инвентарь игрока (и в хотбар при первом получении)
 function inventory_add(item_id, amount) {
+    if (item_is_spiced(item_id)) spiced_register(item_id);   // блюдо с приправой — запись в базе предметов
     var current = ds_map_find_value(global.player_inventory, item_id);
     if (current == undefined) {
         current = 0;
@@ -477,7 +483,7 @@ function hotbar_add_item(item_id) {
     // Определяем спрайт и флаг семени
     var _spr     = -1;
     var _is_seed = false;
-    switch (item_id) {
+    switch (spiced_base(item_id)) {   // блюдо с приправой — иконка самого блюда (+ искорка в хотбаре)
         case ITEM_CARROT:          _spr = spr_carrot_icon;          break;
         case ITEM_POTATO:          _spr = spr_potato_icon;          break;
         case ITEM_STRAWBERRY:      _spr = spr_straberry_icon;       break;
@@ -531,7 +537,11 @@ function hotbar_add_item(item_id) {
         case "moon_feather":       _spr = spr_opt("spr_moon_feather_icon");  break;   // волшебные ингредиенты (scr_battle)
         case "dew_leaf":           _spr = spr_opt("spr_dew_leaf_icon");      break;
         case "glow_mushroom":      _spr = spr_opt("spr_glow_mushroom_icon"); break;
-        case "star_pollen":        _spr = spr_opt("spr_star_pollen_icon");   break;   // поливалка: выбрать и поставить у грядок (scr_chapter2)
+        case "star_pollen":        _spr = spr_opt("spr_star_pollen_icon");   break;
+        case "ruby":               _spr = spr_ruby_icon;                     break;   // рубинчик (Гилберт)
+        case "spice_lavender":     _spr = spr_spice_lavender_icon;           break;   // приправы кота Мау
+        case "spice_ginger":       _spr = spr_spice_ginger_icon;             break;
+        case "spice_pepper":       _spr = spr_spice_pepper_icon;             break;
         default: return; // неизвестный предмет — не добавляем
     }
     array_push(_max.hotbar_items, { item: item_id, spr: _spr, is_seed: _is_seed, has_count: true });

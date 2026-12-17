@@ -53,7 +53,11 @@ if (cook_done && cook_done_timer > 0) {
         } else {
             // Списываем ингредиенты и кладём результат в инвентарь (диалоги ниже ничего не выдают)
             var _craft_idx = recipe_find_index(_r_done.id);
-            if (_craft_idx >= 0) recipe_craft(_craft_idx);
+            if (_craft_idx >= 0 && recipe_craft(_craft_idx) && spice_in != "" && inventory_get_amount(spice_in) > 0) {
+                inventory_remove(spice_in, 1);                                   // с приправой — то же блюдо «с приправой»
+                inventory_remove(_r_done.result.item, 1);
+                inventory_add(spiced_id(_r_done.result.item, spice_in), 1);
+            }
             var _dialog_obj;
             if (_r_done.id == "carrot_muffin" || _r_done.id == "apple_bun" || _r_done.id == "pear_bun") {
                 _dialog_obj = obj_ui_dialog_max_muffin;
@@ -113,6 +117,7 @@ if (cook_anim == 0 && !cook_done && click_press && my >= nav_y && my < nav_y + n
     if (mx >= nav_r_x && mx < nav_r_x + nav_w) _new = (selected_recipe + 1) mod _count;
     if (_new != selected_recipe) {
         selected_recipe = _new;
+        spice_in     = "";
         bowl_items   = [];
         fly_anims    = [];
         splash_anims = [];
@@ -177,6 +182,22 @@ if (cook_anim == 0 && !cook_done) {
                         item_id: _item_id
                     });
                 }
+            }
+        }
+    }
+
+    // --- Приправа: ячейка после ингредиентов ---
+    if (spice_cell(_r) && click_press) {
+        var _own = spices_owned();
+        var _cx = cells_x + (_ing_count mod cells_cols) * cell_step_x;
+        var _cy = cell_area_y + (_ing_count div cells_cols) * cell_step_y;
+        if (spice_in == "" && array_length(_own) > 0 && mx >= _cx && mx < _cx + cell_w && my >= _cy && my < _cy + cell_h) {
+            spice_sel = clamp(spice_sel, 0, array_length(_own) - 1);
+            if (array_length(_own) > 1 && mx < _cx + 16)               spice_sel = (spice_sel + array_length(_own) - 1) mod array_length(_own);
+            else if (array_length(_own) > 1 && mx >= _cx + cell_w - 16) spice_sel = (spice_sel + 1) mod array_length(_own);
+            else {
+                spice_in = _own[spice_sel];
+                array_push(fly_anims, { sx: _cx + cell_w / 2, sy: _cy + cell_h / 2, t: 0, item_id: spice_in });
             }
         }
     }

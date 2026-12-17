@@ -102,7 +102,10 @@ function scr_dialog_portrait_pixel(_sprite)
         case spr_doctor_portrait_anim:    return spr_doctor_face;    // гладкий 112: 0 спокоен, 1 рад, 2 задумался, 3 удивлён, 4 подмигивает
         case spr_inventor_portrait_anim:  return spr_inventor_face;  // гладкий 112: 0 слушает, 1 смеётся, 2 думает, 3 удивлён, 4 подмигивает
         case spr_bear_portrait:           return spr_bear_face;      // медвежонок: 0-4 как у доктора, 5 — с баночкой мёда
-        case spr_tish:                    return spr_tish_face;       // утконос Тиш: 0 дружелюбный, 1 хитрый, 2 испуган
+        case spr_tish:                    return spr_tish_face;
+        case spr_puf_portrait:            return spr_puf_face;       // лес магии (12-17): совёнок Пуф
+        case spr_mau_portrait:            return spr_mau_face;       // кот Мау, лавка приправ
+        case spr_gilbert_portrait:        return spr_gilbert_face;   // росток-задира Гилберт       // утконос Тиш: 0 дружелюбный, 1 хитрый, 2 испуган
     }
     return _sprite;
 }

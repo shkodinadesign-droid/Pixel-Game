@@ -1,6 +1,7 @@
 // ===== ВРАГ (STEP) — бродит рядом с домом, при встрече с Макс — экран встречи =====
 tt++;
 if (instance_exists(obj_battle) || global.control_locked) exit;
+if (!puf_done()) exit;                       // пока сцена с Пуфом не пройдена — враги спят
 if (wait > 0) wait--;
 else if (point_distance(x, y, tx, ty) < 2) {
     wait = irandom_range(60, 160);

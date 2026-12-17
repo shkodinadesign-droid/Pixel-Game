@@ -108,6 +108,14 @@ for (var _i = 0; _i < eff_visible; _i++) {
     if (sprite_exists(_e.spr)) {
         draw_sprite_ext(_e.spr, 0, _sx + 8, cy - 12, 0.8, 0.8, 0, c_white, 1);
     }
+    if (item_is_spiced(_e.item)) {                         // блюдо с приправой — золотая искорка в углу
+        var _tw = 1 + 0.5 * sin(current_time / 200);
+        draw_set_color(make_color_rgb(255, 220, 110));
+        draw_triangle(_sx + 9, cy - 13 - 3 * _tw, _sx + 7, cy - 13, _sx + 11, cy - 13, false);
+        draw_triangle(_sx + 9, cy - 13 + 3 * _tw, _sx + 7, cy - 13, _sx + 11, cy - 13, false);
+        draw_rectangle(_sx + 9 - 3 * _tw, cy - 13, _sx + 9 + 3 * _tw, cy - 13, false);
+        draw_set_color(c_white);
+    }
 
     // Количество
     if (_e.has_count) {

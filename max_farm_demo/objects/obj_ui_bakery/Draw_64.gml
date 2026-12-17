@@ -24,7 +24,7 @@ if (drink_phase) {
 
 /// иконка предмета 1:1 (32x32), по центру точки; бледная при _a < 1
 var _draw_item = function(_item_id, _cx, _cy, _a, _cmap) {
-    var _s = ingredient_icon(_item_id);                       // spr_ingr_* (до 40 px) или обычная иконка
+    var _s = (spice_def(_item_id) != undefined) ? spice_def(_item_id).spr : ingredient_icon(_item_id);   // приправа Мау / spr_ingr_* / иконка
     if (_s != -1) {
         var _sw = sprite_get_width(_s), _sh = sprite_get_height(_s);
         var _sc = (max(_sw, _sh) <= 40) ? 1 : 36 / max(_sw, _sh);
@@ -124,8 +124,16 @@ for (var i = 0; i < array_length(splash_anims); i++) {
 }
 
 // "Готово!" — вверху рамки
+if (spice_in != "" && _stage >= 2) {                                   // с приправой — золотые искорки над блюдом
+    for (var k = 0; k < 6; k++) {
+        var _ang = current_time / 12 + k * 60, _rr = 70 + 6 * sin(current_time / 300 + k);
+        var _kx = frame_cx + lengthdir_x(_rr, _ang), _ky = frame_cy + lengthdir_y(_rr * 0.6, _ang), _kw = 2 + (k mod 2);
+        draw_set_color(make_color_rgb(255, 220, 110));
+        draw_rectangle(_kx - _kw, _ky, _kx + _kw, _ky, false); draw_rectangle(_kx, _ky - _kw, _kx, _ky + _kw, false);
+    }
+}
 if (cook_done) {
-    var _res_info = storage_get_item_info(_r.result.item);
+    var _res_info = storage_get_item_info((spice_in != "") ? spiced_id(_r.result.item, spice_in) : _r.result.item);
     var _res_name = (_res_info != undefined) ? _res_info.name : _r.result.item;
     draw_set_font(fnt_dialog_ru_bold);
     draw_set_halign(fa_center);
@@ -199,6 +207,43 @@ for (var i = 0; i < _ing_count; i++) {
     var _cname = (_info2 != undefined) ? _info2.name : _item_id;
     ui_font_fit(_cname, cell_step_x - 8);                     // название под ячейкой — в ширину ячейки
     text_draw(_cx + cell_w / 2, _cy + cell_h + 2, _cname);
+}
+
+// --- Приправа (по желанию): строка в чек-листе и ячейка после ингредиентов ---
+if (spice_cell(_r)) {
+    var _own = spices_owned();
+    var _sid = (spice_in != "") ? spice_in : _own[clamp(spice_sel, 0, array_length(_own) - 1)];
+    var _sd  = spice_def(_sid);
+    if (_ing_count < 5) {                                                 // строка чек-листа (при 5 ингредиентах — не влезает)
+        var _cy2 = check_y + _ing_count * check_dy;
+        draw_sprite(spice_in != "" ? spr_cook_check_green : spr_cook_check_red, 0, check_x, _cy2);
+        draw_set_halign(fa_left); draw_set_valign(fa_middle);
+        draw_set_color(spice_in != "" ? make_color_rgb(150, 70, 170) : _txt_mid);
+        var _stx = (spice_in != "") ? _sd.name + " - дороже и вкуснее!" : "Приправа (по желанию)";
+        ui_font_fit(_stx, 250);
+        text_draw(check_tx, _cy2 + 9, _stx);
+    }
+
+    var _cx = cells_x + (_ing_count mod cells_cols) * cell_step_x;
+    var _cy = cell_area_y + (_ing_count div cells_cols) * cell_step_y;
+    var _hov = (spice_in == "" && mx >= _cx && mx < _cx + cell_w && my >= _cy && my < _cy + cell_h);
+    var _oy = (_hov && mx >= _cx + 16 && mx < _cx + cell_w - 16) ? -3 : 0;
+    var _a  = (spice_in != "") ? 0.4 : 1;
+    draw_sprite_ext(spr_cook_cell, 0, _cx, _cy + _oy, 1, 1, 0, make_color_rgb(235, 215, 255), _a);
+    draw_sprite_ext(_sd.spr, 0, _cx + cell_w / 2 - 16, _cy + cell_h / 2 - 14 + _oy, 1, 1, 0, c_white, _a);
+    draw_set_font(fnt_dialog_ru_bold); draw_set_halign(fa_right); draw_set_valign(fa_top);
+    draw_set_color(make_color_rgb(60, 130, 60));
+    text_draw(_cx + cell_w - 6, _cy + 3 + _oy, string(inventory_get_amount(_sid)));
+    if (spice_in != "") draw_sprite(spr_cook_check_green, 0, _cx + 4, _cy + 4 + _oy);
+    if (spice_in == "" && array_length(_own) > 1) {                       // стрелки — сменить приправу
+        draw_set_color(_txt_dark);
+        var _my = _cy + cell_h / 2 + _oy;
+        draw_triangle(_cx + 4, _my, _cx + 11, _my - 6, _cx + 11, _my + 6, false);
+        draw_triangle(_cx + cell_w - 4, _my, _cx + cell_w - 11, _my - 6, _cx + cell_w - 11, _my + 6, false);
+    }
+    draw_set_halign(fa_center); draw_set_color(make_color_rgb(150, 70, 170));
+    ui_font_fit(_sd.name, cell_step_x - 8);
+    text_draw(_cx + cell_w / 2, _cy + cell_h + 2, _sd.name);
 }
 
 // --- Кнопка "Готовить" — когда всё в миске ---

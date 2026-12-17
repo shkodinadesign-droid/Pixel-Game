@@ -71,7 +71,8 @@ function battle_start(_enemy) {
 /// Что можно применить из сумки в бою (еда и лекарства с лечением)
 function battle_bag_items() {
     var _ids = CH2_FOODS, _out = [];
-    var _more = ["ivan_tea", "honey_balm", "plantain_balm", "medkit", "flask_water"];
+    var _more = inventory_spiced_foods();                      // блюда с приправой
+    array_push(_more, "ivan_tea", "honey_balm", "plantain_balm", "medkit", "flask_water");
     for (var k = 0; k < array_length(_more); k++) array_push(_ids, _more[k]);
     for (var i = 0; i < array_length(_ids); i++)
         if (inventory_get_amount(_ids[i]) > 0 && food_heal(_ids[i]) > 0) array_push(_out, _ids[i]);
@@ -79,7 +80,8 @@ function battle_bag_items() {
 }
 /// Потратить одну порцию еды (вариант разговора «Угостить едой»); true — было что дать
 function battle_spend_food() {
-    var _ids = CH2_FOODS;
+    var _ids = CH2_FOODS, _sp = inventory_spiced_foods();
+    for (var k = 0; k < array_length(_sp); k++) array_push(_ids, _sp[k]);
     for (var i = 0; i < array_length(_ids); i++) if (inventory_get_amount(_ids[i]) > 0) { inventory_remove(_ids[i], 1); return true; }
     return false;
 }
@@ -122,7 +124,7 @@ function enemy_draw_placeholder(_id, _x, _y, _s, _t, _face, _a = 1) {
 }
 
 // =====================================================================================================
-// ===== БРОДЯЧАЯ ЛАВКА: кот Шафран и волшебные ингредиенты =====
+// ===== БРОДЯЧАЯ ЛАВКА: кот Мау и волшебные приправы для еды (scr_chapter2 spice_def) =====
 // Каждый день — с шансом WSHOP_CHANCE — лавка стоит в одной случайной точке леса магии (rm_mystic_forest /
 // rm_magic_path). Найти её трудно: место каждый день другое. obj_wander_shop — магазин (родитель obj_joshua_npc).
 #macro WSHOP_CHANCE 0.7
@@ -151,18 +153,73 @@ function wshop_room_enter() {
         instance_create_depth(global.wshop.x, global.wshop.y, -global.wshop.y, obj_wander_shop);
 }
 function wshop_stock() {
-    return [
-        { id: "moon_feather",  spr: spr_opt("spr_moon_feather_icon"),  col: make_color_rgb(200, 190, 250), name: "Лунное пёрышко",   price: 25 },
-        { id: "dew_leaf",      spr: spr_opt("spr_dew_leaf_icon"),      col: make_color_rgb(120, 220, 170), name: "Росный лист",      price: 20 },
-        { id: "glow_mushroom", spr: spr_opt("spr_glow_mushroom_icon"), col: make_color_rgb(120, 200, 240), name: "Светящийся гриб",  price: 30 },
-        { id: "star_pollen",   spr: spr_opt("spr_star_pollen_icon"),   col: make_color_rgb(250, 220, 110), name: "Звёздная пыльца",  price: 40 }
-    ];
+    var _ids = SPICE_IDS, _out = [];
+    var _cols = [make_color_rgb(190, 110, 240), make_color_rgb(250, 190, 70), make_color_rgb(220, 70, 50)];
+    for (var i = 0; i < array_length(_ids); i++) {
+        var _d = spice_def(_ids[i]);
+        array_push(_out, { id: _d.id, spr: _d.spr, col: _cols[i], name: _d.name, price: _d.price });
+    }
+    return _out;
 }
 function wshop_intro_pages() {
     return [
-        forest_page("shafran", ["Мрр... Нашла меня? Это мало кому удаётся."]),
-        forest_page("max",     ["Ой! Лавка... на ножках?"]),
-        forest_page("shafran", ["Сегодня здесь, завтра там. У меня волшебные ингредиенты.", "Недёшево, зато самые настоящие."]),
-        forest_page("max",     ["А можно посмотреть?"])
+        forest_page("mau", ["Мяу! Гостья! Нашла лавку старого Мау?", "Сегодня я здесь, а завтра - кто знает где."]),
+        forest_page("max", ["Ой, какая красивая лавка! А что ты продаёшь?"], 1),
+        forest_page("mau", ["Волшебные приправы! Щепотка - и самый простой", "пирог станет таким вкусным, что съедят с тарелкой."]),
+        forest_page("mau", ["А продать такое блюдо можно дороже.", "Добавь приправу в миску, когда готовишь."]),
+        forest_page("max", ["Здорово! Можно посмотреть?"], 4)
+    ];
+}
+
+// =====================================================================================================
+// ===== ПУФ: первая встреча на тропе (obj_puf) — разговор, кража еды, погоня, удар мечом =====
+function puf_init() { if (!variable_global_exists("puf")) global.puf = { state: "", stolen: "" }; }
+function puf_done() { puf_init(); return global.puf.state == "done"; }
+/// Что Пуф утащит: сначала готовое блюдо, иначе любое съестное из сумки; "" — нечего
+function puf_pick_food() {
+    var _f = CH2_FOODS, _sp = inventory_spiced_foods();
+    for (var k = 0; k < array_length(_sp); k++) array_push(_f, _sp[k]);
+    for (var i = 0; i < array_length(_f); i++) if (inventory_get_amount(_f[i]) > 0) return _f[i];
+    var _b = battle_bag_items();
+    return (array_length(_b) > 0) ? _b[0] : "";
+}
+function puf_meet_pages() {
+    return [
+        forest_page("puf", ["Ух! Ух-ух!", "Ты кто такая? Сюда никто не ходит!"]),
+        forest_page("max", ["Я Макс. Иду в лес магии.", "А ты кто?"], 1),
+        forest_page("puf", ["Я Пуф! Я сторожу эту тропу.", "Ну... почти сторожу. Иногда сплю."]),
+        forest_page("max", ["Какие у тебя огромные глаза!"], 4),
+        forest_page("puf", ["Это чтобы лучше видеть, что у тебя в сумке!", "Ой... а чем это так вкусно пахнет?"]),
+        forest_page("max", ["Это мой обед. Я сама готовила."], 1),
+        forest_page("puf", ["Можно только понюхать?", "Совсем чуть-чуть? Одним клювиком?"]),
+        forest_page("max", ["Ну... понюхай."], 2),
+        forest_page("puf", ["Ух-ух! Теперь это моё!"])
+    ];
+}
+function puf_steal_pages() {
+    return [ forest_page("max", ["Эй! Отдай, это моя еда!", "А ну стой, воришка!"], 3) ];
+}
+function puf_empty_pages() {
+    return [
+        forest_page("puf", ["Ух... да у тебя ничего вкусного нет.", "Скучно! Пойду спать."]),
+        forest_page("max", ["Вот и хорошо, что нет."], 4)
+    ];
+}
+function puf_caught_pages() {
+    return [
+        forest_page("puf", ["Ай! Ух-ух! Ладно, ладно, забирай!", "Я просто очень голодный..."]),
+        forest_page("puf", ["В лесу магии одни поганки растут.", "А у тебя пахнет как дома!"]),
+        forest_page("max", ["В следующий раз просто попроси.", "Может, и поделюсь."], 1),
+        forest_page("puf", ["Правда?! Ух... Тогда до встречи, Макс!"])
+    ];
+}
+
+// ===== ГИЛБЕРТ: перепалка перед боем (obj_gilbert) =====
+function gilbert_meet_pages() {
+    return [
+        forest_page("gilbert", ["Эй, ты! Стой! Это моя полянка!", "Тут всё растёт только для Гилберта!"]),
+        forest_page("max",     ["Я просто иду мимо. Я ничего не трогаю."], 1),
+        forest_page("gilbert", ["Мимо Гилберта никто просто так не ходит!", "Сейчас как прыгну!"]),
+        forest_page("max",     ["Ну держись тогда!"], 4)
     ];
 }

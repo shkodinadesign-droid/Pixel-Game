@@ -19,7 +19,9 @@ switch (_p.who) {
     case "smith":    _spr = spr_smith_portrait_anim;    break;   // кузнец (нижняя часть города)
     case "inventor": _spr = spr_inventor_portrait_anim; break;   // изобретатель
     case "bear":     _spr = spr_bear_portrait;          break;   // медвежонок (голова из spr_lt_honey_kiosk)
-    case "shafran":  _spr = spr_opt("spr_shafran_portrait"); break;   // кот Шафран (пока без портрета — -1)
+    case "mau":      _spr = spr_mau_portrait;       break;   // кот Мау -> гладкий spr_mau_face
+    case "puf":      _spr = spr_puf_portrait;       break;   // совёнок Пуф -> spr_puf_face
+    case "gilbert":  _spr = spr_gilbert_portrait;   break;   // Гилберт -> spr_gilbert_face
 }
 var _pframe = (_p.who == "jack") ? (current_time div 250) mod sprite_get_number(_spr) : 0;   // Джо — анимированный портрет продавца семян
 if (variable_struct_exists(_p, "face")) _pframe = _p.face;                                   // выражение лица на этой странице (Тиш)

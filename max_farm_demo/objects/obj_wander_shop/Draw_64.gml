@@ -1,4 +1,4 @@
-// ===== БРОДЯЧАЯ ЛАВКА (DRAW GUI) — до знакомства родитель подсказку не рисует: рисуем свою =====
+// ===== ЛАВКА МАУ (DRAW GUI) — до знакомства родитель подсказку не рисует: рисуем свою =====
 if (shop_state == 0 && !variable_global_get(first_visit_key) && !global.control_locked && instance_exists(obj_max)
 &&  point_distance(x, y, obj_max.x, obj_max.y) < talk_radius) {
     var _cam = view_camera[0];
