@@ -223,3 +223,24 @@ function gilbert_meet_pages() {
         forest_page("max",     ["Ну держись тогда!"], 4)
     ];
 }
+
+// =====================================================================================================
+// ===== БЕГ: прыг-печенье лягушонка (obj_frog_cookie, начало тропы в лес магии) =====
+// Shift — бег (obj_max Step), открывается, когда Макс съела печенье. global.run_unlocked.
+#macro RUN_MULT 1.6
+function run_unlocked() { return variable_global_exists("run_unlocked") && global.run_unlocked; }
+function frog_cookie_pages1() {
+    return [
+        forest_page("frog", ["Макс! Подожди! Ква!", "Еле тебя догнал!"]),
+        forest_page("max",  ["Лягушонок?! Ты что тут делаешь?"], 3),
+        forest_page("frog", ["Дальше лес магии. Там все такие шустрые...", "Вот, держи. Прыг-печенье! Мама пекла."]),
+        forest_page("max",  ["Ой, спасибо! Ммм... вкусно!"], 1)
+    ];
+}
+function frog_cookie_pages2() {
+    return [
+        forest_page("max",  ["Ой... ноги будто сами бегут!"], 3),
+        forest_page("frog", ["Зажми Shift - и беги!", "Только в дерево не врежься. Ква!"]),
+        forest_page("max",  ["Спасибо, Лягушонок! Ты лучший!"], 4)
+    ];
+}

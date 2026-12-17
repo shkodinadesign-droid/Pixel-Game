@@ -83,6 +83,7 @@
   },
   "name":"max_farm_demo",
   "resources":[
+    {"id":{"name":"obj_frog_cookie","path":"objects/obj_frog_cookie/obj_frog_cookie.yy",},},
     {"id":{"name":"obj_gilbert","path":"objects/obj_gilbert/obj_gilbert.yy",},},
     {"id":{"name":"obj_puf","path":"objects/obj_puf/obj_puf.yy",},},
     {"id":{"name":"obj_wander_shop","path":"objects/obj_wander_shop/obj_wander_shop.yy",},},

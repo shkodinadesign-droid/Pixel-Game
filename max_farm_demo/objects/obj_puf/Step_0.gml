@@ -40,8 +40,8 @@ switch (state) {
         if (_d > 190) break;                        // Макс отстала — ждёт и дразнится
         if (wp >= array_length(route)) break;       // загнан в конец тропы
         run_t++;
-        if (run_t > 80) { run_t = 0; tired = 55; break; }
-        var _tx = route[wp][0], _ty = route[wp][1], _sp = (_d < 60) ? 2.3 : 1.7;
+        if (run_t > 90) { run_t = 0; tired = 40; break; }   // устаёт реже и ненадолго — бегом (Shift) догнать проще
+        var _tx = route[wp][0], _ty = route[wp][1], _sp = (_d < 60) ? 2.7 : 2.1;   // быстрее шага Макс (2), медленнее бега (3.2)
         if (point_distance(x, y, _tx, _ty) <= _sp) { x = _tx; y = _ty; wp++; }
         else { var _a = point_direction(x, y, _tx, _ty); x += lengthdir_x(_sp, _a); y += lengthdir_y(_sp, _a); if (abs(_tx - x) > 1) face = sign(_tx - x); }
         break;

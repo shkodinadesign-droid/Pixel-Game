@@ -128,6 +128,16 @@ if (keyboard_check(vk_left))  { move_x = -walk_speed; sprite_index = spr_max_wal
 if (keyboard_check(vk_up))    { move_y = -walk_speed; sprite_index = spr_max_walk_up;    state = "walk"; image_speed = 0.2; direction_facing = "up";    }
 if (keyboard_check(vk_down))  { move_y =  walk_speed; sprite_index = spr_max_walk_down;  state = "walk"; image_speed = 0.2; direction_facing = "down";  }
 
+// бег: Shift — после прыг-печенья лягушонка (obj_frog_cookie, scr_battle run_unlocked)
+var _run = (move_x != 0 || move_y != 0) && keyboard_check(vk_shift) && run_unlocked();
+if (_run) {
+    move_x *= RUN_MULT; move_y *= RUN_MULT; image_speed = 0.34;
+    if (current_time div 120 != run_dust_t) {                  // пыль из-под ног
+        run_dust_t = current_time div 120;
+        effect_create_below(ef_smoke, x + irandom_range(-3, 3), y - 1, 0, make_color_rgb(200, 180, 150));
+    }
+}
+
 // обновляем направление взгляда (для полива "вперёд")
 var dx = keyboard_check(vk_right) - keyboard_check(vk_left);
 var dy = keyboard_check(vk_down)  - keyboard_check(vk_up);
@@ -316,7 +326,7 @@ if (!place_meeting(x, y + move_y, obj_solid)) { y += move_y; if (move_y != 0) _m
 if (_moved && !global.control_locked) {
     footstep_timer -= 1;
     if (footstep_timer <= 0) {
-        footstep_timer = footstep_interval;
+        footstep_timer = _run ? footstep_interval * 0.6 : footstep_interval;   // бегом — шаги чаще
         audio_play_sound(footstep_sounds[irandom(array_length(footstep_sounds) - 1)], 1, false, 0.5);
     }
 } else {

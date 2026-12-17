@@ -3,6 +3,7 @@ if (!variable_global_exists("control_locked")) global.control_locked = false;
 
 
 walk_speed = 2;
+run_dust_t = 0;   // бег (Shift): такт пыли из-под ног
 direction_facing = "down";
 
 // --- звук шагов ---
