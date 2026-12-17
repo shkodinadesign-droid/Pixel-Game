@@ -369,6 +369,9 @@ function potions_on_event(_event) {
         case "cauldron_done":
             ch2_diary_new();
             return true;
+        case "wshop_intro":                                   // кот Шафран -> бродячая лавка (scr_battle)
+            with (obj_wander_shop) { shop_items = wshop_stock(); shop_state = 4; global.control_locked = true; rebuild_sell_items(); }
+            return true;
         case "bear_intro":                                    // знакомство с медвежонком -> его витрина
             with (obj_lt_honey_bear) { shop_items = bear_stock(); shop_state = 4; global.control_locked = true; rebuild_sell_items(); }
             return true;

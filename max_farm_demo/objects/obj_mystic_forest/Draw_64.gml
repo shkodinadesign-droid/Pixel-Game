@@ -1,2 +1,2 @@
 // ===== ТАЙНЫЙ ЛЕС (DRAW GUI): сердечки после волшебного сиропа =====
-hearts_draw();
+if (room != rm_magic_path) hearts_draw();   // на тропе в лес магии — полоска здоровья (бой, scr_battle)

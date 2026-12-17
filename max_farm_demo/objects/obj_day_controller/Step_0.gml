@@ -194,12 +194,16 @@ if (variable_instance_exists(id, "_need_secret_room_start") && _need_secret_room
     exit;
 }
 
+// Вход в новую комнату: бродячая лавка кота Шафрана, если она сегодня здесь (scr_battle)
+if (!variable_instance_exists(id, "_ws_room") || _ws_room != room) { _ws_room = room; wshop_room_enter(); }
+
 // Тест-старт: подготовка к лесу вся сделана (TEST_FROM_SORTIE) — на ферме у дома; ch2_step сам запустит «Макс достаёт меч»
 if (variable_instance_exists(id, "_need_sortie_start") && _need_sortie_start) {
     _need_sortie_start = false;
     if (inventory_get_amount("flask") + inventory_get_amount("flask_water") < 1) inventory_add("flask_water", 1);
     if (ch2_food_count() < 2) { inventory_add("potato_pie", 1); inventory_add("carrot_muffin", 1); }
     if (inventory_get_amount("plantain_balm") < PREP_BALMS) inventory_add("plantain_balm", PREP_BALMS - inventory_get_amount("plantain_balm"));
+    wshop_init(); global.wshop.room = rm_magic_path; global.wshop.x = 360; global.wshop.y = 420;   // тест: лавка Шафрана — в начале тропы
     global.coins = max(global.coins, 500);
     global.next_spawn_tag = undefined;
     global.next_spawn_x   = 454;

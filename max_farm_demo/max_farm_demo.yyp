@@ -83,6 +83,12 @@
   },
   "name":"max_farm_demo",
   "resources":[
+    {"id":{"name":"obj_wander_shop","path":"objects/obj_wander_shop/obj_wander_shop.yy",},},
+    {"id":{"name":"obj_enemy_shish","path":"objects/obj_enemy_shish/obj_enemy_shish.yy",},},
+    {"id":{"name":"obj_enemy_pufik","path":"objects/obj_enemy_pufik/obj_enemy_pufik.yy",},},
+    {"id":{"name":"obj_enemy","path":"objects/obj_enemy/obj_enemy.yy",},},
+    {"id":{"name":"obj_battle","path":"objects/obj_battle/obj_battle.yy",},},
+    {"id":{"name":"scr_battle","path":"scripts/scr_battle/scr_battle.yy",},},
     {"id":{"name":"obj_magic_path_end","path":"objects/obj_magic_path_end/obj_magic_path_end.yy",},},
     {"id":{"name":"obj_magic_to_mystic","path":"objects/obj_magic_to_mystic/obj_magic_to_mystic.yy",},},
     {"id":{"name":"obj_mystic_to_magic","path":"objects/obj_mystic_to_magic/obj_mystic_to_magic.yy",},},

@@ -326,6 +326,11 @@ function storage_init() {
     ds_map_add(global.item_database, "ivan_chai",     { name: "Иван-чай",             category: "other", sell_price: 1, grow_days: 0, icon: spr_ivan_chai_icon });
     ds_map_add(global.item_database, "ivan_tea",      { name: "Иван-чай с мёдом",     category: "other", sell_price: 3, grow_days: 0, icon: spr_ivan_tea_icon });
     ds_map_add(global.item_database, "honey_balm",    { name: "Медовый бальзам",      category: "other", sell_price: 3, grow_days: 0, icon: spr_honey_balm_icon });
+    // --- Лес магии: волшебные ингредиенты (дарят отпущенные враги, продаёт кот Шафран; scr_battle) ---
+    ds_map_add(global.item_database, "moon_feather",  { name: "Лунное пёрышко",       category: "other", sell_price: 8,  grow_days: 0, icon: spr_opt("spr_moon_feather_icon") });
+    ds_map_add(global.item_database, "dew_leaf",      { name: "Росный лист",          category: "other", sell_price: 6,  grow_days: 0, icon: spr_opt("spr_dew_leaf_icon") });
+    ds_map_add(global.item_database, "glow_mushroom", { name: "Светящийся гриб",      category: "other", sell_price: 10, grow_days: 0, icon: spr_opt("spr_glow_mushroom_icon") });
+    ds_map_add(global.item_database, "star_pollen",   { name: "Звёздная пыльца",      category: "other", sell_price: 12, grow_days: 0, icon: spr_opt("spr_star_pollen_icon") });
     ds_map_add(global.item_database, "sprinkler",     { name: "Дождик номер один",    category: "other", sell_price: 10, grow_days: 0, icon: spr_sprinkler_icon });   // поливалка изобретателя
 
     // === ХРАНИЛИЩЕ САРАЯ (по категориям) ===
@@ -522,7 +527,11 @@ function hotbar_add_item(item_id) {
         case "honey":              _spr = spr_honey_icon;         break;   // медвежонок и стол травника
         case "ivan_chai":          _spr = spr_ivan_chai_icon;     break;
         case "ivan_tea":           _spr = spr_ivan_tea_icon;      break;
-        case "honey_balm":         _spr = spr_honey_balm_icon;    break;   // поливалка: выбрать и поставить у грядок (scr_chapter2)
+        case "honey_balm":         _spr = spr_honey_balm_icon;    break;
+        case "moon_feather":       _spr = spr_opt("spr_moon_feather_icon");  break;   // волшебные ингредиенты (scr_battle)
+        case "dew_leaf":           _spr = spr_opt("spr_dew_leaf_icon");      break;
+        case "glow_mushroom":      _spr = spr_opt("spr_glow_mushroom_icon"); break;
+        case "star_pollen":        _spr = spr_opt("spr_star_pollen_icon");   break;   // поливалка: выбрать и поставить у грядок (scr_chapter2)
         default: return; // неизвестный предмет — не добавляем
     }
     array_push(_max.hotbar_items, { item: item_id, spr: _spr, is_seed: _is_seed, has_count: true });
