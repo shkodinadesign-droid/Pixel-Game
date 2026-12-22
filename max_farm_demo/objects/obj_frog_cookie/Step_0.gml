@@ -3,10 +3,14 @@ tt++; if (hint_t > 0) hint_t--;
 var _m = instance_exists(obj_max) ? obj_max : noone;
 switch (state) {
     case "hidden":
-        if (_m != noone && _m.x > spot_x - 110 && !global.control_locked) {
+        room_t++;                                    // сразу после входа (или когда Макс пошла вправо) — выпрыгивает к ней
+        if (_m != noone && (max_fx() > spot_x - 110 || room_t > 60) && !global.control_locked && !instance_exists(obj_ui_dialog_seq)) {
+            spot_x = max_fx() + 56; spot_y = max_fy();       // встаёт на тропе прямо перед Макс, где бы она ни была
+            if (collision_point(spot_x, spot_y, obj_solid, false, true) != noone) spot_x = max_fx() - 56;
+            hide_x = spot_x + 24; hide_y = spot_y - 70; x = hide_x; y = hide_y;
             state = "hop_in"; t = 0; global.control_locked = true;
             with (obj_max) { direction_facing = "right"; sprite_index = spr_max_idle_right; }
-            audio_play_sound(snd_rustle, 0, false, 0.8);
+            audio_play_sound(snd_footstep_grass_2, 0, false, 0.8);
         }
         break;
     case "hop_in":                                   // прыжок из кустов на тропу

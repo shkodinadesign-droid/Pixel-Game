@@ -79,7 +79,7 @@ switch (state) {
             if (bar_x >= 1 || _ok) {
                 bar_done = true;
                 var _acc = (bar_x >= 1) ? 0 : 1 - abs(bar_x - 0.5) * 2;
-                var _base = (sword_level() >= 1) ? 4 : 3;
+                var _base = sword_damage();                             // тот же урон, что на тропе (scr_battle); точность — множитель
                 var _dmg = (_acc <= 0.05) ? 0 : max(1, round(_base * (0.4 + _acc)));
                 hp = max(0, hp - _dmg);
                 dmg_pop = (_dmg > 0) ? "-" + string(_dmg) : "мимо"; dmg_t = 50;

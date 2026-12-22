@@ -105,6 +105,7 @@ function scr_dialog_portrait_pixel(_sprite)
         case spr_tish:                    return spr_tish_face;
         case spr_puf_portrait:            return spr_puf_face;       // лес магии (12-17): совёнок Пуф
         case spr_mau_portrait:            return spr_mau_face;       // кот Мау, лавка приправ
+        case spr_shish_portrait:          return spr_shish_face;     // Шиш, зелёный росток (12-21)
         case spr_gilbert_portrait:        return spr_gilbert_face;   // росток-задира Гилберт       // утконос Тиш: 0 дружелюбный, 1 хитрый, 2 испуган
     }
     return _sprite;

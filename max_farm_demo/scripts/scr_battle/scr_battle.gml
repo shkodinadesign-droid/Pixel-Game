@@ -20,6 +20,10 @@ function battle_is_cleared(_inst) {
 }
 function battle_mark_cleared(_key) { battle_init(); global.battle_cleared[$ _key] = battle_day(); }
 
+/// Где ноги Макс (у её спрайтов начало в левом верхнем углу, поэтому obj_max.x/y — это не центр)
+function max_fx() { return instance_exists(obj_max) ? (obj_max.bbox_left + obj_max.bbox_right) * 0.5 : 0; }
+function max_fy() { return instance_exists(obj_max) ? obj_max.bbox_bottom : 0; }
+
 /// Спрайт по имени, если он есть в проекте (иначе -1)
 function spr_opt(_name) { var _s = asset_get_index(_name); return (_s != -1 && sprite_exists(_s)) ? _s : -1; }
 
@@ -27,7 +31,7 @@ function spr_opt(_name) { var _s = asset_get_index(_name); return (_s != -1 && s
 function enemy_def(_id) {
     switch (_id) {
         case "shish": return {
-            id: "shish", name: "Шиш", hp: 12, atk: 8, calm_need: 3, coins: 6, drop: "dew_leaf", attack: "acorns",
+            id: "shish", name: "Шиш", field: true, chase: 1.05, dash: 3.4, hp: 30, atk: 8, calm_need: 3, coins: 6, drop: "dew_leaf", attack: "acorns",
             col: make_color_rgb(96, 186, 120), col2: make_color_rgb(170, 232, 120),
             intro: "Шиш выпрыгнул на тропу и упёр руки в бока!",
             idle: ["Шиш ворчит что-то про чужаков.", "Шиш недовольно шевелит ушами-листьями.", "Шиш делает вид, что он тут главный."],
@@ -42,7 +46,7 @@ function enemy_def(_id) {
             fight_line: "Шиш шлёпнулся в траву и убежал, ворча."
         };
         default: return {
-            id: "pufik", name: "Пуфик", hp: 8, atk: 6, calm_need: 2, coins: 4, drop: "moon_feather", attack: "feathers",
+            id: "pufik", name: "Пуфик", field: true, chase: 1.3, dash: 3.0, hp: 20, atk: 6, calm_need: 2, coins: 4, drop: "moon_feather", attack: "feathers",
             col: make_color_rgb(170, 120, 230), col2: make_color_rgb(228, 210, 252),
             intro: "Пуфик выкатился из-за куста и надулся!",
             idle: ["Пуфик часто моргает огромными глазами.", "Пуфик пытается казаться больше.", "Пуфик дрожит пёрышками."],
@@ -57,6 +61,226 @@ function enemy_def(_id) {
         };
     }
 }
+
+// =====================================================================================================
+// ===== БАЛАНС БОЯ В МИРЕ (ТЗ «боевая система и первый магический лес», 12-21) =====
+// Время — в кадрах (room_speed 60). HP врагов — в enemy_def (Шиш 30, Пуфик 20) и GILBERT_HP.
+// Урон меча — sword_damage() по уровню у кузнеца: уровень 1 (обязателен для леса) = 10 -> Шиш 3 удара, Гилберт 4;
+// каждый следующий уровень +5 (Шиш 2 удара, Гилберт 3). Экран встречи считает урон от того же sword_damage().
+#macro SWORD_WINDUP    6      // подготовка 0,10 с
+#macro SWORD_ACTIVE    6      // активное окно попадания 0,10 с
+#macro SWORD_RECOVER   15     // восстановление 0,25 с
+#macro SWORD_REACH     22     // центр зоны удара — на столько px впереди ног Макс
+#macro SWORD_RADIUS    24     // радиус зоны удара
+#macro MAX_IFRAMES     60     // неуязвимость Макс после попадания (1 с)
+#macro MAX_FAINT_HP    50     // с таким здоровьем Макс приходит в себя в начале тропы
+#macro SHISH_TELL      30     // Шиш трясётся перед рывком 0,5 с
+#macro SHISH_RECOVER   24     // после рывка стоит 0,4 с — окно для ответа
+#macro GILBERT_HP      40
+#macro GILBERT_DMG     10
+#macro GILBERT_WIND    20     // приседает 0,33 с
+#macro GILBERT_REST    45     // отдыхает после прыжка 0,75 с
+function sword_damage() { var _l = sword_level(); return (_l <= 0) ? 7 : 10 + (_l - 1) * 5; }
+/// Можно ли махать мечом здесь: только на тропе леса магии и когда меч у Макс
+function sword_can_use() {
+    if (room != rm_magic_path) return false;
+    return sword_level() >= 1 || (variable_global_exists("ch2") && variable_struct_exists(global.ch2, "final_done") && global.ch2.final_done);
+}
+/// Есть ли рядом то, с чем E взаимодействует (тогда E — не удар): Пуф в погоне, закрытый сундук, лавка Мау
+function sword_interact_near() {
+    var _fx = max_fx(), _fy = max_fy(), _near = false;
+    with (obj_puf) if (state == "flee" && point_distance(x, y, _fx, _fy) < PUF_CATCH_R) _near = true;
+    with (obj_treasure_chest) if (!opened && point_distance(x, y, _fx, _fy) < 48) _near = true;
+    with (obj_wander_shop) if (point_distance(x, y, obj_max.x, obj_max.y) < talk_radius) _near = true;
+    return _near;
+}
+/// Переменные боя у obj_max (один раз)
+function max_combat_init() {
+    with (obj_max) if (!variable_instance_exists(id, "sw_t")) {
+        sw_t = -1; sw_dir = "down"; sw_id = 0; hurt_if = 0; sw_block = 0;
+        faint_t = -1; faint_dir = "left"; pick_t = -1; pick_obj = noone; pick_side = 1; max_flip = 1;
+    }
+}
+#macro MAX_FALL_T   66     // падение: 4 кадра по 10 + лежит, потом — в начало тропы
+#macro MAX_PICK_T   36     // подбор: 4 кадра по 9; предмет в руке с кадра 2
+/// Удар мечом Макс (из obj_max Step, до движения). true — идёт подготовка/удар: Макс стоит, направление зафиксировано.
+/// Так же ведёт падение (здоровье кончилось) и подбор листа — в это время Макс тоже стоит.
+function max_combat_step() {
+    max_combat_init();
+    with (obj_max) {
+        if (faint_t >= 0) {                                        // падает
+            faint_t++;
+            if (faint_t >= MAX_FALL_T) max_faint();
+            return true;
+        }
+        if (hurt_if > 0) hurt_if--;
+        if (pick_t >= 0) {                                         // поднимает росный лист
+            pick_t++;
+            if (pick_t == 18 && instance_exists(pick_obj)) {
+                inventory_add(pick_obj.item, 1);
+                audio_play_sound(snd_ui_click, 0, false, 0.8, 0, 1.5);
+                instance_destroy(pick_obj);
+            }
+            if (pick_t >= MAX_PICK_T) pick_t = -1;
+            return true;
+        }
+        if (sw_t >= 0) {
+            sw_t++;
+            if (sw_t >= SWORD_WINDUP && sw_t < SWORD_WINDUP + SWORD_ACTIVE) sword_hit_scan();
+            if (sw_t >= SWORD_WINDUP + SWORD_ACTIVE + SWORD_RECOVER) sw_t = -1;
+            return (sw_t >= 0 && sw_t < SWORD_WINDUP + SWORD_ACTIVE);
+        }
+        if (!sword_can_use()) return false;
+        if (global.control_locked || instance_exists(obj_ui_dialog_seq) || instance_exists(obj_battle) || instance_exists(obj_diary)) {
+            sw_block = 6; return false;                            // диалог/меню: не бить и чуть после (E закрыло реплику)
+        }
+        if (sw_block > 0) { sw_block--; return false; }
+        var _e = keyboard_check_pressed(ord("E")), _sp = keyboard_check_pressed(vk_space);
+        if (!_e && !_sp) return false;
+        if (_e && sword_interact_near()) return false;             // E — сначала взаимодействие
+        sw_t = 0; sw_dir = direction_facing; sw_id++;
+        audio_play_sound(snd_footstep_grass_2, 0, false, 0.5, 0, 1.6);
+        return true;
+    }
+    return false;
+}
+/// Центр зоны удара (перед Макс по зафиксированному направлению)
+function sword_hit_point() {
+    var _dx = 0, _dy = 0;
+    switch (obj_max.sw_dir) { case "left": _dx = -1; break; case "right": _dx = 1; break; case "up": _dy = -1; break; default: _dy = 1; }
+    return [max_fx() + _dx * SWORD_REACH, max_fy() - 8 + _dy * SWORD_REACH];
+}
+/// Активная фаза: каждый враг в зоне получает не больше одного попадания за взмах
+function sword_hit_scan() {
+    var _p = sword_hit_point(), _hx = _p[0], _hy = _p[1], _sid = obj_max.sw_id, _dmg = sword_damage();
+    var _fx = max_fx(), _fy = max_fy();
+    with (obj_enemy) {
+        if (!field || !emerged || state == "dead" || state == "talk" || state == "wander" || last_swing == _sid) continue;
+        if (point_distance(x, y - 8, _hx, _hy) > SWORD_RADIUS + 6) continue;
+        last_swing = _sid; hurt_dmg += _dmg; hurt_fx = _fx; hurt_fy = _fy;
+    }
+    with (obj_gilbert) {
+        if (state == "burst" || state == "idle" || state == "talk" || jz > 8 || last_swing == _sid) continue;
+        if (point_distance(x, y - 8, _hx, _hy) > SWORD_RADIUS + 6) continue;
+        last_swing = _sid; hurt_dmg += _dmg; hurt_fx = _fx; hurt_fy = _fy;
+    }
+}
+/// След удара (кадры удара — спрайты spr_max_sword_attack_*, max_sword_pose): светлая дуга в активной фазе
+function max_combat_draw() {
+    if (!variable_instance_exists(id, "sw_t") || sw_t < 0) return;
+    var _base = 270;
+    switch (sw_dir) { case "left": _base = 180; break; case "right": _base = 0; break; case "up": _base = 90; break; }
+    var _cx = max_fx(), _cy = max_fy() - 14;
+    if (sw_t >= SWORD_WINDUP && sw_t < SWORD_WINDUP + SWORD_ACTIVE + 4) {
+        draw_set_alpha(0.35); draw_set_color(c_white);
+        for (var a = -60; a <= 60; a += 12) draw_circle(_cx + lengthdir_x(22, _base + a), _cy + lengthdir_y(22, _base + a), 1.5, false);
+        draw_set_alpha(1);
+    }
+}
+/// Сдвинуть экземпляр на _len px по направлению _a, не заходя в препятствия и за край комнаты
+function push_safe(_inst, _a, _len, _is_max = false) {
+    with (_inst) {
+        for (var k = 0; k < _len; k += 2) {
+            var _nx = x + lengthdir_x(2, _a), _ny = y + lengthdir_y(2, _a);
+            if (_nx < 8 || _ny < 8 || _nx > room_width - 8 || _ny > room_height - 2) break;
+            if (_is_max ? place_meeting(_nx, _ny, obj_solid) : (collision_point(_nx, _ny, obj_solid, false, true) != noone)) break;
+            x = _nx; y = _ny;
+        }
+    }
+}
+/// Враг попал по Макс. Общая неуязвимость: пока она идёт — урона нет (false). Иначе — урон, отбрасывание.
+function max_hurt(_dmg, _from_x, _from_y) {
+    if (!instance_exists(obj_max)) return false;
+    max_combat_init();
+    if (obj_max.hurt_if > 0 || obj_max.faint_t >= 0) return false;
+    with (obj_max) { hp = max(0, hp - _dmg); hurt_if = MAX_IFRAMES; }
+    audio_play_sound(snd_rock_land, 0, false, 0.5, 0, 1.1);
+    push_safe(obj_max, point_direction(_from_x, _from_y, max_fx(), max_fy()), 24, true);
+    if (obj_max.hp <= 0) with (obj_max) {                       // падает (spr_max_fall), потом max_faint
+        faint_t = 0; faint_dir = direction_facing; sw_t = -1; pick_t = -1; hurt_if = 9999;
+    }
+    return true;
+}
+/// Здоровье кончилось: один раз — в начало тропы с MAX_FAINT_HP. Деньги, вещи и флаги не трогаем;
+/// враги, побеждённые сегодня, не возвращаются (battle_cleared), остальные начинают заново на своих местах.
+function max_faint() {
+    with (obj_max) { hp = min(hp_max, MAX_FAINT_HP); sw_t = -1; hurt_if = 0; faint_t = -1; pick_t = -1; max_flip = 1; }
+    global.next_spawn_tag = undefined;
+    global.next_spawn_x = MAGIC_PATH_SPAWN_X; global.next_spawn_y = MAGIC_PATH_SPAWN_Y; global.spawn_facing = "right";
+    room_goto(rm_magic_path);
+}
+
+/// Начать подбор лежащего листа (obj_loot_leaf Step): лист прячется сразу, в сумку — на кадре 2
+function max_pickup_start(_leaf) {
+    if (!sword_can_use()) { inventory_add(_leaf.item, 1); instance_destroy(_leaf); return; }   // без меча — просто в сумку
+    max_combat_init();
+    with (obj_max) {
+        if (faint_t >= 0 || pick_t >= 0 || sw_t >= 0 || global.control_locked) return;
+        pick_t = 0; pick_obj = _leaf; pick_side = (_leaf.x < max_fx()) ? -1 : 1;
+    }
+    _leaf.visible = false;
+}
+/// Спрайт Макс с мечом (конец obj_max Step и стоп-кадр при блокировке). _locked — диалог/сцена: просто стойка.
+/// Кадры 64x64 с origin (16,8) стоят там же, где обычные 32x48 с origin (0,0). Падение и подбор нарисованы
+/// в одну сторону — в другую отражаем (max_flip, obj_max Draw).
+function max_sword_pose(_locked = false) {
+    max_combat_init();
+    with (obj_max) {
+        max_flip = 1;
+        if (!sword_can_use()) return;
+        var _d = direction_facing;
+        if (faint_t >= 0) {
+            sprite_index = spr_max_fall; image_speed = 0; image_index = min(3, faint_t div 10);
+            max_flip = (faint_dir == "right") ? -1 : 1; return;              // нарисовано падение влево
+        }
+        if (pick_t >= 0) {
+            sprite_index = spr_max_pickup; image_speed = 0; image_index = min(3, pick_t div 9);
+            max_flip = pick_side; return;                                     // нарисовано вправо
+        }
+        if (!_locked && sw_t >= 0 && (sw_t < SWORD_WINDUP + SWORD_ACTIVE || state == "idle")) {
+            switch (sw_dir) {
+                case "left":  sprite_index = spr_max_sword_attack_left;  break;
+                case "right": sprite_index = spr_max_sword_attack_right; break;
+                case "up":    sprite_index = spr_max_sword_attack_up;    break;
+                default:      sprite_index = spr_max_sword_attack_down;
+            }
+            image_speed = 0;   // подготовка, замах, удар (= активная фаза, попадание), возврат
+            if (sw_t < 3) image_index = 0;
+            else if (sw_t < SWORD_WINDUP) image_index = 1;
+            else if (sw_t < SWORD_WINDUP + SWORD_ACTIVE + 3) image_index = 2;
+            else image_index = 3;
+            return;
+        }
+        if (!_locked && hurt_if > MAX_IFRAMES - 12) {                        // урон: 2 кадра по 6
+            switch (_d) {
+                case "left":  sprite_index = spr_max_hurt_left;  break;
+                case "right": sprite_index = spr_max_hurt_right; break;
+                case "up":    sprite_index = spr_max_hurt_up;    break;
+                default:      sprite_index = spr_max_hurt_down;
+            }
+            image_speed = 0; image_index = (hurt_if > MAX_IFRAMES - 6) ? 0 : 1; return;
+        }
+        if (!_locked && state == "walk") {                                    // image_speed задал obj_max (ходьба/бег)
+            switch (_d) {
+                case "left":  sprite_index = spr_max_sword_walk_left;  break;
+                case "right": sprite_index = spr_max_sword_walk_right; break;
+                case "up":    sprite_index = spr_max_sword_walk_up;    break;
+                default:      sprite_index = spr_max_sword_walk_down;
+            }
+            return;
+        }
+        switch (_d) {
+            case "left":  sprite_index = spr_max_sword_idle_left;  break;
+            case "right": sprite_index = spr_max_sword_idle_right; break;
+            case "up":    sprite_index = spr_max_sword_idle_up;    break;
+            default:      sprite_index = spr_max_sword_idle_down;
+        }
+        image_speed = 0; image_index = 0;
+    }
+}
+
+/// Глубина леса магии: 1 — обычные враги, 2 — сильные (большая тропа rm_magic_path, ниже y = 1750, b64)
+function magic_tier(_x, _y) { return (room == rm_magic_path && _y >= 1750) ? 2 : 1; }
 
 /// Начать встречу с врагом в мире
 function battle_start(_enemy) {
@@ -130,8 +354,8 @@ function enemy_draw_placeholder(_id, _x, _y, _s, _t, _face, _a = 1) {
 #macro WSHOP_CHANCE 0.7
 function wshop_spots() {
     return [
-        { room: rm_magic_path,    x: 360,  y: 420 },  { room: rm_magic_path, x: 690, y: 640 },
-        { room: rm_magic_path,    x: 612,  y: 1010 }, { room: rm_magic_path, x: 650, y: 1380 },
+        { room: rm_magic_path,    x: 304,  y: 218 },  { room: rm_magic_path, x: 882, y: 1506 },     // опушки большой тропы (b64)
+        { room: rm_magic_path,    x: 1590, y: 742 },  { room: rm_magic_path, x: 2438, y: 1964 },
         { room: rm_mystic_forest, x: 1100, y: 580 },  { room: rm_mystic_forest, x: 1560, y: 330 },
         { room: rm_mystic_forest, x: 250,  y: 815 }
     ];
@@ -173,6 +397,7 @@ function wshop_intro_pages() {
 
 // =====================================================================================================
 // ===== ПУФ: первая встреча на тропе (obj_puf) — разговор, кража еды, погоня, удар мечом =====
+#macro PUF_CATCH_R 44      // на таком расстоянии Пуфа можно поймать (E)
 function puf_init() { if (!variable_global_exists("puf")) global.puf = { state: "", stolen: "" }; }
 function puf_done() { puf_init(); return global.puf.state == "done"; }
 /// Что Пуф утащит: сначала готовое блюдо, иначе любое съестное из сумки; "" — нечего
@@ -207,10 +432,10 @@ function puf_empty_pages() {
 }
 function puf_caught_pages() {
     return [
-        forest_page("puf", ["Ай! Ух-ух! Ладно, ладно, забирай!", "Я просто очень голодный..."]),
+        forest_page("puf", ["Ай! Поймала! Ух-ух...", "Вот, забирай. Я просто очень голодный..."]),
         forest_page("puf", ["В лесу магии одни поганки растут.", "А у тебя пахнет как дома!"]),
-        forest_page("max", ["В следующий раз просто попроси.", "Может, и поделюсь."], 1),
-        forest_page("puf", ["Правда?! Ух... Тогда до встречи, Макс!"])
+        forest_page("max", ["В следующий раз просто попроси!"], 1),
+        forest_page("puf", ["Ладно-ладно! До встречи, Макс!"])
     ];
 }
 
@@ -221,6 +446,15 @@ function gilbert_meet_pages() {
         forest_page("max",     ["Я просто иду мимо. Я ничего не трогаю."], 1),
         forest_page("gilbert", ["Мимо Гилберта никто просто так не ходит!", "Сейчас как прыгну!"]),
         forest_page("max",     ["Ну держись тогда!"], 4)
+    ];
+}
+
+/// Шиш (зелёный гоблин): пара фраз — и в драку (бой прямо в мире, как с Гилбертом)
+function shish_meet_pages() {
+    return [
+        forest_page("shish", ["А ну стой! Это тропа Шиша!", "Кто идёт - платит шишками!"]),
+        forest_page("max",   ["У меня нет шишек. Пропусти, пожалуйста."], 1),
+        forest_page("shish", ["Нет шишек?! Тогда получай!"])
     ];
 }
 

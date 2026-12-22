@@ -204,13 +204,18 @@ if (variable_instance_exists(id, "_need_sortie_start") && _need_sortie_start) {
     if (ch2_food_count() < 2) { inventory_add("potato_pie", 1); inventory_add("carrot_muffin", 1); }
     if (inventory_get_amount("plantain_balm") < PREP_BALMS) inventory_add("plantain_balm", PREP_BALMS - inventory_get_amount("plantain_balm"));
     var _sp = SPICE_IDS; for (var k = 0; k < array_length(_sp); k++) if (inventory_get_amount(_sp[k]) < 1) inventory_add(_sp[k], 1);   // тест: по приправе Мау — попробовать в готовке
-    wshop_init(); global.wshop.room = rm_magic_path; global.wshop.x = 360; global.wshop.y = 420;   // тест: лавка Мау — в начале тропы
+    wshop_init(); global.wshop.room = rm_magic_path; global.wshop.x = 304; global.wshop.y = 218;   // тест: лавка Мау — на опушке у входа на тропу
     global.coins = max(global.coins, 500);
     global.next_spawn_tag = undefined;
+    global.control_locked = true;
+    if (variable_instance_exists(id, "_sortie_in_mystic") && _sortie_in_mystic) {   // TEST_START_MYSTIC: начало чащи с пещерой
+        global.next_spawn_x = FOREST_SPAWN_X; global.next_spawn_y = FOREST_SPAWN_Y; global.spawn_facing = "right";
+        room_goto(rm_mystic_forest);
+        exit;
+    }
     global.next_spawn_x   = 454;
     global.next_spawn_y   = 227;
     global.spawn_facing   = "down";
-    global.control_locked = true;
     room_goto(rm_farm);
     exit;
 }

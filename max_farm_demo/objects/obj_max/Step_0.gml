@@ -48,6 +48,7 @@ if (joy_t > 0) {
 
 
 if (global.control_locked) {
+    sw_block = 6;                                              // после диалога/сцены меч не срабатывает от той же E (scr_battle)
     if (sprite_index == spr_max_drink_strip4) exit;            // пьёт кофе — анимацию ведёт кофемашина / пекарня
     // Остановить анимацию — не ходить на месте
     image_speed = 0;
@@ -63,6 +64,7 @@ if (global.control_locked) {
         case "left":  sprite_index = spr_max_idle_left;  break;
         case "right": sprite_index = spr_max_idle_right; break;
     }
+    max_sword_pose(true);                                      // на тропе леса магии — стойка с мечом (scr_battle)
     exit;
 }
 
@@ -118,6 +120,9 @@ if (variable_global_exists("has_diary") && global.has_diary) {
     }
 }
 
+// ---------- удар мечом на тропе леса магии (scr_battle max_combat_step): в фазе удара стоит, направление зафиксировано ----------
+var _sw_lock = max_combat_step();
+
 // ---------- движение и анимации ----------
 var move_x = 0;
 var move_y = 0;
@@ -127,6 +132,8 @@ if (keyboard_check(vk_right)) { move_x =  walk_speed; sprite_index = spr_max_wal
 if (keyboard_check(vk_left))  { move_x = -walk_speed; sprite_index = spr_max_walk_left;  state = "walk"; image_speed = 0.2; direction_facing = "left";  }
 if (keyboard_check(vk_up))    { move_y = -walk_speed; sprite_index = spr_max_walk_up;    state = "walk"; image_speed = 0.2; direction_facing = "up";    }
 if (keyboard_check(vk_down))  { move_y =  walk_speed; sprite_index = spr_max_walk_down;  state = "walk"; image_speed = 0.2; direction_facing = "down";  }
+
+if (_sw_lock) { move_x = 0; move_y = 0; state = "idle"; direction_facing = sw_dir; }
 
 // бег: Shift — после прыг-печенья лягушонка (obj_frog_cookie, scr_battle run_unlocked)
 var _run = (move_x != 0 || move_y != 0) && keyboard_check(vk_shift) && run_unlocked();
@@ -353,6 +360,9 @@ if (state == "idle") {
     image_speed = 0;
     image_index = (current_time div 900) mod 2;            // стоит и дышит (2 кадра)
 }
+
+// ---------- с мечом на тропе леса магии: ходьба/стойка/удар/урон/падение/подбор (scr_battle max_sword_pose) ----------
+max_sword_pose();
 
 // ---------- глубина (сортировка по подошве, как в Stardew Valley) ----------
 depth = -bbox_bottom;

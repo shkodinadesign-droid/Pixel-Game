@@ -139,6 +139,7 @@ function forest_page(_who, _lines, _face = -1) {
         case "mau":      _name = "Мау:";          break;   // кот с бродячей лавкой приправ в лесу магии
         case "puf":      _name = "Пуф:";          break;   // совёнок Пуф — первая встреча на тропе (obj_puf)
         case "gilbert":  _name = "Гилберт:";      break;   // росток-задира на тропе (obj_gilbert)
+        case "shish":    _name = "Шиш:";          break;   // зелёный гоблин с ушами-листьями (obj_enemy_shish, бой в мире)
     }
     if (_face >= 0) return { who: _who, speaker: _name, lines: _lines, face: _face };   // кадр портрета
     return { who: _who, speaker: _name, lines: _lines };

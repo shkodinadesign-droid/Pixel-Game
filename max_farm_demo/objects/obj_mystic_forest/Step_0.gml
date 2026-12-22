@@ -16,3 +16,13 @@ for (var i = 0; i < array_length(fireflies); i++) {
     if (f.x < 0) f.x += room_width; if (f.x > room_width) f.x -= room_width;
     if (f.y < 0) f.y += room_height; if (f.y > room_height) f.y -= room_height;
 }
+// огоньки деревьев: точки свечения по видам деревьев (смещения от основания ствола, с учётом масштаба)
+if (!trees_scanned) {
+    trees_scanned = true;
+    var _defs = [[obj_magic_tree_1, -18, -60, 0], [obj_magic_tree_1, 16, -52, 0], [obj_magic_tree_3, -14, -40, 0], [obj_magic_tree_3, 18, -36, 0],
+                 [obj_magic_tree_7, 6, -18, 1], [obj_magic_tree_7, -14, -12, 1], [obj_magic_tree_8, -2, -66, 2], [obj_magic_tree_8, 18, -50, 2]];
+    for (var i = 0; i < array_length(_defs); i++) {
+        var _d = _defs[i];
+        with (_d[0]) array_push(other.tree_glows, { x: x + _d[1] * image_xscale, y: y + _d[2] * image_yscale, c: _d[3], ph: random(100) });
+    }
+}

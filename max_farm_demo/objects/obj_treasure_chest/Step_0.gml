@@ -10,7 +10,7 @@ if (open_t >= 0) {
         // все сундуки открыты — в последнем свиток
         var _all = true;
         with (obj_treasure_chest) if (!opened) _all = false;
-        if (_all && !global.forest_scroll_found) {
+        if (_all && !is_magic && !global.forest_scroll_found) {
             global.forest_scroll_found = true;
             instance_create_depth(0, 0, -9999, obj_ui_scroll_found);
         }

@@ -23,7 +23,7 @@ setup = function(_id) {
     spr_calm   = spr_opt("spr_enemy_" + _id + "_battle_calm");
     say(def.intro + (global.battle_tutorial ? "" : "\n(Врага можно успокоить разговором и отпустить.)"), "menu");
     global.battle_tutorial = true;
-    audio_play_sound(snd_rustle, 0, false, 0.8);
+    audio_play_sound(snd_footstep_grass_2, 0, false, 0.8);
 };
 say = function(_text, _after) { msg = _text; msg_shown = 0; after = _after; if (state != "intro") state = "text"; };
 is_calm = function() { return calm >= def.calm_need; };

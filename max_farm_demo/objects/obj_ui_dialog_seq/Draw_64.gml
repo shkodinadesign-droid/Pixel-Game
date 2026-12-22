@@ -22,6 +22,7 @@ switch (_p.who) {
     case "mau":      _spr = spr_mau_portrait;       break;   // кот Мау -> гладкий spr_mau_face
     case "puf":      _spr = spr_puf_portrait;       break;   // совёнок Пуф -> spr_puf_face
     case "gilbert":  _spr = spr_gilbert_portrait;   break;   // Гилберт -> spr_gilbert_face
+    case "shish":    _spr = spr_shish_portrait;     break;   // Шиш -> spr_shish_face (12-21)
 }
 var _pframe = (_p.who == "jack") ? (current_time div 250) mod sprite_get_number(_spr) : 0;   // Джо — анимированный портрет продавца семян
 if (variable_struct_exists(_p, "face")) _pframe = _p.face;                                   // выражение лица на этой странице (Тиш)

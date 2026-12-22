@@ -9,7 +9,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import gmtiles
 P = os.path.join(HERE, '..', '..', 'max_farm_demo')
 SRC = 'rm_mystic_forest'; NEW = 'rm_magic_path'
-EV = '{{"$GMEvent":"v1","%Name":"","collisionObjectId":null,"eventNum":{n},"eventType":{t},"isDnd":false,"name":"","resourceType":"GMEvent","resourceVersion":"2.0",}},'
+EV = '{{"$GMEvent":"v1","%Name":"","collisionObjectId":null,"eventNum":{n},"eventType":{t},"isDnD":false,"name":"","resourceType":"GMEvent","resourceVersion":"2.0",}},'
 rnd = random.Random(58)
 
 def rd(p): return open(os.path.join(P, p)).read()
@@ -206,7 +206,7 @@ if not os.path.exists(os.path.join(P, f'rooms/{NEW}')):
         if free(px, py, 30): deco.append((o, px, py)); taken.append((px, py))
     deco.sort(key=lambda d: d[2])
     inst_lines = [inst(NEW, o, x, y)[1] for o, x, y in deco]
-    inst_lines.insert(0, inst(NEW, 'obj_max', 64, 440)[1])
+    # obj_max не ставим: Макс persistent, вторая копия давала два хотбара (12-18)
     logic_lines = [inst(NEW, 'obj_mystic_forest', 0, 0)[1], inst(NEW, 'obj_magic_to_mystic', 0, 384)[1],
                    inst(NEW, 'obj_magic_path_end', 0, H * 32 - 70)[1]]
     r = set_layer(r, 'Logic', logic_lines); r = set_layer(r, 'Instances', inst_lines)

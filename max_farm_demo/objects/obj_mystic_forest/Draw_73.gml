@@ -1,9 +1,11 @@
-// ===== ТАЙНЫЙ ЛЕС (DRAW END): сумрак с фиолетовым оттенком, свечение, светлячки =====
+// ===== ТАЙНЫЙ ЛЕС / ЛЕС МАГИИ (DRAW END): лёгкий сумрак, свечение, светлячки =====
 var _cam = view_camera[0];
 var _cx = camera_get_view_x(_cam), _cy = camera_get_view_y(_cam);
 var _cw = camera_get_view_width(_cam), _ch = camera_get_view_height(_cam);
-// сумрак
-draw_set_color(make_color_rgb(34, 16, 60)); draw_set_alpha(0.34);
+// сумрак (лёгкий, холодный — трава остаётся зелёной)
+// в лесу магии (dark) — густой тёмно-фиолетовый сумрак
+if (dark) { draw_set_color(make_color_rgb(16, 10, 34)); draw_set_alpha(0.42); }
+else      { draw_set_color(make_color_rgb(20, 24, 40)); draw_set_alpha(0.22); }
 draw_rectangle(_cx, _cy, _cx + _cw, _cy + _ch, false);
 // виньетка
 draw_set_color(make_color_rgb(10, 4, 20));
@@ -18,8 +20,25 @@ for (var i = 0; i < array_length(glows); i++) {
     var g = glows[i];
     if (g.x < _cx - 80 || g.x > _cx + _cw + 80 || g.y < _cy - 80 || g.y > _cy + _ch + 80) continue;
     var _p = 0.75 + 0.25 * sin(current_time / 900 + g.ph);
-    draw_set_color(make_color_rgb(120, 50, 170));
-    for (var k = 0; k < 3; k++) { draw_set_alpha(0.06 * _p); draw_circle(g.x, g.y, g.r * (0.5 + k * 0.35), false); }
+    draw_set_color(dark ? make_color_rgb(130, 50, 200) : make_color_rgb(120, 50, 170));
+    for (var k = 0; k < 3; k++) { draw_set_alpha((dark ? 0.08 : 0.06) * _p); draw_circle(g.x, g.y, g.r * (0.5 + k * 0.35), false); }
+}
+if (dark) {
+    // огоньки на деревьях: жёлто-зелёные плоды, бирюзовые грибы, золотые цветы
+    for (var i = 0; i < array_length(tree_glows); i++) {
+        var g = tree_glows[i];
+        if (g.x < _cx - 40 || g.x > _cx + _cw + 40 || g.y < _cy - 40 || g.y > _cy + _ch + 40) continue;
+        var _p = 0.7 + 0.3 * sin(current_time / 700 + g.ph);
+        draw_set_color((g.c == 1) ? make_color_rgb(80, 230, 210) : ((g.c == 2) ? make_color_rgb(250, 230, 120) : make_color_rgb(190, 250, 90)));
+        draw_set_alpha(0.10 * _p); draw_circle(g.x, g.y, 16, false);
+        draw_set_alpha(0.16 * _p); draw_circle(g.x, g.y, 8, false);
+    }
+    // мягкий свет вокруг Макс — чтобы в темноте её было видно
+    if (instance_exists(obj_max)) {
+        var _mx = max_fx(), _my = max_fy() - 20;
+        draw_set_color(make_color_rgb(255, 220, 170));
+        for (var k = 0; k < 3; k++) { draw_set_alpha(0.035); draw_circle(_mx, _my, 40 + k * 22, false); }
+    }
 }
 // светлячки: точка + мягкий ореол, мерцают
 for (var i = 0; i < array_length(fireflies); i++) {

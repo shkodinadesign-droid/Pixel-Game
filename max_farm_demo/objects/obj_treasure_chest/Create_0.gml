@@ -6,11 +6,14 @@ forest_episode_init();
 if (!variable_global_exists("forest_chests"))       global.forest_chests       = [];
 if (!variable_global_exists("forest_scroll_found")) global.forest_scroll_found = false;
 chest_key = "chest_" + string(round(x)) + "_" + string(round(y));
+// сундуки на опушках чащи с пещерой (rm_mystic_forest, b63): свой ключ (координаты могут совпасть), без свитка, монет больше
+is_magic = (room != rm_forest_entrance);
+if (is_magic) chest_key = room_get_name(room) + "_" + chest_key;
 opened = array_contains(global.forest_chests, chest_key);
 image_speed = 0;
 image_index = opened ? 2 : 0;
 open_t  = -1;          // >= 0 — идёт анимация открытия
-reward  = 10;          // монет в сундуке
+reward  = is_magic ? ((magic_tier(x, y) == 2) ? 30 : 15) : 10;   // монет в сундуке (в глубине леса магии — больше)
 coin_t  = 0;           // всплывающая надпись «+10»
 coin_txt = "";
 depth = -y;
