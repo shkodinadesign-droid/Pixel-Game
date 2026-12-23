@@ -80,8 +80,8 @@ if (keeper_state == "strike") {
 if (_m.x <= 0 && !global.control_locked && (keyboard_check(vk_left) || keyboard_check(ord("A")))) {
     leaving = true;
     global.next_spawn_tag = undefined;
-    global.next_spawn_x   = 1504;
-    global.next_spawn_y   = 196;
+    global.next_spawn_x   = MYSTIC_CAVE_SPAWN_X;
+    global.next_spawn_y   = MYSTIC_CAVE_SPAWN_Y;
     global.spawn_facing   = "down";
     global.control_locked = true;
     room_goto(rm_mystic_forest);

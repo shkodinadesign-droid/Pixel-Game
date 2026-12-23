@@ -2,7 +2,7 @@
 if (coin_t > 0) coin_t -= 1;
 if (open_t >= 0) {
     open_t += 1;
-    image_index = (open_t < 14) ? 1 : 2;
+    image_index = mf ? min(3, open_t div 5) : ((open_t < 14) ? 1 : 2);
     if (open_t == 14) {
         audio_play_sound(snd_rock_land, 0, false, 0.25, 0, 1.8);   // глухой стук крышки
         global.coins += reward;

@@ -1,0 +1,37 @@
+{
+ "chest": {
+  "w": 32,
+  "h": 32,
+  "count": 4,
+  "fps": 10,
+  "loop": false
+ },
+ "spark": {
+  "w": 32,
+  "h": 32,
+  "count": 8,
+  "fps": 8,
+  "loop": true
+ },
+ "star_blue": {
+  "w": 32,
+  "h": 32,
+  "count": 8,
+  "fps": 8,
+  "loop": true
+ },
+ "ripples": {
+  "w": 64,
+  "h": 32,
+  "count": 8,
+  "fps": 8,
+  "loop": true
+ },
+ "smoke": {
+  "w": 64,
+  "h": 96,
+  "count": 12,
+  "fps": 10,
+  "loop": true
+ }
+}

@@ -1,0 +1,1237 @@
+[
+ {
+  "sprite": "spr_mf_grass_high",
+  "x": 2046,
+  "y": 61
+ },
+ {
+  "sprite": "spr_mf_bush",
+  "x": 1662,
+  "y": 85
+ },
+ {
+  "sprite": "spr_mf_shrub",
+  "x": 1853,
+  "y": 88
+ },
+ {
+  "sprite": "spr_mf_grass",
+  "x": 45,
+  "y": 118
+ },
+ {
+  "sprite": "spr_mf_fir_c",
+  "x": 1739,
+  "y": 123
+ },
+ {
+  "sprite": "spr_mf_grass",
+  "x": 2229,
+  "y": 123
+ },
+ {
+  "sprite": "spr_mf_bush",
+  "x": 245,
+  "y": 125
+ },
+ {
+  "sprite": "spr_mf_fir_b",
+  "x": 1010,
+  "y": 138
+ },
+ {
+  "sprite": "spr_mf_oak_c",
+  "x": 1074,
+  "y": 139
+ },
+ {
+  "sprite": "spr_mf_oak_b",
+  "x": 546,
+  "y": 141
+ },
+ {
+  "sprite": "spr_mf_oak_c",
+  "x": 914,
+  "y": 142
+ },
+ {
+  "sprite": "spr_mf_oak_a",
+  "x": 194,
+  "y": 147
+ },
+ {
+  "sprite": "spr_mf_oak_a",
+  "x": 1762,
+  "y": 149
+ },
+ {
+  "sprite": "spr_mf_fir_a",
+  "x": 405,
+  "y": 150
+ },
+ {
+  "sprite": "spr_mf_bare_a",
+  "x": 1365,
+  "y": 152
+ },
+ {
+  "sprite": "spr_mf_fir_a",
+  "x": 2069,
+  "y": 154
+ },
+ {
+  "sprite": "spr_mf_bare_a",
+  "x": 2606,
+  "y": 158
+ },
+ {
+  "sprite": "spr_mf_fir_a",
+  "x": 2315,
+  "y": 158
+ },
+ {
+  "sprite": "spr_mf_fir_c",
+  "x": 1216,
+  "y": 158
+ },
+ {
+  "sprite": "spr_mf_fir_a",
+  "x": 1630,
+  "y": 160
+ },
+ {
+  "sprite": "spr_mf_bare_a",
+  "x": 72,
+  "y": 163
+ },
+ {
+  "sprite": "spr_mf_oak_b",
+  "x": 1498,
+  "y": 173
+ },
+ {
+  "sprite": "spr_mf_shrub",
+  "x": 360,
+  "y": 179
+ },
+ {
+  "sprite": "spr_mf_fir_b",
+  "x": 2230,
+  "y": 181
+ },
+ {
+  "sprite": "spr_mf_fir_a",
+  "x": 2538,
+  "y": 182
+ },
+ {
+  "sprite": "spr_mf_grass_high",
+  "x": 1726,
+  "y": 184
+ },
+ {
+  "sprite": "spr_mf_grass",
+  "x": 1141,
+  "y": 186
+ },
+ {
+  "sprite": "spr_mf_oak_a",
+  "x": 2427,
+  "y": 189
+ },
+ {
+  "sprite": "spr_mf_grass",
+  "x": 1587,
+  "y": 192
+ },
+ {
+  "sprite": "spr_mf_grass_high",
+  "x": 1280,
+  "y": 194
+ },
+ {
+  "sprite": "spr_mf_oak_b",
+  "x": 606,
+  "y": 195
+ },
+ {
+  "sprite": "spr_mf_fir_a",
+  "x": 994,
+  "y": 195
+ },
+ {
+  "sprite": "spr_mf_fir_c",
+  "x": 1954,
+  "y": 195
+ },
+ {
+  "sprite": "spr_mf_oak_a",
+  "x": 1379,
+  "y": 213
+ },
+ {
+  "sprite": "spr_mf_smoke",
+  "x": 837,
+  "y": 216
+ },
+ {
+  "sprite": "spr_mf_oak_b",
+  "x": 1203,
+  "y": 216
+ },
+ {
+  "sprite": "spr_mf_log",
+  "x": 304,
+  "y": 224
+ },
+ {
+  "sprite": "spr_mf_bush",
+  "x": 1440,
+  "y": 226
+ },
+ {
+  "sprite": "spr_mf_oak_b",
+  "x": 506,
+  "y": 230
+ },
+ {
+  "sprite": "spr_mf_oak_b",
+  "x": 1901,
+  "y": 232
+ },
+ {
+  "sprite": "spr_mf_mushrooms",
+  "x": 371,
+  "y": 246
+ },
+ {
+  "sprite": "spr_mf_bells",
+  "x": 1645,
+  "y": 248
+ },
+ {
+  "sprite": "spr_mf_fir_a",
+  "x": 526,
+  "y": 248
+ },
+ {
+  "sprite": "spr_mf_grass",
+  "x": 1029,
+  "y": 261
+ },
+ {
+  "sprite": "spr_mf_bush",
+  "x": 1984,
+  "y": 270
+ },
+ {
+  "sprite": "spr_mf_oak_b",
+  "x": 2219,
+  "y": 282
+ },
+ {
+  "sprite": "spr_mf_oak_c",
+  "x": 2536,
+  "y": 285
+ },
+ {
+  "sprite": "spr_mf_grass_high",
+  "x": 2082,
+  "y": 285
+ },
+ {
+  "sprite": "spr_mf_shrub",
+  "x": 150,
+  "y": 286
+ },
+ {
+  "sprite": "spr_mf_fir_b",
+  "x": 2306,
+  "y": 294
+ },
+ {
+  "sprite": "spr_mf_shrub",
+  "x": 1715,
+  "y": 298
+ },
+ {
+  "sprite": "spr_mf_oak_c",
+  "x": 1309,
+  "y": 306
+ },
+ {
+  "sprite": "spr_mf_grass",
+  "x": 440,
+  "y": 330
+ },
+ {
+  "sprite": "spr_mf_grass",
+  "x": 1523,
+  "y": 333
+ },
+ {
+  "sprite": "spr_mf_bells",
+  "x": 277,
+  "y": 339
+ },
+ {
+  "sprite": "spr_mf_shrub",
+  "x": 2128,
+  "y": 339
+ },
+ {
+  "sprite": "spr_mf_oak_b",
+  "x": 2374,
+  "y": 341
+ },
+ {
+  "sprite": "spr_mf_berries",
+  "x": 1392,
+  "y": 347
+ },
+ {
+  "sprite": "spr_mf_fir_b",
+  "x": 1934,
+  "y": 360
+ },
+ {
+  "sprite": "spr_mf_grass",
+  "x": 1032,
+  "y": 362
+ },
+ {
+  "sprite": "spr_mf_moss",
+  "x": 1723,
+  "y": 363
+ },
+ {
+  "sprite": "spr_mf_oak_a",
+  "x": 2077,
+  "y": 366
+ },
+ {
+  "sprite": "spr_mf_grass",
+  "x": 2587,
+  "y": 386
+ },
+ {
+  "sprite": "spr_mf_grass_high",
+  "x": 1496,
+  "y": 394
+ },
+ {
+  "sprite": "spr_mf_berries",
+  "x": 206,
+  "y": 395
+ },
+ {
+  "sprite": "spr_mf_stones",
+  "x": 1434,
+  "y": 398
+ },
+ {
+  "sprite": "spr_mf_fir_b",
+  "x": 2029,
+  "y": 406
+ },
+ {
+  "sprite": "spr_mf_grass",
+  "x": 115,
+  "y": 411
+ },
+ {
+  "sprite": "spr_mf_bush",
+  "x": 517,
+  "y": 414
+ },
+ {
+  "sprite": "spr_mf_cabin",
+  "x": 814,
+  "y": 418
+ },
+ {
+  "sprite": "spr_mf_oak_c",
+  "x": 2314,
+  "y": 419
+ },
+ {
+  "sprite": "spr_mf_grass",
+  "x": 1013,
+  "y": 424
+ },
+ {
+  "sprite": "spr_mf_oak_a",
+  "x": 1878,
+  "y": 434
+ },
+ {
+  "sprite": "spr_mf_grass",
+  "x": 2565,
+  "y": 442
+ },
+ {
+  "sprite": "spr_mf_fir_b",
+  "x": 2190,
+  "y": 464
+ },
+ {
+  "sprite": "spr_mf_grass",
+  "x": 1038,
+  "y": 467
+ },
+ {
+  "sprite": "spr_mf_grass_high",
+  "x": 2062,
+  "y": 469
+ },
+ {
+  "sprite": "spr_mf_fir_a",
+  "x": 1226,
+  "y": 470
+ },
+ {
+  "sprite": "spr_mf_bush",
+  "x": 1304,
+  "y": 470
+ },
+ {
+  "sprite": "spr_mf_grass",
+  "x": 1506,
+  "y": 482
+ },
+ {
+  "sprite": "spr_mf_oak_a",
+  "x": 2486,
+  "y": 483
+ },
+ {
+  "sprite": "spr_mf_fir_c",
+  "x": 2578,
+  "y": 490
+ },
+ {
+  "sprite": "spr_mf_bush",
+  "x": 632,
+  "y": 491
+ },
+ {
+  "sprite": "spr_mf_chest",
+  "x": 971,
+  "y": 494
+ },
+ {
+  "sprite": "spr_mf_grass_high",
+  "x": 2011,
+  "y": 520
+ },
+ {
+  "sprite": "spr_mf_chest",
+  "x": 1592,
+  "y": 525
+ },
+ {
+  "sprite": "spr_mf_stones",
+  "x": 2398,
+  "y": 526
+ },
+ {
+  "sprite": "spr_mf_stones",
+  "x": 1277,
+  "y": 528
+ },
+ {
+  "sprite": "spr_mf_shrub",
+  "x": 917,
+  "y": 539
+ },
+ {
+  "sprite": "spr_mf_grass_high",
+  "x": 2467,
+  "y": 539
+ },
+ {
+  "sprite": "spr_mf_grass",
+  "x": 2621,
+  "y": 544
+ },
+ {
+  "sprite": "spr_mf_fir_a",
+  "x": 1150,
+  "y": 554
+ },
+ {
+  "sprite": "spr_mf_bush",
+  "x": 2150,
+  "y": 562
+ },
+ {
+  "sprite": "spr_mf_grass",
+  "x": 1507,
+  "y": 562
+ },
+ {
+  "sprite": "spr_mf_grass",
+  "x": 2365,
+  "y": 579
+ },
+ {
+  "sprite": "spr_mf_bare_c",
+  "x": 82,
+  "y": 589
+ },
+ {
+  "sprite": "spr_mf_oak_a",
+  "x": 106,
+  "y": 621
+ },
+ {
+  "sprite": "spr_mf_oak_b",
+  "x": 2590,
+  "y": 629
+ },
+ {
+  "sprite": "spr_mf_fir_a",
+  "x": 1997,
+  "y": 629
+ },
+ {
+  "sprite": "spr_mf_oak_a",
+  "x": 317,
+  "y": 637
+ },
+ {
+  "sprite": "spr_mf_bush",
+  "x": 966,
+  "y": 637
+ },
+ {
+  "sprite": "spr_mf_grass_high",
+  "x": 1728,
+  "y": 646
+ },
+ {
+  "sprite": "spr_mf_grass",
+  "x": 216,
+  "y": 648
+ },
+ {
+  "sprite": "spr_mf_shrub",
+  "x": 458,
+  "y": 658
+ },
+ {
+  "sprite": "spr_mf_bells",
+  "x": 2526,
+  "y": 666
+ },
+ {
+  "sprite": "spr_mf_bush",
+  "x": 1426,
+  "y": 678
+ },
+ {
+  "sprite": "spr_mf_fir_c",
+  "x": 355,
+  "y": 693
+ },
+ {
+  "sprite": "spr_mf_fir_a",
+  "x": 162,
+  "y": 699
+ },
+ {
+  "sprite": "spr_mf_berries",
+  "x": 2605,
+  "y": 702
+ },
+ {
+  "sprite": "spr_mf_grass",
+  "x": 96,
+  "y": 704
+ },
+ {
+  "sprite": "spr_mf_grass_high",
+  "x": 2187,
+  "y": 712
+ },
+ {
+  "sprite": "spr_mf_stones",
+  "x": 1000,
+  "y": 715
+ },
+ {
+  "sprite": "spr_mf_shrub",
+  "x": 880,
+  "y": 725
+ },
+ {
+  "sprite": "spr_mf_grass",
+  "x": 1899,
+  "y": 726
+ },
+ {
+  "sprite": "spr_mf_grass",
+  "x": 2282,
+  "y": 736
+ },
+ {
+  "sprite": "spr_mf_berries",
+  "x": 446,
+  "y": 744
+ },
+ {
+  "sprite": "spr_mf_oak_a",
+  "x": 1262,
+  "y": 746
+ },
+ {
+  "sprite": "spr_mf_fir_a",
+  "x": 358,
+  "y": 747
+ },
+ {
+  "sprite": "spr_mf_bare_b",
+  "x": 50,
+  "y": 749
+ },
+ {
+  "sprite": "spr_mf_berries",
+  "x": 1354,
+  "y": 757
+ },
+ {
+  "sprite": "spr_mf_bush",
+  "x": 2362,
+  "y": 757
+ },
+ {
+  "sprite": "spr_mf_oak_a",
+  "x": 197,
+  "y": 758
+ },
+ {
+  "sprite": "spr_mf_bells",
+  "x": 1442,
+  "y": 766
+ },
+ {
+  "sprite": "spr_mf_grass_high",
+  "x": 2069,
+  "y": 770
+ },
+ {
+  "sprite": "spr_mf_grass",
+  "x": 658,
+  "y": 770
+ },
+ {
+  "sprite": "spr_mf_oak_c",
+  "x": 1808,
+  "y": 778
+ },
+ {
+  "sprite": "spr_mf_grass",
+  "x": 1746,
+  "y": 794
+ },
+ {
+  "sprite": "spr_mf_fir_a",
+  "x": 1858,
+  "y": 810
+ },
+ {
+  "sprite": "spr_mf_chest",
+  "x": 2438,
+  "y": 819
+ },
+ {
+  "sprite": "spr_mf_stones",
+  "x": 1629,
+  "y": 821
+ },
+ {
+  "sprite": "spr_mf_rune",
+  "x": 2232,
+  "y": 829
+ },
+ {
+  "sprite": "spr_mf_oak_b",
+  "x": 254,
+  "y": 830
+ },
+ {
+  "sprite": "spr_mf_bush",
+  "x": 2118,
+  "y": 838
+ },
+ {
+  "sprite": "spr_mf_mushrooms",
+  "x": 333,
+  "y": 842
+ },
+ {
+  "sprite": "spr_mf_bush",
+  "x": 1459,
+  "y": 850
+ },
+ {
+  "sprite": "spr_mf_fir_a",
+  "x": 1314,
+  "y": 851
+ },
+ {
+  "sprite": "spr_mf_oak_b",
+  "x": 1210,
+  "y": 853
+ },
+ {
+  "sprite": "spr_mf_fir_c",
+  "x": 197,
+  "y": 856
+ },
+ {
+  "sprite": "spr_mf_rock",
+  "x": 1654,
+  "y": 866
+ },
+ {
+  "sprite": "spr_mf_oak_a",
+  "x": 899,
+  "y": 866
+ },
+ {
+  "sprite": "spr_mf_oak_c",
+  "x": 1027,
+  "y": 872
+ },
+ {
+  "sprite": "spr_mf_grass",
+  "x": 782,
+  "y": 877
+ },
+ {
+  "sprite": "spr_mf_bare_c",
+  "x": 2582,
+  "y": 883
+ },
+ {
+  "sprite": "spr_mf_fir_a",
+  "x": 714,
+  "y": 883
+ },
+ {
+  "sprite": "spr_mf_oak_b",
+  "x": 1741,
+  "y": 893
+ },
+ {
+  "sprite": "spr_mf_bush",
+  "x": 1360,
+  "y": 894
+ },
+ {
+  "sprite": "spr_mf_grass",
+  "x": 966,
+  "y": 898
+ },
+ {
+  "sprite": "spr_mf_moss",
+  "x": 1664,
+  "y": 902
+ },
+ {
+  "sprite": "spr_mf_bush",
+  "x": 2378,
+  "y": 902
+ },
+ {
+  "sprite": "spr_mf_oak_a",
+  "x": 432,
+  "y": 904
+ },
+ {
+  "sprite": "spr_mf_grass",
+  "x": 2467,
+  "y": 906
+ },
+ {
+  "sprite": "spr_mf_fir_b",
+  "x": 168,
+  "y": 907
+ },
+ {
+  "sprite": "spr_mf_berries",
+  "x": 1238,
+  "y": 909
+ },
+ {
+  "sprite": "spr_mf_oak_a",
+  "x": 78,
+  "y": 923
+ },
+ {
+  "sprite": "spr_mf_lake_rock",
+  "x": 1533,
+  "y": 944
+ },
+ {
+  "sprite": "spr_mf_mushrooms",
+  "x": 2422,
+  "y": 960
+ },
+ {
+  "sprite": "spr_mf_fir_a",
+  "x": 2611,
+  "y": 981
+ },
+ {
+  "sprite": "spr_mf_cattails",
+  "x": 1477,
+  "y": 982
+ },
+ {
+  "sprite": "spr_mf_berries",
+  "x": 160,
+  "y": 989
+ },
+ {
+  "sprite": "spr_mf_oak_c",
+  "x": 1838,
+  "y": 992
+ },
+ {
+  "sprite": "spr_mf_lilies",
+  "x": 1378,
+  "y": 997
+ },
+ {
+  "sprite": "spr_mf_lilies",
+  "x": 1437,
+  "y": 1024
+ },
+ {
+  "sprite": "spr_mf_berries",
+  "x": 2083,
+  "y": 1027
+ },
+ {
+  "sprite": "spr_mf_grass_high",
+  "x": 298,
+  "y": 1027
+ },
+ {
+  "sprite": "spr_mf_spark",
+  "x": 1635,
+  "y": 1038
+ },
+ {
+  "sprite": "spr_mf_moss",
+  "x": 859,
+  "y": 1051
+ },
+ {
+  "sprite": "spr_mf_grass",
+  "x": 91,
+  "y": 1051
+ },
+ {
+  "sprite": "spr_mf_grass",
+  "x": 502,
+  "y": 1054
+ },
+ {
+  "sprite": "spr_mf_cattails",
+  "x": 1747,
+  "y": 1058
+ },
+ {
+  "sprite": "spr_mf_cattails",
+  "x": 1090,
+  "y": 1062
+ },
+ {
+  "sprite": "spr_mf_spark",
+  "x": 1456,
+  "y": 1072
+ },
+ {
+  "sprite": "spr_mf_lake_rock",
+  "x": 1168,
+  "y": 1080
+ },
+ {
+  "sprite": "spr_mf_fir_a",
+  "x": 2018,
+  "y": 1082
+ },
+ {
+  "sprite": "spr_mf_ripples",
+  "x": 1286,
+  "y": 1102
+ },
+ {
+  "sprite": "spr_mf_ripples",
+  "x": 1557,
+  "y": 1106
+ },
+ {
+  "sprite": "spr_mf_lilies",
+  "x": 1003,
+  "y": 1109
+ },
+ {
+  "sprite": "spr_mf_grass",
+  "x": 771,
+  "y": 1115
+ },
+ {
+  "sprite": "spr_mf_grass",
+  "x": 490,
+  "y": 1123
+ },
+ {
+  "sprite": "spr_mf_oak_a",
+  "x": 718,
+  "y": 1125
+ },
+ {
+  "sprite": "spr_mf_oak_c",
+  "x": 66,
+  "y": 1131
+ },
+ {
+  "sprite": "spr_mf_bare_b",
+  "x": 2576,
+  "y": 1133
+ },
+ {
+  "sprite": "spr_mf_ripples",
+  "x": 1621,
+  "y": 1146
+ },
+ {
+  "sprite": "spr_mf_ripples",
+  "x": 934,
+  "y": 1160
+ },
+ {
+  "sprite": "spr_mf_oak_c",
+  "x": 2378,
+  "y": 1160
+ },
+ {
+  "sprite": "spr_mf_grass",
+  "x": 1861,
+  "y": 1165
+ },
+ {
+  "sprite": "spr_mf_fir_c",
+  "x": 2526,
+  "y": 1166
+ },
+ {
+  "sprite": "spr_mf_star_blue",
+  "x": 1461,
+  "y": 1176
+ },
+ {
+  "sprite": "spr_mf_spark",
+  "x": 1008,
+  "y": 1178
+ },
+ {
+  "sprite": "spr_mf_ripples",
+  "x": 1218,
+  "y": 1184
+ },
+ {
+  "sprite": "spr_mf_bush",
+  "x": 742,
+  "y": 1184
+ },
+ {
+  "sprite": "spr_mf_fir_a",
+  "x": 669,
+  "y": 1197
+ },
+ {
+  "sprite": "spr_mf_bells",
+  "x": 107,
+  "y": 1203
+ },
+ {
+  "sprite": "spr_mf_lake_rock",
+  "x": 1621,
+  "y": 1205
+ },
+ {
+  "sprite": "spr_mf_cattails",
+  "x": 1792,
+  "y": 1208
+ },
+ {
+  "sprite": "spr_mf_ripples",
+  "x": 1493,
+  "y": 1216
+ },
+ {
+  "sprite": "spr_mf_cattails",
+  "x": 851,
+  "y": 1218
+ },
+ {
+  "sprite": "spr_mf_spark",
+  "x": 1558,
+  "y": 1224
+ },
+ {
+  "sprite": "spr_mf_ripples",
+  "x": 1360,
+  "y": 1232
+ },
+ {
+  "sprite": "spr_mf_mushrooms",
+  "x": 2403,
+  "y": 1245
+ },
+ {
+  "sprite": "spr_mf_lake_rock",
+  "x": 938,
+  "y": 1248
+ },
+ {
+  "sprite": "spr_mf_fir_a",
+  "x": 2134,
+  "y": 1262
+ },
+ {
+  "sprite": "spr_mf_oak_a",
+  "x": 2042,
+  "y": 1264
+ },
+ {
+  "sprite": "spr_mf_rock",
+  "x": 994,
+  "y": 1269
+ },
+ {
+  "sprite": "spr_mf_reeds",
+  "x": 1453,
+  "y": 1272
+ },
+ {
+  "sprite": "spr_mf_chest",
+  "x": 266,
+  "y": 1274
+ },
+ {
+  "sprite": "spr_mf_berries",
+  "x": 1805,
+  "y": 1274
+ },
+ {
+  "sprite": "spr_mf_reeds",
+  "x": 1069,
+  "y": 1275
+ },
+ {
+  "sprite": "spr_mf_reeds",
+  "x": 1261,
+  "y": 1278
+ },
+ {
+  "sprite": "spr_mf_oak_b",
+  "x": 2608,
+  "y": 1278
+ },
+ {
+  "sprite": "spr_mf_cattails",
+  "x": 1147,
+  "y": 1282
+ },
+ {
+  "sprite": "spr_mf_oak_a",
+  "x": 723,
+  "y": 1285
+ },
+ {
+  "sprite": "spr_mf_stones",
+  "x": 77,
+  "y": 1290
+ },
+ {
+  "sprite": "spr_mf_bush",
+  "x": 2178,
+  "y": 1290
+ },
+ {
+  "sprite": "spr_mf_oak_a",
+  "x": 2230,
+  "y": 1294
+ },
+ {
+  "sprite": "spr_mf_bells",
+  "x": 2486,
+  "y": 1302
+ },
+ {
+  "sprite": "spr_mf_grass",
+  "x": 1680,
+  "y": 1306
+ },
+ {
+  "sprite": "spr_mf_grass",
+  "x": 1981,
+  "y": 1317
+ },
+ {
+  "sprite": "spr_mf_moss",
+  "x": 2558,
+  "y": 1336
+ },
+ {
+  "sprite": "spr_mf_shrub",
+  "x": 555,
+  "y": 1344
+ },
+ {
+  "sprite": "spr_mf_shrub",
+  "x": 2182,
+  "y": 1362
+ },
+ {
+  "sprite": "spr_mf_grass_high",
+  "x": 2058,
+  "y": 1371
+ },
+ {
+  "sprite": "spr_mf_grass_high",
+  "x": 42,
+  "y": 1386
+ },
+ {
+  "sprite": "spr_mf_grass",
+  "x": 264,
+  "y": 1390
+ },
+ {
+  "sprite": "spr_mf_fir_b",
+  "x": 501,
+  "y": 1394
+ },
+ {
+  "sprite": "spr_mf_grass_high",
+  "x": 406,
+  "y": 1397
+ },
+ {
+  "sprite": "spr_mf_mushrooms",
+  "x": 182,
+  "y": 1400
+ },
+ {
+  "sprite": "spr_mf_berries",
+  "x": 1138,
+  "y": 1427
+ },
+ {
+  "sprite": "spr_mf_mushrooms",
+  "x": 1898,
+  "y": 1430
+ },
+ {
+  "sprite": "spr_mf_grass",
+  "x": 570,
+  "y": 1435
+ },
+ {
+  "sprite": "spr_mf_oak_c",
+  "x": 1965,
+  "y": 1454
+ },
+ {
+  "sprite": "spr_mf_fir_a",
+  "x": 2157,
+  "y": 1454
+ },
+ {
+  "sprite": "spr_mf_oak_a",
+  "x": 2430,
+  "y": 1461
+ },
+ {
+  "sprite": "spr_mf_rock",
+  "x": 259,
+  "y": 1462
+ },
+ {
+  "sprite": "spr_mf_bush",
+  "x": 2245,
+  "y": 1462
+ },
+ {
+  "sprite": "spr_mf_grass_high",
+  "x": 125,
+  "y": 1466
+ },
+ {
+  "sprite": "spr_mf_shrub",
+  "x": 2574,
+  "y": 1469
+ },
+ {
+  "sprite": "spr_mf_bare_a",
+  "x": 2630,
+  "y": 1486
+ },
+ {
+  "sprite": "spr_mf_fir_c",
+  "x": 1322,
+  "y": 1486
+ },
+ {
+  "sprite": "spr_mf_bare_a",
+  "x": 67,
+  "y": 1490
+ },
+ {
+  "sprite": "spr_mf_bare_c",
+  "x": 1246,
+  "y": 1490
+ },
+ {
+  "sprite": "spr_mf_fir_a",
+  "x": 450,
+  "y": 1490
+ },
+ {
+  "sprite": "spr_mf_bare_a",
+  "x": 386,
+  "y": 1496
+ },
+ {
+  "sprite": "spr_mf_fir_c",
+  "x": 835,
+  "y": 1525
+ },
+ {
+  "sprite": "spr_mf_oak_a",
+  "x": 605,
+  "y": 1530
+ },
+ {
+  "sprite": "spr_mf_oak_a",
+  "x": 1029,
+  "y": 1533
+ },
+ {
+  "sprite": "spr_mf_fir_b",
+  "x": 1642,
+  "y": 1534
+ },
+ {
+  "sprite": "spr_mf_oak_a",
+  "x": 1494,
+  "y": 1536
+ }
+]

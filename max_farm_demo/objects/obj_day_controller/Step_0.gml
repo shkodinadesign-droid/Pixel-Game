@@ -209,7 +209,7 @@ if (variable_instance_exists(id, "_need_sortie_start") && _need_sortie_start) {
     global.next_spawn_tag = undefined;
     global.control_locked = true;
     if (variable_instance_exists(id, "_sortie_in_mystic") && _sortie_in_mystic) {   // TEST_START_MYSTIC: начало чащи с пещерой
-        global.next_spawn_x = FOREST_SPAWN_X; global.next_spawn_y = FOREST_SPAWN_Y; global.spawn_facing = "right";
+        global.next_spawn_x = MYSTIC_SPAWN_X; global.next_spawn_y = MYSTIC_SPAWN_Y; global.spawn_facing = "right";
         room_goto(rm_mystic_forest);
         exit;
     }
@@ -238,8 +238,8 @@ if (variable_instance_exists(id, "_need_maggie_start") && _need_maggie_start) {
 if (variable_instance_exists(id, "_need_sword_start") && _need_sword_start) {
     _need_sword_start = false;
     global.next_spawn_tag = undefined;
-    global.next_spawn_x   = 1504;
-    global.next_spawn_y   = 196;
+    global.next_spawn_x   = MYSTIC_CAVE_SPAWN_X;
+    global.next_spawn_y   = MYSTIC_CAVE_SPAWN_Y;
     global.spawn_facing   = "down";
     global.control_locked = true;
     room_goto(rm_mystic_forest);

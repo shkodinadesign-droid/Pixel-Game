@@ -356,8 +356,8 @@ function wshop_spots() {
     return [
         { room: rm_magic_path,    x: 304,  y: 218 },  { room: rm_magic_path, x: 882, y: 1506 },     // опушки большой тропы (b64)
         { room: rm_magic_path,    x: 1590, y: 742 },  { room: rm_magic_path, x: 2438, y: 1964 },
-        { room: rm_mystic_forest, x: 1100, y: 580 },  { room: rm_mystic_forest, x: 1560, y: 330 },
-        { room: rm_mystic_forest, x: 250,  y: 815 }
+        { room: rm_mystic_forest, x: 1750, y: 400 },  { room: rm_mystic_forest, x: 2300, y: 900 },   // поляны Рощи (b66)
+        { room: rm_mystic_forest, x: 300,  y: 1300 }
     ];
 }
 function wshop_init() {

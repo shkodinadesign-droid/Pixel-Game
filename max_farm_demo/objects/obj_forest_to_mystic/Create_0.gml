@@ -1,4 +1,4 @@
 // ===== ТРОПА С ПОЛЯНЫ ЛЯГУШОНКА В ТАЙНЫЙ ЛЕС — переход шагом вправо =====
 // Зона у правого края поляны; до разговора с Джо проход закрыт зарослями (obj_cave_gate).
 // Проверка подготовки к первой вылазке — дальше, у тропы за пещерой (obj_mystic_to_magic): чаща с пещерой уже знакома.
-door_init(1762, 256, 1792, 352, "right", rm_mystic_forest, FOREST_SPAWN_X, FOREST_SPAWN_Y);
+door_init(1762, 256, 1792, 352, "right", rm_mystic_forest, MYSTIC_SPAWN_X, MYSTIC_SPAWN_Y);

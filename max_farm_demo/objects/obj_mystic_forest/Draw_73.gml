@@ -3,8 +3,8 @@ var _cam = view_camera[0];
 var _cx = camera_get_view_x(_cam), _cy = camera_get_view_y(_cam);
 var _cw = camera_get_view_width(_cam), _ch = camera_get_view_height(_cam);
 // сумрак (лёгкий, холодный — трава остаётся зелёной)
-// в лесу магии (dark) — густой тёмно-фиолетовый сумрак
-if (dark) { draw_set_color(make_color_rgb(16, 10, 34)); draw_set_alpha(0.42); }
+// с b67 большая тропа леса магии (dark) в стиле Рощи — сумрак как в Роще, чуть гуще
+if (dark) { draw_set_color(make_color_rgb(20, 24, 40)); draw_set_alpha(0.26); }
 else      { draw_set_color(make_color_rgb(20, 24, 40)); draw_set_alpha(0.22); }
 draw_rectangle(_cx, _cy, _cx + _cw, _cy + _ch, false);
 // виньетка

@@ -5,6 +5,13 @@
 
 #macro FOREST_SPAWN_X        96     // точка появления в лесу (вход из деревни)
 #macro FOREST_SPAWN_Y        800
+// Чаща с пещерой rm_mystic_forest = «Роща» (b66, 12-23, 2688x1536). Точки — левый верх Макс (ноги на 16,48 ниже/правее).
+#macro MYSTIC_SPAWN_X        40     // вход слева, с поляны лягушонка (тропа у края)
+#macro MYSTIC_SPAWN_Y        440
+#macro MYSTIC_CAVE_SPAWN_X   1472   // вышла из пещеры — под скалами вверху средней поляны (скалы 1488,232)
+#macro MYSTIC_CAVE_SPAWN_Y   232
+#macro MYSTIC_EAST_SPAWN_X   2620   // вернулась с тропы леса магии — у правого края
+#macro MYSTIC_EAST_SPAWN_Y   760
 #macro MAGIC_PATH_SPAWN_X    60     // тропа в лес магии (rm_magic_path): появление слева, из чащи с пещерой
 #macro MAGIC_PATH_SPAWN_Y    430
 #macro VILLAGE_FOREST_SPAWN_X 1440  // точка появления в деревне (возврат из леса), левее выхода в лес

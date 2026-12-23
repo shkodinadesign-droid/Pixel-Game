@@ -10,8 +10,10 @@ chest_key = "chest_" + string(round(x)) + "_" + string(round(y));
 is_magic = (room != rm_forest_entrance);
 if (is_magic) chest_key = room_get_name(room) + "_" + chest_key;
 opened = array_contains(global.forest_chests, chest_key);
+mf = (room == rm_mystic_forest || room == rm_magic_path);   // Роща (b66) и тропа в её стиле (b67): пиксельный сундук spr_mf_chest, кадры 0-3
+if (mf) sprite_index = spr_mf_chest;
 image_speed = 0;
-image_index = opened ? 2 : 0;
+image_index = opened ? (mf ? 3 : 2) : 0;
 open_t  = -1;          // >= 0 — идёт анимация открытия
 reward  = is_magic ? ((magic_tier(x, y) == 2) ? 30 : 15) : 10;   // монет в сундуке (в глубине леса магии — больше)
 coin_t  = 0;           // всплывающая надпись «+10»

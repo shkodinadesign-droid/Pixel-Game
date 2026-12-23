@@ -1,5 +1,5 @@
 // ===== СУНДУК С СОКРОВИЩЕМ (DRAW): гладкий рисунок — со сглаживанием =====
-var _f = gpu_get_texfilter(); gpu_set_texfilter(true);
+var _f = gpu_get_texfilter(); gpu_set_texfilter(!mf);   // пиксельный сундук Рощи — без сглаживания
 draw_sprite(sprite_index, image_index, round(x), round(y));
 gpu_set_texfilter(_f);
 // подсказка [E] рядом с закрытым сундуком
