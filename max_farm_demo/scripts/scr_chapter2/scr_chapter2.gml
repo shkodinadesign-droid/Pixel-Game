@@ -305,7 +305,7 @@ function ch2_quests(_list) {
         if (C.justin == "done" && (prep_ready() || global.prep.forest_entered)) {
             _title = "Отправиться в волшебный лес";
             _desc  = "Всё готово!\n\nЧерез лес - к чаще с пещерой. Тропа за пещерой ведёт в лес магии."
-                   + (run_unlocked() ? "\nShift - бег (прыг-печенье лягушонка)." : "");
+                   + (run_unlocked() ? "\nМакс бегает (прыг-печенье лягушонка). Shift - шагом." : "");
             _check = [];
         }
     }

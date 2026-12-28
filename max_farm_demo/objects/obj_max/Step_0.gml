@@ -135,12 +135,13 @@ if (keyboard_check(vk_down))  { move_y =  walk_speed; sprite_index = spr_max_wal
 
 if (_sw_lock) { move_x = 0; move_y = 0; state = "idle"; direction_facing = sw_dir; }
 
-// бег: Shift — после прыг-печенья лягушонка (obj_frog_cookie, scr_battle run_unlocked)
-var _run = (move_x != 0 || move_y != 0) && keyboard_check(vk_shift) && run_unlocked();
+// бег как в Stardew Valley: после прыг-печенья лягушонка (obj_frog_cookie, scr_battle run_unlocked) Макс бегает всегда,
+// зажатый Shift — идти шагом (12-28, просьба автора)
+var _run = (move_x != 0 || move_y != 0) && !keyboard_check(vk_shift) && run_unlocked();
 if (_run) {
     move_x *= RUN_MULT; move_y *= RUN_MULT; image_speed = 0.34;
-    if (current_time div 120 != run_dust_t) {                  // пыль из-под ног
-        run_dust_t = current_time div 120;
+    if (current_time div 220 != run_dust_t) {                  // пыль из-под ног (реже — бег теперь всё время)
+        run_dust_t = current_time div 220;
         effect_create_below(ef_smoke, x + irandom_range(-3, 3), y - 1, 0, make_color_rgb(200, 180, 150));
     }
 }

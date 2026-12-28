@@ -1,6 +1,6 @@
-// ===== ЛЯГУШОНОК (DRAW GUI) — подсказка «Shift - бег» =====
+// ===== ЛЯГУШОНОК (DRAW GUI) — подсказка про бег =====
 if (hint_t <= 0) exit;
-var _s = "Shift - бег";
+var _s = "Теперь Макс бегает. Shift - шагом";
 draw_set_font(fnt_dialog_ru_bold); draw_set_halign(fa_center); draw_set_valign(fa_middle);
 draw_set_alpha(min(1, hint_t / 40));
 var _w = string_width(_s) + 40;
