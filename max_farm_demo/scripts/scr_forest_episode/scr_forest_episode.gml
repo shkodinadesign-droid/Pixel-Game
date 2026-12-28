@@ -327,6 +327,7 @@ function forest_on_dialog_finished(_event) {
             break;
         default:
             if (mz_on_event(_event)) break;   // Мазагор, дары, ежонок (scr_mazagor, b71)
+            if (stable_on_event(_event)) break;   // Макс у лошадей конюшни (scr_stable, b77)
             ch2_on_event(_event);              // «Геройские будни» (scr_chapter2)
             break;
     }
