@@ -24,6 +24,7 @@ switch (_p.who) {
     case "gilbert":  _spr = spr_gilbert_portrait;   break;   // Гилберт -> spr_gilbert_face
     case "shish":    _spr = spr_shish_portrait;     break;   // Шиш -> spr_shish_face (12-21)
     case "forester": _spr = spr_forester_face;      break;
+    case "grandpa":  _spr = spr_gpa_face;           break;   // дедушка Джастина — портрет автора 112x112 (b75)
     case "wizard":   _spr = spr_wizard_face;        break;   // Мазагор — портрет автора 112x112 (b71)
     case "wizard_x": _spr = spr_wizard_face;        break;
     case "voice":    _spr = -1;                     break;   // голос неизвестно чей — без портрета

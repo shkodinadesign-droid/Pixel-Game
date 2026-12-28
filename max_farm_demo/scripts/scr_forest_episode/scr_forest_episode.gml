@@ -152,6 +152,7 @@ function forest_page(_who, _lines, _face = -1) {
         case "gilbert":  _name = "Гилберт:";      break;   // росток-задира на тропе (obj_gilbert)
         case "shish":    _name = "Шиш:";          break;   // зелёный гоблин с ушами-листьями (obj_enemy_shish, бой в мире)
         case "forester": _name = "Лесник:";       break;   // лесник в избушке в Роще (obj_forester, b69)
+        case "grandpa":  _name = "Дедушка:";      break;   // дедушка Джастина (obj_jh_grandpa, b75)
         case "wizard_x": _name = "Колдун:";       break;   // Мазагор до того, как представился (b71)
         case "wizard":   _name = "Мазагор:";      break;   // колдун в хижине на тропе леса магии (obj_mazagor)
         case "voice":    _name = "Неизвестный голос:"; break;   // ежонок, которого Макс впервые поняла
@@ -456,4 +457,12 @@ function forester_pages() {
         forest_page("max", ["Спасибо вам большое!", "Я буду осторожна."]),
         forester_page(["Ступай. И возвращайся целой."], 4, 3)
     ];
+}
+
+// ---------- дедушка Джастина (obj_jh_grandpa, b75): реплики по очереди ----------
+function grandpa_pages(_n) {
+    switch (_n mod 2) {
+        case 0: return [forest_page("grandpa", ["А, Макс! Проходи, не стесняйся.", "Джастин опять с подковой возится. Весь в меня в молодости."])];
+        default: return [forest_page("grandpa", ["Чайник на плите ещё горячий.", "Наливай себе сама, а я дочитаю главу."])];
+    }
 }

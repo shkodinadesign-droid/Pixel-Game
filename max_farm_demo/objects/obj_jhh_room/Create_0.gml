@@ -33,3 +33,5 @@ for (var i = 0; i < array_length(_d); i++) {
     _o.sprite_index = _d[i][0];
     if (_d[i][4]) { _o.image_speed = 1; _o.image_index = irandom(7); }
 }
+// дедушка Джастина в кресле-качалке (76,339 интерьера), b75
+instance_create_depth(268, 401, -401, obj_jh_grandpa);
