@@ -60,13 +60,16 @@ function forest_episode_init() {
     if (!variable_global_exists("hearts_max"))            global.hearts_max            = 0;
     if (!variable_global_exists("hearts"))                global.hearts                = 0;
     if (!variable_global_exists("control_locked"))        global.control_locked        = false;
+    // Дом лесника в Роще (b69): Макс заметила избушку / лесник рассказал о лесе и дал снадобье
+    if (!variable_global_exists("forester_seen"))         global.forester_seen         = false;
+    if (!variable_global_exists("forester_talk_done"))    global.forester_talk_done    = false;
     trial3_init();                                         // третье испытание — Тиш и Меч героя (scr_trial3)
 }
 
 /// @func forest_area()
 /// @desc Текущая область для отметки "Вы здесь" на карте: "farm" / "village" / "forest"
 function forest_area() {
-    if (room == rm_mystic_forest || room == rm_magic_path) return "mystic";
+    if (room == rm_mystic_forest || room == rm_magic_path || room == rm_forester_house) return "mystic";
     if (room == rm_cave || room == rm_cave_arena || room == rm_trial_2_ice || room == rm_trial3_corridor || room == rm_trial3_tish || room == rm_trial3_sword) return "cave";
     if (room == rm_forest_entrance) return "forest";
     if (room == rm_village || room == rm_joshua_shop || room == rm_butcher_shop || room == rm_maggie_house || room == rm_justin_house) return "village";
@@ -147,6 +150,7 @@ function forest_page(_who, _lines, _face = -1) {
         case "puf":      _name = "Пуф:";          break;   // совёнок Пуф — первая встреча на тропе (obj_puf)
         case "gilbert":  _name = "Гилберт:";      break;   // росток-задира на тропе (obj_gilbert)
         case "shish":    _name = "Шиш:";          break;   // зелёный гоблин с ушами-листьями (obj_enemy_shish, бой в мире)
+        case "forester": _name = "Лесник:";       break;   // лесник в избушке в Роще (obj_forester, b69)
     }
     if (_face >= 0) return { who: _who, speaker: _name, lines: _lines, face: _face };   // кадр портрета
     return { who: _who, speaker: _name, lines: _lines };
@@ -309,6 +313,12 @@ function forest_on_dialog_finished(_event) {
             global.diary_has_new      = true;
             global.diary_was_read     = false;
             break;
+        // --- Дом лесника (b69): подарок перед лесом с боями ---
+        case "forester_gift":
+            global.forester_talk_done = true;
+            inventory_add("plantain_balm", 1);
+            audio_play_sound(snd_ui_click, 0, false, 0.8, 0, 1.6);
+            break;
         default:
             ch2_on_event(_event);              // «Геройские будни» (scr_chapter2)
             break;
@@ -416,4 +426,19 @@ function furniture_remark_draw(_txt) {
     draw_set_alpha(1); draw_set_color(UI_PLATE_INK);
     text_draw_ext(_x, _y, _txt, -1, _mw);
     draw_set_halign(fa_left); draw_set_valign(fa_top); draw_set_color(c_white);
+}
+
+/// @func forester_pages()
+/// @desc Первый разговор с лесником у камина (obj_forester, b69) -> событие forester_gift
+function forester_pages() {
+    return [
+        forest_page("forester", ["А, гостья! Заходи, не стесняйся.", "Погрейся у огня."]),
+        forest_page("max",      ["Здравствуйте! Я Макс.", "Увидела ваш домик и решила заглянуть."]),
+        forest_page("forester", ["А я здешний лесник.", "Много лет хожу по этим лесам -", "и по тем, что дальше, тоже."]),
+        forest_page("forester", ["Скажу тебе честно: дальше небезопасно.", "Там живут те, кто гостей не любит."]),
+        forest_page("forester", ["Если пойдёшь туда - будь готова к сражению.", "Меч держи под рукой и не теряй голову."]),
+        forest_page("forester", ["Вот, возьми в дорогу.", "Снадобье из подорожника - сам варил.", "Выпьешь - и силы вернутся."]),
+        forest_page("max",      ["Спасибо вам большое!", "Я буду осторожна."]),
+        forest_page("forester", ["Ступай. И возвращайся целой."])
+    ];
 }
