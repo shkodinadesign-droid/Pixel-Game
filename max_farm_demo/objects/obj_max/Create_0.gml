@@ -1,3 +1,4 @@
+pixel_output_init();   // флаги чёткого вывода (scr_pixel_output)
 
 if (!variable_global_exists("control_locked")) global.control_locked = false;
 

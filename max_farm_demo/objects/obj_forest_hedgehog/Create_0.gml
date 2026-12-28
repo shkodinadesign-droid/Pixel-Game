@@ -6,3 +6,4 @@ image_speed  = 0;
 image_index  = 2;
 state        = "sit";
 calm_timer   = 0;
+near_talk    = false;   // Макс рядом — можно послушать/поговорить (b71)

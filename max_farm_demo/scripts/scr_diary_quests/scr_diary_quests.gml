@@ -259,6 +259,7 @@ function diary_get_quest_list() {
         });
     }
 
+    mz_quests(_list);                        // дары Мазагора: "Голос леса" (scr_mazagor, b71)
     ch2_quests(_list);                       // «Геройские будни» — после Меча героя (scr_chapter2)
     return _list;
 }

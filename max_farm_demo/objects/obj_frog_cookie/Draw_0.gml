@@ -1,5 +1,4 @@
 // ===== ЛЯГУШОНОК С ПРЫГ-ПЕЧЕНЬЕМ (DRAW) — спрайты лягушонка 32x32 (начало 0,0); печенье и искорки у Макс =====
-if (state == "hidden") exit;
 var _a = (state == "leave") ? max(0, 1 - t / 34) : 1;
 draw_set_alpha(0.25 * _a); draw_set_color(c_black); draw_ellipse(x - 8, y - 3, x + 8, y + 1, false); draw_set_alpha(1);
 draw_sprite_ext(spr, (tt div 8) mod sprite_get_number(spr), x - 16, y - 32 - z, 1, 1, 0, c_white, _a);

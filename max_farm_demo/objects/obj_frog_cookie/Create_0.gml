@@ -5,5 +5,7 @@ if (run_unlocked()) { instance_destroy(); exit; }
 state = "hidden"; tt = 0; t = 0; room_t = 0;
 spot_x = x; spot_y = y;           // где встанет на тропе
 hide_x = x + 24; hide_y = y - 70; // откуда выпрыгнет (кусты над тропой)
-x = hide_x; y = hide_y; z = 0; hint_t = 0; spr = spr_frog_idle_down; face_right = false;
+z = 0; hint_t = 0; spr = spr_frog_idle_down; face_right = false;
+// 12-28: лягушонок сразу виден — стоит на тропе у входа в Рощу и ждёт Макс (раньше прятался в кустах и выпрыгивал)
+state = "wait"; wait_x = x; wait_y = y;
 depth = -y;

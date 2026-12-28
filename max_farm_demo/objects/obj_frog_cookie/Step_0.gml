@@ -2,23 +2,29 @@
 tt++; if (hint_t > 0) hint_t--;
 var _m = instance_exists(obj_max) ? obj_max : noone;
 switch (state) {
+    case "wait":                                     // стоит на тропе у входа, машет; Макс подходит (или прошло 2 с) — подпрыгивает к ней
     case "hidden":
-        room_t++;                                    // сразу после входа (или когда Макс пошла вправо) — выпрыгивает к ней
-        // подстраховка (12-28): если управление так и осталось заблокированным, а диалога нет — через 3 с выходит всё равно
-        var _free = !global.control_locked || room_t > 180;
-        if (_m != noone && (max_fx() > spot_x - 110 || room_t > 60) && _free && !instance_exists(obj_ui_dialog_seq)) {
+        room_t++;
+        spr = (tt div 90) mod 2 ? spr_frog_wave : spr_frog_idle_down;
+        var _free = !global.control_locked || room_t > 180;   // подстраховка: блокировка без диалога — через 3 с всё равно
+        var _near = _m != noone && point_distance(x, y, max_fx(), max_fy()) < 170;
+        if (_m != noone && (_near || room_t > 120) && _free && !instance_exists(obj_ui_dialog_seq)) {
             // встаёт рядом с Макс: справа, потом снизу, сверху, слева — первое свободное место не у края комнаты
-            var _try = [[56, 0], [40, 36], [40, -36], [0, 52], [0, -52], [-56, 0]];
-            spot_x = max_fx() + 56; spot_y = max_fy();
+            var _try = [[48, 0], [40, 36], [40, -36], [0, 52], [0, -52], [-48, 0]];
+            var _bx = max_fx() + 48, _by = max_fy();
             for (var k = 0; k < array_length(_try); k++) {
                 var _sx = max_fx() + _try[k][0], _sy = max_fy() + _try[k][1];
                 if (_sx < 40 || _sy < 60 || _sx > room_width - 40 || _sy > room_height - 10) continue;
                 if (collision_rectangle(_sx - 10, _sy - 8, _sx + 10, _sy, obj_solid, false, true) != noone) continue;
-                spot_x = _sx; spot_y = _sy; break;
+                _bx = _sx; _by = _sy; break;
             }
-            hide_x = spot_x + 24; hide_y = spot_y - 70; x = hide_x; y = hide_y;
+            hide_x = x; hide_y = y;                  // прыгает отсюда, сюда же потом и уходит
+            spot_x = _bx; spot_y = _by;
             state = "hop_in"; t = 0; global.control_locked = true;
-            with (obj_max) { direction_facing = "right"; sprite_index = spr_max_idle_right; }
+            with (obj_max) {
+                var _r = (other.spot_x >= max_fx());
+                direction_facing = _r ? "right" : "left"; sprite_index = _r ? spr_max_idle_right : spr_max_idle_left;
+            }
             audio_play_sound(snd_footstep_grass_2, 0, false, 0.8);
         }
         break;

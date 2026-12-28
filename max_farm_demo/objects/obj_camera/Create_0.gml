@@ -23,3 +23,6 @@ view_set_yport(0, 0);
 
 display_set_gui_size(view_w, view_h);
 window_set_size(view_w, view_h);
+
+// чёткий вывод пиксель-арта: поверхность 960x540, в окно целым множителем (scr_pixel_output)
+pixel_output_setup();

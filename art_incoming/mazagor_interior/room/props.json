@@ -1,0 +1,152 @@
+[
+  {
+    "name": "spr_mz_rug",
+    "x": 288,
+    "y": 297
+  },
+  {
+    "name": "spr_mz_window",
+    "x": 288,
+    "y": 98
+  },
+  {
+    "name": "spr_mz_bookshelf",
+    "x": 68,
+    "y": 125
+  },
+  {
+    "name": "spr_mz_bookshelf",
+    "x": 508,
+    "y": 125
+  },
+  {
+    "name": "spr_mz_shelf",
+    "x": 159,
+    "y": 65
+  },
+  {
+    "name": "spr_mz_herbs",
+    "x": 200,
+    "y": 111
+  },
+  {
+    "name": "spr_mz_shelf",
+    "x": 414,
+    "y": 66
+  },
+  {
+    "name": "spr_mz_herbs",
+    "x": 371,
+    "y": 112
+  },
+  {
+    "name": "spr_mz_books_tall",
+    "x": 80,
+    "y": 146
+  },
+  {
+    "name": "spr_mz_books",
+    "x": 126,
+    "y": 148
+  },
+  {
+    "name": "spr_mz_rack",
+    "x": 473,
+    "y": 180
+  },
+  {
+    "name": "spr_mz_cabinet",
+    "x": 65,
+    "y": 333
+  },
+  {
+    "name": "spr_mz_books",
+    "x": 54,
+    "y": 278
+  },
+  {
+    "name": "spr_mz_flasks",
+    "x": 84,
+    "y": 281
+  },
+  {
+    "name": "spr_mz_desk",
+    "x": 122,
+    "y": 227
+  },
+  {
+    "name": "spr_mz_book",
+    "x": 135,
+    "y": 189
+  },
+  {
+    "name": "spr_mz_books_tall",
+    "x": 92,
+    "y": 188
+  },
+  {
+    "name": "spr_mz_stool",
+    "x": 120,
+    "y": 258
+  },
+  {
+    "name": "spr_mz_books",
+    "x": 168,
+    "y": 241
+  },
+  {
+    "name": "spr_mz_desk",
+    "x": 458,
+    "y": 255
+  },
+  {
+    "name": "spr_mz_mortar",
+    "x": 435,
+    "y": 212
+  },
+  {
+    "name": "spr_mz_flasks",
+    "x": 478,
+    "y": 214
+  },
+  {
+    "name": "spr_mz_books_tall",
+    "x": 402,
+    "y": 265
+  },
+  {
+    "name": "spr_mz_books",
+    "x": 431,
+    "y": 273
+  },
+  {
+    "name": "spr_mz_broom",
+    "x": 515,
+    "y": 343
+  },
+  {
+    "name": "spr_mz_cat",
+    "x": 147,
+    "y": 342
+  },
+  {
+    "name": "spr_mz_candle",
+    "x": 32,
+    "y": 180
+  },
+  {
+    "name": "spr_mz_candle",
+    "x": 32,
+    "y": 243
+  },
+  {
+    "name": "spr_mz_candle",
+    "x": 544,
+    "y": 180
+  },
+  {
+    "name": "spr_mz_candle",
+    "x": 544,
+    "y": 275
+  }
+]

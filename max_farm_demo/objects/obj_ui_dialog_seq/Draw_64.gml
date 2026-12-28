@@ -23,7 +23,11 @@ switch (_p.who) {
     case "puf":      _spr = spr_puf_portrait;       break;   // совёнок Пуф -> spr_puf_face
     case "gilbert":  _spr = spr_gilbert_portrait;   break;   // Гилберт -> spr_gilbert_face
     case "shish":    _spr = spr_shish_portrait;     break;   // Шиш -> spr_shish_face (12-21)
-    case "forester": _spr = spr_forester_face;      break;   // лесник — портрет автора 112x112, 6 кадров (forester_v2)
+    case "forester": _spr = spr_forester_face;      break;
+    case "wizard":   _spr = spr_wizard_face;        break;   // Мазагор — портрет автора 112x112 (b71)
+    case "wizard_x": _spr = spr_wizard_face;        break;
+    case "voice":    _spr = -1;                     break;   // голос неизвестно чей — без портрета
+    case "hedgehog": _spr = spr_hedgehog;           break;   // ежонок (кадр 3 — принюхивается)   // лесник — портрет автора 112x112, 6 кадров (forester_v2)
 }
 var _pframe = (_p.who == "jack") ? (current_time div 250) mod sprite_get_number(_spr) : 0;   // Джо — анимированный портрет продавца семян
 if (variable_struct_exists(_p, "face")) _pframe = _p.face;                                   // выражение лица на этой странице (Тиш)

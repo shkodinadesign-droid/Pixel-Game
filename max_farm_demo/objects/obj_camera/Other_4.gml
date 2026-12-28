@@ -8,6 +8,8 @@ view_set_xport(0, 0);
 view_set_yport(0, 0);
 display_set_gui_size(view_w, view_h);
 gpu_set_texfilter(false);
+pixel_output_setup();   // поверхность 960x540 (комнаты в редакторе заданы 1280x720 / 1366x768)
+mz_room_start();        // ежонок Мазагора: в хижине / у фонаря / у дома Макс (scr_mazagor)
 
 // Снэп камеры сразу на игрока — без lerp-сдвига при входе в комнату
 if (instance_exists(follow_obj)) {

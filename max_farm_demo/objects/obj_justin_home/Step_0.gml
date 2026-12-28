@@ -1,9 +1,10 @@
 // ===== ДЖАСТИН ДОМА (STEP) =====
+talking = instance_exists(obj_ui_dialog_seq);   // во время разговора откладывает подкову
 near_player = false;
 if (!instance_exists(obj_max)) exit;
 var _p  = instance_find(obj_max, 0);
 var _fx = (_p.bbox_left + _p.bbox_right) * 0.5, _fy = _p.bbox_bottom;
-near_player = point_distance(x + 20, y + 30, _fx, _fy) < 70;
+near_player = point_distance(x, y, _fx, _fy) < 70;
 
 if (global.control_locked || instance_exists(obj_ui_dialog_seq)) exit;
 

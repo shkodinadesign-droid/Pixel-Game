@@ -63,13 +63,14 @@ function forest_episode_init() {
     // Дом лесника в Роще (b69): Макс заметила избушку / лесник рассказал о лесе и дал снадобье
     if (!variable_global_exists("forester_seen"))         global.forester_seen         = false;
     if (!variable_global_exists("forester_talk_done"))    global.forester_talk_done    = false;
+    if (!variable_global_exists("grove_rune_seen"))       global.grove_rune_seen       = false; // Макс узнала знак на камне в Роще
     trial3_init();                                         // третье испытание — Тиш и Меч героя (scr_trial3)
 }
 
 /// @func forest_area()
 /// @desc Текущая область для отметки "Вы здесь" на карте: "farm" / "village" / "forest"
 function forest_area() {
-    if (room == rm_mystic_forest || room == rm_magic_path || room == rm_forester_house) return "mystic";
+    if (room == rm_mystic_forest || room == rm_magic_path || room == rm_forester_house || room == rm_mazagor_hut) return "mystic";
     if (room == rm_cave || room == rm_cave_arena || room == rm_trial_2_ice || room == rm_trial3_corridor || room == rm_trial3_tish || room == rm_trial3_sword) return "cave";
     if (room == rm_forest_entrance) return "forest";
     if (room == rm_village || room == rm_joshua_shop || room == rm_butcher_shop || room == rm_maggie_house || room == rm_justin_house) return "village";
@@ -151,6 +152,10 @@ function forest_page(_who, _lines, _face = -1) {
         case "gilbert":  _name = "Гилберт:";      break;   // росток-задира на тропе (obj_gilbert)
         case "shish":    _name = "Шиш:";          break;   // зелёный гоблин с ушами-листьями (obj_enemy_shish, бой в мире)
         case "forester": _name = "Лесник:";       break;   // лесник в избушке в Роще (obj_forester, b69)
+        case "wizard_x": _name = "Колдун:";       break;   // Мазагор до того, как представился (b71)
+        case "wizard":   _name = "Мазагор:";      break;   // колдун в хижине на тропе леса магии (obj_mazagor)
+        case "voice":    _name = "Неизвестный голос:"; break;   // ежонок, которого Макс впервые поняла
+        case "hedgehog": _name = "Ежонок:";       break;   // лесной друг (obj_mz_friend) и ёжики Рощи
     }
     if (_face >= 0) return { who: _who, speaker: _name, lines: _lines, face: _face };   // кадр портрета
     return { who: _who, speaker: _name, lines: _lines };
@@ -320,6 +325,7 @@ function forest_on_dialog_finished(_event) {
             audio_play_sound(snd_ui_click, 0, false, 0.8, 0, 1.6);
             break;
         default:
+            if (mz_on_event(_event)) break;   // Мазагор, дары, ежонок (scr_mazagor, b71)
             ch2_on_event(_event);              // «Геройские будни» (scr_chapter2)
             break;
     }

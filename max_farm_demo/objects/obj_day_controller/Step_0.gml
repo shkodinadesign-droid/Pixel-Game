@@ -204,7 +204,7 @@ if (variable_instance_exists(id, "_need_sortie_start") && _need_sortie_start) {
     if (ch2_food_count() < 2) { inventory_add("potato_pie", 1); inventory_add("carrot_muffin", 1); }
     if (inventory_get_amount("plantain_balm") < PREP_BALMS) inventory_add("plantain_balm", PREP_BALMS - inventory_get_amount("plantain_balm"));
     var _sp = SPICE_IDS; for (var k = 0; k < array_length(_sp); k++) if (inventory_get_amount(_sp[k]) < 1) inventory_add(_sp[k], 1);   // тест: по приправе Мау — попробовать в готовке
-    wshop_init(); global.wshop.room = rm_magic_path; global.wshop.x = 304; global.wshop.y = 218;   // тест: лавка Мау — на опушке у входа на тропу
+    wshop_force_random();   // тест: лавка Мау сегодня точно есть — в случайном месте в глубине тропы (12-28)
     global.coins = max(global.coins, 500);
     global.next_spawn_tag = undefined;
     global.control_locked = true;

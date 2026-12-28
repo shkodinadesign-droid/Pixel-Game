@@ -1,6 +1,6 @@
 // rm_justin_house — Creation Code
 
-// Дом Джастина — пока копия дома Мэгги (потом дорисуем свою мебель)
+// Дом Джастина и дедушки: интерьер автора (b74) — две кровати, печь, стол с хлебом, Джастин чистит подкову.
 // Телепортируем игрока к двери
 if (instance_exists(obj_max) && variable_global_exists("spawn_x")) {
     obj_max.x = global.spawn_x;

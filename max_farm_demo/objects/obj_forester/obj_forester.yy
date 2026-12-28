@@ -35,8 +35,8 @@
   "resourceVersion":"2.0",
   "solid":true,
   "spriteId":{
-    "name":"spr_forester_idle",
-    "path":"sprites/spr_forester_idle/spr_forester_idle.yy",
+    "name":"spr_fr_tea",
+    "path":"sprites/spr_fr_tea/spr_fr_tea.yy",
   },
   "spriteMaskId":null,
   "visible":true,

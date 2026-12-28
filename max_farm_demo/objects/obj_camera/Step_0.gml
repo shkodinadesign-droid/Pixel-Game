@@ -1,3 +1,4 @@
+pixel_debug_keys();   // ВРЕМЕННО (PIX_DEBUG)
 
 var cam = view_get_camera(0);
 if (!instance_exists(follow_obj)) exit;

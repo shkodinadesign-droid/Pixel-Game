@@ -35,8 +35,8 @@
   "resourceVersion":"2.0",
   "solid":true,
   "spriteId":{
-    "name":"spr_coffee_table",
-    "path":"sprites/spr_coffee_table/spr_coffee_table.yy",
+    "name":"spr_jh_polish",
+    "path":"sprites/spr_jh_polish/spr_jh_polish.yy",
   },
   "spriteMaskId":null,
   "visible":true,

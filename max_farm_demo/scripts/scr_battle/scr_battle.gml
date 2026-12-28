@@ -92,6 +92,8 @@ function sword_interact_near() {
     with (obj_puf) if (state == "flee" && point_distance(x, y, _fx, _fy) < PUF_CATCH_R) _near = true;
     with (obj_treasure_chest) if (!opened && point_distance(x, y, _fx, _fy) < 48) _near = true;
     with (obj_wander_shop) if (point_distance(x, y, obj_max.x, obj_max.y) < talk_radius) _near = true;
+    with (obj_mzh_door) if (near) _near = true;                          // дверь хижины Мазагора (b71)
+    with (obj_mz_friend) if (near) _near = true;                         // ежонок у фонаря
     return _near;
 }
 /// Переменные боя у obj_max (один раз)
@@ -227,6 +229,8 @@ function max_sword_pose(_locked = false) {
     max_combat_init();
     with (obj_max) {
         max_flip = 1;
+        // маска — всегда ноги обычной Макс (как вне леса), чтобы смена спрайтов удара/урона не меняла столкновения
+        mask_index = sword_can_use() ? spr_max_idle_down : -1;
         if (!sword_can_use()) return;
         var _d = direction_facing;
         if (faint_t >= 0) {
@@ -260,20 +264,15 @@ function max_sword_pose(_locked = false) {
             }
             image_speed = 0; image_index = (hurt_if > MAX_IFRAMES - 6) ? 0 : 1; return;
         }
-        if (!_locked && state == "walk") {                                    // image_speed задал obj_max (ходьба/бег)
-            switch (_d) {
-                case "left":  sprite_index = spr_max_sword_walk_left;  break;
-                case "right": sprite_index = spr_max_sword_walk_right; break;
-                case "up":    sprite_index = spr_max_sword_walk_up;    break;
-                default:      sprite_index = spr_max_sword_walk_down;
-            }
-            return;
-        }
+        // 12-28: ходьба и стойка с мечом — обычные спрайты Макс (как в Роще и дома), а не отдельные «с мечом»:
+        // те нарисованы в другом стиле (крупная голова, кадр 64x64) и в игре выглядели «побитыми».
+        // Прежний вариант: spr_max_sword_walk_* / spr_max_sword_idle_* (спрайты оставлены в проекте).
+        if (!_locked && state == "walk") return;                              // спрайт ходьбы уже выбрал obj_max (spr_max_walk_*)
         switch (_d) {
-            case "left":  sprite_index = spr_max_sword_idle_left;  break;
-            case "right": sprite_index = spr_max_sword_idle_right; break;
-            case "up":    sprite_index = spr_max_sword_idle_up;    break;
-            default:      sprite_index = spr_max_sword_idle_down;
+            case "left":  sprite_index = spr_max_idle_left;  break;
+            case "right": sprite_index = spr_max_idle_right; break;
+            case "up":    sprite_index = spr_max_idle_up;    break;
+            default:      sprite_index = spr_max_idle_down;
         }
         image_speed = 0; image_index = 0;
     }
@@ -349,16 +348,24 @@ function enemy_draw_placeholder(_id, _x, _y, _s, _t, _face, _a = 1) {
 
 // =====================================================================================================
 // ===== БРОДЯЧАЯ ЛАВКА: кот Мау и волшебные приправы для еды (scr_chapter2 spice_def) =====
-// Каждый день — с шансом WSHOP_CHANCE — лавка стоит в одной случайной точке леса магии (rm_mystic_forest /
-// rm_magic_path). Найти её трудно: место каждый день другое. obj_wander_shop — магазин (родитель obj_joshua_npc).
+// Каждый день — с шансом WSHOP_CHANCE — лавка стоит в одной случайной точке в глубине большой тропы леса магии
+// (rm_magic_path). Найти её трудно: место каждый день другое. obj_wander_shop — магазин (родитель obj_joshua_npc).
 #macro WSHOP_CHANCE 0.7
 function wshop_spots() {
+    // 12-28: только глубина большой тропы — не у входа и не в Роще: игрок находит лавку случайно, каждый день в другом месте
     return [
-        { room: rm_magic_path,    x: 304,  y: 218 },  { room: rm_magic_path, x: 882, y: 1506 },     // опушки большой тропы (b64)
-        { room: rm_magic_path,    x: 1590, y: 742 },  { room: rm_magic_path, x: 2438, y: 1964 },
-        { room: rm_mystic_forest, x: 1750, y: 400 },  { room: rm_mystic_forest, x: 2300, y: 900 },   // поляны Рощи (b66)
-        { room: rm_mystic_forest, x: 300,  y: 1300 }
+        { room: rm_magic_path, x: 882,  y: 1506 },   // поляна внизу слева, за первой развилкой (b64)
+        { room: rm_magic_path, x: 1590, y: 742 },    // поляна Гилберта (b64)
+        { room: rm_magic_path, x: 2438, y: 1964 },   // большая нижняя поляна у конца тропы (b64)
+        { room: rm_magic_path, x: 352,  y: 1262 },   // западная поляна в тупике слева (12-28)
+        { room: rm_magic_path, x: 2530, y: 1822 }    // карман над нижней дорогой справа (12-28)
     ];
+}
+/// Тест-старт: лавка сегодня точно есть, но в случайном месте из wshop_spots
+function wshop_force_random() {
+    wshop_init();
+    var _s = wshop_spots(), _p = _s[irandom(array_length(_s) - 1)];
+    global.wshop.room = _p.room; global.wshop.x = _p.x; global.wshop.y = _p.y;
 }
 function wshop_init() {
     if (!variable_global_exists("wshop")) global.wshop = { day: -1, room: -1, x: 0, y: 0, met: false };

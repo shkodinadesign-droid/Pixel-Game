@@ -1,0 +1,208 @@
+{
+  "width": 576,
+  "height": 416,
+  "tile": 32,
+  "origin": "bottom_center",
+  "props": [
+    {
+      "shadow": 0,
+      "name": "spr_jh_horse",
+      "x": 66,
+      "y": 80
+    },
+    {
+      "shadow": 0,
+      "name": "spr_jh_bridle",
+      "x": 148,
+      "y": 73
+    },
+    {
+      "shadow": 0,
+      "name": "spr_jh_shelf",
+      "x": 211,
+      "y": 90
+    },
+    {
+      "shadow": 0,
+      "name": "spr_jh_window",
+      "x": 305,
+      "y": 98
+    },
+    {
+      "shadow": 30,
+      "name": "spr_jh_bed_justin",
+      "x": 67,
+      "y": 219
+    },
+    {
+      "shadow": 30,
+      "name": "spr_jh_bed_grandpa",
+      "x": 207,
+      "y": 219
+    },
+    {
+      "shadow": 32,
+      "name": "spr_jh_chest",
+      "x": 137,
+      "y": 158
+    },
+    {
+      "shadow": 0,
+      "name": "spr_jh_lamp",
+      "x": 150,
+      "y": 119
+    },
+    {
+      "shadow": 38,
+      "name": "spr_jh_stove",
+      "x": 401,
+      "y": 154
+    },
+    {
+      "shadow": 0,
+      "name": "spr_jh_kettle",
+      "x": 379,
+      "y": 76
+    },
+    {
+      "shadow": 38,
+      "name": "spr_jh_cupboard",
+      "x": 502,
+      "y": 155
+    },
+    {
+      "shadow": 25,
+      "name": "spr_jh_logs",
+      "x": 329,
+      "y": 158
+    },
+    {
+      "shadow": 0,
+      "name": "spr_jh_rug",
+      "x": 289,
+      "y": 305
+    },
+    {
+      "shadow": 55,
+      "name": "spr_jh_table",
+      "x": 464,
+      "y": 273
+    },
+    {
+      "shadow": 0,
+      "name": "spr_jh_bread",
+      "x": 464,
+      "y": 225
+    },
+    {
+      "shadow": 0,
+      "name": "spr_jh_mug",
+      "x": 428,
+      "y": 219
+    },
+    {
+      "shadow": 0,
+      "name": "spr_jh_mug",
+      "x": 500,
+      "y": 219
+    },
+    {
+      "shadow": 18,
+      "name": "spr_jh_stool",
+      "x": 427,
+      "y": 307
+    },
+    {
+      "shadow": 18,
+      "name": "spr_jh_stool",
+      "x": 502,
+      "y": 307
+    },
+    {
+      "shadow": 27,
+      "name": "spr_jh_rocker",
+      "x": 76,
+      "y": 339
+    },
+    {
+      "shadow": 27,
+      "name": "spr_jh_drawers",
+      "x": 144,
+      "y": 328
+    },
+    {
+      "shadow": 0,
+      "name": "spr_jh_book",
+      "x": 145,
+      "y": 290
+    },
+    {
+      "shadow": 18,
+      "name": "spr_jh_sewing",
+      "x": 118,
+      "y": 361
+    },
+    {
+      "shadow": 12,
+      "name": "spr_jh_slippers",
+      "x": 75,
+      "y": 361
+    },
+    {
+      "shadow": 53,
+      "name": "spr_jh_bench",
+      "x": 478,
+      "y": 369
+    },
+    {
+      "shadow": 0,
+      "name": "spr_jh_brush",
+      "x": 510,
+      "y": 346
+    },
+    {
+      "shadow": 12,
+      "name": "spr_jh_boots",
+      "x": 417,
+      "y": 379
+    }
+  ],
+  "animations": [
+    {
+      "name": "spr_jh_polish_strip8",
+      "width": 48,
+      "height": 64,
+      "x": 355,
+      "y": 273,
+      "frames": 8,
+      "fps": 4
+    },
+    {
+      "name": "spr_jh_fire_strip8",
+      "width": 32,
+      "height": 24,
+      "x": 401,
+      "y": 135,
+      "frames": 8,
+      "fps": 4
+    },
+    {
+      "name": "spr_jh_steam_strip8",
+      "width": 32,
+      "height": 48,
+      "x": 390,
+      "y": 62,
+      "frames": 8,
+      "fps": 4
+    },
+    {
+      "name": "spr_jh_light_strip8",
+      "width": 576,
+      "height": 416,
+      "x": 288,
+      "y": 416,
+      "frames": 8,
+      "fps": 4
+    }
+  ]
+}
