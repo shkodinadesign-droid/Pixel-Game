@@ -4,9 +4,18 @@ var _m = instance_exists(obj_max) ? obj_max : noone;
 switch (state) {
     case "hidden":
         room_t++;                                    // сразу после входа (или когда Макс пошла вправо) — выпрыгивает к ней
-        if (_m != noone && (max_fx() > spot_x - 110 || room_t > 60) && !global.control_locked && !instance_exists(obj_ui_dialog_seq)) {
-            spot_x = max_fx() + 56; spot_y = max_fy();       // встаёт на тропе прямо перед Макс, где бы она ни была
-            if (collision_point(spot_x, spot_y, obj_solid, false, true) != noone) spot_x = max_fx() - 56;
+        // подстраховка (12-28): если управление так и осталось заблокированным, а диалога нет — через 3 с выходит всё равно
+        var _free = !global.control_locked || room_t > 180;
+        if (_m != noone && (max_fx() > spot_x - 110 || room_t > 60) && _free && !instance_exists(obj_ui_dialog_seq)) {
+            // встаёт рядом с Макс: справа, потом снизу, сверху, слева — первое свободное место не у края комнаты
+            var _try = [[56, 0], [40, 36], [40, -36], [0, 52], [0, -52], [-56, 0]];
+            spot_x = max_fx() + 56; spot_y = max_fy();
+            for (var k = 0; k < array_length(_try); k++) {
+                var _sx = max_fx() + _try[k][0], _sy = max_fy() + _try[k][1];
+                if (_sx < 40 || _sy < 60 || _sx > room_width - 40 || _sy > room_height - 10) continue;
+                if (collision_rectangle(_sx - 10, _sy - 8, _sx + 10, _sy, obj_solid, false, true) != noone) continue;
+                spot_x = _sx; spot_y = _sy; break;
+            }
             hide_x = spot_x + 24; hide_y = spot_y - 70; x = hide_x; y = hide_y;
             state = "hop_in"; t = 0; global.control_locked = true;
             with (obj_max) { direction_facing = "right"; sprite_index = spr_max_idle_right; }
