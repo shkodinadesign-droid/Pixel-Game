@@ -1,0 +1,10 @@
+// max_farm_demo/objects/obj_trial3_corridor/Step_0.gml · L52…60
+// переходы: налево — в ледяной зал (к серебряной двери), направо — дальше (только после знакомства)
+if (_m.x <= 0 && (keyboard_check(vk_left) || keyboard_check(ord("A")))) {
+    leaving = true;
+    global.next_spawn_tag = undefined;
+    global.next_spawn_x   = 592;           // под открытой серебряной дверью (obj_max — левый верх, ноги на +47)
+    global.next_spawn_y   = 186;
+    global.spawn_facing   = "down";
+    global.control_locked = true;
+    room_goto(rm_trial_2_ice);

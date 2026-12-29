@@ -1,0 +1,50 @@
+id,condition,subject,anchor,x,y,width,height,steps,event,note_ru
+entry,"from rm_cave_arena, state == ""done""",obj_max,spawn_top_left,464,430,32,48,,obj_clay_arena/Step_0,"Вид сверху, spawn_facing = ""up"". Ступни при появлении (479.5,477)"
+first_line,!T2.intro_seen && intro_t == 0 && !global.control_locked,intro_t,timer,,,,,20,Step_0,Первая реплика на этом шаге при свободном управлении
+floor,224 <= x < 736 && 176 <= y < 496,is_floor_px,top_left,224,176,512,320,,Create_0,Игровой пол. Декор без дополнительных коллизий
+bottom,448 <= x < 512 && y >= 496,is_floor_px,top_left,448,496,64,44,,Create_0,Видимая часть прохода к арене
+max_light,instance_exists(obj_max),cave_light_circle,mobile_center_at_entry,479.5,457,,,,Draw_73,"Двигается за Макс. Центр по X между границами bbox, Y = bbox_bottom − 20"
+plaque,always,spr_trial2_hint_complete,draw_top_left,304,48,112,112,,Draw_0,"Начало мастер-рисунка внутри образца в (312,56)"
+plaque_key,always,spr_trial2_silver_key,center,360,104,22,22,,Draw_0,Знак остаётся и после получения ключа с пола
+read,304 < fx < 416 && fy < 216 && E,sign,feet_threshold,304,216,112,,,Step_0,При свободном управлении прочитать образец у стены
+base,always,spr_trial2_board_base,draw_top_left,296,232,128,128,,Draw_0,Чистая рамка с гнездом 96 × 96
+puzzle_use,!T2.solved && 296 < fx < 424 && 352 <= fy < 392 && E,enter_puzzle,feet_area,296,352,128,40,,Step_0,"Нижняя кромка. При первом подходе сначала две реплики, затем pending_puzzle"
+puzzle_prompt,"mode == ""walk"" && !global.control_locked && !T2.solved && feet in puzzle_use",ui_plate,gui_top_left_at_960x540,356,486,248,38,,Draw_64,[E] Двигать ледяные плиты. В реальном GUI отступ от низа равен 54
+grid_click,"mode == ""puzzle"" && 312 <= mouse_x < 408 && 248 <= mouse_y < 344",try_move,world_mouse_area,312,248,96,96,,Step_0,"ЛКМ обрабатывает ту же клетку, что клавиатура"
+start_0,TRIAL2_START[0] == 2,spr_trial2_ice_tiles,draw_top_left,312,248,32,32,,Draw_0,"ID 2, кадр 1. Цель 1"
+start_1,TRIAL2_START[1] == 3,spr_trial2_ice_tiles,draw_top_left,344,248,32,32,,Draw_0,"ID 3, кадр 2. Цель 2"
+start_2,TRIAL2_START[2] == 5,spr_trial2_ice_tiles,draw_top_left,376,248,32,32,,Draw_0,"ID 5, кадр 4. Цель 3"
+start_3,TRIAL2_START[3] == 1,spr_trial2_ice_tiles,draw_top_left,312,280,32,32,,Draw_0,"ID 1, кадр 0. Цель 4"
+start_4,TRIAL2_START[4] == 4,spr_trial2_ice_tiles,draw_top_left,344,280,32,32,,Draw_0,"ID 4, кадр 3. Цель 0"
+start_5,TRIAL2_START[5] == 8,spr_trial2_ice_tiles,draw_top_left,376,280,32,32,,Draw_0,"ID 8, кадр 7. Цель 5"
+start_6,TRIAL2_START[6] == 6,spr_trial2_ice_tiles,draw_top_left,312,312,32,32,,Draw_0,"ID 6, кадр 5. Плита уже на месте, подсветка в Draw_73. Цель 6"
+start_7,TRIAL2_START[7] == 7,spr_trial2_ice_tiles,draw_top_left,344,312,32,32,,Draw_0,"ID 7, кадр 6. Плита уже на месте, подсветка в Draw_73. Курсор при первом входе"
+start_8,TRIAL2_START[8] == 0,empty,draw_top_left,376,312,32,32,,Draw_0,Пусто. Цель 8
+slide,!is_undefined(anim),spr_trial2_ice_tiles,cell_from_to,,,32,32,10,Draw_0,"Одна соседняя ячейка. Сдвиг действует на массив сразу, дубликат плиты не рисуется"
+reject,"cell == empty || !adjacent(cell,empty)",bad_t,outline_top_left,296,232,128,128,12,Create_0,Дрожь и красная рамка в Draw_73
+hint,"mode == ""puzzle"" && H && is_undefined(anim)",hint_t,dynamic_cell,,,32,32,90,Step_0,Мигание с переключением каждые 10 шагов в Draw_73
+assist,!help_said && (moves_n >= 12 || puzzle_t >= 3600) && is_undefined(anim),next_hint,dynamic_cell,,,32,32,,Step_0,После диалога помощь обновляется при каждом новом ходе
+reset,confirm_reset && (E || Enter),TRIAL2_START,cell_top_left,344,312,32,32,,Step_0,"Курсор в клетке 7, hint_t = 0. Сброс не обнуляет moves_n"
+key_under,!T2.key_collected,spr_trial2_silver_key,center_nominal,360,296,22,22,,Draw_0,Y меняется на ±1. Ключ рисуется под коркой и плитами
+ice_closed,!T2.solved,spr_trial2_key_ice,draw_top_left,344,280,32,32,,Draw_0,Кадр 0 с alpha 0.68
+frozen,T2.board[4] == 0 && !T2.solved && !T2.frozen_hint_seen && 340 < fx < 380 && 278 < fy < 318 && E,frozen_hint_seen,feet_area,340,278,40,40,,Step_0,"Центр свободен, но ключ всё ещё примёрз. Реплика один раз"
+solved,anim.t >= ANIM_LEN && is_goal(),on_solved,board_center,360,296,,,,Create_0,"Установить T2.solved, вернуть walk, начать solve_t. Ключ пока лежит на полу"
+flash_board,0 <= solve_t < 80,spr_trial2_pattern_master,draw_top_left,312,248,96,96,80,Draw_73,"На шаге 30 максимум, к шагу 80 яркость падает до нуля"
+flash_sample,0 <= solve_t < 80,spr_trial2_pattern_master,draw_top_left,312,56,96,96,80,Draw_73,Образец с коэффициентом 0.7
+crack_0,T2.solved && 0 <= solve_t < 30,spr_trial2_key_ice,draw_top_left,344,280,32,32,30,Draw_0,Кадр 0
+crack_1,T2.solved && 30 <= solve_t < 41,spr_trial2_key_ice,draw_top_left,344,280,32,32,11,Draw_0,Кадр 1
+crack_2,T2.solved && 41 <= solve_t < 52,spr_trial2_key_ice,draw_top_left,344,280,32,32,11,Draw_0,"Кадр 2. Осколки на шаге 41, с шага 52 корки нет"
+solve_line,solve_t == 90,solve_t,timer,,,,,,Step_0,Перейти в 999 и начать реплику. Сбор предмета доступен при свободном управлении
+collect,T2.board[4] == 0 && T2.solved && !T2.key_collected && solve_t >= 999 && 340 < fx < 380 && 278 < fy < 318 && E,silver_key,feet_area,340,278,40,40,,Step_0,Флаг key_collected после успешной выдачи. Обновить дневник
+pickup_text,float_t > 0,float_txt,text_center_start,360,290,,,100,Draw_73,Серебряный ключ. Текст поднимается над центром поля
+door_block,!T2.door_open,door_block,blocker_top_left,576,104,64,72,,Create_0,Преграда разрушается один раз при открытии
+door_use,!T2.door_open && 568 < fx < 648 && fy < 216 && E,silver_key,feet_threshold,568,216,80,,,Step_0,"Требуются T2.key_collected и предмет silver_key. При успехе T2.door_open = true, ключ израсходован"
+door_0,!T2.door_open,spr_trial2_door,sprite_origin,608,176,64,96,,Draw_0,"Кадр 0, origin (32,92), отрисовка от (576,84)"
+door_1,T2.door_open && door_t < 13,spr_trial2_door,sprite_origin,608,176,64,96,13,Draw_0,"Кадр 1, origin (32,92), отрисовка от (576,84)"
+door_2,T2.door_open && door_t >= 13,spr_trial2_door,sprite_origin,608,176,64,96,,Draw_0,"Кадр 2, origin (32,92), отрисовка от (576,84)"
+door_light,T2.door_open,cave_light_circle,center,608,126,,,,Draw_73,Свет открытого проёма радиусом 60
+door_line,door_t == 70,door_t,timer,,,,,,Step_0,"Перейти в 999 и начать реплику, если Макс остаётся в зале"
+banner,banner_t > 0,ui_plate,gui_top_left_at_960x540,280,300,400,78,240,Draw_64,Второе испытание пройдено. В реальном GUI центрировать по ширине
+to_trial3,T2.door_open && 582 < fx < 634 && fy < 170 && !global.control_locked,rm_trial3_corridor,feet_threshold,608,170,52,,,Step_0,"trial3_goto(rm_trial3_corridor, ""left""). Само отпирание не меняет комнату"
+to_arena,448 < fx < 512 && fy > 510 && !global.control_locked,rm_cave_arena,feet_threshold,448,510,64,,,Step_0,"global.side_spawn = ""trial2"""
+arena_return,"global.side_spawn == ""trial2"" before Create",obj_max_side,target_room_top_left,890,68,14,40,,obj_clay_arena/Create_0,"Верхняя площадка, facing = −1"

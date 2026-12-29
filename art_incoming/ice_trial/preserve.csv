@@ -1,0 +1,52 @@
+id,kind,sprite,label,event,x,y,ox,oy,width,height,left,top,right_exclusive,bottom_exclusive,frame,condition,source
+inst_T2_CTRL,controller,obj_trial2_ice,Экземпляр комнаты,Room,32,32,0,0,0,0,32,32,32,32,,всегда,rm_trial_2_ice.yy
+inst_T2_SPAWN,controller,obj_spawn_controller,Экземпляр комнаты,Room,32,32,0,0,0,0,32,32,32,32,,всегда,rm_trial_2_ice.yy
+floor,walk,,Плоскость зала,Create_0,224,176,0,0,512,320,224,176,736,496,,всегда,Create_0.gml
+south,walk,,Южный проход,Create_0,448,496,0,0,64,44,448,496,512,540,,всегда,Create_0.gml
+north,walk,,Северный проход,Create_0,576,104,0,0,64,72,576,104,640,176,,T2.door_open,Create_0.gml
+wall_1,blocker,obj_forest_blocker,Север слева,Create_0,0,0,0,0,576,176,0,0,576,176,,всегда,Create_0.gml
+wall_2,blocker,obj_forest_blocker,Север справа,Create_0,640,0,0,0,320,176,640,0,960,176,,всегда,Create_0.gml
+wall_3,blocker,obj_forest_blocker,Север над проёмом,Create_0,576,0,0,0,64,104,576,0,640,104,,всегда,Create_0.gml
+wall_4,blocker,obj_forest_blocker,door_block,Create_0,576,104,0,0,64,72,576,104,640,176,,!T2.door_open,Create_0.gml
+wall_5,blocker,obj_forest_blocker,Запад,Create_0,0,176,0,0,224,364,0,176,224,540,,всегда,Create_0.gml
+wall_6,blocker,obj_forest_blocker,Восток,Create_0,736,176,0,0,224,364,736,176,960,540,,всегда,Create_0.gml
+wall_7,blocker,obj_forest_blocker,Юг слева,Create_0,224,496,0,0,224,44,224,496,448,540,,всегда,Create_0.gml
+wall_8,blocker,obj_forest_blocker,Юг справа,Create_0,512,496,0,0,224,44,512,496,736,540,,всегда,Create_0.gml
+deco_01,decor,spr_trial2_icicles_02,Сосульки,Draw_0,252,178,16,2,32,32,236,176,268,208,0,"всегда, без коллизий",Create_0.gml L78–84
+deco_02,decor,spr_trial2_icicles_01,Сосульки,Draw_0,444,178,8,2,16,32,436,176,452,208,0,"всегда, без коллизий",Create_0.gml L78–84
+deco_03,decor,spr_trial2_icicles_03,Сосульки,Draw_0,520,178,16,2,32,16,504,176,536,192,0,"всегда, без коллизий",Create_0.gml L78–84
+deco_04,decor,spr_trial2_frozen_moss_02,Замёрзший мох,Draw_0,668,178,8,2,16,32,660,176,676,208,0,"всегда, без коллизий",Create_0.gml L78–84
+deco_05,decor,spr_trial2_icicles_02,Сосульки,Draw_0,708,178,16,2,32,32,692,176,724,208,0,"всегда, без коллизий",Create_0.gml L78–84
+deco_06,decor,spr_trial2_crystal_01,Кристалл,Draw_0,240,214,8,14,16,16,232,200,248,216,0,"всегда, без коллизий",Create_0.gml L78–84
+deco_07,decor,spr_trial2_crystal_02,Кристалл,Draw_0,718,230,16,30,32,32,702,200,734,232,0,"всегда, без коллизий",Create_0.gml L78–84
+deco_08,decor,spr_trial2_frozen_moss_01,Замёрзший мох,Draw_0,706,330,16,14,32,16,690,316,722,332,0,"всегда, без коллизий",Create_0.gml L78–84
+deco_09,decor,spr_trial2_frozen_moss_01,Замёрзший мох,Draw_0,254,412,16,14,32,16,238,398,270,414,0,"всегда, без коллизий",Create_0.gml L78–84
+deco_10,decor,spr_trial2_crystal_02,Кристалл,Draw_0,244,488,16,30,32,32,228,458,260,490,0,"всегда, без коллизий",Create_0.gml L78–84
+deco_11,decor,spr_trial2_crystal_01,Кристалл,Draw_0,420,488,8,14,16,16,412,474,428,490,0,"всегда, без коллизий",Create_0.gml L78–84
+deco_12,decor,spr_trial2_crystal_01,Кристалл,Draw_0,716,486,8,14,16,16,708,472,724,488,0,"всегда, без коллизий",Create_0.gml L78–84
+tablet,hint,spr_trial2_hint_complete,Образец,Draw_0,304,48,0,0,112,112,304,48,416,160,0,всегда,Draw_0.gml
+tablet_key,hint,spr_trial2_silver_key,Знак ключа на табличке,Draw_0,360,104,11,11,22,22,349,93,371,115,0,всегда,Draw_0.gml
+silver_door,door,spr_trial2_door,Серебряная дверь,Draw_0,608,176,32,92,64,96,576,84,640,180,0 / 1 / 2,!T2.door_open ? 0 : (door_t < 13 ? 1 : 2),Draw_0.gml
+base,board,spr_trial2_board_base,Основание,Draw_0,296,232,0,0,128,128,296,232,424,360,0,всегда,Draw_0.gml
+live_key,key,spr_trial2_silver_key,Ключ под плитами,Draw_0,360,296,11,11,22,22,349,285,371,307,0,"!T2.key_collected, dy = round(sin(flick / 30))",Draw_0.gml
+ice_key,ice,spr_trial2_key_ice,"Корка, альфа 0.68",Draw_0,344,280,0,0,32,32,344,280,376,312,0 / 1 / 2,До решения кадр 0. При solve_t 0…29 / 30…40 / 41…51. С 52 скрыть,Draw_0.gml
+cell_0,slot,spr_trial2_ice_tiles,Ячейка 0 · старт ID 2 · цель ID 1,Draw_0,312,248,0,0,32,32,312,248,344,280,1,"T2.board[0] > 0, индекс кадра ID − 1. При движении учитывать anim",Draw_0.gml
+cell_1,slot,spr_trial2_ice_tiles,Ячейка 1 · старт ID 3 · цель ID 2,Draw_0,344,248,0,0,32,32,344,248,376,280,2,"T2.board[1] > 0, индекс кадра ID − 1. При движении учитывать anim",Draw_0.gml
+cell_2,slot,spr_trial2_ice_tiles,Ячейка 2 · старт ID 5 · цель ID 3,Draw_0,376,248,0,0,32,32,376,248,408,280,4,"T2.board[2] > 0, индекс кадра ID − 1. При движении учитывать anim",Draw_0.gml
+cell_3,slot,spr_trial2_ice_tiles,Ячейка 3 · старт ID 1 · цель ID 4,Draw_0,312,280,0,0,32,32,312,280,344,312,0,"T2.board[3] > 0, индекс кадра ID − 1. При движении учитывать anim",Draw_0.gml
+cell_4,slot,spr_trial2_ice_tiles,Ячейка 4 · старт ID 4 · цель ID 0,Draw_0,344,280,0,0,32,32,344,280,376,312,3,"T2.board[4] > 0, индекс кадра ID − 1. При движении учитывать anim",Draw_0.gml
+cell_5,slot,spr_trial2_ice_tiles,Ячейка 5 · старт ID 8 · цель ID 5,Draw_0,376,280,0,0,32,32,376,280,408,312,7,"T2.board[5] > 0, индекс кадра ID − 1. При движении учитывать anim",Draw_0.gml
+cell_6,slot,spr_trial2_ice_tiles,Ячейка 6 · старт ID 6 · цель ID 6,Draw_0,312,312,0,0,32,32,312,312,344,344,5,"T2.board[6] > 0, индекс кадра ID − 1. При движении учитывать anim",Draw_0.gml
+cell_7,slot,spr_trial2_ice_tiles,Ячейка 7 · старт ID 7 · цель ID 7,Draw_0,344,312,0,0,32,32,344,312,376,344,6,"T2.board[7] > 0, индекс кадра ID − 1. При движении учитывать anim",Draw_0.gml
+cell_8,slot,spr_trial2_ice_tiles,Ячейка 8 · старт ID 0 · цель ID 8,Draw_0,376,312,0,0,32,32,376,312,408,344,empty,"T2.board[8] > 0, индекс кадра ID − 1. При движении учитывать anim",Draw_0.gml
+solve_board,fx,spr_trial2_pattern_master,Вспышка поля,Draw_73,312,248,0,0,96,96,312,248,408,344,0,"solve_t >= 0 && solve_t < 999, альфа _a",Draw_73.gml
+solve_tablet,fx,spr_trial2_pattern_master,Вспышка образца,Draw_73,312,56,0,0,96,96,312,56,408,152,0,"solve_t >= 0 && solve_t < 999, альфа _a × 0.7",Draw_73.gml
+arrival,spawn,spr_max_idle_up,Макс из арены,Room Start,464,430,0,0,32,48,464,430,496,478,0,глобальные координаты при переходе,arena_step.gml + spawn_other.gml
+return,spawn,spr_max_idle_down,Макс из коридора,Room Start,592,186,0,0,32,48,592,186,624,234,0,глобальные координаты при переходе,corridor_step.gml + spawn_other.gml
+to_arena,interaction,,Выход к стражу,Step_0,448,510,0,0,64,30,448,510,512,540,,448 < fx < 512 и fy > 510,Step_0.gml
+to_corridor,interaction,,Выход к третьему испытанию,Step_0,582,104,0,0,52,66,582,104,634,170,,T2.door_open и 582 < fx < 634 и fy < 170,Step_0.gml
+take,interaction,,Поднять ключ,Step_0,340,278,0,0,40,40,340,278,380,318,,E и 340 < fx < 380 и 278 < fy < 318 и T2.board[4] == 0 и !T2.key_collected,Step_0.gml
+play,interaction,,Начать головоломку,Step_0,296,352,0,0,128,40,296,352,424,392,,E и !T2.solved и 296 < fx < 424 и 352 ≤ fy < 392,Step_0.gml
+read,interaction,,Прочесть табличку,Step_0,304,176,0,0,112,40,304,176,416,216,,E и 304 < fx < 416 и fy < 216,Step_0.gml
+unlock,interaction,,Обратиться к двери,Step_0,568,176,0,0,80,40,568,176,648,216,,E и !T2.door_open и 568 < fx < 648 и fy < 216,Step_0.gml
+mouse,input,,Выбор плиты мышью,Step_0,312,248,0,0,96,96,312,248,408,344,,"режим puzzle, 312 ≤ mouse_x < 408 и 248 ≤ mouse_y < 344",Step_0.gml

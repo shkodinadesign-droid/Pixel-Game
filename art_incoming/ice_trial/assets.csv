@@ -1,0 +1,223 @@
+sprite,file,label,width,height,ox,oy,mode,import,kind,sourcePath
+spr_it2_lake,art/ground/spr_it2_lake.png,Подземное озеро,960,540,0,0,normal,true,lake,source/vista.png
+spr_it2_falls_115,art/fx/spr_it2_falls_115.png,Брызги водопада,151,308,75,193,add,true,falls_115,
+spr_it2_falls_894,art/fx/spr_it2_falls_894.png,Брызги водопада,141,317,75,202,add,true,falls_894,
+spr_it2_distance,art/fx/spr_it2_distance.png,Дальние искры,960,402,0,0,add,true,distance,
+spr_it2_cavern,art/ground/spr_it2_cavern.png,Края пещеры,960,540,0,0,normal,true,cavern,source/stone.png
+spr_it2_wire_55,art/new/spr_it2_wire_55.png,Цепь фонаря,5,258,2,0,normal,true,wire_55,
+spr_it2_lamp,art/new/spr_it2_lamp.png,Подвесной фонарь,23,58,11,58,normal,true,lamp,source/lamp.png
+spr_it2_wire_155,art/new/spr_it2_wire_155.png,Цепь фонаря,5,114,2,0,normal,true,wire_155,
+spr_it2_lamp_02,art/new/spr_it2_lamp_02.png,Подвесной фонарь,16,39,7,39,normal,true,lamp,source/lamp.png
+spr_it2_wire_820,art/new/spr_it2_wire_820.png,Цепь фонаря,5,210,2,0,normal,true,wire_820,
+spr_it2_lamp_03,art/new/spr_it2_lamp_03.png,Подвесной фонарь,20,51,10,51,normal,true,lamp,source/lamp.png
+spr_it2_wire_865,art/new/spr_it2_wire_865.png,Цепь фонаря,5,130,2,0,normal,true,wire_865,
+spr_it2_lamp_04,art/new/spr_it2_lamp_04.png,Подвесной фонарь,13,34,6,34,normal,true,lamp,source/lamp.png
+spr_it2_vault,art/new/spr_it2_vault.png,Каменный свод,261,170,130,0,normal,true,vault,source/vault.png
+spr_it2_vault_02,art/new/spr_it2_vault_02.png,Каменный свод,169,110,85,0,normal,true,vault,source/vault.png
+spr_it2_vault_03,art/new/spr_it2_vault_03.png,Каменный свод,180,117,90,0,normal,true,vault,source/vault.png
+spr_it2_vault_04,art/new/spr_it2_vault_04.png,Каменный свод,149,97,75,0,normal,true,vault,source/vault.png
+spr_it2_vault_05,art/new/spr_it2_vault_05.png,Каменный свод,176,115,88,0,normal,true,vault,source/vault.png
+spr_it2_vault_06,art/new/spr_it2_vault_06.png,Каменный свод,169,110,85,0,normal,true,vault,source/vault.png
+spr_it2_vault_07,art/new/spr_it2_vault_07.png,Каменный свод,216,140,108,0,normal,true,vault,source/vault.png
+spr_it2_vault_08,art/new/spr_it2_vault_08.png,Каменный свод,279,181,139,0,normal,true,vault,source/vault.png
+spr_it2_glacier,art/new/spr_it2_glacier.png,Ледяной навес,180,102,90,0,normal,true,glacier,source/glacier.png
+spr_it2_glacier_02,art/new/spr_it2_glacier_02.png,Ледяной навес,136,77,68,0,normal,true,glacier,source/glacier.png
+spr_it2_glacier_03,art/new/spr_it2_glacier_03.png,Ледяной навес,165,93,82,0,normal,true,glacier,source/glacier.png
+spr_it2_glacier_04,art/new/spr_it2_glacier_04.png,Ледяной навес,125,70,62,0,normal,true,glacier,source/glacier.png
+spr_it2_glacier_05,art/new/spr_it2_glacier_05.png,Ледяной навес,135,76,67,0,normal,true,glacier,source/glacier.png
+spr_it2_bells,art/new/spr_it2_bells.png,Ледяные колокольчики,79,63,40,0,normal,true,bells,source/bells.png
+spr_it2_bells_02,art/new/spr_it2_bells_02.png,Ледяные колокольчики,83,65,41,0,normal,true,bells,source/bells.png
+spr_it2_vault_09,art/new/spr_it2_vault_09.png,Каменный свод,256,166,128,0,normal,true,vault,source/vault.png
+spr_it2_vault_10,art/new/spr_it2_vault_10.png,Каменный свод,256,166,128,0,normal,true,vault,source/vault.png
+spr_it2_masonry,art/ground/spr_it2_masonry.png,Северная стена,542,182,0,0,normal,true,masonry,source/stone.png
+spr_it2_pillar,art/new/spr_it2_pillar.png,Колонна со звездой,61,181,30,181,normal,true,pillar,source/pillar.png
+spr_it2_pillar_02,art/new/spr_it2_pillar_02.png,Колонна со звездой,61,181,31,181,normal,true,pillar,source/pillar.png
+spr_it2_pillar_03,art/new/spr_it2_pillar_03.png,Колонна со звездой,52,154,26,154,normal,true,pillar,source/pillar.png
+spr_it2_moonflag,art/new/spr_it2_moonflag.png,Лунное знамя,55,85,28,85,normal,true,moonflag,source/moonflag.png
+spr_it2_moonflag_02,art/new/spr_it2_moonflag_02.png,Лунное знамя,55,84,27,84,normal,true,moonflag,source/moonflag.png
+spr_it2_portal,art/new/spr_it2_portal.png,Арка двери,144,148,72,148,normal,true,portal,source/portal.png
+spr_it2_alcove,art/ground/spr_it2_alcove.png,Ниша двери,80,99,40,98,normal,true,alcove,
+spr_it2_alcove_glow,art/fx/spr_it2_alcove_glow.png,Свет ниши,97,97,48,48,add,true,alcove_glow,
+spr_it2_hint_frame,art/new/spr_it2_hint_frame.png,Оправа образца,134,139,67,72,normal,true,hint_frame,
+spr_it2_wire_447,art/new/spr_it2_wire_447.png,Цепь фонаря,5,106,2,0,normal,true,wire_447,
+spr_it2_lamp_05,art/new/spr_it2_lamp_05.png,Подвесной фонарь,17,42,8,42,normal,true,lamp,source/lamp.png
+spr_it2_wire_516,art/new/spr_it2_wire_516.png,Цепь фонаря,5,82,2,0,normal,true,wire_516,
+spr_it2_lamp_06,art/new/spr_it2_lamp_06.png,Подвесной фонарь,15,37,7,37,normal,true,lamp,source/lamp.png
+spr_it2_glacier_06,art/new/spr_it2_glacier_06.png,Ледяной навес,132,74,66,0,normal,true,glacier,source/glacier.png
+spr_it2_glacier_07,art/new/spr_it2_glacier_07.png,Ледяной навес,118,66,59,0,normal,true,glacier,source/glacier.png
+spr_it2_glacier_08,art/new/spr_it2_glacier_08.png,Ледяной навес,126,71,63,0,normal,true,glacier,source/glacier.png
+spr_it2_glacier_09,art/new/spr_it2_glacier_09.png,Ледяной навес,118,66,59,0,normal,true,glacier,source/glacier.png
+spr_it2_glacier_10,art/new/spr_it2_glacier_10.png,Ледяной навес,112,63,56,0,normal,true,glacier,source/glacier.png
+spr_it2_glacier_11,art/new/spr_it2_glacier_11.png,Ледяной навес,153,86,77,0,normal,true,glacier,source/glacier.png
+spr_it2_vault_11,art/new/spr_it2_vault_11.png,Каменный свод,121,78,60,0,normal,true,vault,source/vault.png
+spr_it2_vault_12,art/new/spr_it2_vault_12.png,Каменный свод,124,81,62,0,normal,true,vault,source/vault.png
+spr_it2_quartz,art/new/spr_it2_quartz.png,Голубая друза,38,31,19,31,normal,true,quartz,source/quartz.png
+spr_it2_quartz_02,art/new/spr_it2_quartz_02.png,Голубая друза,26,21,13,21,normal,true,quartz,source/quartz.png
+spr_it2_quartz_03,art/new/spr_it2_quartz_03.png,Голубая друза,24,20,12,20,normal,true,quartz,source/quartz.png
+spr_it2_floor,art/ground/spr_it2_floor.png,Ледяной пол,512,320,0,0,normal,true,floor,spr_trial2_ice_cave
+spr_it2_entry,art/ground/spr_it2_entry.png,Проход в арену,64,44,0,0,normal,true,entry,spr_trial2_ice_cave
+spr_it2_reflection,art/ground/spr_it2_reflection.png,Отражение стены,512,131,0,0,normal,true,reflection,
+spr_it2_pool_349_283,art/fx/spr_it2_pool_349_283.png,Свет подо льдом,287,243,143,121,add,true,pool_349_283,
+spr_it2_pool_624_192,art/fx/spr_it2_pool_624_192.png,Свет подо льдом,183,187,91,93,add,true,pool_624_192,
+spr_it2_pool_675_313,art/fx/spr_it2_pool_675_313.png,Свет подо льдом,135,287,67,143,add,true,pool_675_313,
+spr_it2_pool_283_404,art/fx/spr_it2_pool_283_404.png,Свет подо льдом,257,177,128,88,add,true,pool_283_404,
+spr_it2_pool_484_443,art/fx/spr_it2_pool_484_443.png,Свет подо льдом,149,203,74,106,add,true,pool_484_443,
+spr_it2_pool_701_411,art/fx/spr_it2_pool_701_411.png,Свет подо льдом,267,237,133,118,add,true,pool_701_411,
+spr_it2_pool_484_515,art/fx/spr_it2_pool_484_515.png,Свет подо льдом,97,96,48,71,add,true,pool_484_515,
+spr_it2_crack_226,art/ground/spr_it2_crack_226.png,Трещина,85,56,0,54,normal,true,crack_226,
+spr_it2_crack_255,art/ground/spr_it2_crack_255.png,Трещина,65,25,0,0,normal,true,crack_255,
+spr_it2_crack_735,art/ground/spr_it2_crack_735.png,Трещина,131,86,130,0,normal,true,crack_735,
+spr_it2_crack_686,art/ground/spr_it2_crack_686.png,Трещина,29,24,28,22,normal,true,crack_686,
+spr_it2_crack_729,art/ground/spr_it2_crack_729.png,Трещина,138,84,137,82,normal,true,crack_729,
+spr_it2_crack_684,art/ground/spr_it2_crack_684.png,Трещина,41,42,40,0,normal,true,crack_684,
+spr_it2_crack_286,art/ground/spr_it2_crack_286.png,Трещина,123,61,0,59,normal,true,crack_286,
+spr_it2_crack_337,art/ground/spr_it2_crack_337.png,Трещина,9,35,2,33,normal,true,crack_337,
+spr_it2_crack_523,art/ground/spr_it2_crack_523.png,Трещина,78,78,77,0,normal,true,crack_523,
+spr_it2_crack_512,art/ground/spr_it2_crack_512.png,Трещина,50,65,0,0,normal,true,crack_512,
+spr_it2_crack_575,art/ground/spr_it2_crack_575.png,Трещина,59,67,58,65,normal,true,crack_575,
+spr_it2_glints,art/fx/spr_it2_glints.png,Риски на льду,490,288,0,0,add,true,glints,
+spr_it2_fillet,art/fx/spr_it2_fillet.png,Ледяная кайма,494,354,0,0,add,true,fillet,
+spr_it2_corner_237_190,art/fx/spr_it2_corner_237_190.png,Угол каймы,37,37,0,0,add,true,corner_237_190,
+spr_it2_corner_237_482,art/fx/spr_it2_corner_237_482.png,Угол каймы,37,37,0,36,add,true,corner_237_482,
+spr_it2_corner_722_190,art/fx/spr_it2_corner_722_190.png,Угол каймы,37,37,36,0,add,true,corner_722_190,
+spr_it2_corner_722_482,art/fx/spr_it2_corner_722_482.png,Угол каймы,37,37,36,36,add,true,corner_722_482,
+spr_it2_rail_224,art/ground/spr_it2_rail_224.png,Левый борт,27,366,0,0,normal,true,rail_224,
+spr_it2_clasp_224_222,art/new/spr_it2_clasp_224_222.png,Застёжка с самоцветом,31,22,16,10,normal,true,clasp_224_222,
+spr_it2_clasp_224_360,art/new/spr_it2_clasp_224_360.png,Застёжка с самоцветом,31,22,16,10,normal,true,clasp_224_360,
+spr_it2_clasp_224_473,art/new/spr_it2_clasp_224_473.png,Застёжка с самоцветом,31,22,16,10,normal,true,clasp_224_473,
+spr_it2_stalag_big,art/variants/spr_it2_stalag_big.png,Скальные пики,39,44,20,44,normal,true,stalag_big,source/stalag_big.png
+spr_it2_quartz_04,art/new/spr_it2_quartz_04.png,Голубая друза,46,38,23,38,normal,true,quartz,source/quartz.png
+spr_it2_jewel,art/new/spr_it2_jewel.png,Кристаллы,28,28,14,28,normal,true,jewel,source/jewel.png
+spr_it2_rock_big,art/variants/spr_it2_rock_big.png,Валун,49,37,24,37,normal,true,rock_big,source/rock_big.png
+spr_it2_quartz_05,art/new/spr_it2_quartz_05.png,Голубая друза,27,22,13,22,normal,true,quartz,source/quartz.png
+spr_it2_glacier_12,art/new/spr_it2_glacier_12.png,Ледяной навес,67,38,33,0,normal,true,glacier,source/glacier.png
+spr_it2_rail_735,art/ground/spr_it2_rail_735.png,Правый борт,27,366,0,0,normal,true,rail_735,
+spr_it2_clasp_735_222,art/new/spr_it2_clasp_735_222.png,Застёжка с самоцветом,31,22,14,10,normal,true,clasp_735_222,
+spr_it2_clasp_735_360,art/new/spr_it2_clasp_735_360.png,Застёжка с самоцветом,31,22,14,10,normal,true,clasp_735_360,
+spr_it2_clasp_735_473,art/new/spr_it2_clasp_735_473.png,Застёжка с самоцветом,31,22,14,10,normal,true,clasp_735_473,
+spr_it2_stalag_big_02,art/variants/spr_it2_stalag_big_02.png,Скальные пики,39,44,19,44,normal,true,stalag_big,source/stalag_big.png
+spr_it2_lip_196,art/ground/spr_it2_lip_196.png,Левая кромка,256,44,0,0,normal,true,lip_196,
+spr_it2_lip_512,art/ground/spr_it2_lip_512.png,Правая кромка,256,44,0,0,normal,true,lip_512,
+spr_it2_stand_434,art/ground/spr_it2_stand_434.png,Опора полумесяца,33,51,16,12,normal,true,stand_434,
+spr_it2_moon,art/new/spr_it2_moon.png,Месяц со звездой,28,46,14,46,normal,true,moon,source/moon.png
+spr_it2_stand_526,art/ground/spr_it2_stand_526.png,Опора полумесяца,33,51,16,12,normal,true,stand_526,
+spr_it2_glacier_13,art/new/spr_it2_glacier_13.png,Ледяной навес,156,88,78,0,normal,true,glacier,source/glacier.png
+spr_it2_glacier_14,art/new/spr_it2_glacier_14.png,Ледяной навес,97,54,48,0,normal,true,glacier,source/glacier.png
+spr_it2_glacier_15,art/new/spr_it2_glacier_15.png,Ледяной навес,142,80,71,0,normal,true,glacier,source/glacier.png
+spr_it2_glacier_16,art/new/spr_it2_glacier_16.png,Ледяной навес,109,62,55,0,normal,true,glacier,source/glacier.png
+spr_it2_chain,art/new/spr_it2_chain.png,Цепь со звёздами,87,45,43,0,normal,true,chain,source/chain.png
+spr_it2_stalag_big_03,art/variants/spr_it2_stalag_big_03.png,Скальные пики,42,48,21,48,normal,true,stalag_big,source/stalag_big.png
+spr_it2_rock_big_02,art/variants/spr_it2_rock_big_02.png,Валун,62,47,31,47,normal,true,rock_big,source/rock_big.png
+spr_it2_stalag_big_04,art/variants/spr_it2_stalag_big_04.png,Скальные пики,84,96,42,96,normal,true,stalag_big,source/stalag_big.png
+spr_it2_stalag_small,art/variants/spr_it2_stalag_small.png,Сталагмиты,47,50,23,50,normal,true,stalag_small,source/stalag_small.png
+spr_it2_rock_big_03,art/variants/spr_it2_rock_big_03.png,Валун,67,52,34,52,normal,true,rock_big,source/rock_big.png
+spr_it2_quartz_06,art/new/spr_it2_quartz_06.png,Голубая друза,69,57,35,57,normal,true,quartz,source/quartz.png
+spr_it2_jewel_02,art/new/spr_it2_jewel_02.png,Кристаллы,32,32,16,32,normal,true,jewel,source/jewel.png
+spr_it2_candles,art/new/spr_it2_candles.png,Свечи,25,22,12,22,normal,true,candles,source/candles.png
+spr_it2_fern,art/new/spr_it2_fern.png,Папоротник,109,92,54,92,normal,true,fern,source/fern.png
+spr_it2_rock_small,art/variants/spr_it2_rock_small.png,Малый камень,46,33,23,33,normal,true,rock_small,source/rock_small.png
+spr_it2_crystal_mid,art/variants/spr_it2_crystal_mid.png,Лиловая друза,41,39,21,39,normal,true,crystal_mid,source/crystal_mid.png
+spr_it2_shroom,art/new/spr_it2_shroom.png,Светящиеся грибы,41,34,20,34,normal,true,shroom,source/shroom.png
+spr_it2_fern_02,art/new/spr_it2_fern_02.png,Папоротник,71,59,35,59,normal,true,fern,source/fern.png
+spr_it2_rock_big_04,art/variants/spr_it2_rock_big_04.png,Валун,60,46,30,46,normal,true,rock_big,source/rock_big.png
+spr_it2_stalag_big_05,art/variants/spr_it2_stalag_big_05.png,Скальные пики,56,64,28,64,normal,true,stalag_big,source/stalag_big.png
+spr_it2_stalag_small_02,art/variants/spr_it2_stalag_small_02.png,Сталагмиты,46,50,23,50,normal,true,stalag_small,source/stalag_small.png
+spr_it2_rock_big_05,art/variants/spr_it2_rock_big_05.png,Валун,73,56,36,56,normal,true,rock_big,source/rock_big.png
+spr_it2_stalag_big_06,art/variants/spr_it2_stalag_big_06.png,Скальные пики,92,104,46,104,normal,true,stalag_big,source/stalag_big.png
+spr_it2_quartz_07,art/new/spr_it2_quartz_07.png,Голубая друза,86,71,43,71,normal,true,quartz,source/quartz.png
+spr_it2_quartz_08,art/new/spr_it2_quartz_08.png,Голубая друза,33,27,16,27,normal,true,quartz,source/quartz.png
+spr_it2_candles_02,art/new/spr_it2_candles_02.png,Свечи,26,24,13,24,normal,true,candles,source/candles.png
+spr_it2_jewel_03,art/new/spr_it2_jewel_03.png,Кристаллы,47,47,24,47,normal,true,jewel,source/jewel.png
+spr_it2_fern_03,art/new/spr_it2_fern_03.png,Папоротник,101,85,50,85,normal,true,fern,source/fern.png
+spr_it2_rock_small_02,art/variants/spr_it2_rock_small_02.png,Малый камень,42,30,20,30,normal,true,rock_small,source/rock_small.png
+spr_it2_shroom_02,art/new/spr_it2_shroom_02.png,Светящиеся грибы,31,26,15,26,normal,true,shroom,source/shroom.png
+spr_it2_stalag_big_07,art/variants/spr_it2_stalag_big_07.png,Скальные пики,40,45,20,45,normal,true,stalag_big,source/stalag_big.png
+spr_it2_rock_big_06,art/variants/spr_it2_rock_big_06.png,Валун,90,69,45,69,normal,true,rock_big,source/rock_big.png
+spr_it2_rock_big_07,art/variants/spr_it2_rock_big_07.png,Валун,84,65,42,64,normal,true,rock_big,source/rock_big.png
+spr_it2_rock_big_08,art/variants/spr_it2_rock_big_08.png,Валун,83,64,41,64,normal,true,rock_big,source/rock_big.png
+spr_it2_stalag_big_08,art/variants/spr_it2_stalag_big_08.png,Скальные пики,109,124,54,124,normal,true,stalag_big,source/stalag_big.png
+spr_it2_rune_shadow,art/fx/spr_it2_rune_shadow.png,Тень рун,225,225,112,112,normal,true,rune_shadow,
+spr_it2_rune_ring,art/fx/spr_it2_rune_ring.png,Печать пятнашек,295,295,147,147,add,true,rune_ring,
+spr_it2_shadow,art/fx/spr_it2_shadow.png,Тень под ногами,31,9,15,5,normal,true,shadow,
+spr_it2_hint,art/variants/spr_it2_hint.png,Образец узора,112,112,0,0,normal,true,hint_complete,spr_trial2_hint_complete
+spr_it2_hint_key,art/variants/spr_it2_hint_key.png,Ключ на образце,22,22,11,11,normal,true,silver_key,spr_trial2_silver_key
+spr_it2_door_0,art/variants/spr_it2_door_0.png,Закрытая дверь,64,96,32,92,normal,true,door,spr_trial2_door
+spr_it2_door_1,art/variants/spr_it2_door_1.png,Приоткрытая дверь,64,96,32,92,normal,true,door,spr_trial2_door
+spr_it2_door_2,art/variants/spr_it2_door_2.png,Открытая дверь,64,96,32,92,normal,true,door,spr_trial2_door
+spr_it2_board,art/variants/spr_it2_board.png,Гнездо пятнашек,128,128,0,0,normal,true,board_base,spr_trial2_board_base
+spr_it2_tile_2,art/variants/spr_it2_tile_2.png,Плита 2,32,32,0,0,normal,true,ice_tiles,spr_trial2_ice_tiles
+spr_it2_tile_3,art/variants/spr_it2_tile_3.png,Плита 3,32,32,0,0,normal,true,ice_tiles,spr_trial2_ice_tiles
+spr_it2_tile_5,art/variants/spr_it2_tile_5.png,Плита 5,32,32,0,0,normal,true,ice_tiles,spr_trial2_ice_tiles
+spr_it2_tile_1,art/variants/spr_it2_tile_1.png,Плита 1,32,32,0,0,normal,true,ice_tiles,spr_trial2_ice_tiles
+spr_it2_tile_4,art/variants/spr_it2_tile_4.png,Плита 4,32,32,0,0,normal,true,ice_tiles,spr_trial2_ice_tiles
+spr_it2_tile_8,art/variants/spr_it2_tile_8.png,Плита 8,32,32,0,0,normal,true,ice_tiles,spr_trial2_ice_tiles
+spr_it2_tile_6,art/variants/spr_it2_tile_6.png,Плита 6,32,32,0,0,normal,true,ice_tiles,spr_trial2_ice_tiles
+spr_it2_tile_7,art/variants/spr_it2_tile_7.png,Плита 7,32,32,0,0,normal,true,ice_tiles,spr_trial2_ice_tiles
+spr_it2_gem_360_44,art/fx/spr_it2_gem_360_44.png,Блик самоцвета,113,101,56,44,add,true,gem_360_44,
+spr_it2_gem_607_45,art/fx/spr_it2_gem_607_45.png,Блик самоцвета,113,102,56,45,add,true,gem_607_45,
+spr_it2_gem_210_221,art/fx/spr_it2_gem_210_221.png,Блик самоцвета,49,49,24,24,add,true,gem_210_221,
+spr_it2_gem_210_359,art/fx/spr_it2_gem_210_359.png,Блик самоцвета,49,49,24,24,add,true,gem_210_359,
+spr_it2_gem_750_221,art/fx/spr_it2_gem_750_221.png,Блик самоцвета,49,49,24,24,add,true,gem_750_221,
+spr_it2_gem_750_359,art/fx/spr_it2_gem_750_359.png,Блик самоцвета,49,49,24,24,add,true,gem_750_359,
+spr_it2_gem_434_501,art/fx/spr_it2_gem_434_501.png,Блик самоцвета,49,49,24,24,add,true,gem_434_501,
+spr_it2_gem_526_501,art/fx/spr_it2_gem_526_501.png,Блик самоцвета,49,49,24,24,add,true,gem_526_501,
+spr_it2_gem_360_165,art/fx/spr_it2_gem_360_165.png,Блик самоцвета,49,49,24,24,add,true,gem_360_165,
+spr_it2_lamp_light_55,art/fx/spr_it2_lamp_light_55.png,Огонёк фонаря,151,191,55,95,add,true,lamp_light_55,
+spr_it2_lamp_light_155,art/fx/spr_it2_lamp_light_155.png,Огонёк фонаря,129,129,64,64,add,true,lamp_light_155,
+spr_it2_lamp_light_820,art/fx/spr_it2_lamp_light_820.png,Огонёк фонаря,167,167,83,83,add,true,lamp_light_820,
+spr_it2_lamp_light_865,art/fx/spr_it2_lamp_light_865.png,Огонёк фонаря,111,111,55,55,add,true,lamp_light_865,
+spr_it2_lamp_light_447,art/fx/spr_it2_lamp_light_447.png,Огонёк фонаря,137,137,68,68,add,true,lamp_light_447,
+spr_it2_lamp_light_516,art/fx/spr_it2_lamp_light_516.png,Огонёк фонаря,123,123,61,61,add,true,lamp_light_516,
+spr_it2_candle_180,art/fx/spr_it2_candle_180.png,Пламя и искры,109,88,54,54,add,true,candle_180,
+spr_it2_candle_800,art/fx/spr_it2_candle_800.png,Пламя и искры,109,80,54,54,add,true,candle_800,
+spr_it2_light_194,art/fx/spr_it2_light_194.png,Холодное сияние,113,113,56,56,add,true,light_194,
+spr_it2_light_767,art/fx/spr_it2_light_767.png,Холодное сияние,113,113,56,56,add,true,light_767,
+spr_it2_light_708,art/fx/spr_it2_light_708.png,Холодное сияние,75,75,37,37,add,true,light_708,
+spr_it2_light_251,art/fx/spr_it2_light_251.png,Холодное сияние,79,79,39,39,add,true,light_251,
+spr_it2_light_417,art/fx/spr_it2_light_417.png,Холодное сияние,113,113,56,56,add,true,light_417,
+spr_it2_light_285,art/fx/spr_it2_light_285.png,Холодное сияние,125,125,62,62,add,true,light_285,
+spr_it2_light_122,art/fx/spr_it2_light_122.png,Холодное сияние,163,137,81,81,add,true,light_122,
+spr_it2_light_42,art/fx/spr_it2_light_42.png,Холодное сияние,95,105,42,52,add,true,light_42,
+spr_it2_light_847,art/fx/spr_it2_light_847.png,Холодное сияние,161,128,80,80,add,true,light_847,
+spr_it2_light_927,art/fx/spr_it2_light_927.png,Холодное сияние,85,102,52,52,add,true,light_927,
+spr_it2_light_701,art/fx/spr_it2_light_701.png,Холодное сияние,161,161,80,80,add,true,light_701,
+spr_it2_light_242,art/fx/spr_it2_light_242.png,Холодное сияние,123,123,61,61,add,true,light_242,
+spr_it2_light_479,art/fx/spr_it2_light_479.png,Холодное сияние,153,153,76,76,add,true,light_479,
+spr_it2_light_659,art/fx/spr_it2_light_659.png,Холодное сияние,137,137,68,68,add,true,light_659,
+spr_it2_moon_light_436,art/fx/spr_it2_moon_light_436.png,Свет полумесяца,113,101,56,46,add,true,moon_light_436,
+spr_it2_moon_light_524,art/fx/spr_it2_moon_light_524.png,Свет полумесяца,113,101,56,46,add,true,moon_light_524,
+spr_it2_dust_194,art/fx/spr_it2_dust_194.png,Ледяная пыль,35,39,15,27,add,true,dust_194,
+spr_it2_dust_766,art/fx/spr_it2_dust_766.png,Ледяная пыль,40,59,25,47,add,true,dust_766,
+spr_it2_dust_111,art/fx/spr_it2_dust_111.png,Ледяная пыль,43,55,18,43,add,true,dust_111,
+spr_it2_dust_837,art/fx/spr_it2_dust_837.png,Ледяная пыль,39,59,25,47,add,true,dust_837,
+spr_it2_dust_717,art/fx/spr_it2_dust_717.png,Ледяная пыль,48,52,25,40,add,true,dust_717,
+spr_it2_dust_240,art/fx/spr_it2_dust_240.png,Ледяная пыль,42,54,20,42,add,true,dust_240,
+spr_it2_dust_714,art/fx/spr_it2_dust_714.png,Ледяная пыль,40,51,19,39,add,true,dust_714,
+spr_it2_dust_163,art/fx/spr_it2_dust_163.png,Ледяная пыль,43,58,21,46,add,true,dust_163,
+spr_it2_dust_216,art/fx/spr_it2_dust_216.png,Ледяная пыль,46,59,22,47,add,true,dust_216,
+spr_it2_dust_430,art/fx/spr_it2_dust_430.png,Ледяная пыль,38,49,19,37,add,true,dust_430,
+spr_it2_dust_524,art/fx/spr_it2_dust_524.png,Ледяная пыль,33,57,21,45,add,true,dust_524,
+spr_it2_dust_114,art/fx/spr_it2_dust_114.png,Ледяная пыль,44,54,20,42,add,true,dust_114,
+spr_it2_dust_894,art/fx/spr_it2_dust_894.png,Ледяная пыль,40,59,18,47,add,true,dust_894,
+spr_it2_dust_95,art/fx/spr_it2_dust_95.png,Ледяная пыль,41,57,19,45,add,true,dust_95,
+spr_it2_dust_850,art/fx/spr_it2_dust_850.png,Ледяная пыль,36,49,22,37,add,true,dust_850,
+spr_it2_dust_888,art/fx/spr_it2_dust_888.png,Ледяная пыль,47,58,20,46,add,true,dust_888,
+spr_it2_dust_44,art/fx/spr_it2_dust_44.png,Ледяная пыль,39,57,18,45,add,true,dust_44,
+spr_it2_warmth,art/fx/spr_it2_warmth.png,Тёплый свет Макс,183,203,91,101,add,true,warmth,
+spr_it2_portal_halo,art/fx/spr_it2_portal_halo.png,Ореол арки,213,244,106,75,add,true,portal_halo,
+spr_it2_hint_halo,art/fx/spr_it2_hint_halo.png,Ореол образца,221,221,110,79,add,true,hint_halo,
+spr_it2_ray_414,art/fx/spr_it2_ray_414.png,Луч из свода,116,365,114,0,add,true,ray_414,
+spr_it2_ray_424,art/fx/spr_it2_ray_424.png,Луч из свода,53,275,49,0,add,true,ray_424,
+spr_it2_ray_436,art/fx/spr_it2_ray_436.png,Луч из свода,46,306,42,0,add,true,ray_436,
+spr_it2_ray_400,art/fx/spr_it2_ray_400.png,Луч из свода,146,402,143,0,add,true,ray_400,
+spr_it2_ray_691,art/fx/spr_it2_ray_691.png,Луч из свода,198,449,194,0,add,true,ray_691,
+spr_it2_ray_703,art/fx/spr_it2_ray_703.png,Луч из свода,114,385,110,0,add,true,ray_703,
+spr_it2_ray_685,art/fx/spr_it2_ray_685.png,Луч из свода,183,423,179,0,add,true,ray_685,
+spr_it2_ray_542,art/fx/spr_it2_ray_542.png,Луч из свода,62,331,2,0,add,true,ray_542,
+spr_it2_ray_189,art/fx/spr_it2_ray_189.png,Луч из свода,124,322,120,0,add,true,ray_189,
+spr_it2_ray_853,art/fx/spr_it2_ray_853.png,Луч из свода,95,286,91,0,add,true,ray_853,
+spr_it2_seal_motes,art/fx/spr_it2_seal_motes.png,Искры рун,249,241,120,109,add,true,seal_motes,
+spr_it2_mist,art/fx/spr_it2_mist.png,Серебристый след,192,207,0,0,add,true,mist,
+spr_it2_stars,art/fx/spr_it2_stars.png,Грани звёзд,682,495,0,0,add,true,stars,
+spr_it2_floor_dust,art/fx/spr_it2_floor_dust.png,Снежная пыль,516,321,0,0,add,true,floor_dust,
+spr_it2_vignette,art/fx/spr_it2_vignette.png,Виньетка,960,540,0,0,normal,true,vignette,

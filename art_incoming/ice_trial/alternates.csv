@@ -1,0 +1,7 @@
+slot,when,sprite,file,x,y,ox,oy,width,height,frame,note
+I164,!T2.door_open,spr_it2_door_0,art/variants/spr_it2_door_0.png,608,176,32,92,64,96,0,Закрыта
+I164,T2.door_open && door_t < 13,spr_it2_door_1,art/variants/spr_it2_door_1.png,608,176,32,92,64,96,0,Приоткрыта
+I164,T2.door_open && door_t >= 13,spr_it2_door_2,art/variants/spr_it2_door_2.png,608,176,32,92,64,96,0,Открыта
+I167,!T2.solved || (T2.solved && solve_t < 30),spr_trial2_key_ice,references/game/spr_trial2_key_ice.png,344,280,0,0,32,32,0,Один ресурс spr_trial2_key_ice из игры. После раскола скрыть
+I167,T2.solved && 30 <= solve_t < 41,spr_trial2_key_ice_1,references/game/spr_trial2_key_ice_1.png,344,280,0,0,32,32,1,Один ресурс spr_trial2_key_ice из игры. После раскола скрыть
+I167,T2.solved && 41 <= solve_t < 52,spr_trial2_key_ice_2,references/game/spr_trial2_key_ice_2.png,344,280,0,0,32,32,2,Один ресурс spr_trial2_key_ice из игры. После раскола скрыть

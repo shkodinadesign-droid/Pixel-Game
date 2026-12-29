@@ -1,0 +1,8 @@
+// max_farm_demo/scripts/scr_trial3/scr_trial3.gml · L93…99
+/// Перейти в другую комнату пещеры с видом сбоку
+function trial3_goto(_room, _spawn) {
+    global.side_spawn     = _spawn;
+    global.control_locked = true;
+    global.lantern_away   = false;
+    room_goto(_room);
+}

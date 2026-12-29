@@ -1,0 +1,24 @@
+// max_farm_demo/scripts/scr_forest_episode/scr_forest_episode.gml · L19…21
+// Второе испытание «Ледяные пятнашки» (obj_trial2_ice): ID плит по строкам, 0 — пустая ячейка
+#macro TRIAL2_GOAL  [1, 2, 3, 4, 0, 5, 6, 7, 8]
+#macro TRIAL2_START [2, 3, 5, 1, 4, 8, 6, 7, 0]   // проверено BFS: кратчайшее решение 6 сдвигов (4 — слишком легко, 8 — тяжело)
+
+// max_farm_demo/scripts/scr_forest_episode/scr_forest_episode.gml · L47…58
+    // Второе испытание — единственный источник правды о его прогрессе (unsolved -> solved -> key_collected -> door_open)
+    if (!variable_global_exists("trial2")) global.trial2 = {
+        board:            TRIAL2_START,  // текущая раскладка (всегда перестановка 0..8)
+        intro_seen:       false,         // «Бр-р… А снаружи вообще-то лето»
+        key_seen:         false,         // «Вот и ключ…» + «Ого. Они сами скользят…»
+        frozen_hint_seen: false,         // «Всё ещё примёрз…» (центр открыт до решения)
+        solved:           false,         // узор собран, ледяная корка снята
+        key_collected:    false,         // серебряный ключ у Макс (исторический флаг — остаётся после двери)
+        door_open:        false          // серебряная дверь открыта = второе испытание пройдено
+    };
+    if (!variable_global_exists("side_view"))             global.side_view             = false; // сейчас комната с видом сбоку
+    if (!variable_global_exists("side_spawn"))            global.side_spawn            = "";    // "left"/"right" — откуда входит в комнату пещеры
+
+// max_farm_demo/scripts/scr_forest_episode/scr_forest_episode.gml · L87…90
+        if (global.trial2.door_open)      return trial3_goal();
+        if (global.trial2.key_collected)  return "открыть серебряную дверь в ледяном зале.";
+        if (global.trial2.solved)         return "забрать серебряный ключ в середине ледяного узора.";
+        if (global.trial1_done)           return (room == rm_trial_2_ice) ? "разгадать ледяной узор: собрать рисунок с таблички на стене." : "второе испытание - ледяной зал. Выход с верхней площадки арены стража, справа.";

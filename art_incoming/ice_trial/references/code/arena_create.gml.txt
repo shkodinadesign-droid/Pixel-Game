@@ -1,0 +1,7 @@
+// max_farm_demo/objects/obj_clay_arena/Create_0.gml · L65…70
+// --- Макс: из прохода слева, в проёме ---
+var _from_t2 = (global.side_spawn == "trial2");      // вернулась из ледяного зала — на верхнюю площадку у выхода
+global.side_spawn = "";
+max_side = _from_t2 ? instance_create_depth(WALL_R - SIDE_BW - 24, SUMMIT - SIDE_BH, -100, obj_max_side)
+                    : instance_create_depth(8, F - SIDE_BH, -100, obj_max_side);
+if (_from_t2) max_side.facing = -1;

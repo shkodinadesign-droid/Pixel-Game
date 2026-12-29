@@ -1,0 +1,14 @@
+// max_farm_demo/objects/obj_clay_arena/Step_0.gml · L237…249
+    case "done":
+        gx = 480; gr = 30; g_eye = 1; g_arm = 1; g_mood = "calm";
+        // выход наверху справа — второе испытание, ледяной зал (вид сверху, вход снизу)
+        if (_m.x >= WALL_R - SIDE_BW - 2 && _m.y + SIDE_BH <= SUMMIT + 1 && !global.control_locked) {
+            leaving = true;
+            global.next_spawn_tag = undefined;
+            global.next_spawn_x   = 464;   // obj_max: origin — левый верх, ноги на +47
+            global.next_spawn_y   = 430;
+            global.spawn_facing   = "up";
+            global.control_locked = true;
+            room_goto(rm_trial_2_ice);
+            exit;
+        }
