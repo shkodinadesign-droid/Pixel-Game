@@ -670,6 +670,7 @@
     {"id":{"name":"snd_harvest","path":"sounds/snd_harvest/snd_harvest.yy",},},
     {"id":{"name":"snd_letter_open","path":"sounds/snd_letter_open/snd_letter_open.yy",},},
     {"id":{"name":"snd_music_title","path":"sounds/snd_music_title/snd_music_title.yy",},},
+    {"id":{"name":"snd_music_island","path":"sounds/snd_music_island/snd_music_island.yy",},},
     {"id":{"name":"snd_night_crickets","path":"sounds/snd_night_crickets/snd_night_crickets.yy",},},
     {"id":{"name":"snd_owl","path":"sounds/snd_owl/snd_owl.yy",},},
     {"id":{"name":"snd_rain","path":"sounds/snd_rain/snd_rain.yy",},},

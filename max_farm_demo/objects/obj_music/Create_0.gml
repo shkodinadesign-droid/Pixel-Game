@@ -1,5 +1,9 @@
-// ===== МУЗЫКА (CREATE) =====
-// Старая заглавная мелодия snd_music_title выключена во всей игре (по просьбе автора, 12-29).
-// Ресурс оставлен в проекте; чтобы вернуть, снова запустить его здесь:
-//   global.music = audio_play_sound(snd_music_title, 1, true); audio_sound_gain(global.music, 0.5, 0);
-instance_destroy();
+// ===== МУЗЫКА (CREATE) — тема «Max Island» на экране заставки =====
+// Старая мелодия snd_music_title выключена (12-29). На заставке играет snd_music_island; когда начинается
+// игра (уход с экрана заставки), музыка плавно затихает и объект удаляется (Step).
+fading = false;
+if (!variable_global_exists("music") || !audio_is_playing(global.music)) {
+    global.music = audio_play_sound(snd_music_island, 1, true);
+    audio_sound_gain(global.music, 0, 0);
+    audio_sound_gain(global.music, 0.5, 1200);           // мягкое появление
+}
