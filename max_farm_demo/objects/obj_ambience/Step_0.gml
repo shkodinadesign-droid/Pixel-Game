@@ -52,8 +52,9 @@ if (room == rm_farm) {
         var f = butterflies[b];
         f.ph += 1;
         if (point_distance(f.x, f.y, f.tx, f.ty) < 8 || random(1) < 0.004) {   // новая цветочная точка
-            f.tx = random_range(GARDEN_X1, GARDEN_X2);
-            f.ty = random_range(GARDEN_Y1, GARDEN_Y2);
+            var _zn = variable_struct_exists(f, "zx1");                        // b94: своя зона или огород
+            f.tx = _zn ? random_range(f.zx1, f.zx2) : random_range(GARDEN_X1, GARDEN_X2);
+            f.ty = _zn ? random_range(f.zy1, f.zy2) : random_range(GARDEN_Y1, GARDEN_Y2);
         }
         var _dir = point_direction(f.x, f.y, f.tx, f.ty) + sin(f.ph / 9) * 50;  // зигзагом
         f.vx = lerp(f.vx, lengthdir_x(0.7, _dir), 0.08);

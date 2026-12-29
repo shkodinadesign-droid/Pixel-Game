@@ -161,3 +161,7 @@ if (_use_walls) {
         _part_wall.image_yscale = _b[3] / sprite_get_height(spr_wall);
     }
 }
+
+// b94: оживление — листья на земле, затем ветер, курицы, качание, блики и столбы света
+instance_create_depth(0, 0, 1360, obj_mfq_fx_ground);
+instance_create_depth(0, 0, -1500, obj_mfq_fx_air);
