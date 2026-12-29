@@ -36,7 +36,7 @@ function ch2_active() {
 function ch2_diary_new() { global.diary_has_new = true; global.diary_was_read = false; }
 
 // ---------- еда и вода ----------
-#macro CH2_FOODS ["pizza", "potato_pie", "carrot_pie", "carrot_muffin", "pudding", "apple_bun", "pear_bun", "apple_jam", "pear_jam"]
+#macro CH2_FOODS ["pizza", "potato_pie", "carrot_pie", "carrot_muffin", "pudding", "apple_bun", "pear_bun", "apple_jam", "pear_jam", "moon_bun"]
 
 /// Сколько здоровья даёт блюдо Макс (из 100). Не всё сразу: самое сытное — треть.
 function food_heal(_id) {
@@ -48,6 +48,7 @@ function food_heal(_id) {
         case "carrot_muffin": return 20;
         case "pudding":       return 20;
         case "apple_bun":     return 15;
+        case "moon_bun":      return 15;   // b98: как яблочная булочка
         case "pear_bun":      return 15;
         case "apple_jam":     return 10;
         case "pear_jam":      return 10;

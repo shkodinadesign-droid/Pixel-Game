@@ -256,6 +256,8 @@ switch (current_tab) {
             draw_set_font(fnt_dialog_ru_bold);
             draw_set_color(_txt_dark);
             text_draw_ext(_sh_tx, _sh_ty, _sel_q.text, -1, _sh_tw);
+            if (variable_struct_exists(_sel_q, "icon") && sprite_exists(_sel_q.icon))   // b98: ключ / листок задания
+                draw_sprite(_sel_q.icon, 0, _sh_tx + _sh_tw - 32, _sh_ty - 6);
             var _ty2 = _sh_ty + string_height_ext(_sel_q.text, -1, _sh_tw) + 4;
             draw_set_color(make_color_rgb(160, 120, 70));
             draw_line(_sh_tx, _ty2, _sh_tx + _sh_tw, _ty2);

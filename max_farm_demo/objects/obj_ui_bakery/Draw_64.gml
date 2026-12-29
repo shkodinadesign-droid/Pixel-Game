@@ -142,7 +142,7 @@ if (cook_done) {
     text_draw(frame_cx, frame_y0 + 18, "Готово!");
     draw_set_font(fnt_ui);
     draw_set_color(_txt_dark);
-    text_draw(frame_cx, frame_y0 + 38, "+ " + _res_name);
+    text_draw(frame_cx, frame_y0 + 38, "+ " + _res_name + ((_r.result.amount > 1) ? " ×" + string(_r.result.amount) : ""));   // b98: x2
 }
 
 // =======================================================
@@ -154,11 +154,12 @@ var _can_nav = (array_length(visible_recipes) > 1) && cook_anim == 0 && !cook_do
 draw_sprite_ext(spr_cook_btn_left,  0, nav_l_x, nav_y, 1, 1, 0, c_white, _can_nav ? 1 : 0.5);
 draw_sprite_ext(spr_cook_btn_right, 0, nav_r_x, nav_y, 1, 1, 0, c_white, _can_nav ? 1 : 0.5);
 draw_sprite(spr_cook_name_plaque, 0, name_x, nav_y);
-ui_font_fit(_r.name, 200);   // шрифт по ширине таблички
+var _r_title = _r.name + ((_r.result.amount > 1) ? " ×" + string(_r.result.amount) : "");   // b98: выход партии (Лунные булочки x2)
+ui_font_fit(_r_title, 200);   // шрифт по ширине таблички
 draw_set_halign(fa_center);
 draw_set_valign(fa_middle);
 draw_set_color(_txt_dark);
-text_draw(name_x + sprite_get_width(spr_cook_name_plaque) / 2, nav_y + nav_h / 2, _r.name);
+text_draw(name_x + sprite_get_width(spr_cook_name_plaque) / 2, nav_y + nav_h / 2, _r_title);
 
 // Чек-лист: красный квадратик — ещё не в миске, зелёный — добавлен
 for (var i = 0; i < _ing_count; i++) {

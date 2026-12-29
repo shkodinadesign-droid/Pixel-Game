@@ -114,10 +114,21 @@ function recipes_init() {
         result: { item: ITEM_PUDDING, amount: 1 }
     };
     array_push(global.recipes, _r8);
+
+    // Лунная булочка — записка Сони в пне Рощи (квест «Лунная тропа», b98): по 1 ед., выход 2 булочки
+    array_push(global.recipes, {
+        id: "moon_bun", name: "Лунная булочка", unlock: "mfqwood_recipe",
+        ingredients: [
+            { item: "flour", amount: 1 }, { item: "milk", amount: 1 },
+            { item: "yeast", amount: 1 }, { item: "honey", amount: 1 }
+        ],
+        result: { item: "moon_bun", amount: 2 }
+    });
 }
 
 function recipe_can_craft(idx) {
     var _r = global.recipes[idx];
+    if (_r.id == "moon_bun") { mfqwood_init(); if (global.mfqwood_stage < 4) return false; }   // b98: до записки Сони закрыт
     for (var i = 0; i < array_length(_r.ingredients); i++) {
         if (inventory_get_amount(_r.ingredients[i].item) < _r.ingredients[i].amount)
             return false;
@@ -154,6 +165,7 @@ function recipe_dish_image(_id) {
         case "carrot_muffin": return spr_dish_carrot_muffin;
         case "pizza":         return spr_dish_pizza;
         case "apple_bun":     return spr_dish_apple_bun;
+        case "moon_bun":      return spr_mfqwood_bun;       // b98
         case "pudding":       return spr_dish_pudding;
         case "latte":         return spr_dish_latte;
         case "cappuccino":    return spr_dish_cappuccino;

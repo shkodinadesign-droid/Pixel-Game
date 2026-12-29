@@ -29,6 +29,8 @@ switch (_p.who) {
     case "wizard_x": _spr = spr_wizard_face;        break;
     case "voice":    _spr = -1;                     break;   // голос неизвестно чей — без портрета
     case "owl":      _spr = spr_feq_owl_bird;       break;   // сова Предлесья (b96)
+    case "mfqwood_moth":  _spr = spr_mfqwood_moth;  break;   // Фитиль (b98)
+    case "mfqwood_otter": _spr = spr_mfqwood_otter; break;   // Лунка (b98)
     case "hedgehog": _spr = spr_hedgehog;           break;   // ежонок (кадр 3 — принюхивается)   // лесник — портрет автора 112x112, 6 кадров (forester_v2)
 }
 var _pframe = (_p.who == "jack") ? (current_time div 250) mod sprite_get_number(_spr) : 0;   // Джо — анимированный портрет продавца семян

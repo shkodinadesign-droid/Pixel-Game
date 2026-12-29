@@ -262,6 +262,21 @@ function diary_get_quest_list() {
     mz_quests(_list);                        // дары Мазагора: "Голос леса" (scr_mazagor, b71)
     hh_quests(_list);                        // ежонок в рюкзаке — отнести домой (scr_hedgehog_pet, b80)
     ch2_quests(_list);                       // «Геройские будни» — после Меча героя (scr_chapter2)
+    // --- Роща: «Лунная тропа» (Фитиль и Лунка, b98) — с этапа 1, описание только текущей цели ---
+    mfqwood_init();
+    if (global.mfqwood_stage >= 1) {
+        var _mq = ["", "Найти Лунку у озера.", "Лунка дала ключ. Осмотреть отражение в озере с южного берега.",
+                   "В отражении домик с окошком-месяцем. Найти пень на востоке Рощи.",
+                   "Ключ подошёл. В пне лежала записка бабушки Сони — рецепт «Лунная булочка» теперь в пекарне."];
+        array_push(_list, {
+            id: "mfqwood_moon_path",
+            text: "Лунная тропа",
+            desc: "Фитиль потерял огонёк в воде.\n\n" + _mq[global.mfqwood_stage],
+            done: global.mfqwood_stage >= 4,
+            category: "side",
+            icon: (global.mfqwood_stage >= 4) ? spr_mfqwood_recipe : (mfqwood_has_key() ? spr_mfqwood_key : -1)
+        });
+    }
     return _list;
 }
 

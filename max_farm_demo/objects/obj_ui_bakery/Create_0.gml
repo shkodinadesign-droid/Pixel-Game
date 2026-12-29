@@ -1,5 +1,6 @@
 // ===== UI BAKERY CREATE =====
 
+mfqwood_init();   // b98: global.mfqwood_recipe — флаг рецепта «Лунная булочка»
 // Строим список доступных рецептов (с учётом unlock-флагов)
 visible_recipes = [];
 for (var _i = 0; _i < array_length(global.recipes); _i++) {
@@ -94,5 +95,6 @@ splash_anims = [];
 spice_sel = 0;      // индекс в spices_owned()
 spice_in  = "";     // какая приправа уже в миске / летит
 spice_cell = function(_r) {                     // показывать ли ячейку приправы; её индекс — после ингредиентов
+    if (_r.result.amount > 1) return false;              // b98: партия из нескольких (Лунные булочки x2) — без приправы
     return (food_heal(_r.result.item) > 0) && (array_length(spices_owned()) > 0 || spice_in != "");
 };

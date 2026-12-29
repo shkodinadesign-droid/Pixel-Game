@@ -19,6 +19,7 @@ function diary_get_recipe_list() {
     var _justin_done = variable_global_exists("justin_bakery_intro_done") && global.justin_bakery_intro_done;
     var _coffee_unlocked = variable_global_exists("coffee_letter_read") && global.coffee_letter_read;
     var _pizza_unlocked  = variable_global_exists("toby_order_taken") && global.toby_order_taken;
+    mfqwood_init(); var _moon_unlocked = global.mfqwood_recipe;   // b98
 
     return [
         {
@@ -77,6 +78,20 @@ function diary_get_recipe_list() {
                 {item: "egg",       icon: spr_egg_icon,       name: "Яйцо",    color: make_color_rgb(255,220,80)},
                 {item: "tomato",    icon: spr_tomato_icon,    name: "Помидор", color: make_color_rgb(220,60,60)},
                 {item: "pepperoni", icon: spr_pepperoni_icon, name: "Колбаса", color: make_color_rgb(190,80,50)},
+            ]
+        },
+        {
+            id: "moon_bun",
+            name: "Лунная булочка",
+            category: "baking",
+            icon: spr_mfqwood_bun,
+            image: spr_mfqwood_bun,
+            unlocked: _moon_unlocked,           // записка Сони в пне Рощи (b98)
+            ingredients: [
+                {item: "flour", icon: spr_flour_icon, name: "Мука",   color: make_color_rgb(235,225,205)},
+                {item: "milk",  icon: spr_milk_icon,  name: "Молоко", color: make_color_rgb(220,235,255)},
+                {item: "yeast", icon: spr_yeast_icon, name: "Дрожжи", color: make_color_rgb(160,110,55)},
+                {item: "honey", icon: spr_honey_icon, name: "Мёд",    color: make_color_rgb(235,170,50)},
             ]
         },
     ];

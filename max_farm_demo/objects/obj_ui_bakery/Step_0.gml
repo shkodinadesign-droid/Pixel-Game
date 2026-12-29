@@ -53,13 +53,13 @@ if (cook_done && cook_done_timer > 0) {
         } else {
             // Списываем ингредиенты и кладём результат в инвентарь (диалоги ниже ничего не выдают)
             var _craft_idx = recipe_find_index(_r_done.id);
-            if (_craft_idx >= 0 && recipe_craft(_craft_idx) && spice_in != "" && inventory_get_amount(spice_in) > 0) {
+            if (_craft_idx >= 0 && recipe_craft(_craft_idx) && spice_in != "" && _r_done.result.amount == 1 && inventory_get_amount(spice_in) > 0) {
                 inventory_remove(spice_in, 1);                                   // с приправой — то же блюдо «с приправой»
                 inventory_remove(_r_done.result.item, 1);
                 inventory_add(spiced_id(_r_done.result.item, spice_in), 1);
             }
             var _dialog_obj;
-            if (_r_done.id == "carrot_muffin" || _r_done.id == "apple_bun" || _r_done.id == "pear_bun") {
+            if (_r_done.id == "carrot_muffin" || _r_done.id == "apple_bun" || _r_done.id == "pear_bun" || _r_done.id == "moon_bun") {
                 _dialog_obj = obj_ui_dialog_max_muffin;
             } else if (_r_done.id == "pudding") {
                 _dialog_obj = obj_ui_dialog_max_pudding;
@@ -72,6 +72,7 @@ if (cook_done && cook_done_timer > 0) {
             // Диалог маффина общий для выпечки — подставляем правильное название
             if (_r_done.id == "apple_bun") _dlg.line1 = "Булочки с яблоками готовы!";
             if (_r_done.id == "pear_bun")  _dlg.line1 = "Булочки с грушей готовы!";
+            if (_r_done.id == "moon_bun")  _dlg.line1 = "Лунные булочки готовы! Целых две.";   // b98
             if (_r_done.id == "pizza") {
                 _dlg.line1 = "Пицца с колбасой готова!";
                 _dlg.line2 = (variable_global_exists("toby_order_taken") && global.toby_order_taken

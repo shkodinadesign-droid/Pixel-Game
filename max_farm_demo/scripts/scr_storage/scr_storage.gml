@@ -262,6 +262,13 @@ function storage_init() {
         grow_days: 0,
         icon: spr_apple_bun_icon
     });
+    ds_map_add(global.item_database, "moon_bun", {          // b98: Лунная булочка (цена — как у яблочной, до балансировки)
+        name: "Лунная булочка",
+        category: "baked",
+        sell_price: 10,
+        grow_days: 0,
+        icon: spr_mfqwood_bun
+    });
     ds_map_add(global.item_database, "pear_bun", {
         name: "Булочки с грушей",
         category: "baked",
@@ -524,6 +531,7 @@ function hotbar_add_item(item_id) {
         case "carrot_pie":         _spr = spr_carrot_pie;         break;
         case "carrot_muffin":      _spr = spr_carrot_muffin_icon; break;
         case "apple_bun":          _spr = spr_apple_bun_icon;     break;
+        case "moon_bun":           _spr = spr_mfqwood_bun;        break;   // b98
         case "pizza":              _spr = spr_pizza_icon;         break;
         case "pear_bun":           _spr = -1; break;   // иконок пока нет
         case "apple_jam":          _spr = -1; break;

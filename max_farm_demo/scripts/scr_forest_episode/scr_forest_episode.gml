@@ -24,6 +24,7 @@
 /// @desc Флаги эпизода. Вызывается из obj_day_controller (Create) и из всех функций ниже — на случай,
 ///       если карта была получена до этого обновления (флаги появятся сами, повторять пуддинг не нужно).
 function forest_episode_init() {
+    mfqwood_init();                                         // b98: этап «Лунной тропы» (0 в новой игре)
     if (!variable_global_exists("magic_map_taken"))       global.magic_map_taken       = false;
     if (!variable_global_exists("forest_found"))          global.forest_found          = false; // Макс дошла до леса
     if (!variable_global_exists("forest_glade_found"))    global.forest_glade_found    = false; // дошла до поляны с камнем
@@ -158,6 +159,8 @@ function forest_page(_who, _lines, _face = -1) {
         case "voice":    _name = "Неизвестный голос:"; break;   // ежонок, которого Макс впервые поняла
         case "hedgehog": _name = "Ежонок:";       break;   // лесной друг (obj_mz_friend) и ёжики Рощи
         case "owl":      _name = "Сова:";         break;   // сова на пне в Предлесье (obj_feq_owl, b96)
+        case "mfqwood_moth":  _name = "Фитиль:"; break;   // мотылёк в Роще (квест «Лунная тропа», b98)
+        case "mfqwood_otter": _name = "Лунка:";  break;   // выдра у озера Рощи (b98)
     }
     if (_face >= 0) return { who: _who, speaker: _name, lines: _lines, face: _face };   // кадр портрета
     return { who: _who, speaker: _name, lines: _lines };
@@ -178,6 +181,13 @@ function dialog_seq_start(_pages, _on_finish, _owns_lock = false, _last = "Хо�
 function forest_on_dialog_finished(_event) {
     forest_episode_init();
     switch (_event) {
+        // --- Роща: квест «Лунная тропа» (scr_mfqwood_quest, b98) ---
+        case "mfqwood_moth_done":
+        case "mfqwood_otter_done":
+        case "mfqwood_lake_done":
+        case "mfqwood_stump_done":
+            mfqwood_finish(_event);
+            break;
         // --- Тайная комната: Мэгги показывает фотографию, потом рассказывает про тайник ---
         case "maggie_show_photo":
             var _ph = instance_create_depth(0, 0, -10000, obj_ui_photo);

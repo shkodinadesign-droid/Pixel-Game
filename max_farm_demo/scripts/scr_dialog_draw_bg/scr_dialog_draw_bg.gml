@@ -119,7 +119,7 @@ function scr_dialog_portrait_pixel(_sprite)
 function scr_dialog_draw_portrait(_win_x, _win_y, _win_w, _win_h, _btn_y1, _sprite, _size, _frame = 0)
 {
     _sprite = scr_dialog_portrait_pixel(_sprite);
-    var _sw = sprite_get_width(_sprite);
+    var _sw = max(sprite_get_width(_sprite), sprite_get_height(_sprite));   // b98: вытянутые картинки — по большей стороне
     var _sc = max(1, floor((_size - 16) / _sw));
     if (_sw > _size - 16) _sc = (_size - 16) / _sw;           // запасной вариант для крупных картинок
     var _pad = 8;
@@ -137,7 +137,8 @@ function scr_dialog_draw_portrait(_win_x, _win_y, _win_w, _win_h, _btn_y1, _spri
     draw_set_color(make_color_rgb(120, 85, 50));
     draw_roundrect_ext(_px1, _py1, _px2, _py2, 10, 10, true);
 
-    draw_sprite_ext(_sprite, _frame, _px1 + _pad + sprite_get_xoffset(_sprite) * _sc, _py1 + _pad + sprite_get_yoffset(_sprite) * _sc,
+    var _cx0 = round((_sw - sprite_get_width(_sprite)) * _sc / 2), _cy0 = round((_sw - sprite_get_height(_sprite)) * _sc / 2);   // по центру плашки
+    draw_sprite_ext(_sprite, _frame, _px1 + _pad + _cx0 + sprite_get_xoffset(_sprite) * _sc, _py1 + _pad + _cy0 + sprite_get_yoffset(_sprite) * _sc,
                     _sc, _sc, 0, c_white, 1);   // _frame — кадр анимированного портрета
 
     return _px1 - scr_dialog_text_x(_win_x, _win_w) - 16;
@@ -166,7 +167,10 @@ function scr_dialog_draw_button(_x1, _y1, _x2, _y2, _label, _hover)
 /// без масштабирования — масштабированный шрифт рисуется кривыми буквами. Возвращает выбранный шрифт.
 function ui_font_fit(_text, _max_w) {
     var _fonts = [fnt_dialog_ru_bold, fnt_dialog, fnt_ui];
+    // b98: в жирном шрифте нет «ё» и «×», в fnt_dialog нет «ё» — такие строки пишем шрифтом, где знаки есть
+    var _yo = string_pos("ё", _text) > 0 || string_pos("Ё", _text) > 0, _mul = string_pos("×", _text) > 0;
     for (var i = 0; i < array_length(_fonts); i++) {
+        if ((_fonts[i] == fnt_dialog_ru_bold && (_yo || _mul)) || (_fonts[i] == fnt_dialog && _yo)) continue;
         draw_set_font(_fonts[i]);
         if (string_width(_text) <= _max_w) return _fonts[i];
     }
