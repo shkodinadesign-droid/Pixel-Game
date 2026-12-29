@@ -2400,6 +2400,7 @@
     {"id":{"name":"spr_cga_mask_shaft","path":"sprites/spr_cga_mask_shaft/spr_cga_mask_shaft.yy",},},
     {"id":{"name":"spr_cga_mask_hall","path":"sprites/spr_cga_mask_hall/spr_cga_mask_hall.yy",},},
     {"id":{"name":"spr_cga_exit_glow","path":"sprites/spr_cga_exit_glow/spr_cga_exit_glow.yy",},},
+    {"id":{"name":"spr_cga_fire_anim","path":"sprites/spr_cga_fire_anim/spr_cga_fire_anim.yy",},},
   ],
   "resourceType":"GMProject",
   "resourceVersion":"2.0",

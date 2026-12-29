@@ -217,8 +217,8 @@ draw_sprite_ext(spr_cga_cave_rock_big_02, 0, 792, 1020, -1, 1, 0, c_white, 1); /
 draw_sprite_ext(spr_cga_fern_07, 0, 758, 1020, 1, 1, 0, c_white, 1); // C156 Скалы и папоротник
 draw_sprite_ext(spr_cga_cave_rock_small_06, 0, 690, 1020, 1, 1, 0, c_white, 1); // C157 Камень
 draw_sprite_ext(spr_cga_fern_08, 0, 645, 1020, -1, 1, 0, c_white, 1); // C158 Скалы и папоротник
-draw_sprite_ext(spr_cga_fire, 0, 147, 1020, 1, 1, 0, c_white, 1); // C159 Жаровня со спиралью
-draw_sprite_ext(spr_cga_fire, 0, 800, 1020, -1, 1, 0, c_white, 1); // C160 Жаровня со спиралью
+draw_sprite_ext(spr_cga_fire_anim, (flick div 6) mod 8, 147, 1020, 1, 1, 0, c_white, 1); // C159 Жаровня со спиралью (b102: живой огонь)
+draw_sprite_ext(spr_cga_fire_anim, ((flick div 6) + 3) mod 8, 800, 1020, -1, 1, 0, c_white, 1); // C160 Жаровня со спиралью (b102)
 draw_sprite_ext(spr_cga_amber_01, 0, 111, 1020, -1, 1, 0, c_white, 1); // C161 Янтарная друза
 draw_sprite_ext(spr_cga_pots_01, 0, 193, 1020, 1, 1, 0, c_white, 1); // C162 Сосуды с ростком
 draw_sprite_ext(spr_cga_candles_02, 0, 226, 1020, 1, 1, 0, c_white, 1); // C163 Свечи

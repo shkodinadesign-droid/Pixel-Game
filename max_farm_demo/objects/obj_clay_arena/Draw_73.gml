@@ -48,6 +48,21 @@ draw_sprite_ext(spr_cga_light_666, 0, 666, 526, 1, 1, 0, c_white, 1); // C218 С
 draw_sprite_ext(spr_cga_light_387, 0, 387, 522, 1, 1, 0, c_white, 0.94 + 0.06 * sin(flick / 11 + 2)); // C219 Свет · свечи шахты
 draw_sprite_ext(spr_cga_flame_147, 0, 147, 940, 1, 1, 0, c_white, 0.94 + 0.06 * sin(flick / 11 + 3)); // C220 Искры над огнём
 draw_sprite_ext(spr_cga_flame_800, 0, 800, 940, 1, 1, 0, c_white, 0.94 + 0.06 * sin(flick / 11 + 4)); // C221 Искры над огнём
+// b102: угольки — поднимаются над жаровнями, покачиваются и гаснут (позиция от flick, без состояния)
+gpu_set_blendmode(bm_add);
+for (var _fb = 0; _fb < 2; _fb++) {
+    var _bx = (_fb == 0) ? 147 : 800;
+    for (var _ei = 0; _ei < 9; _ei++) {
+        var _u = frac(flick * (0.006 + 0.0015 * (_ei mod 3)) + _ei * 0.131 + _fb * 0.37);
+        var _ex = round(_bx + ((_ei * 7) mod 13) - 6 + sin(flick * 0.04 + _ei * 2.1) * 3 * _u);
+        var _ey = round(946 - _u * 70);
+        draw_set_alpha((1 - _u) * 0.9);
+        draw_set_color((_u < 0.4) ? make_color_rgb(255, 214, 110) : make_color_rgb(255, 130, 50));
+        draw_point(_ex, _ey);
+        if (_u < 0.25) draw_point(_ex, _ey + 1);
+    }
+}
+gpu_set_blendmode(bm_normal); draw_set_alpha(1); draw_set_color(c_white);
 if (_cg_pose) draw_sprite_ext(spr_cga_eyes, 0, round(_cg_gx) + 7, round(_cg_gy) - 60, 1, 1, 0, c_white, 1); // C222 Свет в глазах
 if (_cg_pose) draw_sprite_ext(spr_cga_chest, 0, round(_cg_gx) + 7, round(_cg_gy) - 35, 1, 1, 0, c_white, 1); // C223 Спираль на груди
 draw_sprite_ext(spr_cga_sprites, 0, 103, 220, 1, 1, 0, c_white, 1); // C224 Холодные огоньки
