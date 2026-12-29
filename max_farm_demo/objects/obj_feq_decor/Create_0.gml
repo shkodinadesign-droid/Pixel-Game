@@ -283,3 +283,7 @@ if (_use_walls) {
 
 // b96: совы на пнях — живые (улетают, когда Макс рядом; на выходе прилетают поговорить)
 with (obj_mz_deco) if (sprite_index == spr_feq_owl) { instance_create_depth(x, y, depth, obj_feq_owl); instance_destroy(); }
+
+// b97: таинственные ямки — спуск в маленькую пещеру (rm_forest_pit)
+with (instance_create_depth(1540, 740, 365, obj_feq_pit)) pit_id = "A";
+with (instance_create_depth(1330, 470, 365, obj_feq_pit)) pit_id = "B";

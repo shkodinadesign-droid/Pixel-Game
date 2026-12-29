@@ -337,6 +337,7 @@ function storage_init() {
     ds_map_add(global.item_database, "cloak_forest", { name: "Лесной плащ", category: "other", sell_price: 27, grow_days: 0, icon: spr_cloak_forest_icon });   // ателье Бамбан (b88)
     ds_map_add(global.item_database, "glow_mushroom", { name: "Светящийся гриб",      category: "other", sell_price: 10, grow_days: 0, icon: spr_opt("spr_glow_mushroom_icon") });
     ds_map_add(global.item_database, "ruby",          { name: "Рубинчик",             category: "other", sell_price: 15, grow_days: 0, icon: spr_ruby_icon });   // из Гилберта, для крафта
+    ds_map_add(global.item_database, "amber",         { name: "Янтарь",               category: "other", sell_price: 12, grow_days: 0, icon: spr_amber_icon });  // ямки Предлесья (b97)
     ds_map_add(global.item_database, "spice_lavender", { name: "Лунная лаванда",  category: "other", sell_price: 3, grow_days: 0, icon: spr_spice_lavender_icon });   // приправы кота Мау
     ds_map_add(global.item_database, "spice_ginger",   { name: "Золотой имбирь",  category: "other", sell_price: 5, grow_days: 0, icon: spr_spice_ginger_icon });
     ds_map_add(global.item_database, "spice_pepper",   { name: "Драконий перчик", category: "other", sell_price: 7, grow_days: 0, icon: spr_spice_pepper_icon });
@@ -551,6 +552,7 @@ function hotbar_add_item(item_id) {
         case "kit_pen":            _spr = spr_kit_pen_case_icon;             break;   // набор «Домик и загон» (b86)
         case "star_pollen":        _spr = spr_opt("spr_star_pollen_icon");   break;
         case "ruby":               _spr = spr_ruby_icon;                     break;   // рубинчик (Гилберт)
+        case "amber":              _spr = spr_amber_icon;                    break;   // янтарь (ямки Предлесья, b97)
         case "spice_lavender":     _spr = spr_spice_lavender_icon;           break;   // приправы кота Мау
         case "spice_ginger":       _spr = spr_spice_ginger_icon;             break;
         case "spice_pepper":       _spr = spr_spice_pepper_icon;             break;
