@@ -1,0 +1,372 @@
+{
+  "room": "rm_secret_room",
+  "width": 960,
+  "height": 540,
+  "original": [
+    0,
+    0
+  ],
+  "centered": [
+    176,
+    0
+  ],
+  "origin": "top_left",
+  "props": [
+    {
+      "name": "spr_secret_window",
+      "left": 263,
+      "top": 52,
+      "width": 74,
+      "height": 101,
+      "shadow": 0
+    },
+    {
+      "name": "spr_sny_sketches",
+      "left": 145,
+      "top": 44,
+      "width": 92,
+      "height": 73,
+      "shadow": 0
+    },
+    {
+      "name": "spr_sny_banner",
+      "left": 50,
+      "top": 33,
+      "width": 49,
+      "height": 65,
+      "shadow": 0
+    },
+    {
+      "name": "spr_sny_mobile",
+      "left": 510,
+      "top": 60,
+      "width": 45,
+      "height": 60,
+      "shadow": 0
+    },
+    {
+      "name": "spr_mz_rack",
+      "left": 362,
+      "top": 25,
+      "width": 96,
+      "height": 96,
+      "shadow": 0
+    },
+    {
+      "name": "spr_sny_candle",
+      "left": 123,
+      "top": 45,
+      "width": 22,
+      "height": 36,
+      "shadow": 0
+    },
+    {
+      "name": "spr_sny_candle",
+      "left": 466,
+      "top": 45,
+      "width": 22,
+      "height": 36,
+      "shadow": 0
+    },
+    {
+      "name": "spr_secret_bookshelf",
+      "left": 17,
+      "top": 123,
+      "width": 111,
+      "height": 103,
+      "shadow": 52
+    },
+    {
+      "name": "spr_secret_plant_table",
+      "left": 143,
+      "top": 170,
+      "width": 106,
+      "height": 62,
+      "shadow": 49
+    },
+    {
+      "name": "spr_secret_potion_table",
+      "left": 416,
+      "top": 168,
+      "width": 104,
+      "height": 68,
+      "shadow": 50
+    },
+    {
+      "name": "spr_secret_wardrobe",
+      "left": 549,
+      "top": 147,
+      "width": 55,
+      "height": 81,
+      "shadow": 26
+    },
+    {
+      "name": "spr_sny_moon_rug",
+      "left": 197,
+      "top": 251,
+      "width": 207,
+      "height": 131,
+      "shadow": 0
+    },
+    {
+      "name": "spr_secret_rug",
+      "left": 257,
+      "top": 304,
+      "width": 86,
+      "height": 38,
+      "shadow": 0
+    },
+    {
+      "name": "spr_secret_chair_l",
+      "left": 251,
+      "top": 294,
+      "width": 20,
+      "height": 34,
+      "shadow": 9
+    },
+    {
+      "name": "spr_secret_chair_r",
+      "left": 329,
+      "top": 294,
+      "width": 20,
+      "height": 34,
+      "shadow": 9
+    },
+    {
+      "name": "spr_secret_round_table",
+      "left": 279,
+      "top": 297,
+      "width": 42,
+      "height": 35,
+      "shadow": 22
+    },
+    {
+      "name": "spr_sny_notebook",
+      "left": 291,
+      "top": 296,
+      "width": 19,
+      "height": 19,
+      "shadow": 0
+    },
+    {
+      "name": "spr_sny_desk",
+      "left": 36,
+      "top": 317,
+      "width": 122,
+      "height": 70,
+      "shadow": 56
+    },
+    {
+      "name": "spr_sny_globe",
+      "left": 36,
+      "top": 273,
+      "width": 48,
+      "height": 64,
+      "shadow": 0
+    },
+    {
+      "name": "spr_sny_herbarium",
+      "left": 82,
+      "top": 313,
+      "width": 47,
+      "height": 35,
+      "shadow": 0
+    },
+    {
+      "name": "spr_sny_ink",
+      "left": 127,
+      "top": 303,
+      "width": 26,
+      "height": 39,
+      "shadow": 0
+    },
+    {
+      "name": "spr_mz_books",
+      "left": 37,
+      "top": 387,
+      "width": 32,
+      "height": 24,
+      "shadow": 16
+    },
+    {
+      "name": "spr_sny_cushion",
+      "left": 96,
+      "top": 384,
+      "width": 30,
+      "height": 26,
+      "shadow": 15
+    },
+    {
+      "name": "spr_sny_hearth",
+      "left": 490,
+      "top": 248,
+      "width": 90,
+      "height": 92,
+      "shadow": 43
+    },
+    {
+      "name": "spr_sny_tea",
+      "left": 455,
+      "top": 362,
+      "width": 46,
+      "height": 49,
+      "shadow": 22
+    },
+    {
+      "name": "spr_secret_rocking_chair",
+      "left": 510,
+      "top": 372,
+      "width": 45,
+      "height": 58,
+      "shadow": 22
+    },
+    {
+      "name": "spr_sny_blanket",
+      "left": 548,
+      "top": 428,
+      "width": 46,
+      "height": 38,
+      "shadow": 21
+    },
+    {
+      "name": "spr_sny_bells",
+      "left": 184,
+      "top": 403,
+      "width": 43,
+      "height": 48,
+      "shadow": 21
+    },
+    {
+      "name": "spr_sny_dome",
+      "left": 394,
+      "top": 446,
+      "width": 38,
+      "height": 46,
+      "shadow": 19
+    }
+  ],
+  "anim": [
+    {
+      "name": "spr_sny_fire_strip12",
+      "n": "fire",
+      "width": 96,
+      "height": 76,
+      "count": 12,
+      "fps": 6,
+      "positions": [
+        [
+          490,
+          274
+        ]
+      ]
+    },
+    {
+      "name": "spr_sny_candle_glow_strip12",
+      "n": "candle_glow",
+      "width": 62,
+      "height": 62,
+      "count": 12,
+      "fps": 6,
+      "positions": [
+        [
+          100,
+          20
+        ],
+        [
+          444,
+          20
+        ],
+        [
+          139,
+          151
+        ]
+      ]
+    },
+    {
+      "name": "spr_sny_potion_strip12",
+      "n": "potion",
+      "width": 48,
+      "height": 48,
+      "count": 12,
+      "fps": 6,
+      "positions": [
+        [
+          446,
+          144
+        ]
+      ]
+    },
+    {
+      "name": "spr_sny_unread_strip24",
+      "n": "unread",
+      "width": 56,
+      "height": 56,
+      "count": 24,
+      "fps": 6,
+      "positions": [
+        [
+          272,
+          277
+        ]
+      ]
+    },
+    {
+      "name": "spr_sny_glint_strip12",
+      "n": "glint",
+      "width": 36,
+      "height": 36,
+      "count": 12,
+      "fps": 3,
+      "positions": [
+        [
+          395,
+          452
+        ],
+        [
+          189,
+          402
+        ],
+        [
+          281,
+          77
+        ]
+      ]
+    },
+    {
+      "name": "spr_sny_tea_steam_strip12",
+      "n": "tea_steam",
+      "width": 16,
+      "height": 20,
+      "count": 12,
+      "fps": 6,
+      "positions": [
+        [
+          471,
+          354
+        ]
+      ]
+    },
+    {
+      "name": "spr_sny_dust_strip24",
+      "n": "dust",
+      "width": 120,
+      "height": 96,
+      "count": 24,
+      "fps": 6,
+      "positions": [
+        [
+          237,
+          147
+        ],
+        [
+          108,
+          226
+        ],
+        [
+          412,
+          272
+        ]
+      ]
+    }
+  ]
+}

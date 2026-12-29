@@ -30,7 +30,7 @@ if (rain_alpha > 0) {
 
 // --- пылинки: в лесу всегда, на улице — на следующий день после дождя ---
 var _after_rain = variable_global_exists("rain_day") && global.rain_day >= 0 && _day == global.rain_day + 1;
-var _motes_on = (room == rm_secret_room) || (!_rain && (_forest || (_outdoor && _after_rain)));
+var _motes_on = /* b82: в тайной комнате — пылинки из арта */ (!_rain && (_forest || (_outdoor && _after_rain)));
 motes_alpha = clamp(motes_alpha + (_motes_on ? 0.01 : -0.02), 0, 1);
 if (motes_alpha > 0) {
     for (var m = 0; m < array_length(motes); m++) {

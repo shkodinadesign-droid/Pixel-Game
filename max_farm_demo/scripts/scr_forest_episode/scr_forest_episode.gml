@@ -228,7 +228,7 @@ function forest_on_dialog_finished(_event) {
         // --- Тайная комната и зелёная тетрадь ---
         case "secret_room_enter":                        // из пекарни — в тайную комнату
             global.next_spawn_tag = undefined;
-            global.next_spawn_x   = 288;
+            global.next_spawn_x   = 464;   // тайная комната по центру (b82)
             global.next_spawn_y   = 430;
             global.spawn_facing   = "up";
             global.control_locked = true;               // снимет obj_spawn_controller в новой комнате

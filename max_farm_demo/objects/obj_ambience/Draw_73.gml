@@ -4,7 +4,7 @@ var _cx = camera_get_view_x(_cam), _cy = camera_get_view_y(_cam);
 var _cw = camera_get_view_width(_cam), _ch = camera_get_view_height(_cam);
 
 // --- тайная комната: тёмно-фиолетовая дымка, тень по краям, свечение котелка и лунный свет ---
-var _secret = (room == rm_secret_room);
+var _secret = false;   // b82: свет и дымка тайной комнаты теперь в арте (obj_sny_room); было room == rm_secret_room
 if (_secret) {
     var _rw = room_width, _rh = room_height;
     draw_set_color(make_color_rgb(40, 18, 70));                 // общая сиреневая полутьма
