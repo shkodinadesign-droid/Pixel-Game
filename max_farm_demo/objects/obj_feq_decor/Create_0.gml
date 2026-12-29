@@ -280,3 +280,6 @@ if (_use_walls) {
         _wall.image_yscale = _b[3] / sprite_get_height(spr_wall);
     }
 }
+
+// b96: совы на пнях — живые (улетают, когда Макс рядом; на выходе прилетают поговорить)
+with (obj_mz_deco) if (sprite_index == spr_feq_owl) { instance_create_depth(x, y, depth, obj_feq_owl); instance_destroy(); }

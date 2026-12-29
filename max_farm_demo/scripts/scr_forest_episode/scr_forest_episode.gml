@@ -157,6 +157,7 @@ function forest_page(_who, _lines, _face = -1) {
         case "wizard":   _name = "Мазагор:";      break;   // колдун в хижине на тропе леса магии (obj_mazagor)
         case "voice":    _name = "Неизвестный голос:"; break;   // ежонок, которого Макс впервые поняла
         case "hedgehog": _name = "Ежонок:";       break;   // лесной друг (obj_mz_friend) и ёжики Рощи
+        case "owl":      _name = "Сова:";         break;   // сова на пне в Предлесье (obj_feq_owl, b96)
     }
     if (_face >= 0) return { who: _who, speaker: _name, lines: _lines, face: _face };   // кадр портрета
     return { who: _who, speaker: _name, lines: _lines };
