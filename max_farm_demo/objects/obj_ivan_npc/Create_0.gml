@@ -20,8 +20,8 @@ shop_items = [
     { id: "pepperoni", spr: spr_pepperoni_icon, col: make_color_rgb(190,80,50),   name: "Колбаса",   price: 8 },
     { id: "milk",      spr: spr_milk_icon,      col: make_color_rgb(240,240,240), name: "Молоко",    price: 4 },
     { id: "egg",       spr: spr_egg_icon,       col: make_color_rgb(255,220,80),  name: "Яйца",      price: 3 },
-    { id: "cheese",    spr: -1,                 col: make_color_rgb(250,200,70),  name: "Сыр",       price: 7 },
-    { id: "butter",    spr: -1,                 col: make_color_rgb(250,235,160), name: "Масло",     price: 6 },
+    { id: "cheese",    spr: spr_iv_cheese,                 col: make_color_rgb(250,200,70),  name: "Сыр",       price: 7 },
+    { id: "butter",    spr: spr_iv_butter,                 col: make_color_rgb(250,235,160), name: "Масло",     price: 6 },
 ];
 
 // Повторный разговор: сначала задание с морковью, потом магазин

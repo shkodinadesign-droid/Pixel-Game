@@ -1,0 +1,368 @@
+{
+  "room": "rm_butcher_shop",
+  "canvas": [
+    1366,
+    768
+  ],
+  "offset": [
+    331,
+    128
+  ],
+  "origin": "top_left",
+  "npc": [
+    329,
+    224
+  ],
+  "spawn": [
+    352,
+    437
+  ],
+  "props": [
+    {
+      "name": "spr_window",
+      "left": 602,
+      "top": 69,
+      "width": 77,
+      "height": 57,
+      "shadow": 0
+    },
+    {
+      "name": "spr_butcher_shelf_garlic",
+      "left": 124,
+      "top": 70,
+      "width": 52,
+      "height": 65,
+      "shadow": 0
+    },
+    {
+      "name": "spr_butcher_shelf_pepper",
+      "left": 177,
+      "top": 71,
+      "width": 52,
+      "height": 64,
+      "shadow": 0
+    },
+    {
+      "name": "spr_butcher_shelf_herbs",
+      "left": 477,
+      "top": 68,
+      "width": 63,
+      "height": 67,
+      "shadow": 0
+    },
+    {
+      "name": "spr_butcher_shelf_lavender",
+      "left": 536,
+      "top": 66,
+      "width": 54,
+      "height": 69,
+      "shadow": 0
+    },
+    {
+      "name": "spr_iv_apron",
+      "left": 19,
+      "top": 64,
+      "width": 45,
+      "height": 68,
+      "shadow": 0
+    },
+    {
+      "name": "spr_butcher_meat_rack",
+      "left": 387,
+      "top": 60,
+      "width": 71,
+      "height": 64,
+      "shadow": 0
+    },
+    {
+      "name": "spr_iv_sign",
+      "left": 308,
+      "top": 32,
+      "width": 72,
+      "height": 70,
+      "shadow": 0
+    },
+    {
+      "name": "spr_iv_lamp",
+      "left": 100,
+      "top": 14,
+      "width": 35,
+      "height": 58,
+      "shadow": 0
+    },
+    {
+      "name": "spr_iv_lamp",
+      "left": 569,
+      "top": 14,
+      "width": 35,
+      "height": 58,
+      "shadow": 0
+    },
+    {
+      "name": "spr_iv_clock",
+      "left": 629,
+      "top": 15,
+      "width": 42,
+      "height": 46,
+      "shadow": 0
+    },
+    {
+      "name": "spr_butcher_banner",
+      "left": 234,
+      "top": 53,
+      "width": 49,
+      "height": 68,
+      "shadow": 0
+    },
+    {
+      "name": "spr_butcher_spice_cabinet",
+      "left": 19,
+      "top": 133,
+      "width": 93,
+      "height": 88,
+      "shadow": 43
+    },
+    {
+      "name": "spr_iv_salami",
+      "left": 190,
+      "top": 362,
+      "width": 62,
+      "height": 55,
+      "shadow": 30
+    },
+    {
+      "name": "spr_iv_plant",
+      "left": 619,
+      "top": 155,
+      "width": 56,
+      "height": 54,
+      "shadow": 26
+    },
+    {
+      "name": "spr_butcher_meat_case",
+      "left": 104,
+      "top": 177,
+      "width": 163,
+      "height": 101,
+      "shadow": 80
+    },
+    {
+      "name": "spr_butcher_dairy_case",
+      "left": 460,
+      "top": 177,
+      "width": 133,
+      "height": 101,
+      "shadow": 66
+    },
+    {
+      "name": "spr_butcher_counter",
+      "left": 288,
+      "top": 156,
+      "width": 129,
+      "height": 118,
+      "shadow": 62
+    },
+    {
+      "name": "spr_iv_bell",
+      "left": 293,
+      "top": 217,
+      "width": 16,
+      "height": 15,
+      "shadow": 0
+    },
+    {
+      "name": "spr_iv_cash",
+      "left": 377,
+      "top": 200,
+      "width": 34,
+      "height": 36,
+      "shadow": 0
+    },
+    {
+      "name": "spr_iv_flowers",
+      "left": 28,
+      "top": 226,
+      "width": 55,
+      "height": 61,
+      "shadow": 23
+    },
+    {
+      "name": "spr_butcher_milk_can",
+      "left": 606,
+      "top": 221,
+      "width": 42,
+      "height": 54,
+      "shadow": 18
+    },
+    {
+      "name": "spr_iv_bench",
+      "left": 42,
+      "top": 346,
+      "width": 114,
+      "height": 60,
+      "shadow": 55
+    },
+    {
+      "name": "spr_iv_scale",
+      "left": 57,
+      "top": 325,
+      "width": 32,
+      "height": 40,
+      "shadow": 0
+    },
+    {
+      "name": "spr_iv_parcel",
+      "left": 109,
+      "top": 349,
+      "width": 26,
+      "height": 19,
+      "shadow": 0
+    },
+    {
+      "name": "spr_iv_menu",
+      "left": 51,
+      "top": 19,
+      "width": 56,
+      "height": 49,
+      "shadow": 0
+    },
+    {
+      "name": "spr_iv_carrots",
+      "left": 118,
+      "top": 387,
+      "width": 58,
+      "height": 49,
+      "shadow": 26
+    },
+    {
+      "name": "spr_butcher_cheese_table",
+      "left": 522,
+      "top": 348,
+      "width": 64,
+      "height": 55,
+      "shadow": 30
+    },
+    {
+      "name": "spr_butcher_cream_barrel",
+      "left": 620,
+      "top": 344,
+      "width": 40,
+      "height": 50,
+      "shadow": 18
+    },
+    {
+      "name": "spr_butcher_egg_crate",
+      "left": 578,
+      "top": 394,
+      "width": 56,
+      "height": 40,
+      "shadow": 27
+    },
+    {
+      "name": "spr_iv_plant",
+      "left": 44,
+      "top": 421,
+      "width": 56,
+      "height": 54,
+      "shadow": 25
+    },
+    {
+      "name": "spr_iv_flowers",
+      "left": 443,
+      "top": 418,
+      "width": 55,
+      "height": 61,
+      "shadow": 23
+    }
+  ],
+  "anim": [
+    {
+      "name": "spr_iv_ivan_strip24",
+      "n": "ivan",
+      "width": 56,
+      "height": 56,
+      "count": 24,
+      "fps": 6,
+      "positions": [
+        [
+          301,
+          169
+        ]
+      ]
+    },
+    {
+      "name": "spr_iv_lamplight_strip12",
+      "n": "lamplight",
+      "width": 90,
+      "height": 90,
+      "count": 12,
+      "fps": 6,
+      "positions": [
+        [
+          72,
+          18
+        ],
+        [
+          541,
+          18
+        ]
+      ]
+    },
+    {
+      "name": "spr_iv_meat_strip24",
+      "n": "meat",
+      "width": 143,
+      "height": 58,
+      "count": 24,
+      "fps": 6,
+      "positions": [
+        [
+          113,
+          190
+        ]
+      ]
+    },
+    {
+      "name": "spr_iv_milk_strip24",
+      "n": "milk",
+      "width": 114,
+      "height": 58,
+      "count": 24,
+      "fps": 6,
+      "positions": [
+        [
+          469,
+          190
+        ]
+      ]
+    },
+    {
+      "name": "spr_iv_bell_strip12",
+      "n": "bell",
+      "width": 16,
+      "height": 16,
+      "count": 12,
+      "fps": 6,
+      "positions": [
+        [
+          293,
+          211
+        ]
+      ]
+    },
+    {
+      "name": "spr_iv_dust_strip12",
+      "n": "dust",
+      "width": 30,
+      "height": 44,
+      "count": 12,
+      "fps": 6,
+      "positions": [
+        [
+          612,
+          216
+        ]
+      ]
+    }
+  ]
+}
