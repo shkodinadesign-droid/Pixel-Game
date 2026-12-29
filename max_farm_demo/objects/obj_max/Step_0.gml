@@ -114,7 +114,7 @@ if (variable_global_exists("has_diary") && global.has_diary) {
         if (_mx >= _panel_x && _mx <= _panel_x + _slot_w &&
             _my >= _panel_y && _my <= _panel_y + _panel_h) {
             if (!instance_exists(obj_diary)) {
-                instance_create_layer(0, 0, (layer_exists("Instances") ? "Instances" : layer), obj_diary);
+                if (layer_exists("Instances")) instance_create_layer(0, 0, "Instances", obj_diary); else instance_create_depth(0, 0, -9000, obj_diary);   // в комнатах без слоя Instances (тайная комната) — по глубине
             }
         }
     }
@@ -176,7 +176,7 @@ if (!global.garden_intro_shown && nearest_soil != noone && room == rm_farm) {   
     if (_dlg_idx != -1) {
         var _lyr = layer_get_id("Instances");
         if (_lyr == -1) _lyr = layer;
-        instance_create_layer(0, 0, _lyr, _dlg_idx);
+        if (layer_exists(_lyr)) instance_create_layer(0, 0, _lyr, _dlg_idx); else instance_create_depth(0, 0, -9000, _dlg_idx);
     }
 }
 
@@ -188,7 +188,7 @@ if (!global.plant_task_shown && global.coffee_made && nearest_soil != noone && r
     if (_ptlyr == -1) _ptlyr = layer;
     var _ptdlg = asset_get_index("obj_ui_dialog_plant_task");
     if (_ptdlg != -1 && !instance_exists(_ptdlg)) {
-        instance_create_layer(0, 0, _ptlyr, _ptdlg);
+        if (layer_exists(_ptlyr)) instance_create_layer(0, 0, _ptlyr, _ptdlg); else instance_create_depth(0, 0, -9000, _ptdlg);
     }
 }
 
