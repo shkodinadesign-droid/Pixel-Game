@@ -1,0 +1,2562 @@
+{
+  "project": "max_farm_demo",
+  "branch": "forest-v2",
+  "room": "rm_farm",
+  "room_file": "rooms/rm_farm/rm_farm.yy",
+  "room_blob_sha": "d8438f26db44b8d2dee6fb9fb6808f280b8b553d",
+  "width": 1280,
+  "height": 720,
+  "grid": 32,
+  "units": "px",
+  "controller": {
+    "object": "obj_mfq_decor",
+    "layer": "farm_decor",
+    "x": 0,
+    "y": 0,
+    "persistent": false
+  },
+  "ground": [
+    {
+      "id": "FG0",
+      "sprite": "spr_mfq_ground_detail",
+      "file": "art/ground/spr_mfq_ground_detail.png",
+      "width": 1280,
+      "height": 720,
+      "origin": [
+        0,
+        0
+      ],
+      "x": 0,
+      "y": 0,
+      "depth": 2090
+    },
+    {
+      "id": "FG1",
+      "sprite": "spr_mfq_ground_shading",
+      "file": "art/ground/spr_mfq_ground_shading.png",
+      "width": 1280,
+      "height": 720,
+      "origin": [
+        0,
+        0
+      ],
+      "x": 0,
+      "y": 0,
+      "depth": 2080
+    }
+  ],
+  "player_shadow": {
+    "parent": "obj_max",
+    "anchor": "pix_x(x) + 16, pix_y(y) + 45",
+    "depth": 1350,
+    "parts": [
+      {
+        "sprite": "spr_mfq_shadow_soft",
+        "file": "art/fx/spr_mfq_shadow_soft.png",
+        "origin": [
+          0,
+          0
+        ],
+        "width": 33,
+        "height": 7,
+        "dx": -13,
+        "dy": -3
+      },
+      {
+        "sprite": "spr_mfq_shadow_core",
+        "file": "art/fx/spr_mfq_shadow_core.png",
+        "origin": [
+          0,
+          0
+        ],
+        "width": 25,
+        "height": 5,
+        "dx": -12,
+        "dy": -2
+      }
+    ]
+  },
+  "assets": {
+    "spr_nature_grass_03": {
+      "label": "Травка 03",
+      "file": "references/existing/spr_nature_grass_03.png",
+      "import": false,
+      "origin": [
+        6,
+        8
+      ],
+      "width": 12,
+      "height": 9,
+      "frames": 1,
+      "count": 5
+    },
+    "spr_village3_fence_long": {
+      "label": "Длинная секция забора",
+      "file": "references/existing/spr_village3_fence_long.png",
+      "import": false,
+      "origin": [
+        57,
+        27
+      ],
+      "width": 114,
+      "height": 28,
+      "frames": 1,
+      "count": 17
+    },
+    "spr_village3_fence_short": {
+      "label": "Короткая секция забора",
+      "file": "references/existing/spr_village3_fence_short.png",
+      "import": false,
+      "origin": [
+        19,
+        27
+      ],
+      "width": 38,
+      "height": 28,
+      "frames": 1,
+      "count": 11
+    },
+    "spr_nature_grass_01": {
+      "label": "Травка 01",
+      "file": "references/existing/spr_nature_grass_01.png",
+      "import": false,
+      "origin": [
+        11,
+        17
+      ],
+      "width": 23,
+      "height": 18,
+      "frames": 1,
+      "count": 5
+    },
+    "spr_mfq_sunflowers": {
+      "label": "Ящик с подсолнухами",
+      "file": "art/new/spr_mfq_sunflowers.png",
+      "import": true,
+      "origin": [
+        0,
+        0
+      ],
+      "width": 53,
+      "height": 55,
+      "frames": 1,
+      "count": 6
+    },
+    "spr_nature_flowers_white": {
+      "label": "Белые цветы",
+      "file": "references/existing/spr_nature_flowers_white.png",
+      "import": false,
+      "origin": [
+        11,
+        14
+      ],
+      "width": 22,
+      "height": 15,
+      "frames": 1,
+      "count": 3
+    },
+    "spr_mfq_hen": {
+      "label": "Белая курочка",
+      "file": "art/new/spr_mfq_hen.png",
+      "import": true,
+      "origin": [
+        0,
+        0
+      ],
+      "width": 24,
+      "height": 27,
+      "frames": 1,
+      "count": 2
+    },
+    "spr_nature_grass_02": {
+      "label": "Травка 02",
+      "file": "references/existing/spr_nature_grass_02.png",
+      "import": false,
+      "origin": [
+        8,
+        12
+      ],
+      "width": 17,
+      "height": 13,
+      "frames": 1,
+      "count": 7
+    },
+    "spr_mfq_chicks": {
+      "label": "Пара цыплят",
+      "file": "art/new/spr_mfq_chicks.png",
+      "import": true,
+      "origin": [
+        0,
+        0
+      ],
+      "width": 25,
+      "height": 14,
+      "frames": 1,
+      "count": 1
+    },
+    "spr_ltq_roses": {
+      "label": "Розы в горшках",
+      "file": "references/existing/spr_ltq_roses.png",
+      "import": false,
+      "origin": [
+        0,
+        0
+      ],
+      "width": 39,
+      "height": 36,
+      "frames": 1,
+      "count": 2
+    },
+    "spr_mfq_coop": {
+      "label": "Курятник с флюгером",
+      "file": "art/new/spr_mfq_coop.png",
+      "import": true,
+      "origin": [
+        0,
+        0
+      ],
+      "width": 90,
+      "height": 118,
+      "frames": 1,
+      "count": 1
+    },
+    "spr_barn_hay_roll": {
+      "label": "Рулон сена",
+      "file": "references/existing/spr_barn_hay_roll.png",
+      "import": false,
+      "origin": [
+        23,
+        40
+      ],
+      "width": 46,
+      "height": 40,
+      "frames": 1,
+      "count": 1
+    },
+    "spr_barn_hay_bale": {
+      "label": "Тюк сена",
+      "file": "references/existing/spr_barn_hay_bale.png",
+      "import": false,
+      "origin": [
+        25,
+        40
+      ],
+      "width": 51,
+      "height": 40,
+      "frames": 1,
+      "count": 1
+    },
+    "spr_barn_wagon_wheel": {
+      "label": "Колесо телеги",
+      "file": "references/existing/spr_barn_wagon_wheel.png",
+      "import": false,
+      "origin": [
+        20,
+        39
+      ],
+      "width": 40,
+      "height": 39,
+      "frames": 1,
+      "count": 1
+    },
+    "spr_mfq_lantern": {
+      "label": "Фонарь с вьюнком",
+      "file": "art/new/spr_mfq_lantern.png",
+      "import": true,
+      "origin": [
+        0,
+        0
+      ],
+      "width": 59,
+      "height": 80,
+      "frames": 1,
+      "count": 3
+    },
+    "spr_mfq_bread_stand": {
+      "label": "Витрина с хлебом",
+      "file": "art/new/spr_mfq_bread_stand.png",
+      "import": true,
+      "origin": [
+        0,
+        0
+      ],
+      "width": 63,
+      "height": 63,
+      "frames": 1,
+      "count": 1
+    },
+    "spr_mfq_tea_table": {
+      "label": "Столик для чаепития",
+      "file": "art/new/spr_mfq_tea_table.png",
+      "import": true,
+      "origin": [
+        0,
+        0
+      ],
+      "width": 94,
+      "height": 69,
+      "frames": 1,
+      "count": 1
+    },
+    "spr_ltq_lavender": {
+      "label": "Лаванда",
+      "file": "references/existing/spr_ltq_lavender.png",
+      "import": false,
+      "origin": [
+        0,
+        0
+      ],
+      "width": 70,
+      "height": 39,
+      "frames": 1,
+      "count": 2
+    },
+    "spr_barn_milk_can": {
+      "label": "Бидон",
+      "file": "references/existing/spr_barn_milk_can.png",
+      "import": false,
+      "origin": [
+        15,
+        38
+      ],
+      "width": 30,
+      "height": 38,
+      "frames": 1,
+      "count": 1
+    },
+    "spr_ltq_poppies": {
+      "label": "Маки в кашпо",
+      "file": "references/existing/spr_ltq_poppies.png",
+      "import": false,
+      "origin": [
+        0,
+        0
+      ],
+      "width": 45,
+      "height": 39,
+      "frames": 1,
+      "count": 1
+    },
+    "spr_mfq_scarecrow": {
+      "label": "Соломенное пугало",
+      "file": "art/new/spr_mfq_scarecrow.png",
+      "import": true,
+      "origin": [
+        0,
+        0
+      ],
+      "width": 54,
+      "height": 68,
+      "frames": 1,
+      "count": 1
+    },
+    "spr_mfq_orchard_sign": {
+      "label": "Табличка сада",
+      "file": "art/new/spr_mfq_orchard_sign.png",
+      "import": true,
+      "origin": [
+        0,
+        0
+      ],
+      "width": 45,
+      "height": 50,
+      "frames": 1,
+      "count": 1
+    },
+    "spr_mfq_grape_arch": {
+      "label": "Виноградная арка",
+      "file": "art/new/spr_mfq_grape_arch.png",
+      "import": true,
+      "origin": [
+        0,
+        0
+      ],
+      "width": 102,
+      "height": 105,
+      "frames": 1,
+      "count": 1
+    },
+    "spr_nature_flowers_orange": {
+      "label": "Оранжевые цветы",
+      "file": "references/existing/spr_nature_flowers_orange.png",
+      "import": false,
+      "origin": [
+        9,
+        15
+      ],
+      "width": 19,
+      "height": 16,
+      "frames": 1,
+      "count": 8
+    },
+    "spr_mfq_watering_can": {
+      "label": "Лейка и рассада",
+      "file": "art/new/spr_mfq_watering_can.png",
+      "import": true,
+      "origin": [
+        0,
+        0
+      ],
+      "width": 38,
+      "height": 27,
+      "frames": 1,
+      "count": 1
+    },
+    "spr_barn_tool_rack": {
+      "label": "Стойка инструментов",
+      "file": "references/existing/spr_barn_tool_rack.png",
+      "import": false,
+      "origin": [
+        0,
+        0
+      ],
+      "width": 58,
+      "height": 48,
+      "frames": 1,
+      "count": 1
+    },
+    "spr_barn_potting_shelf": {
+      "label": "Стол для рассады",
+      "file": "references/existing/spr_barn_potting_shelf.png",
+      "import": false,
+      "origin": [
+        35,
+        51
+      ],
+      "width": 70,
+      "height": 51,
+      "frames": 1,
+      "count": 1
+    },
+    "spr_mfq_barrow": {
+      "label": "Тачка с урожаем",
+      "file": "art/new/spr_mfq_barrow.png",
+      "import": true,
+      "origin": [
+        0,
+        0
+      ],
+      "width": 62,
+      "height": 48,
+      "frames": 1,
+      "count": 1
+    }
+  },
+  "zones": {
+    "yard": "Сарай и дом Макс",
+    "coop": "Курятник и северный двор",
+    "cafe": "Пекарня и терраса",
+    "plot": "Огород и колодец",
+    "gate": "Вход в сад",
+    "garden": "Фруктовый сад"
+  },
+  "edits": [],
+  "additions": [
+    {
+      "id": "F001",
+      "zone": "yard",
+      "sprite": "spr_nature_grass_03",
+      "x": 288,
+      "y": 41,
+      "origin": [
+        6,
+        8
+      ],
+      "scaleX": 1,
+      "scaleY": 1,
+      "depth_ref": -41,
+      "left": 282,
+      "top": 33,
+      "width": 12,
+      "height": 9
+    },
+    {
+      "id": "F002",
+      "zone": "coop",
+      "sprite": "spr_village3_fence_long",
+      "x": 570,
+      "y": 45,
+      "origin": [
+        57,
+        27
+      ],
+      "scaleX": 1,
+      "scaleY": 1,
+      "depth_ref": -45,
+      "left": 513,
+      "top": 18,
+      "width": 114,
+      "height": 28
+    },
+    {
+      "id": "F003",
+      "zone": "coop",
+      "sprite": "spr_village3_fence_long",
+      "x": 678,
+      "y": 45,
+      "origin": [
+        57,
+        27
+      ],
+      "scaleX": 1,
+      "scaleY": 1,
+      "depth_ref": -45,
+      "left": 621,
+      "top": 18,
+      "width": 114,
+      "height": 28
+    },
+    {
+      "id": "F004",
+      "zone": "cafe",
+      "sprite": "spr_village3_fence_long",
+      "x": 786,
+      "y": 45,
+      "origin": [
+        57,
+        27
+      ],
+      "scaleX": 1,
+      "scaleY": 1,
+      "depth_ref": -45,
+      "left": 729,
+      "top": 18,
+      "width": 114,
+      "height": 28
+    },
+    {
+      "id": "F005",
+      "zone": "cafe",
+      "sprite": "spr_village3_fence_short",
+      "x": 856,
+      "y": 45,
+      "origin": [
+        19,
+        27
+      ],
+      "scaleX": 1,
+      "scaleY": 1,
+      "depth_ref": -45,
+      "left": 837,
+      "top": 18,
+      "width": 38,
+      "height": 28
+    },
+    {
+      "id": "F006",
+      "zone": "cafe",
+      "sprite": "spr_village3_fence_short",
+      "x": 888,
+      "y": 45,
+      "origin": [
+        19,
+        27
+      ],
+      "scaleX": 1,
+      "scaleY": 1,
+      "depth_ref": -45,
+      "left": 869,
+      "top": 18,
+      "width": 38,
+      "height": 28
+    },
+    {
+      "id": "F007",
+      "zone": "yard",
+      "sprite": "spr_village3_fence_long",
+      "x": 39,
+      "y": 48,
+      "origin": [
+        57,
+        27
+      ],
+      "scaleX": 1,
+      "scaleY": 1,
+      "depth_ref": -48,
+      "left": -18,
+      "top": 21,
+      "width": 114,
+      "height": 28
+    },
+    {
+      "id": "F008",
+      "zone": "yard",
+      "sprite": "spr_village3_fence_long",
+      "x": 147,
+      "y": 48,
+      "origin": [
+        57,
+        27
+      ],
+      "scaleX": 1,
+      "scaleY": 1,
+      "depth_ref": -48,
+      "left": 90,
+      "top": 21,
+      "width": 114,
+      "height": 28
+    },
+    {
+      "id": "F009",
+      "zone": "yard",
+      "sprite": "spr_village3_fence_long",
+      "x": 255,
+      "y": 48,
+      "origin": [
+        57,
+        27
+      ],
+      "scaleX": 1,
+      "scaleY": 1,
+      "depth_ref": -48,
+      "left": 198,
+      "top": 21,
+      "width": 114,
+      "height": 28
+    },
+    {
+      "id": "F010",
+      "zone": "yard",
+      "sprite": "spr_village3_fence_short",
+      "x": 325,
+      "y": 48,
+      "origin": [
+        19,
+        27
+      ],
+      "scaleX": 1,
+      "scaleY": 1,
+      "depth_ref": -48,
+      "left": 306,
+      "top": 21,
+      "width": 38,
+      "height": 28
+    },
+    {
+      "id": "F011",
+      "zone": "cafe",
+      "sprite": "spr_village3_fence_long",
+      "x": 1121,
+      "y": 49,
+      "origin": [
+        57,
+        27
+      ],
+      "scaleX": 1,
+      "scaleY": 1,
+      "depth_ref": -49,
+      "left": 1064,
+      "top": 22,
+      "width": 114,
+      "height": 28
+    },
+    {
+      "id": "F012",
+      "zone": "cafe",
+      "sprite": "spr_village3_fence_long",
+      "x": 1229,
+      "y": 49,
+      "origin": [
+        57,
+        27
+      ],
+      "scaleX": 1,
+      "scaleY": 1,
+      "depth_ref": -49,
+      "left": 1172,
+      "top": 22,
+      "width": 114,
+      "height": 28
+    },
+    {
+      "id": "F013",
+      "zone": "yard",
+      "sprite": "spr_nature_grass_03",
+      "x": 222,
+      "y": 54,
+      "origin": [
+        6,
+        8
+      ],
+      "scaleX": 1,
+      "scaleY": 1,
+      "depth_ref": -54,
+      "left": 216,
+      "top": 46,
+      "width": 12,
+      "height": 9
+    },
+    {
+      "id": "F014",
+      "zone": "yard",
+      "sprite": "spr_nature_grass_01",
+      "x": 84,
+      "y": 58,
+      "origin": [
+        11,
+        17
+      ],
+      "scaleX": 1,
+      "scaleY": 1,
+      "depth_ref": -58,
+      "left": 73,
+      "top": 41,
+      "width": 23,
+      "height": 18
+    },
+    {
+      "id": "F015",
+      "zone": "coop",
+      "sprite": "spr_nature_grass_03",
+      "x": 528,
+      "y": 61,
+      "origin": [
+        6,
+        8
+      ],
+      "scaleX": 1,
+      "scaleY": 1,
+      "depth_ref": -61,
+      "left": 522,
+      "top": 53,
+      "width": 12,
+      "height": 9
+    },
+    {
+      "id": "F016",
+      "zone": "cafe",
+      "sprite": "spr_mfq_sunflowers",
+      "x": 752,
+      "y": 25,
+      "origin": [
+        0,
+        0
+      ],
+      "scaleX": 1,
+      "scaleY": 1,
+      "depth_ref": -79,
+      "left": 752,
+      "top": 25,
+      "width": 53,
+      "height": 55
+    },
+    {
+      "id": "F017",
+      "zone": "cafe",
+      "sprite": "spr_nature_flowers_white",
+      "x": 1167,
+      "y": 79,
+      "origin": [
+        11,
+        14
+      ],
+      "scaleX": 1,
+      "scaleY": 1,
+      "depth_ref": -79,
+      "left": 1156,
+      "top": 65,
+      "width": 22,
+      "height": 15
+    },
+    {
+      "id": "F018",
+      "zone": "coop",
+      "sprite": "spr_mfq_hen",
+      "x": 581,
+      "y": 88,
+      "origin": [
+        0,
+        0
+      ],
+      "scaleX": 1,
+      "scaleY": 1,
+      "depth_ref": -114,
+      "left": 581,
+      "top": 88,
+      "width": 24,
+      "height": 27
+    },
+    {
+      "id": "F019",
+      "zone": "yard",
+      "sprite": "spr_nature_grass_02",
+      "x": 349,
+      "y": 123,
+      "origin": [
+        8,
+        12
+      ],
+      "scaleX": 1,
+      "scaleY": 1,
+      "depth_ref": -123,
+      "left": 341,
+      "top": 111,
+      "width": 17,
+      "height": 13
+    },
+    {
+      "id": "F020",
+      "zone": "coop",
+      "sprite": "spr_mfq_chicks",
+      "x": 556,
+      "y": 114,
+      "origin": [
+        0,
+        0
+      ],
+      "scaleX": 1,
+      "scaleY": 1,
+      "depth_ref": -127,
+      "left": 556,
+      "top": 114,
+      "width": 25,
+      "height": 14
+    },
+    {
+      "id": "F021",
+      "zone": "cafe",
+      "sprite": "spr_nature_grass_02",
+      "x": 1227,
+      "y": 128,
+      "origin": [
+        8,
+        12
+      ],
+      "scaleX": 1,
+      "scaleY": 1,
+      "depth_ref": -128,
+      "left": 1219,
+      "top": 116,
+      "width": 17,
+      "height": 13
+    },
+    {
+      "id": "F022",
+      "zone": "cafe",
+      "sprite": "spr_ltq_roses",
+      "x": 832,
+      "y": 95,
+      "origin": [
+        0,
+        0
+      ],
+      "scaleX": 1,
+      "scaleY": 1,
+      "depth_ref": -130,
+      "left": 832,
+      "top": 95,
+      "width": 39,
+      "height": 36
+    },
+    {
+      "id": "F023",
+      "zone": "coop",
+      "sprite": "spr_mfq_coop",
+      "x": 638,
+      "y": 21,
+      "origin": [
+        0,
+        0
+      ],
+      "scaleX": 1,
+      "scaleY": 1,
+      "depth_ref": -138,
+      "left": 638,
+      "top": 21,
+      "width": 90,
+      "height": 118
+    },
+    {
+      "id": "F024",
+      "zone": "yard",
+      "sprite": "spr_barn_hay_roll",
+      "x": 237,
+      "y": 146,
+      "origin": [
+        23,
+        40
+      ],
+      "scaleX": 1,
+      "scaleY": 1,
+      "depth_ref": -145,
+      "left": 214,
+      "top": 106,
+      "width": 46,
+      "height": 40
+    },
+    {
+      "id": "F025",
+      "zone": "coop",
+      "sprite": "spr_mfq_hen",
+      "x": 653,
+      "y": 123,
+      "origin": [
+        0,
+        0
+      ],
+      "scaleX": -1,
+      "scaleY": 1,
+      "depth_ref": -149,
+      "left": 629,
+      "top": 123,
+      "width": 24,
+      "height": 27
+    },
+    {
+      "id": "F026",
+      "zone": "yard",
+      "sprite": "spr_barn_hay_bale",
+      "x": 270,
+      "y": 175,
+      "origin": [
+        25,
+        40
+      ],
+      "scaleX": 1,
+      "scaleY": 1,
+      "depth_ref": -174,
+      "left": 245,
+      "top": 135,
+      "width": 51,
+      "height": 40
+    },
+    {
+      "id": "F027",
+      "zone": "yard",
+      "sprite": "spr_mfq_sunflowers",
+      "x": 4,
+      "y": 126,
+      "origin": [
+        0,
+        0
+      ],
+      "scaleX": 1,
+      "scaleY": 1,
+      "depth_ref": -180,
+      "left": 4,
+      "top": 126,
+      "width": 53,
+      "height": 55
+    },
+    {
+      "id": "F028",
+      "zone": "yard",
+      "sprite": "spr_barn_wagon_wheel",
+      "x": 274,
+      "y": 189,
+      "origin": [
+        20,
+        39
+      ],
+      "scaleX": 1,
+      "scaleY": 1,
+      "depth_ref": -188,
+      "left": 254,
+      "top": 150,
+      "width": 40,
+      "height": 39
+    },
+    {
+      "id": "F029",
+      "zone": "yard",
+      "sprite": "spr_mfq_lantern",
+      "x": 356,
+      "y": 113,
+      "origin": [
+        0,
+        0
+      ],
+      "scaleX": -1,
+      "scaleY": 1,
+      "depth_ref": -192,
+      "left": 297,
+      "top": 113,
+      "width": 59,
+      "height": 80
+    },
+    {
+      "id": "F030",
+      "zone": "cafe",
+      "sprite": "spr_mfq_sunflowers",
+      "x": 1159,
+      "y": 141,
+      "origin": [
+        0,
+        0
+      ],
+      "scaleX": 1,
+      "scaleY": 1,
+      "depth_ref": -195,
+      "left": 1159,
+      "top": 141,
+      "width": 53,
+      "height": 55
+    },
+    {
+      "id": "F031",
+      "zone": "cafe",
+      "sprite": "spr_mfq_bread_stand",
+      "x": 813,
+      "y": 143,
+      "origin": [
+        0,
+        0
+      ],
+      "scaleX": 1,
+      "scaleY": 1,
+      "depth_ref": -205,
+      "left": 813,
+      "top": 143,
+      "width": 63,
+      "height": 63
+    },
+    {
+      "id": "F032",
+      "zone": "cafe",
+      "sprite": "spr_mfq_tea_table",
+      "x": 714,
+      "y": 144,
+      "origin": [
+        0,
+        0
+      ],
+      "scaleX": 1,
+      "scaleY": 1,
+      "depth_ref": -212,
+      "left": 714,
+      "top": 144,
+      "width": 94,
+      "height": 69
+    },
+    {
+      "id": "F033",
+      "zone": "yard",
+      "sprite": "spr_ltq_lavender",
+      "x": 366,
+      "y": 215,
+      "origin": [
+        0,
+        0
+      ],
+      "scaleX": 1,
+      "scaleY": 1,
+      "depth_ref": -253,
+      "left": 366,
+      "top": 215,
+      "width": 70,
+      "height": 39
+    },
+    {
+      "id": "F034",
+      "zone": "yard",
+      "sprite": "spr_ltq_roses",
+      "x": 314,
+      "y": 233,
+      "origin": [
+        0,
+        0
+      ],
+      "scaleX": 1,
+      "scaleY": 1,
+      "depth_ref": -268,
+      "left": 314,
+      "top": 233,
+      "width": 39,
+      "height": 36
+    },
+    {
+      "id": "F035",
+      "zone": "yard",
+      "sprite": "spr_barn_milk_can",
+      "x": 27,
+      "y": 271,
+      "origin": [
+        15,
+        38
+      ],
+      "scaleX": 1,
+      "scaleY": 1,
+      "depth_ref": -270,
+      "left": 12,
+      "top": 233,
+      "width": 30,
+      "height": 38
+    },
+    {
+      "id": "F036",
+      "zone": "cafe",
+      "sprite": "spr_ltq_poppies",
+      "x": 1231,
+      "y": 239,
+      "origin": [
+        0,
+        0
+      ],
+      "scaleX": 1,
+      "scaleY": 1,
+      "depth_ref": -277,
+      "left": 1231,
+      "top": 239,
+      "width": 45,
+      "height": 39
+    },
+    {
+      "id": "F037",
+      "zone": "plot",
+      "sprite": "spr_mfq_sunflowers",
+      "x": 76,
+      "y": 336,
+      "origin": [
+        0,
+        0
+      ],
+      "scaleX": 1,
+      "scaleY": 1,
+      "depth_ref": -390,
+      "left": 76,
+      "top": 336,
+      "width": 53,
+      "height": 55
+    },
+    {
+      "id": "F038",
+      "zone": "plot",
+      "sprite": "spr_mfq_scarecrow",
+      "x": 276,
+      "y": 324,
+      "origin": [
+        0,
+        0
+      ],
+      "scaleX": 1,
+      "scaleY": 1,
+      "depth_ref": -391,
+      "left": 276,
+      "top": 324,
+      "width": 54,
+      "height": 68
+    },
+    {
+      "id": "F039",
+      "zone": "gate",
+      "sprite": "spr_nature_grass_01",
+      "x": 589,
+      "y": 399,
+      "origin": [
+        11,
+        17
+      ],
+      "scaleX": 1,
+      "scaleY": 1,
+      "depth_ref": -399,
+      "left": 578,
+      "top": 382,
+      "width": 23,
+      "height": 18
+    },
+    {
+      "id": "F040",
+      "zone": "gate",
+      "sprite": "spr_village3_fence_long",
+      "x": 546,
+      "y": 408,
+      "origin": [
+        57,
+        27
+      ],
+      "scaleX": 1,
+      "scaleY": 1,
+      "depth_ref": -408,
+      "left": 489,
+      "top": 381,
+      "width": 114,
+      "height": 28
+    },
+    {
+      "id": "F041",
+      "zone": "gate",
+      "sprite": "spr_village3_fence_long",
+      "x": 654,
+      "y": 408,
+      "origin": [
+        57,
+        27
+      ],
+      "scaleX": 1,
+      "scaleY": 1,
+      "depth_ref": -408,
+      "left": 597,
+      "top": 381,
+      "width": 114,
+      "height": 28
+    },
+    {
+      "id": "F042",
+      "zone": "gate",
+      "sprite": "spr_village3_fence_long",
+      "x": 762,
+      "y": 408,
+      "origin": [
+        57,
+        27
+      ],
+      "scaleX": 1,
+      "scaleY": 1,
+      "depth_ref": -408,
+      "left": 705,
+      "top": 381,
+      "width": 114,
+      "height": 28
+    },
+    {
+      "id": "F043",
+      "zone": "gate",
+      "sprite": "spr_village3_fence_short",
+      "x": 832,
+      "y": 408,
+      "origin": [
+        19,
+        27
+      ],
+      "scaleX": 1,
+      "scaleY": 1,
+      "depth_ref": -408,
+      "left": 813,
+      "top": 381,
+      "width": 38,
+      "height": 28
+    },
+    {
+      "id": "F044",
+      "zone": "gate",
+      "sprite": "spr_village3_fence_short",
+      "x": 864,
+      "y": 408,
+      "origin": [
+        19,
+        27
+      ],
+      "scaleX": 1,
+      "scaleY": 1,
+      "depth_ref": -408,
+      "left": 845,
+      "top": 381,
+      "width": 38,
+      "height": 28
+    },
+    {
+      "id": "F045",
+      "zone": "gate",
+      "sprite": "spr_village3_fence_long",
+      "x": 1016,
+      "y": 408,
+      "origin": [
+        57,
+        27
+      ],
+      "scaleX": 1,
+      "scaleY": 1,
+      "depth_ref": -408,
+      "left": 959,
+      "top": 381,
+      "width": 114,
+      "height": 28
+    },
+    {
+      "id": "F046",
+      "zone": "gate",
+      "sprite": "spr_village3_fence_long",
+      "x": 1124,
+      "y": 408,
+      "origin": [
+        57,
+        27
+      ],
+      "scaleX": 1,
+      "scaleY": 1,
+      "depth_ref": -408,
+      "left": 1067,
+      "top": 381,
+      "width": 114,
+      "height": 28
+    },
+    {
+      "id": "F047",
+      "zone": "gate",
+      "sprite": "spr_village3_fence_short",
+      "x": 1194,
+      "y": 408,
+      "origin": [
+        19,
+        27
+      ],
+      "scaleX": 1,
+      "scaleY": 1,
+      "depth_ref": -408,
+      "left": 1175,
+      "top": 381,
+      "width": 38,
+      "height": 28
+    },
+    {
+      "id": "F048",
+      "zone": "gate",
+      "sprite": "spr_mfq_sunflowers",
+      "x": 669,
+      "y": 358,
+      "origin": [
+        0,
+        0
+      ],
+      "scaleX": 1,
+      "scaleY": 1,
+      "depth_ref": -412,
+      "left": 669,
+      "top": 358,
+      "width": 53,
+      "height": 55
+    },
+    {
+      "id": "F049",
+      "zone": "gate",
+      "sprite": "spr_mfq_sunflowers",
+      "x": 1162,
+      "y": 358,
+      "origin": [
+        0,
+        0
+      ],
+      "scaleX": 1,
+      "scaleY": 1,
+      "depth_ref": -412,
+      "left": 1162,
+      "top": 358,
+      "width": 53,
+      "height": 55
+    },
+    {
+      "id": "F050",
+      "zone": "gate",
+      "sprite": "spr_mfq_orchard_sign",
+      "x": 818,
+      "y": 365,
+      "origin": [
+        0,
+        0
+      ],
+      "scaleX": 1,
+      "scaleY": 1,
+      "depth_ref": -414,
+      "left": 818,
+      "top": 365,
+      "width": 45,
+      "height": 50
+    },
+    {
+      "id": "F051",
+      "zone": "gate",
+      "sprite": "spr_mfq_lantern",
+      "x": 489,
+      "y": 348,
+      "origin": [
+        0,
+        0
+      ],
+      "scaleX": 1,
+      "scaleY": 1,
+      "depth_ref": -427,
+      "left": 489,
+      "top": 348,
+      "width": 59,
+      "height": 80
+    },
+    {
+      "id": "F052",
+      "zone": "gate",
+      "sprite": "spr_mfq_grape_arch",
+      "x": 877,
+      "y": 327,
+      "origin": [
+        0,
+        0
+      ],
+      "scaleX": 1,
+      "scaleY": 1,
+      "depth_ref": -431,
+      "left": 877,
+      "top": 327,
+      "width": 102,
+      "height": 105
+    },
+    {
+      "id": "F053",
+      "zone": "plot",
+      "sprite": "spr_nature_grass_02",
+      "x": 43,
+      "y": 481,
+      "origin": [
+        8,
+        12
+      ],
+      "scaleX": 1,
+      "scaleY": 1,
+      "depth_ref": -481,
+      "left": 35,
+      "top": 469,
+      "width": 17,
+      "height": 13
+    },
+    {
+      "id": "F054",
+      "zone": "garden",
+      "sprite": "spr_nature_grass_02",
+      "x": 1153,
+      "y": 492,
+      "origin": [
+        8,
+        12
+      ],
+      "scaleX": 1,
+      "scaleY": 1,
+      "depth_ref": -492,
+      "left": 1145,
+      "top": 480,
+      "width": 17,
+      "height": 13
+    },
+    {
+      "id": "F055",
+      "zone": "garden",
+      "sprite": "spr_nature_flowers_white",
+      "x": 543,
+      "y": 500,
+      "origin": [
+        11,
+        14
+      ],
+      "scaleX": 1,
+      "scaleY": 1,
+      "depth_ref": -500,
+      "left": 532,
+      "top": 486,
+      "width": 22,
+      "height": 15
+    },
+    {
+      "id": "F056",
+      "zone": "garden",
+      "sprite": "spr_nature_grass_01",
+      "x": 710,
+      "y": 527,
+      "origin": [
+        11,
+        17
+      ],
+      "scaleX": 1,
+      "scaleY": 1,
+      "depth_ref": -527,
+      "left": 699,
+      "top": 510,
+      "width": 23,
+      "height": 18
+    },
+    {
+      "id": "F057",
+      "zone": "garden",
+      "sprite": "spr_nature_flowers_orange",
+      "x": 1068,
+      "y": 542,
+      "origin": [
+        9,
+        15
+      ],
+      "scaleX": 1,
+      "scaleY": 1,
+      "depth_ref": -542,
+      "left": 1059,
+      "top": 527,
+      "width": 19,
+      "height": 16
+    },
+    {
+      "id": "F058",
+      "zone": "garden",
+      "sprite": "spr_nature_grass_03",
+      "x": 618,
+      "y": 542,
+      "origin": [
+        6,
+        8
+      ],
+      "scaleX": 1,
+      "scaleY": 1,
+      "depth_ref": -542,
+      "left": 612,
+      "top": 534,
+      "width": 12,
+      "height": 9
+    },
+    {
+      "id": "F059",
+      "zone": "garden",
+      "sprite": "spr_nature_flowers_orange",
+      "x": 801,
+      "y": 554,
+      "origin": [
+        9,
+        15
+      ],
+      "scaleX": 1,
+      "scaleY": 1,
+      "depth_ref": -554,
+      "left": 792,
+      "top": 539,
+      "width": 19,
+      "height": 16
+    },
+    {
+      "id": "F060",
+      "zone": "plot",
+      "sprite": "spr_nature_flowers_orange",
+      "x": 54,
+      "y": 570,
+      "origin": [
+        9,
+        15
+      ],
+      "scaleX": 1,
+      "scaleY": 1,
+      "depth_ref": -570,
+      "left": 45,
+      "top": 555,
+      "width": 19,
+      "height": 16
+    },
+    {
+      "id": "F061",
+      "zone": "garden",
+      "sprite": "spr_nature_grass_01",
+      "x": 1200,
+      "y": 589,
+      "origin": [
+        11,
+        17
+      ],
+      "scaleX": 1,
+      "scaleY": 1,
+      "depth_ref": -589,
+      "left": 1189,
+      "top": 572,
+      "width": 23,
+      "height": 18
+    },
+    {
+      "id": "F062",
+      "zone": "garden",
+      "sprite": "spr_nature_grass_02",
+      "x": 812,
+      "y": 622,
+      "origin": [
+        8,
+        12
+      ],
+      "scaleX": 1,
+      "scaleY": 1,
+      "depth_ref": -622,
+      "left": 804,
+      "top": 610,
+      "width": 17,
+      "height": 13
+    },
+    {
+      "id": "F063",
+      "zone": "plot",
+      "sprite": "spr_mfq_watering_can",
+      "x": 377,
+      "y": 612,
+      "origin": [
+        0,
+        0
+      ],
+      "scaleX": 1,
+      "scaleY": 1,
+      "depth_ref": -638,
+      "left": 377,
+      "top": 612,
+      "width": 38,
+      "height": 27
+    },
+    {
+      "id": "F064",
+      "zone": "plot",
+      "sprite": "spr_nature_grass_01",
+      "x": 59,
+      "y": 638,
+      "origin": [
+        11,
+        17
+      ],
+      "scaleX": 1,
+      "scaleY": 1,
+      "depth_ref": -638,
+      "left": 48,
+      "top": 621,
+      "width": 23,
+      "height": 18
+    },
+    {
+      "id": "F065",
+      "zone": "plot",
+      "sprite": "spr_barn_tool_rack",
+      "x": 147,
+      "y": 592,
+      "origin": [
+        0,
+        0
+      ],
+      "scaleX": 1,
+      "scaleY": 1,
+      "depth_ref": -639,
+      "left": 147,
+      "top": 592,
+      "width": 58,
+      "height": 48
+    },
+    {
+      "id": "F066",
+      "zone": "plot",
+      "sprite": "spr_barn_potting_shelf",
+      "x": 541,
+      "y": 649,
+      "origin": [
+        35,
+        51
+      ],
+      "scaleX": 1,
+      "scaleY": 1,
+      "depth_ref": -648,
+      "left": 506,
+      "top": 598,
+      "width": 70,
+      "height": 51
+    },
+    {
+      "id": "F067",
+      "zone": "plot",
+      "sprite": "spr_ltq_lavender",
+      "x": 591,
+      "y": 618,
+      "origin": [
+        0,
+        0
+      ],
+      "scaleX": 1,
+      "scaleY": 1,
+      "depth_ref": -656,
+      "left": 591,
+      "top": 618,
+      "width": 70,
+      "height": 39
+    },
+    {
+      "id": "F068",
+      "zone": "garden",
+      "sprite": "spr_nature_flowers_orange",
+      "x": 821,
+      "y": 664,
+      "origin": [
+        9,
+        15
+      ],
+      "scaleX": 1,
+      "scaleY": 1,
+      "depth_ref": -664,
+      "left": 812,
+      "top": 649,
+      "width": 19,
+      "height": 16
+    },
+    {
+      "id": "F069",
+      "zone": "garden",
+      "sprite": "spr_mfq_lantern",
+      "x": 1183,
+      "y": 586,
+      "origin": [
+        0,
+        0
+      ],
+      "scaleX": -1,
+      "scaleY": 1,
+      "depth_ref": -665,
+      "left": 1124,
+      "top": 586,
+      "width": 59,
+      "height": 80
+    },
+    {
+      "id": "F070",
+      "zone": "garden",
+      "sprite": "spr_nature_flowers_orange",
+      "x": 973,
+      "y": 667,
+      "origin": [
+        9,
+        15
+      ],
+      "scaleX": 1,
+      "scaleY": 1,
+      "depth_ref": -667,
+      "left": 964,
+      "top": 652,
+      "width": 19,
+      "height": 16
+    },
+    {
+      "id": "F071",
+      "zone": "plot",
+      "sprite": "spr_mfq_barrow",
+      "x": 309,
+      "y": 628,
+      "origin": [
+        0,
+        0
+      ],
+      "scaleX": -1,
+      "scaleY": 1,
+      "depth_ref": -675,
+      "left": 247,
+      "top": 628,
+      "width": 62,
+      "height": 48
+    },
+    {
+      "id": "F072",
+      "zone": "plot",
+      "sprite": "spr_nature_grass_02",
+      "x": 197,
+      "y": 680,
+      "origin": [
+        8,
+        12
+      ],
+      "scaleX": 1,
+      "scaleY": 1,
+      "depth_ref": -680,
+      "left": 189,
+      "top": 668,
+      "width": 17,
+      "height": 13
+    },
+    {
+      "id": "F073",
+      "zone": "plot",
+      "sprite": "spr_nature_flowers_orange",
+      "x": 574,
+      "y": 683,
+      "origin": [
+        9,
+        15
+      ],
+      "scaleX": 1,
+      "scaleY": 1,
+      "depth_ref": -683,
+      "left": 565,
+      "top": 668,
+      "width": 19,
+      "height": 16
+    },
+    {
+      "id": "F074",
+      "zone": "garden",
+      "sprite": "spr_nature_grass_02",
+      "x": 964,
+      "y": 683,
+      "origin": [
+        8,
+        12
+      ],
+      "scaleX": 1,
+      "scaleY": 1,
+      "depth_ref": -683,
+      "left": 956,
+      "top": 671,
+      "width": 17,
+      "height": 13
+    },
+    {
+      "id": "F075",
+      "zone": "plot",
+      "sprite": "spr_nature_grass_03",
+      "x": 554,
+      "y": 686,
+      "origin": [
+        6,
+        8
+      ],
+      "scaleX": 1,
+      "scaleY": 1,
+      "depth_ref": -686,
+      "left": 548,
+      "top": 678,
+      "width": 12,
+      "height": 9
+    },
+    {
+      "id": "F076",
+      "zone": "garden",
+      "sprite": "spr_village3_fence_long",
+      "x": 919,
+      "y": 708,
+      "origin": [
+        57,
+        27
+      ],
+      "scaleX": 1,
+      "scaleY": 1,
+      "depth_ref": -689,
+      "left": 862,
+      "top": 681,
+      "width": 114,
+      "height": 28
+    },
+    {
+      "id": "F077",
+      "zone": "garden",
+      "sprite": "spr_village3_fence_long",
+      "x": 1027,
+      "y": 708,
+      "origin": [
+        57,
+        27
+      ],
+      "scaleX": 1,
+      "scaleY": 1,
+      "depth_ref": -689,
+      "left": 970,
+      "top": 681,
+      "width": 114,
+      "height": 28
+    },
+    {
+      "id": "F078",
+      "zone": "garden",
+      "sprite": "spr_village3_fence_short",
+      "x": 1097,
+      "y": 708,
+      "origin": [
+        19,
+        27
+      ],
+      "scaleX": 1,
+      "scaleY": 1,
+      "depth_ref": -689,
+      "left": 1078,
+      "top": 681,
+      "width": 38,
+      "height": 28
+    },
+    {
+      "id": "F079",
+      "zone": "garden",
+      "sprite": "spr_village3_fence_short",
+      "x": 1129,
+      "y": 708,
+      "origin": [
+        19,
+        27
+      ],
+      "scaleX": 1,
+      "scaleY": 1,
+      "depth_ref": -689,
+      "left": 1110,
+      "top": 681,
+      "width": 38,
+      "height": 28
+    },
+    {
+      "id": "F080",
+      "zone": "garden",
+      "sprite": "spr_village3_fence_short",
+      "x": 1161,
+      "y": 708,
+      "origin": [
+        19,
+        27
+      ],
+      "scaleX": 1,
+      "scaleY": 1,
+      "depth_ref": -689,
+      "left": 1142,
+      "top": 681,
+      "width": 38,
+      "height": 28
+    },
+    {
+      "id": "F081",
+      "zone": "plot",
+      "sprite": "spr_nature_flowers_orange",
+      "x": 378,
+      "y": 692,
+      "origin": [
+        9,
+        15
+      ],
+      "scaleX": 1,
+      "scaleY": 1,
+      "depth_ref": -692,
+      "left": 369,
+      "top": 677,
+      "width": 19,
+      "height": 16
+    },
+    {
+      "id": "F082",
+      "zone": "plot",
+      "sprite": "spr_village3_fence_long",
+      "x": 599,
+      "y": 694,
+      "origin": [
+        57,
+        27
+      ],
+      "scaleX": 1,
+      "scaleY": 1,
+      "depth_ref": -694,
+      "left": 542,
+      "top": 667,
+      "width": 114,
+      "height": 28
+    },
+    {
+      "id": "F083",
+      "zone": "garden",
+      "sprite": "spr_village3_fence_long",
+      "x": 707,
+      "y": 694,
+      "origin": [
+        57,
+        27
+      ],
+      "scaleX": 1,
+      "scaleY": 1,
+      "depth_ref": -694,
+      "left": 650,
+      "top": 667,
+      "width": 114,
+      "height": 28
+    },
+    {
+      "id": "F084",
+      "zone": "garden",
+      "sprite": "spr_village3_fence_short",
+      "x": 777,
+      "y": 694,
+      "origin": [
+        19,
+        27
+      ],
+      "scaleX": 1,
+      "scaleY": 1,
+      "depth_ref": -694,
+      "left": 758,
+      "top": 667,
+      "width": 38,
+      "height": 28
+    },
+    {
+      "id": "F085",
+      "zone": "garden",
+      "sprite": "spr_village3_fence_short",
+      "x": 809,
+      "y": 694,
+      "origin": [
+        19,
+        27
+      ],
+      "scaleX": 1,
+      "scaleY": 1,
+      "depth_ref": -694,
+      "left": 790,
+      "top": 667,
+      "width": 38,
+      "height": 28
+    },
+    {
+      "id": "F086",
+      "zone": "garden",
+      "sprite": "spr_nature_flowers_orange",
+      "x": 724,
+      "y": 698,
+      "origin": [
+        9,
+        15
+      ],
+      "scaleX": 1,
+      "scaleY": 1,
+      "depth_ref": -698,
+      "left": 715,
+      "top": 683,
+      "width": 19,
+      "height": 16
+    },
+    {
+      "id": "F087",
+      "zone": "plot",
+      "sprite": "spr_nature_flowers_white",
+      "x": 104,
+      "y": 700,
+      "origin": [
+        11,
+        14
+      ],
+      "scaleX": 1,
+      "scaleY": 1,
+      "depth_ref": -700,
+      "left": 93,
+      "top": 686,
+      "width": 22,
+      "height": 15
+    }
+  ],
+  "enable_new_walls": false,
+  "proposed_walls": [
+    {
+      "id": "F002",
+      "x": 516,
+      "y": 38,
+      "width": 108,
+      "height": 6
+    },
+    {
+      "id": "F003",
+      "x": 624,
+      "y": 38,
+      "width": 108,
+      "height": 6
+    },
+    {
+      "id": "F004",
+      "x": 732,
+      "y": 38,
+      "width": 108,
+      "height": 6
+    },
+    {
+      "id": "F005",
+      "x": 840,
+      "y": 38,
+      "width": 32,
+      "height": 6
+    },
+    {
+      "id": "F006",
+      "x": 872,
+      "y": 38,
+      "width": 32,
+      "height": 6
+    },
+    {
+      "id": "F007",
+      "x": 0,
+      "y": 41,
+      "width": 93,
+      "height": 6
+    },
+    {
+      "id": "F008",
+      "x": 93,
+      "y": 41,
+      "width": 108,
+      "height": 6
+    },
+    {
+      "id": "F009",
+      "x": 201,
+      "y": 41,
+      "width": 108,
+      "height": 6
+    },
+    {
+      "id": "F010",
+      "x": 309,
+      "y": 41,
+      "width": 32,
+      "height": 6
+    },
+    {
+      "id": "F011",
+      "x": 1067,
+      "y": 42,
+      "width": 108,
+      "height": 6
+    },
+    {
+      "id": "F012",
+      "x": 1175,
+      "y": 42,
+      "width": 105,
+      "height": 6
+    },
+    {
+      "id": "F023",
+      "x": 644,
+      "y": 114,
+      "width": 78,
+      "height": 17
+    },
+    {
+      "id": "F026",
+      "x": 248,
+      "y": 166,
+      "width": 45,
+      "height": 7
+    },
+    {
+      "id": "F029",
+      "x": 335,
+      "y": 184,
+      "width": 13,
+      "height": 7
+    },
+    {
+      "id": "F031",
+      "x": 817,
+      "y": 196,
+      "width": 55,
+      "height": 8
+    },
+    {
+      "id": "F032",
+      "x": 720,
+      "y": 199,
+      "width": 82,
+      "height": 10
+    },
+    {
+      "id": "F040",
+      "x": 492,
+      "y": 401,
+      "width": 108,
+      "height": 6
+    },
+    {
+      "id": "F041",
+      "x": 600,
+      "y": 401,
+      "width": 108,
+      "height": 6
+    },
+    {
+      "id": "F042",
+      "x": 708,
+      "y": 401,
+      "width": 108,
+      "height": 6
+    },
+    {
+      "id": "F043",
+      "x": 816,
+      "y": 401,
+      "width": 32,
+      "height": 6
+    },
+    {
+      "id": "F044",
+      "x": 848,
+      "y": 401,
+      "width": 32,
+      "height": 6
+    },
+    {
+      "id": "F045",
+      "x": 962,
+      "y": 401,
+      "width": 108,
+      "height": 6
+    },
+    {
+      "id": "F046",
+      "x": 1070,
+      "y": 401,
+      "width": 108,
+      "height": 6
+    },
+    {
+      "id": "F047",
+      "x": 1178,
+      "y": 401,
+      "width": 32,
+      "height": 6
+    },
+    {
+      "id": "F050",
+      "x": 822,
+      "y": 407,
+      "width": 12,
+      "height": 6
+    },
+    {
+      "id": "F051",
+      "x": 498,
+      "y": 419,
+      "width": 13,
+      "height": 7
+    },
+    {
+      "id": "F052",
+      "x": 883,
+      "y": 423,
+      "width": 17,
+      "height": 7
+    },
+    {
+      "id": "F052",
+      "x": 956,
+      "y": 423,
+      "width": 17,
+      "height": 7
+    },
+    {
+      "id": "F066",
+      "x": 511,
+      "y": 639,
+      "width": 60,
+      "height": 8
+    },
+    {
+      "id": "F069",
+      "x": 1162,
+      "y": 657,
+      "width": 13,
+      "height": 7
+    },
+    {
+      "id": "F071",
+      "x": 257,
+      "y": 665,
+      "width": 40,
+      "height": 8
+    },
+    {
+      "id": "F076",
+      "x": 865,
+      "y": 701,
+      "width": 108,
+      "height": 6
+    },
+    {
+      "id": "F077",
+      "x": 973,
+      "y": 701,
+      "width": 108,
+      "height": 6
+    },
+    {
+      "id": "F078",
+      "x": 1081,
+      "y": 701,
+      "width": 32,
+      "height": 6
+    },
+    {
+      "id": "F079",
+      "x": 1113,
+      "y": 701,
+      "width": 32,
+      "height": 6
+    },
+    {
+      "id": "F080",
+      "x": 1145,
+      "y": 701,
+      "width": 32,
+      "height": 6
+    },
+    {
+      "id": "F082",
+      "x": 545,
+      "y": 687,
+      "width": 108,
+      "height": 6
+    },
+    {
+      "id": "F083",
+      "x": 653,
+      "y": 687,
+      "width": 108,
+      "height": 6
+    },
+    {
+      "id": "F084",
+      "x": 761,
+      "y": 687,
+      "width": 32,
+      "height": 6
+    },
+    {
+      "id": "F085",
+      "x": 793,
+      "y": 687,
+      "width": 32,
+      "height": 6
+    }
+  ],
+  "keep_clear": [
+    {
+      "label": "Грядки",
+      "left": 112,
+      "top": 400,
+      "right_exclusive": 336,
+      "bottom_exclusive": 592
+    },
+    {
+      "label": "Камень для пудинга",
+      "left": 348,
+      "top": 424,
+      "right_exclusive": 410,
+      "bottom_exclusive": 474
+    },
+    {
+      "label": "Тайник",
+      "left": 662,
+      "top": 526,
+      "right_exclusive": 694,
+      "bottom_exclusive": 559
+    },
+    {
+      "label": "Колодец",
+      "left": 416,
+      "top": 515,
+      "right_exclusive": 494,
+      "bottom_exclusive": 627
+    },
+    {
+      "label": "Дверь сарая",
+      "left": 128,
+      "top": 212,
+      "right_exclusive": 166,
+      "bottom_exclusive": 276
+    },
+    {
+      "label": "Дверь дома",
+      "left": 452,
+      "top": 232,
+      "right_exclusive": 490,
+      "bottom_exclusive": 287
+    },
+    {
+      "label": "Пекарня",
+      "left": 930,
+      "top": 252,
+      "right_exclusive": 978,
+      "bottom_exclusive": 285
+    },
+    {
+      "label": "Выход в город",
+      "left": 1250,
+      "top": 280,
+      "right_exclusive": 1280,
+      "bottom_exclusive": 354
+    },
+    {
+      "label": "Главная дорога",
+      "left": 0,
+      "top": 295,
+      "right_exclusive": 1280,
+      "bottom_exclusive": 321
+    },
+    {
+      "label": "Котёнок",
+      "left": 493,
+      "top": 238,
+      "right_exclusive": 541,
+      "bottom_exclusive": 282
+    },
+    {
+      "label": "Почта",
+      "left": 540,
+      "top": 192,
+      "right_exclusive": 576,
+      "bottom_exclusive": 256
+    },
+    {
+      "label": "Доска",
+      "left": 576,
+      "top": 159,
+      "right_exclusive": 684,
+      "bottom_exclusive": 260
+    },
+    {
+      "label": "Вход в огород",
+      "left": 352,
+      "top": 558,
+      "right_exclusive": 413,
+      "bottom_exclusive": 595
+    }
+  ],
+  "extras": [
+    {
+      "name": "path_01",
+      "file": "references/extras/path_01.png",
+      "x": 138,
+      "y": 260,
+      "width": 25,
+      "height": 32,
+      "import": false
+    },
+    {
+      "name": "path_02",
+      "file": "references/extras/path_02.png",
+      "x": 438,
+      "y": 248,
+      "width": 38,
+      "height": 40,
+      "import": false
+    },
+    {
+      "name": "path_03",
+      "file": "references/extras/path_03.png",
+      "x": 596,
+      "y": 262,
+      "width": 22,
+      "height": 33,
+      "import": false
+    },
+    {
+      "name": "path_04",
+      "file": "references/extras/path_04.png",
+      "x": 545,
+      "y": 255,
+      "width": 23,
+      "height": 36,
+      "import": false
+    },
+    {
+      "name": "path_05",
+      "file": "references/extras/path_05.png",
+      "x": 937,
+      "y": 279,
+      "width": 32,
+      "height": 22,
+      "import": false
+    },
+    {
+      "name": "path_06",
+      "file": "references/extras/path_06.png",
+      "x": 439,
+      "y": 475,
+      "width": 23,
+      "height": 47,
+      "import": false
+    },
+    {
+      "name": "path_07",
+      "file": "references/extras/path_07.png",
+      "x": 914,
+      "y": 356,
+      "width": 25,
+      "height": 79,
+      "import": false
+    },
+    {
+      "name": "path_08",
+      "file": "references/extras/path_08.png",
+      "x": 909,
+      "y": 436,
+      "width": 31,
+      "height": 72,
+      "import": false
+    },
+    {
+      "name": "path_09",
+      "file": "references/extras/path_09.png",
+      "x": 884,
+      "y": 513,
+      "width": 36,
+      "height": 47,
+      "import": false
+    },
+    {
+      "name": "path_10",
+      "file": "references/extras/path_10.png",
+      "x": 811,
+      "y": 558,
+      "width": 75,
+      "height": 31,
+      "import": false
+    },
+    {
+      "name": "path_11",
+      "file": "references/extras/path_11.png",
+      "x": 648,
+      "y": 585,
+      "width": 157,
+      "height": 20,
+      "import": false
+    },
+    {
+      "name": "path_12",
+      "file": "references/extras/path_12.png",
+      "x": 511,
+      "y": 582,
+      "width": 130,
+      "height": 15,
+      "import": false
+    },
+    {
+      "name": "path_13",
+      "file": "references/extras/path_13.png",
+      "x": 896,
+      "y": 565,
+      "width": 92,
+      "height": 23,
+      "import": false
+    },
+    {
+      "name": "path_14",
+      "file": "references/extras/path_14.png",
+      "x": 990,
+      "y": 581,
+      "width": 181,
+      "height": 23,
+      "import": false
+    },
+    {
+      "name": "path_15",
+      "file": "references/extras/path_15.png",
+      "x": 367,
+      "y": 565,
+      "width": 45,
+      "height": 22,
+      "import": false
+    },
+    {
+      "name": "bakery_patio",
+      "file": "references/extras/bakery_patio.png",
+      "x": 700,
+      "y": 144,
+      "width": 180,
+      "height": 101,
+      "import": false
+    },
+    {
+      "name": "path_16",
+      "file": "references/extras/path_16.png",
+      "x": 714,
+      "y": 246,
+      "width": 23,
+      "height": 46,
+      "import": false
+    },
+    {
+      "name": "soil_inlay",
+      "file": "references/extras/soil_inlay.png",
+      "x": 112,
+      "y": 400,
+      "width": 224,
+      "height": 192,
+      "import": false
+    }
+  ]
+}
