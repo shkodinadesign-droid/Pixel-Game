@@ -1,0 +1,42 @@
+slot,when,sprite,file,x,y,ox,oy,width,height,note
+B0,crack == 0,spr_kt_board_0,art/bridge/spr_kt_board_0.png,1552,464,0,0,22,9,После K308 и перед K309. От левого верхнего угла
+B1,crack == 0,spr_kt_board_1,art/bridge/spr_kt_board_1.png,1576,464,0,0,22,9,После K308 и перед K309. От левого верхнего угла
+B2,crack == 0,spr_kt_board_2,art/bridge/spr_kt_board_2.png,1600,464,0,0,22,9,После K308 и перед K309. От левого верхнего угла
+B3,crack == 0,spr_kt_board_0,art/bridge/spr_kt_board_0.png,1624,464,0,0,22,9,После K308 и перед K309. От левого верхнего угла
+B4,crack == 0,spr_kt_board_1,art/bridge/spr_kt_board_1.png,1648,464,0,0,22,9,После K308 и перед K309. От левого верхнего угла
+B5,crack == 0,spr_kt_board_2,art/bridge/spr_kt_board_2.png,1672,464,0,0,22,9,После K308 и перед K309. От левого верхнего угла
+B6,crack == 0,spr_kt_board_0,art/bridge/spr_kt_board_0.png,1696,464,0,0,22,9,После K308 и перед K309. От левого верхнего угла
+B7,crack == 0,spr_kt_board_1,art/bridge/spr_kt_board_1.png,1720,464,0,0,22,9,После K308 и перед K309. От левого верхнего угла
+B8,crack == 0,spr_kt_board_2,art/bridge/spr_kt_board_2.png,1744,464,0,0,22,9,После K308 и перед K309. От левого верхнего угла
+B0,crack == 1,spr_kt_board_0,art/bridge/spr_kt_board_0.png,1552,463,0,0,22,9,После K308 и перед K309. От левого верхнего угла
+B1,crack == 1,spr_kt_board_1,art/bridge/spr_kt_board_1.png,1576,465,0,0,22,9,После K308 и перед K309. От левого верхнего угла
+B2,crack == 1,spr_kt_board_2,art/bridge/spr_kt_board_2.png,1600,467,0,0,22,9,После K308 и перед K309. От левого верхнего угла
+B3,crack == 1,spr_kt_board_0,art/bridge/spr_kt_board_0.png,1624,468,0,0,22,9,После K308 и перед K309. От левого верхнего угла
+B4,crack == 1,spr_kt_board_1,art/bridge/spr_kt_board_1.png,1648,469,0,0,22,9,После K308 и перед K309. От левого верхнего угла
+B5,crack == 1,spr_kt_board_2,art/bridge/spr_kt_board_2.png,1672,469,0,0,22,9,После K308 и перед K309. От левого верхнего угла
+B6,crack == 1,spr_kt_board_0,art/bridge/spr_kt_board_0.png,1696,468,0,0,22,9,После K308 и перед K309. От левого верхнего угла
+B7,crack == 1,spr_kt_board_1,art/bridge/spr_kt_board_1.png,1720,467,0,0,22,9,После K308 и перед K309. От левого верхнего угла
+B8,crack == 1,spr_kt_board_2,art/bridge/spr_kt_board_2.png,1744,465,0,0,22,9,После K308 и перед K309. От левого верхнего угла
+F0,planks[0] при создании,spr_kt_board_0,art/bridge/spr_kt_board_0.png,1580,472,0,0,22,9,"Центр вращения 11,4. Положение и угол следуют за planks[i]"
+F1,planks[1] при создании,spr_kt_board_1,art/bridge/spr_kt_board_1.png,1604,472,0,0,22,9,"Центр вращения 11,4. Положение и угол следуют за planks[i]"
+F2,planks[2] при создании,spr_kt_board_2,art/bridge/spr_kt_board_2.png,1628,472,0,0,22,9,"Центр вращения 11,4. Положение и угол следуют за planks[i]"
+F3,planks[3] при создании,spr_kt_board_0,art/bridge/spr_kt_board_0.png,1652,472,0,0,22,9,"Центр вращения 11,4. Положение и угол следуют за planks[i]"
+F4,planks[4] при создании,spr_kt_board_1,art/bridge/spr_kt_board_1.png,1676,472,0,0,22,9,"Центр вращения 11,4. Положение и угол следуют за planks[i]"
+F5,planks[5] при создании,spr_kt_board_2,art/bridge/spr_kt_board_2.png,1700,472,0,0,22,9,"Центр вращения 11,4. Положение и угол следуют за planks[i]"
+F6,planks[6] при создании,spr_kt_board_0,art/bridge/spr_kt_board_0.png,1724,472,0,0,22,9,"Центр вращения 11,4. Положение и угол следуют за planks[i]"
+K305,crack == 2,spr_kt_break_r,art/bridge/spr_kt_break_r.png,1759,470,17,7,19,20,Обломки справа
+K307,crack == 2,spr_kt_break_l,art/bridge/spr_kt_break_l.png,1560,470,1,7,23,20,Обломки слева
+K308,crack == 2,spr_kt_frayed,art/bridge/spr_kt_frayed.png,1752,469,16,0,18,36,Свисающий конец
+K321,trial3_rescue_n() == 0,spr_kt_rope,art/bridge/spr_kt_rope.png,1480,470,8,27,17,27,Моток у обрыва
+K322,"none, rope_taken",spr_village_crate,references/game/spr_village_crate.png,1420,470,13,25,26,26,Тяжёлый ящик
+K326,trial3_rescue_n() == 0,spr_kt_coil_light,art/fx/spr_kt_coil_light.png,1480,453,11,11,23,23,Отсвет на верёвке
+K329,"T3.theft_done && T3.tish_outcome == ""pending"" && scene != ""pull""",spr_kt_grip,art/bridge/spr_kt_grip.png,1581,497,2,3,5,6,Ветка у лапки
+K330,"T3.theft_done && T3.tish_outcome == ""pending"" && scene != ""pull""",spr_kt_paw,art/fx/spr_kt_paw.png,1583,496,17,17,35,35,Блик у лапки
+K322,"box_placed, rope_fixed",spr_village_crate,references/game/spr_village_crate.png,1530,470,13,25,26,26,В сцене box подставлять round(box_x)
+K328,"ask, до передачи",spr_tish_0,references/game/spr_tish_0.png,1290,470,20,37,40,38,Тиш ждёт у столба. Для движения оставить значение tish_frame
+K328,"pending, после кражи",spr_tish_5,references/game/spr_tish_5.png,1594,512,20,37,40,38,"spr_tish, кадр 5 с отражением, X отклоняется на 1,5 px"
+K328,"pending, после кражи",spr_tish_6,references/game/spr_tish_6.png,1594,512,20,37,40,38,"spr_tish, кадр 6 с отражением, X отклоняется на 1,5 px"
+K328,rescued,spr_tish_7,references/game/spr_tish_7.png,1462,470,20,37,40,38,На земле после спасения. Скрыть при left
+V0,после K346,spr_kt_shade_0,art/fx/spr_kt_shade_0.png,0,0,0,0,864,540,Тонировка. В Draw End рисовать в масштабе 1
+V864,после K346,spr_kt_shade_1,art/fx/spr_kt_shade_1.png,864,0,0,0,864,540,Тонировка. В Draw End рисовать в масштабе 1
+V1728,после K346,spr_kt_shade_2,art/fx/spr_kt_shade_2.png,1728,0,0,0,864,540,Тонировка. В Draw End рисовать в масштабе 1

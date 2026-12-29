@@ -1,0 +1,323 @@
+sprite,file,label,width,height,ox,oy,mode,import,kind,sourcePath
+spr_kt_west,art/ground/spr_kt_west.png,Левый зал с акведуком,1096,540,0,0,normal,true,west,source/grotto.png
+spr_kt_lake,art/ground/spr_kt_lake.png,Озеро под деревом,1128,540,0,0,normal,true,lake,source/willow.png
+spr_kt_east,art/ground/spr_kt_east.png,Правая галерея,368,540,0,0,normal,true,east,source/grotto.png
+spr_kt_willow,art/ground/spr_kt_willow.png,Древо доброты,579,314,295,307,normal,true,willow,source/willow.png
+spr_kt_wall_1,art/ground/spr_kt_wall_1.png,Боковая кладка · 1,864,540,0,0,normal,true,wall,
+spr_kt_wall_2,art/ground/spr_kt_wall_2.png,Боковая кладка · 2,864,540,0,0,normal,true,wall,
+spr_kt_wall_3,art/ground/spr_kt_wall_3.png,Боковая кладка · 3,864,540,0,0,normal,true,wall,
+spr_kt_reflection_372,art/fx/spr_kt_reflection_372.png,Водная дымка и отражения,626,191,322,95,add,true,reflection_372,
+spr_kt_reflection_771,art/fx/spr_kt_reflection_771.png,Водная дымка и отражения,490,191,235,95,add,true,reflection_771,
+spr_kt_reflection_1681,art/fx/spr_kt_reflection_1681.png,Водная дымка и отражения,1073,191,514,95,add,true,reflection_1681,
+spr_kt_reflection_2397,art/fx/spr_kt_reflection_2397.png,Водная дымка и отражения,405,191,216,95,add,true,reflection_2397,
+spr_kt_falls_205,art/fx/spr_kt_falls_205.png,Брызги водопада,103,49,51,24,add,true,falls_205,
+spr_kt_falls_317,art/fx/spr_kt_falls_317.png,Брызги водопада,103,53,51,24,add,true,falls_317,
+spr_kt_falls_437,art/fx/spr_kt_falls_437.png,Брызги водопада,103,53,51,24,add,true,falls_437,
+spr_kt_falls_1180,art/fx/spr_kt_falls_1180.png,Брызги водопада,103,49,51,24,add,true,falls_1180,
+spr_kt_falls_1248,art/fx/spr_kt_falls_1248.png,Брызги водопада,103,49,51,24,add,true,falls_1248,
+spr_kt_falls_1322,art/fx/spr_kt_falls_1322.png,Брызги водопада,103,50,51,24,add,true,falls_1322,
+spr_kt_falls_1946,art/fx/spr_kt_falls_1946.png,Брызги водопада,103,50,51,24,add,true,falls_1946,
+spr_kt_falls_2024,art/fx/spr_kt_falls_2024.png,Брызги водопада,103,49,51,24,add,true,falls_2024,
+spr_kt_stars_1,art/fx/spr_kt_stars_1.png,Искры на воде · 1,675,50,0,0,add,true,stars,
+spr_kt_stars_2,art/fx/spr_kt_stars_2.png,Искры на воде · 2,590,42,0,0,add,true,stars,
+spr_kt_stars_3,art/fx/spr_kt_stars_3.png,Искры на воде · 3,351,47,0,0,add,true,stars,
+spr_kt_archway,art/new/spr_kt_archway.png,Стрельчатая арка,213,296,107,296,normal,true,archway,source/archway.png
+spr_kt_archway_02,art/new/spr_kt_archway_02.png,Стрельчатая арка,238,331,119,331,normal,true,archway,source/archway.png
+spr_kt_archway_03,art/new/spr_kt_archway_03.png,Стрельчатая арка,213,296,107,296,normal,true,archway,source/archway.png
+spr_kt_column_464,art/new/spr_kt_column_464.png,Каменная колонна,81,298,40,298,normal,true,column_464,source/column.png
+spr_kt_pennant,art/new/spr_kt_pennant.png,Знамя доброты,59,73,29,73,normal,true,pennant,source/pennant.png
+spr_kt_column_954,art/new/spr_kt_column_954.png,Каменная колонна,81,290,40,290,normal,true,column_954,source/column.png
+spr_kt_flag,art/new/spr_kt_flag.png,Знамя Хранителя,61,77,31,77,normal,true,flag,source/flag.png
+spr_kt_column_1199,art/new/spr_kt_column_1199.png,Каменная колонна,81,295,41,295,normal,true,column_1199,source/column.png
+spr_kt_column_2101,art/new/spr_kt_column_2101.png,Каменная колонна,81,324,40,324,normal,true,column_2101,source/column.png
+spr_kt_column_2254,art/new/spr_kt_column_2254.png,Каменная колонна,81,288,41,288,normal,true,column_2254,source/column.png
+spr_kt_chain,art/new/spr_kt_chain.png,Звёздная цепь,189,98,94,0,normal,true,chain,source/chain.png
+spr_kt_chain_02,art/new/spr_kt_chain_02.png,Звёздная цепь,183,95,91,0,normal,true,chain,source/chain.png
+spr_kt_chain_03,art/new/spr_kt_chain_03.png,Звёздная цепь,227,118,113,0,normal,true,chain,source/chain.png
+spr_kt_chain_04,art/new/spr_kt_chain_04.png,Звёздная цепь,217,113,108,0,normal,true,chain,source/chain.png
+spr_kt_chain_05,art/new/spr_kt_chain_05.png,Звёздная цепь,189,98,94,0,normal,true,chain,source/chain.png
+spr_kt_chain_06,art/new/spr_kt_chain_06.png,Звёздная цепь,215,112,107,0,normal,true,chain,source/chain.png
+spr_kt_chain_07,art/new/spr_kt_chain_07.png,Звёздная цепь,172,89,86,0,normal,true,chain,source/chain.png
+spr_kt_wire_63,art/new/spr_kt_wire_63.png,Цепь фонаря,5,146,2,0,normal,true,wire_63,
+spr_kt_lamp,art/new/spr_kt_lamp.png,Подвесной фонарь,25,62,12,62,normal,true,lamp,source/lamp.png
+spr_kt_wire_285,art/new/spr_kt_wire_285.png,Цепь фонаря,5,82,2,0,normal,true,wire_285,
+spr_kt_lamp_02,art/new/spr_kt_lamp_02.png,Подвесной фонарь,16,40,8,40,normal,true,lamp,source/lamp.png
+spr_kt_wire_526,art/new/spr_kt_wire_526.png,Цепь фонаря,5,154,2,0,normal,true,wire_526,
+spr_kt_lamp_03,art/new/spr_kt_lamp_03.png,Подвесной фонарь,18,46,9,46,normal,true,lamp,source/lamp.png
+spr_kt_wire_877,art/new/spr_kt_wire_877.png,Цепь фонаря,5,106,2,0,normal,true,wire_877,
+spr_kt_lamp_04,art/new/spr_kt_lamp_04.png,Подвесной фонарь,17,42,8,42,normal,true,lamp,source/lamp.png
+spr_kt_wire_1076,art/new/spr_kt_wire_1076.png,Цепь фонаря,5,162,2,0,normal,true,wire_1076,
+spr_kt_lamp_05,art/new/spr_kt_lamp_05.png,Подвесной фонарь,21,53,10,53,normal,true,lamp,source/lamp.png
+spr_kt_wire_1269,art/new/spr_kt_wire_1269.png,Цепь фонаря,5,138,2,0,normal,true,wire_1269,
+spr_kt_lamp_06,art/new/spr_kt_lamp_06.png,Подвесной фонарь,22,55,10,55,normal,true,lamp,source/lamp.png
+spr_kt_wire_1321,art/new/spr_kt_wire_1321.png,Цепь фонаря,5,138,2,0,normal,true,wire_1321,
+spr_kt_lamp_07,art/new/spr_kt_lamp_07.png,Подвесной фонарь,16,39,7,39,normal,true,lamp,source/lamp.png
+spr_kt_wire_1972,art/new/spr_kt_wire_1972.png,Цепь фонаря,5,154,2,0,normal,true,wire_1972,
+spr_kt_lamp_08,art/new/spr_kt_lamp_08.png,Подвесной фонарь,19,49,9,49,normal,true,lamp,source/lamp.png
+spr_kt_wire_2042,art/new/spr_kt_wire_2042.png,Цепь фонаря,5,210,2,0,normal,true,wire_2042,
+spr_kt_lamp_09,art/new/spr_kt_lamp_09.png,Подвесной фонарь,23,58,11,58,normal,true,lamp,source/lamp.png
+spr_kt_wire_2211,art/new/spr_kt_wire_2211.png,Цепь фонаря,5,186,2,0,normal,true,wire_2211,
+spr_kt_lamp_10,art/new/spr_kt_lamp_10.png,Подвесной фонарь,15,39,7,39,normal,true,lamp,source/lamp.png
+spr_kt_wire_2420,art/new/spr_kt_wire_2420.png,Цепь фонаря,5,138,2,0,normal,true,wire_2420,
+spr_kt_lamp_11,art/new/spr_kt_lamp_11.png,Подвесной фонарь,19,48,9,48,normal,true,lamp,source/lamp.png
+spr_kt_roof_l,art/ground/spr_kt_roof_l.png,Свод коридора,1300,120,0,0,normal,true,roof_l,
+spr_kt_roof_r,art/ground/spr_kt_roof_r.png,Свод зала,1292,70,0,0,normal,true,roof_r,
+spr_kt_floor_l,art/ground/spr_kt_floor_l.png,Левый берег,1560,70,0,0,normal,true,floor_l,
+spr_kt_floor_r,art/ground/spr_kt_floor_r.png,Правый берег,832,70,0,0,normal,true,floor_r,
+spr_kt_vault,art/new/spr_kt_vault.png,Сталактиты свода,178,116,89,0,normal,true,vault,source/vault.png
+spr_kt_vault_02,art/new/spr_kt_vault_02.png,Сталактиты свода,135,88,68,0,normal,true,vault,source/vault.png
+spr_kt_vault_03,art/new/spr_kt_vault_03.png,Сталактиты свода,212,138,106,0,normal,true,vault,source/vault.png
+spr_kt_vault_04,art/new/spr_kt_vault_04.png,Сталактиты свода,122,80,61,0,normal,true,vault,source/vault.png
+spr_kt_vault_05,art/new/spr_kt_vault_05.png,Сталактиты свода,151,98,76,0,normal,true,vault,source/vault.png
+spr_kt_vault_06,art/new/spr_kt_vault_06.png,Сталактиты свода,166,108,83,0,normal,true,vault,source/vault.png
+spr_kt_vault_07,art/new/spr_kt_vault_07.png,Сталактиты свода,178,116,89,0,normal,true,vault,source/vault.png
+spr_kt_vault_08,art/new/spr_kt_vault_08.png,Сталактиты свода,135,88,68,0,normal,true,vault,source/vault.png
+spr_kt_vault_09,art/new/spr_kt_vault_09.png,Сталактиты свода,212,138,106,0,normal,true,vault,source/vault.png
+spr_kt_vault_10,art/new/spr_kt_vault_10.png,Сталактиты свода,122,80,61,0,normal,true,vault,source/vault.png
+spr_kt_vault_11,art/new/spr_kt_vault_11.png,Сталактиты свода,151,98,76,0,normal,true,vault,source/vault.png
+spr_kt_vault_12,art/new/spr_kt_vault_12.png,Сталактиты свода,166,108,83,0,normal,true,vault,source/vault.png
+spr_kt_vault_13,art/new/spr_kt_vault_13.png,Сталактиты свода,212,138,106,0,normal,true,vault,source/vault.png
+spr_kt_vault_14,art/new/spr_kt_vault_14.png,Сталактиты свода,122,80,61,0,normal,true,vault,source/vault.png
+spr_kt_vault_15,art/new/spr_kt_vault_15.png,Сталактиты свода,151,98,76,0,normal,true,vault,source/vault.png
+spr_kt_vault_16,art/new/spr_kt_vault_16.png,Сталактиты свода,166,108,83,0,normal,true,vault,source/vault.png
+spr_kt_vault_17,art/new/spr_kt_vault_17.png,Сталактиты свода,178,116,89,0,normal,true,vault,source/vault.png
+spr_kt_vault_18,art/new/spr_kt_vault_18.png,Сталактиты свода,135,88,68,0,normal,true,vault,source/vault.png
+spr_kt_moss,art/variants/spr_kt_moss.png,Свисающий мох,49,46,24,0,normal,true,moss,source/moss.png
+spr_kt_root_a,art/variants/spr_kt_root_a.png,Свисающие корни,40,66,20,0,normal,true,root_a,source/root_a.png
+spr_kt_stal_b,art/variants/spr_kt_stal_b.png,Сталактит Б,44,49,22,0,normal,true,stal_b,source/stal_b.png
+spr_kt_stal_c,art/variants/spr_kt_stal_c.png,Сталактит В,36,32,18,0,normal,true,stal_c,source/stal_c.png
+spr_kt_root_b,art/variants/spr_kt_root_b.png,Корень над печатью,47,71,23,0,normal,true,root_b,source/root_b.png
+spr_kt_stal_a,art/variants/spr_kt_stal_a.png,Сталактит А,39,48,19,0,normal,true,stal_a,source/stal_a.png
+spr_kt_roots,art/new/spr_kt_roots.png,Лианы с бутонами,157,129,78,0,normal,true,roots,source/roots.png
+spr_kt_bells,art/new/spr_kt_bells.png,Гирлянда колокольчиков,86,68,43,0,normal,true,bells,source/bells.png
+spr_kt_wisteria,art/new/spr_kt_wisteria.png,Цветущая глициния,115,94,57,0,normal,true,wisteria,source/wisteria.png
+spr_kt_roots_02,art/new/spr_kt_roots_02.png,Лианы с бутонами,117,96,58,0,normal,true,roots,source/roots.png
+spr_kt_bells_02,art/new/spr_kt_bells_02.png,Гирлянда колокольчиков,65,51,32,0,normal,true,bells,source/bells.png
+spr_kt_roots_03,art/new/spr_kt_roots_03.png,Лианы с бутонами,123,101,61,0,normal,true,roots,source/roots.png
+spr_kt_wisteria_02,art/new/spr_kt_wisteria_02.png,Цветущая глициния,156,127,78,0,normal,true,wisteria,source/wisteria.png
+spr_kt_bells_03,art/new/spr_kt_bells_03.png,Гирлянда колокольчиков,88,69,44,0,normal,true,bells,source/bells.png
+spr_kt_roots_04,art/new/spr_kt_roots_04.png,Лианы с бутонами,90,74,45,0,normal,true,roots,source/roots.png
+spr_kt_bells_04,art/new/spr_kt_bells_04.png,Гирлянда колокольчиков,71,56,36,0,normal,true,bells,source/bells.png
+spr_kt_wisteria_03,art/new/spr_kt_wisteria_03.png,Цветущая глициния,82,67,41,0,normal,true,wisteria,source/wisteria.png
+spr_kt_bells_05,art/new/spr_kt_bells_05.png,Гирлянда колокольчиков,67,53,34,0,normal,true,bells,source/bells.png
+spr_kt_wisteria_04,art/new/spr_kt_wisteria_04.png,Цветущая глициния,114,93,57,0,normal,true,wisteria,source/wisteria.png
+spr_kt_roots_05,art/new/spr_kt_roots_05.png,Лианы с бутонами,144,118,71,0,normal,true,roots,source/roots.png
+spr_kt_bells_06,art/new/spr_kt_bells_06.png,Гирлянда колокольчиков,101,80,50,0,normal,true,bells,source/bells.png
+spr_kt_wisteria_05,art/new/spr_kt_wisteria_05.png,Цветущая глициния,140,114,70,0,normal,true,wisteria,source/wisteria.png
+spr_kt_vault_19,art/new/spr_kt_vault_19.png,Сталактиты свода,166,108,83,0,normal,true,vault,source/vault.png
+spr_kt_vault_20,art/new/spr_kt_vault_20.png,Сталактиты свода,119,77,59,0,normal,true,vault,source/vault.png
+spr_kt_vault_21,art/new/spr_kt_vault_21.png,Сталактиты свода,121,78,60,0,normal,true,vault,source/vault.png
+spr_kt_vault_22,art/new/spr_kt_vault_22.png,Сталактиты свода,169,110,85,0,normal,true,vault,source/vault.png
+spr_kt_vault_23,art/new/spr_kt_vault_23.png,Сталактиты свода,193,125,96,0,normal,true,vault,source/vault.png
+spr_kt_vault_24,art/new/spr_kt_vault_24.png,Сталактиты свода,139,90,69,0,normal,true,vault,source/vault.png
+spr_kt_vault_25,art/new/spr_kt_vault_25.png,Сталактиты свода,137,89,68,0,normal,true,vault,source/vault.png
+spr_kt_vault_26,art/new/spr_kt_vault_26.png,Сталактиты свода,178,116,89,0,normal,true,vault,source/vault.png
+spr_kt_vault_27,art/new/spr_kt_vault_27.png,Сталактиты свода,185,121,93,0,normal,true,vault,source/vault.png
+spr_kt_vault_28,art/new/spr_kt_vault_28.png,Сталактиты свода,176,115,88,0,normal,true,vault,source/vault.png
+spr_kt_vault_29,art/new/spr_kt_vault_29.png,Сталактиты свода,167,109,84,0,normal,true,vault,source/vault.png
+spr_kt_vault_30,art/new/spr_kt_vault_30.png,Сталактиты свода,158,103,79,0,normal,true,vault,source/vault.png
+spr_kt_vault_31,art/new/spr_kt_vault_31.png,Сталактиты свода,153,99,76,0,normal,true,vault,source/vault.png
+spr_kt_vault_32,art/new/spr_kt_vault_32.png,Сталактиты свода,207,135,104,0,normal,true,vault,source/vault.png
+spr_kt_vault_33,art/new/spr_kt_vault_33.png,Сталактиты свода,164,106,82,0,normal,true,vault,source/vault.png
+spr_kt_vault_34,art/new/spr_kt_vault_34.png,Сталактиты свода,182,118,91,0,normal,true,vault,source/vault.png
+spr_kt_vault_35,art/new/spr_kt_vault_35.png,Сталактиты свода,148,96,74,0,normal,true,vault,source/vault.png
+spr_kt_vault_36,art/new/spr_kt_vault_36.png,Сталактиты свода,144,94,72,0,normal,true,vault,source/vault.png
+spr_kt_ray_296,art/fx/spr_kt_ray_296.png,Луч из свода,177,307,149,0,add,true,ray_296,
+spr_kt_ray_658,art/fx/spr_kt_ray_658.png,Луч из свода,174,309,29,0,add,true,ray_658,
+spr_kt_ray_688,art/fx/spr_kt_ray_688.png,Луч из свода,125,334,8,0,add,true,ray_688,
+spr_kt_ray_1644,art/fx/spr_kt_ray_1644.png,Луч из свода,117,293,84,0,add,true,ray_1644,
+spr_kt_ray_1673,art/fx/spr_kt_ray_1673.png,Луч из свода,113,347,33,0,add,true,ray_1673,
+spr_kt_ray_1665,art/fx/spr_kt_ray_1665.png,Луч из свода,31,137,5,0,add,true,ray_1665,
+spr_kt_ray_2418,art/fx/spr_kt_ray_2418.png,Луч из свода,116,359,102,0,add,true,ray_2418,
+spr_kt_crack,art/fx/spr_kt_crack.png,Свет в трещине свода,95,146,46,70,add,true,crack,
+spr_kt_dust_1,art/fx/spr_kt_dust_1.png,Магическая пыль · 1,862,297,0,0,add,true,dust,
+spr_kt_dust_2,art/fx/spr_kt_dust_2.png,Магическая пыль · 2,857,334,0,0,add,true,dust,
+spr_kt_dust_3,art/fx/spr_kt_dust_3.png,Магическая пыль · 3,847,296,0,0,add,true,dust,
+spr_kt_halo,art/fx/spr_kt_halo.png,Ореол печати,271,271,135,135,add,true,halo,
+spr_kt_disc,art/fx/spr_kt_disc.png,Основа печати,155,155,77,77,normal,true,disc,
+spr_kt_seal,art/fx/spr_kt_seal.png,Руническое кольцо,205,205,102,102,add,true,seal,
+spr_kt_blush,art/fx/spr_kt_blush.png,Зарево сердца,123,123,61,61,add,true,blush,
+spr_kt_heart,art/new/spr_kt_heart.png,Крылатое сердце,77,54,38,54,normal,true,heart,source/heart.png
+spr_kt_facet,art/fx/spr_kt_facet.png,Блик на сердце,59,59,29,29,add,true,facet,
+spr_kt_moth,art/new/spr_kt_moth.png,Золотой мотылёк,18,10,9,10,normal,true,moth,source/moth.png
+spr_kt_moth_fire_190,art/fx/spr_kt_moth_fire_190.png,Отсвет мотыльков,71,71,35,35,add,true,moth_fire_190,
+spr_kt_moths,art/new/spr_kt_moths.png,Три золотых мотылька,76,58,38,58,normal,true,moths,source/moths.png
+spr_kt_moth_fire_610,art/fx/spr_kt_moth_fire_610.png,Отсвет мотыльков,219,219,109,109,add,true,moth_fire_610,
+spr_kt_moth_fire_747,art/fx/spr_kt_moth_fire_747.png,Отсвет мотыльков,71,71,35,35,add,true,moth_fire_747,
+spr_kt_moth_02,art/new/spr_kt_moth_02.png,Золотой мотылёк,14,8,7,8,normal,true,moth,source/moth.png
+spr_kt_moth_fire_1230,art/fx/spr_kt_moth_fire_1230.png,Отсвет мотыльков,63,63,31,31,add,true,moth_fire_1230,
+spr_kt_moth_03,art/new/spr_kt_moth_03.png,Золотой мотылёк,17,10,8,10,normal,true,moth,source/moth.png
+spr_kt_moth_fire_1473,art/fx/spr_kt_moth_fire_1473.png,Отсвет мотыльков,71,71,35,35,add,true,moth_fire_1473,
+spr_kt_moths_02,art/new/spr_kt_moths_02.png,Три золотых мотылька,46,35,22,35,normal,true,moths,source/moths.png
+spr_kt_moth_fire_1816,art/fx/spr_kt_moth_fire_1816.png,Отсвет мотыльков,145,145,72,72,add,true,moth_fire_1816,
+spr_kt_moth_04,art/new/spr_kt_moth_04.png,Золотой мотылёк,15,9,7,9,normal,true,moth,source/moth.png
+spr_kt_moth_fire_2010,art/fx/spr_kt_moth_fire_2010.png,Отсвет мотыльков,63,63,31,31,add,true,moth_fire_2010,
+spr_kt_moths_03,art/new/spr_kt_moths_03.png,Три золотых мотылька,58,44,28,44,normal,true,moths,source/moths.png
+spr_kt_moth_fire_2399,art/fx/spr_kt_moth_fire_2399.png,Отсвет мотыльков,175,175,87,87,add,true,moth_fire_2399,
+spr_kt_track_1,art/fx/spr_kt_track_1.png,Золотая пыльца,125,65,0,0,add,true,track_1,
+spr_kt_track_2,art/fx/spr_kt_track_2.png,Золотая пыльца,116,92,0,0,add,true,track_2,
+spr_kt_track_3,art/fx/spr_kt_track_3.png,Золотая пыльца,122,90,0,0,add,true,track_3,
+spr_kt_track_4,art/fx/spr_kt_track_4.png,Золотая пыльца,120,90,0,0,add,true,track_4,
+spr_kt_track_5,art/fx/spr_kt_track_5.png,Золотая пыльца,36,33,0,0,add,true,track_5,
+spr_kt_track_6,art/fx/spr_kt_track_6.png,Золотая пыльца,67,37,0,0,add,true,track_6,
+spr_kt_track_7,art/fx/spr_kt_track_7.png,Золотая пыльца,108,88,0,0,add,true,track_7,
+spr_kt_brace,art/new/spr_kt_brace.png,Кронштейн уступа,47,26,23,0,normal,true,brace,source/brace.png
+spr_kt_ledge_0,art/ground/spr_kt_ledge_0.png,Уступ 1,60,28,0,3,normal,true,ledge_0,source/ledge.png
+spr_kt_ledge_1,art/ground/spr_kt_ledge_1.png,Уступ 2,60,28,0,3,normal,true,ledge_1,source/ledge.png
+spr_kt_brace_02,art/new/spr_kt_brace_02.png,Кронштейн уступа,66,37,33,0,normal,true,brace,source/brace.png
+spr_kt_ledge_2,art/ground/spr_kt_ledge_2.png,Уступ 3,330,28,0,3,normal,true,ledge_2,source/ledge.png
+spr_kt_ledge_3,art/ground/spr_kt_ledge_3.png,Уступ 4,60,28,0,3,normal,true,ledge_3,source/ledge.png
+spr_kt_charm_0,art/new/spr_kt_charm_0.png,Золотая подвеска,120,27,0,0,normal,true,charm_0,
+spr_kt_charm_1,art/new/spr_kt_charm_1.png,Золотая подвеска,120,27,0,0,normal,true,charm_1,
+spr_kt_bells_07,art/new/spr_kt_bells_07.png,Гирлянда колокольчиков,52,41,26,0,normal,true,bells,source/bells.png
+spr_kt_stalag_big,art/variants/spr_kt_stalag_big.png,Скальные пики,61,70,30,70,normal,true,stalag_big,source/stalag_big.png
+spr_kt_fern,art/new/spr_kt_fern.png,Морской папоротник,113,95,56,95,normal,true,fern,source/fern.png
+spr_kt_jewel,art/new/spr_kt_jewel.png,Кристаллы аметиста,49,49,25,49,normal,true,jewel,source/jewel.png
+spr_kt_rock_small,art/variants/spr_kt_rock_small.png,Камни,33,24,16,24,normal,true,rock_small,source/rock_small.png
+spr_kt_shroom,art/new/spr_kt_shroom.png,Синие грибы,26,22,13,22,normal,true,shroom,source/shroom.png
+spr_kt_candles,art/new/spr_kt_candles.png,Группа свечей,21,19,10,19,normal,true,candles,source/candles.png
+spr_kt_rock_small_02,art/variants/spr_kt_rock_small_02.png,Камни,23,16,11,16,normal,true,rock_small,source/rock_small.png
+spr_kt_fern_02,art/new/spr_kt_fern_02.png,Морской папоротник,75,63,37,63,normal,true,fern,source/fern.png
+spr_kt_lilies,art/new/spr_kt_lilies.png,Пещерные лилии,66,44,33,44,normal,true,lilies,source/lilies.png
+spr_kt_rock_small_03,art/variants/spr_kt_rock_small_03.png,Камни,19,13,9,13,normal,true,rock_small,source/rock_small.png
+spr_kt_candles_02,art/new/spr_kt_candles_02.png,Группа свечей,30,27,15,27,normal,true,candles,source/candles.png
+spr_kt_rosepillar,art/new/spr_kt_rosepillar.png,Колонна с цветами,68,95,34,94,normal,true,rosepillar,source/rosepillar.png
+spr_kt_fern_03,art/new/spr_kt_fern_03.png,Морской папоротник,61,51,30,51,normal,true,fern,source/fern.png
+spr_kt_jewel_02,art/new/spr_kt_jewel_02.png,Кристаллы аметиста,24,24,12,24,normal,true,jewel,source/jewel.png
+spr_kt_rock_big,art/variants/spr_kt_rock_big.png,Валун,44,34,22,34,normal,true,rock_big,source/rock_big.png
+spr_kt_lilies_02,art/new/spr_kt_lilies_02.png,Пещерные лилии,49,32,24,32,normal,true,lilies,source/lilies.png
+spr_kt_shroom_02,art/new/spr_kt_shroom_02.png,Синие грибы,30,25,14,25,normal,true,shroom,source/shroom.png
+spr_kt_fern_04,art/new/spr_kt_fern_04.png,Морской папоротник,101,85,50,85,normal,true,fern,source/fern.png
+spr_kt_rock_small_04,art/variants/spr_kt_rock_small_04.png,Камни,33,24,16,24,normal,true,rock_small,source/rock_small.png
+spr_kt_stalag_big_02,art/variants/spr_kt_stalag_big_02.png,Скальные пики,70,80,35,80,normal,true,stalag_big,source/stalag_big.png
+spr_kt_fern_05,art/new/spr_kt_fern_05.png,Морской папоротник,107,90,53,90,normal,true,fern,source/fern.png
+spr_kt_lilies_03,art/new/spr_kt_lilies_03.png,Пещерные лилии,76,51,38,51,normal,true,lilies,source/lilies.png
+spr_kt_rock_small_05,art/variants/spr_kt_rock_small_05.png,Камни,26,19,13,19,normal,true,rock_small,source/rock_small.png
+spr_kt_shroom_03,art/new/spr_kt_shroom_03.png,Синие грибы,32,27,15,27,normal,true,shroom,source/shroom.png
+spr_kt_candles_03,art/new/spr_kt_candles_03.png,Группа свечей,20,18,10,18,normal,true,candles,source/candles.png
+spr_kt_rock_small_06,art/variants/spr_kt_rock_small_06.png,Камни,23,16,11,16,normal,true,rock_small,source/rock_small.png
+spr_kt_stalag_small,art/variants/spr_kt_stalag_small.png,Сталагмиты,49,53,25,53,normal,true,stalag_small,source/stalag_small.png
+spr_kt_lilies_04,art/new/spr_kt_lilies_04.png,Пещерные лилии,64,42,32,42,normal,true,lilies,source/lilies.png
+spr_kt_jewel_03,art/new/spr_kt_jewel_03.png,Кристаллы аметиста,29,29,14,29,normal,true,jewel,source/jewel.png
+spr_kt_fern_06,art/new/spr_kt_fern_06.png,Морской папоротник,118,99,59,99,normal,true,fern,source/fern.png
+spr_kt_rock_small_07,art/variants/spr_kt_rock_small_07.png,Камни,29,21,14,21,normal,true,rock_small,source/rock_small.png
+spr_kt_rosepillar_02,art/new/spr_kt_rosepillar_02.png,Колонна с цветами,73,102,36,102,normal,true,rosepillar,source/rosepillar.png
+spr_kt_candles_04,art/new/spr_kt_candles_04.png,Группа свечей,25,22,12,22,normal,true,candles,source/candles.png
+spr_kt_rock_big_02,art/variants/spr_kt_rock_big_02.png,Валун,40,31,20,31,normal,true,rock_big,source/rock_big.png
+spr_kt_jewel_04,art/new/spr_kt_jewel_04.png,Кристаллы аметиста,38,38,19,38,normal,true,jewel,source/jewel.png
+spr_kt_lilies_05,art/new/spr_kt_lilies_05.png,Пещерные лилии,44,29,22,29,normal,true,lilies,source/lilies.png
+spr_kt_fern_07,art/new/spr_kt_fern_07.png,Морской папоротник,88,74,43,74,normal,true,fern,source/fern.png
+spr_kt_shroom_04,art/new/spr_kt_shroom_04.png,Синие грибы,30,25,15,25,normal,true,shroom,source/shroom.png
+spr_kt_jewel_05,art/new/spr_kt_jewel_05.png,Кристаллы аметиста,37,37,18,37,normal,true,jewel,source/jewel.png
+spr_kt_candles_05,art/new/spr_kt_candles_05.png,Группа свечей,19,17,9,17,normal,true,candles,source/candles.png
+spr_kt_lilies_06,art/new/spr_kt_lilies_06.png,Пещерные лилии,53,35,26,35,normal,true,lilies,source/lilies.png
+spr_kt_arch,art/variants/spr_kt_arch.png,Проход к Хранителю,141,104,70,104,normal,true,arch,source/arch.png
+spr_kt_bands,art/new/spr_kt_bands.png,Обручи опорного столба,61,66,30,66,normal,true,bands,
+spr_kt_light_136,art/fx/spr_kt_light_136.png,Свет у пола,121,103,60,51,add,true,light_136,
+spr_kt_light_110,art/fx/spr_kt_light_110.png,Свет у пола,131,113,65,56,add,true,light_110,
+spr_kt_light_190,art/fx/spr_kt_light_190.png,Свет у пола,101,83,50,41,add,true,light_190,
+spr_kt_light_303,art/fx/spr_kt_light_303.png,Свет у пола,97,81,48,39,add,true,light_303,
+spr_kt_light_451,art/fx/spr_kt_light_451.png,Свет у пола,111,95,55,47,add,true,light_451,
+spr_kt_light_532,art/fx/spr_kt_light_532.png,Свет у пола,129,111,64,55,add,true,light_532,
+spr_kt_light_619,art/fx/spr_kt_light_619.png,Свет у пола,121,103,60,51,add,true,light_619,
+spr_kt_light_662,art/fx/spr_kt_light_662.png,Свет у пола,117,99,58,49,add,true,light_662,
+spr_kt_light_850,art/fx/spr_kt_light_850.png,Свет у пола,109,91,54,45,add,true,light_850,
+spr_kt_light_1099,art/fx/spr_kt_light_1099.png,Свет у пола,89,78,44,36,add,true,light_1099,
+spr_kt_light_1198,art/fx/spr_kt_light_1198.png,Свет у пола,133,115,66,57,add,true,light_1198,
+spr_kt_light_1234,art/fx/spr_kt_light_1234.png,Свет у пола,95,80,47,38,add,true,light_1234,
+spr_kt_light_1275,art/fx/spr_kt_light_1275.png,Свет у пола,101,83,50,41,add,true,light_1275,
+spr_kt_light_1310,art/fx/spr_kt_light_1310.png,Свет у пола,103,85,51,42,add,true,light_1310,
+spr_kt_light_1818,art/fx/spr_kt_light_1818.png,Свет у пола,107,89,53,44,add,true,light_1818,
+spr_kt_light_1908,art/fx/spr_kt_light_1908.png,Свет у пола,103,85,51,42,add,true,light_1908,
+spr_kt_light_1946,art/fx/spr_kt_light_1946.png,Свет у пола,125,107,62,53,add,true,light_1946,
+spr_kt_light_1990,art/fx/spr_kt_light_1990.png,Свет у пола,97,81,48,39,add,true,light_1990,
+spr_kt_light_2080,art/fx/spr_kt_light_2080.png,Свет у пола,135,117,67,58,add,true,light_2080,
+spr_kt_light_2156,art/fx/spr_kt_light_2156.png,Свет у пола,129,111,64,55,add,true,light_2156,
+spr_kt_light_2267,art/fx/spr_kt_light_2267.png,Свет у пола,115,99,57,49,add,true,light_2267,
+spr_kt_light_2224,art/fx/spr_kt_light_2224.png,Свет у пола,117,101,58,50,add,true,light_2224,
+spr_kt_light_2393,art/fx/spr_kt_light_2393.png,Свет у пола,87,76,43,34,add,true,light_2393,
+spr_kt_light_2459,art/fx/spr_kt_light_2459.png,Свет у пола,107,89,53,44,add,true,light_2459,
+spr_kt_light_2486,art/fx/spr_kt_light_2486.png,Свет у пола,91,78,45,36,add,true,light_2486,
+spr_kt_threshold,art/fx/spr_kt_threshold.png,Синяя глубина прохода,59,101,29,50,normal,true,threshold,
+spr_kt_portal,art/fx/spr_kt_portal.png,Просвет в арке,146,189,94,106,add,true,portal,
+spr_kt_pennant_02,art/new/spr_kt_pennant_02.png,Знамя доброты,57,70,28,70,normal,true,pennant,source/pennant.png
+spr_kt_chips_1,art/ground/spr_kt_chips_1.png,Вкрапления в камне · 1,853,57,0,0,normal,true,chips,
+spr_kt_chips_2,art/ground/spr_kt_chips_2.png,Вкрапления в камне · 2,667,54,0,0,normal,true,chips,
+spr_kt_chips_3,art/ground/spr_kt_chips_3.png,Вкрапления в камне · 3,816,55,0,0,normal,true,chips,
+spr_kt_fern_08,art/new/spr_kt_fern_08.png,Морской папоротник,148,125,73,125,normal,true,fern,source/fern.png
+spr_kt_fern_09,art/new/spr_kt_fern_09.png,Морской папоротник,101,85,50,85,normal,true,fern,source/fern.png
+spr_kt_fern_10,art/new/spr_kt_fern_10.png,Морской папоротник,86,72,42,72,normal,true,fern,source/fern.png
+spr_kt_fern_11,art/new/spr_kt_fern_11.png,Морской папоротник,111,94,55,93,normal,true,fern,source/fern.png
+spr_kt_fern_12,art/new/spr_kt_fern_12.png,Морской папоротник,120,101,60,101,normal,true,fern,source/fern.png
+spr_kt_fern_13,art/new/spr_kt_fern_13.png,Морской папоротник,72,60,36,60,normal,true,fern,source/fern.png
+spr_kt_fern_14,art/new/spr_kt_fern_14.png,Морской папоротник,101,85,50,85,normal,true,fern,source/fern.png
+spr_kt_fern_15,art/new/spr_kt_fern_15.png,Морской папоротник,117,99,58,99,normal,true,fern,source/fern.png
+spr_kt_fern_16,art/new/spr_kt_fern_16.png,Морской папоротник,124,105,62,105,normal,true,fern,source/fern.png
+spr_kt_fern_17,art/new/spr_kt_fern_17.png,Морской папоротник,88,74,43,74,normal,true,fern,source/fern.png
+spr_kt_fern_18,art/new/spr_kt_fern_18.png,Морской папоротник,56,47,28,47,normal,true,fern,source/fern.png
+spr_kt_fern_19,art/new/spr_kt_fern_19.png,Морской папоротник,96,81,48,81,normal,true,fern,source/fern.png
+spr_kt_fern_20,art/new/spr_kt_fern_20.png,Морской папоротник,111,94,55,93,normal,true,fern,source/fern.png
+spr_kt_fern_21,art/new/spr_kt_fern_21.png,Морской папоротник,133,112,66,112,normal,true,fern,source/fern.png
+spr_kt_fern_22,art/new/spr_kt_fern_22.png,Морской папоротник,59,49,29,49,normal,true,fern,source/fern.png
+spr_kt_fern_23,art/new/spr_kt_fern_23.png,Морской папоротник,103,87,51,87,normal,true,fern,source/fern.png
+spr_kt_fern_24,art/new/spr_kt_fern_24.png,Морской папоротник,141,119,70,119,normal,true,fern,source/fern.png
+spr_kt_jewel_06,art/new/spr_kt_jewel_06.png,Кристаллы аметиста,34,34,17,34,normal,true,jewel,source/jewel.png
+spr_kt_edge_45,art/fx/spr_kt_edge_45.png,Отражение самоцвета,92,66,45,46,add,true,edge_45,
+spr_kt_jewel_07,art/new/spr_kt_jewel_07.png,Кристаллы аметиста,30,30,15,30,normal,true,jewel,source/jewel.png
+spr_kt_edge_508,art/fx/spr_kt_edge_508.png,Отражение самоцвета,93,62,46,46,add,true,edge_508,
+spr_kt_jewel_08,art/new/spr_kt_jewel_08.png,Кристаллы аметиста,42,42,21,42,normal,true,jewel,source/jewel.png
+spr_kt_edge_911,art/fx/spr_kt_edge_911.png,Отражение самоцвета,93,50,46,46,add,true,edge_911,
+spr_kt_jewel_09,art/new/spr_kt_jewel_09.png,Кристаллы аметиста,41,41,21,41,normal,true,jewel,source/jewel.png
+spr_kt_edge_1182,art/fx/spr_kt_edge_1182.png,Отражение самоцвета,93,61,46,46,add,true,edge_1182,
+spr_kt_jewel_10,art/new/spr_kt_jewel_10.png,Кристаллы аметиста,33,33,17,33,normal,true,jewel,source/jewel.png
+spr_kt_edge_1894,art/fx/spr_kt_edge_1894.png,Отражение самоцвета,93,59,46,46,add,true,edge_1894,
+spr_kt_jewel_11,art/new/spr_kt_jewel_11.png,Кристаллы аметиста,47,47,24,47,normal,true,jewel,source/jewel.png
+spr_kt_edge_2058,art/fx/spr_kt_edge_2058.png,Отражение самоцвета,93,55,46,46,add,true,edge_2058,
+spr_kt_jewel_12,art/new/spr_kt_jewel_12.png,Кристаллы аметиста,40,40,20,40,normal,true,jewel,source/jewel.png
+spr_kt_edge_2532,art/fx/spr_kt_edge_2532.png,Отражение самоцвета,93,57,46,46,add,true,edge_2532,
+spr_kt_chasm,art/ground/spr_kt_chasm.png,Глубина провала,200,70,0,0,normal,true,chasm,
+spr_kt_bank_r,art/ground/spr_kt_bank_r.png,Правый край,25,79,8,9,normal,true,bank_r,
+spr_kt_break_r,art/bridge/spr_kt_break_r.png,Обломки справа,19,20,17,7,normal,true,break_r,
+spr_kt_bank_l,art/ground/spr_kt_bank_l.png,Левый край,25,79,16,9,normal,true,bank_l,
+spr_kt_break_l,art/bridge/spr_kt_break_l.png,Обломки слева,23,20,1,7,normal,true,break_l,
+spr_kt_frayed,art/bridge/spr_kt_frayed.png,Свисающий конец,18,36,16,0,normal,true,frayed,
+spr_kt_abyss_glow,art/fx/spr_kt_abyss_glow.png,Отсвет снизу,228,135,121,107,add,true,abyss_glow,
+spr_kt_abyss_motes,art/fx/spr_kt_abyss_motes.png,Искры над расщелиной,129,93,53,33,add,true,abyss_motes,
+spr_kt_aid_1454_453,art/fx/spr_kt_aid_1454_453.png,Мягкий свет,257,215,128,128,add,true,aid_1454_453,
+spr_kt_aid_1454_456,art/fx/spr_kt_aid_1454_456.png,Мягкий свет,137,137,68,68,add,true,aid_1454_456,
+spr_kt_aid_1352_432,art/fx/spr_kt_aid_1352_432.png,Мягкий свет,59,59,29,29,add,true,aid_1352_432,
+spr_kt_aid_1593_496,art/fx/spr_kt_aid_1593_496.png,Мягкий свет,121,104,60,60,add,true,aid_1593_496,
+spr_kt_aid_1590_491,art/fx/spr_kt_aid_1590_491.png,Мягкий свет,75,75,37,37,add,true,aid_1590_491,
+spr_kt_pool,art/fx/spr_kt_pool.png,Свет на земле,155,45,77,22,add,true,pool,
+spr_kt_shadow_1454,art/fx/spr_kt_shadow_1454.png,Тень у пола,31,5,15,2,normal,true,shadow_1454,
+spr_kt_shadow_1420,art/fx/spr_kt_shadow_1420.png,Тень у пола,37,5,18,2,normal,true,shadow_1420,
+spr_kt_shadow_1480,art/fx/spr_kt_shadow_1480.png,Тень у пола,27,5,13,2,normal,true,shadow_1480,
+spr_kt_shadow_1347,art/fx/spr_kt_shadow_1347.png,Тень у пола,61,5,30,2,normal,true,shadow_1347,
+spr_kt_rope,art/bridge/spr_kt_rope.png,Моток у обрыва,17,27,8,27,normal,true,rope,source/rope.png
+spr_kt_lantern,art/fx/spr_kt_lantern.png,Свет фонарика,73,73,36,36,add,true,lantern,
+spr_kt_coil_light,art/fx/spr_kt_coil_light.png,Отсвет на верёвке,23,23,11,11,add,true,coil_light,
+spr_kt_root,art/bridge/spr_kt_root.png,Корень над обрывом,33,28,6,5,normal,true,root,
+spr_kt_grip,art/bridge/spr_kt_grip.png,Ветка у лапки,5,6,2,3,normal,true,grip,
+spr_kt_paw,art/fx/spr_kt_paw.png,Блик у лапки,35,35,17,17,add,true,paw,
+spr_kt_rim,art/fx/spr_kt_rim.png,Звёзды у края,91,82,60,47,add,true,rim,
+spr_kt_lamp_light_63,art/fx/spr_kt_lamp_light_63.png,Тёплый огонь,167,207,63,103,add,true,lamp_light_63,
+spr_kt_lamp_light_285,art/fx/spr_kt_lamp_light_285.png,Тёплый огонь,133,133,66,66,add,true,lamp_light_285,
+spr_kt_lamp_light_526,art/fx/spr_kt_lamp_light_526.png,Тёплый огонь,155,155,77,77,add,true,lamp_light_526,
+spr_kt_lamp_light_877,art/fx/spr_kt_lamp_light_877.png,Тёплый огонь,139,139,69,69,add,true,lamp_light_877,
+spr_kt_lamp_light_1076,art/fx/spr_kt_lamp_light_1076.png,Тёплый огонь,177,177,88,88,add,true,lamp_light_1076,
+spr_kt_lamp_light_1269,art/fx/spr_kt_lamp_light_1269.png,Тёплый огонь,183,183,91,91,add,true,lamp_light_1269,
+spr_kt_lamp_light_1321,art/fx/spr_kt_lamp_light_1321.png,Тёплый огонь,131,131,65,65,add,true,lamp_light_1321,
+spr_kt_lamp_light_1972,art/fx/spr_kt_lamp_light_1972.png,Тёплый огонь,163,163,81,81,add,true,lamp_light_1972,
+spr_kt_lamp_light_2042,art/fx/spr_kt_lamp_light_2042.png,Тёплый огонь,193,193,96,96,add,true,lamp_light_2042,
+spr_kt_lamp_light_2211,art/fx/spr_kt_lamp_light_2211.png,Тёплый огонь,129,129,64,64,add,true,lamp_light_2211,
+spr_kt_lamp_light_2420,art/fx/spr_kt_lamp_light_2420.png,Тёплый огонь,159,159,79,79,add,true,lamp_light_2420,
+spr_kt_canopy_1,art/fx/spr_kt_canopy_1.png,Сияние свода · 1,727,71,0,0,add,true,canopy,
+spr_kt_canopy_2,art/fx/spr_kt_canopy_2.png,Сияние свода · 2,835,121,0,0,add,true,canopy,
+spr_kt_canopy_3,art/fx/spr_kt_canopy_3.png,Сияние свода · 3,779,71,0,0,add,true,canopy,
+spr_kt_bloom,art/fx/spr_kt_bloom.png,Искры в кроне,522,263,0,0,add,true,bloom,
+spr_kt_board_0,art/bridge/spr_kt_board_0.png,Настил · доска 1,22,9,0,0,normal,true,board_0,
+spr_kt_board_1,art/bridge/spr_kt_board_1.png,Настил · доска 2,22,9,0,0,normal,true,board_1,
+spr_kt_board_2,art/bridge/spr_kt_board_2.png,Настил · доска 3,22,9,0,0,normal,true,board_2,
+spr_kt_shade_0,art/fx/spr_kt_shade_0.png,Затемнение краёв · 1,864,540,0,0,normal,true,shade_0,
+spr_kt_shade_1,art/fx/spr_kt_shade_1.png,Затемнение краёв · 2,864,540,0,0,normal,true,shade_1,
+spr_kt_shade_2,art/fx/spr_kt_shade_2.png,Затемнение краёв · 3,864,540,0,0,normal,true,shade_2,

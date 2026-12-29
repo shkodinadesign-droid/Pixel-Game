@@ -1,0 +1,47 @@
+id,condition,subject,anchor,x,y,width,height,steps,event,note_ru
+from_corridor,"global.side_spawn != ""right""",obj_max_side,spawn_top_left,40,430,14,40,3,Create_0,Create обнуляет side_spawn. После задержки unlock_wait управление разблокируется
+from_sword,"global.side_spawn == ""right""",obj_max_side,spawn_top_left,2550,430,14,40,3,Create_0,"Лицом влево, затем side_spawn обнуляется"
+resume_bridge,T3.theft_done,crack,state,,,,,,Create_0,При создании crack = 2. Вход сразу в free без повтора кражи
+resume_box,trial3_rescue_n() >= 2,box_x,state,,,,,,Create_0,"box_x = 1530, иначе 1420"
+resume_rope,trial3_rescue_n() >= 3,rope_drop,state,,,,,,Create_0,"rope_drop = 1, иначе 0"
+follow,"!T3.theft_done && scene == ""follow""",scene,state,,,,,,Step_0,"Тиш следует за центром Макс с опережением на 50 и пределом 1290. Спокойствие 0–1, бег 2–3"
+walk_talk,!T3.tish_walk_talk_seen && _mx > 420,tish_walk_talk_seen,center_x_threshold,420,,,,,Step_0,Один разговор о героях
+ask,_mx > 1180 && abs(tish_x - 1290) < 6,WAIT_X,target,1290,470,,,,Step_0,"Просьба дать фонарь. Макс разворачивается вправо, Тиш влево"
+ask_lamp,"scene == ""ask"" && scene_t == 12",lamp_mode,state,,,,,12,Step_0,"lamp_mode = ""tish"", global.lantern_away = true. Счётчик после диалога"
+ask_hop,"scene == ""ask"" && scene_t > 12 && scene_t <= 30",scene,state,,,,,18,Step_0,"Отскок Тиша на 1,6 px за шаг. Высота дуги 10 px"
+taunt,"scene == ""ask"" && scene_t == 44",scene,state,,,,,44,Step_0,Кадр 4 и насмешка. По завершении диалога начинается run
+bridge_full,crack == 0,deck,first_plank_top_left,1552,464,22,9,,Draw_0,Девять досок с интервалом 24 по X. Отдельной ходовой поверхности нет
+bridge_sag,"scene == ""run"" && crack == 0 && tish_x > 1590",crack,tish_x_threshold,1590,,,,,Step_0,"crack = 1. Прогиб досок до 5 px, движение Тиша по 3,4 px за шаг"
+bridge_break,"scene == ""run"" && tish_x > 1650",crack,tish_x_threshold,1650,,,,,Step_0,"crack = 2, переход в fall. Настил исчезает раньше, чем theft_done станет true"
+planks,run → fall,planks,first_debris_center,1580,472,,,,Step_0,7 начальных точек по X с шагом 24. Удаление после p.y > 560
+lamp_max,"lamp_mode == ""max"" && global.has_lantern",lantern,dynamic,,,,,,Draw_73,"Пояс в (_mx − 6 × facing, _m.y + 25). Центр исходного света на 30 px впереди по facing"
+lamp_tish,"lamp_mode == ""tish""",lantern,dynamic,,,,,,Draw_73,"Низ у (tish_x + tish_face × 7, tish_fy − 6). Свет по Y на 8 px выше низа"
+fall,"scene == ""fall""",spr_tish,landing,1594,512,,,22,Step_0,"От (1650,470) до корня, Y по квадрату прогресса, кадр 5"
+lamp_fly,"lamp_mode == ""fly""",lantern,landing,1500,470,,,36,Step_0,"Дуга высотой 70 от (lamp_x0,458) до левого берега. Свет Y = lamp_y − 6"
+lamp_ground,"scene == ""fall"" && scene_t > 50",scene,state,,,,,51,Step_0,"С шага 36 фонарь на полу до подбора, на шаге 51 переход в pick"
+pick,"scene == ""pick"" && abs(_m.x - 1475) <= 2",obj_max_side,body_top_left_target,1475,430,,,,Step_0,"Пока вне допуска, автоподход к X цели. Отсчёт подбора в допуске ±2"
+lamp_return,"scene == ""pick"" && scene_t == 10",lamp_mode,state,,,,,10,Step_0,"lamp_mode = ""max"", lantern_away = false, theft_done = true, stage = ""choice"""
+help_call,"scene == ""pick"" && scene_t == 30",scene,state,,,,,30,Step_0,"Зов Тиша. После диалога scene = ""free"", Макс снова движется"
+hanging,"T3.theft_done && T3.tish_outcome == ""pending"" && scene != ""pull""",spr_tish,draw_origin,1594,512,,,,Draw_73,"Кадры 5 и 6 с периодом 24 шага на кадр, отражение по X, качание ±1,5"
+choice_edge,"_pending && T3.tish_intent != ""help"" && E",edge,hint,1520,418,,,,Step_0,Открыть выбор при abs(_mx − 1520) < 34
+choice,!is_undefined(choice),choice,gui_center_bottom_margin,,,460,150,14,Draw_64 + Step_0,Задержка ввода. По центру GUI с отступом снизу 30. Esc либо Backspace закрывает без решения
+help,choice.sel == 0 && confirm,scene,state,,,,,,Step_0,"tish_intent = ""help"", stage = ""rescue"". Сохранить текущий rescue_step"
+leave,choice.sel == 1 && confirm,scene,state,,,,,,Step_0,"tish_intent = ""leave"", stage = ""choice"". Итог пока pending"
+rope_floor,trial3_rescue_n() == 0,spr_barn_rope,draw_origin,1472,443,,,,Draw_0,"Масштаб 0,8 × 0,7. Для подбора проверяется X = 1480"
+rope_take,_pending && help && _n == 0 && E,rope,hint,1480,418,,,80,Step_0,"rescue_step = ""rope_taken"". Всплывающая «Верёвка» стартует в (1480,410)"
+rope_shoulder,"T3.rescue_step == ""rope_taken"" || T3.rescue_step == ""box_placed""",rope,state,,,,,,Draw_73,"Положение центра мотка (_mx − facing × 4, _m.y + 17)"
+box,_pending && help && _n == 1 && E,box,hint,1420,418,,,50,Step_0,"Ящик едет от (1420,470) к (1530,470). Затем rescue_step = ""box_placed"""
+tie,_pending && help && _n == 2 && E,pillar,hint,1350,418,,,60,Step_0,"На шаге 40 rescue_step = ""rope_fixed"", на шаге 60 реплика «Держу!»"
+rope_drop,"scene == ""tie""",rope_drop,endpoint,1594,486,,,40,Draw_0,"От столба (1350,426) через (1540,444) и (1566,448). Последний отрезок растёт до Тиша"
+pull,_pending && help && _n == 3 && E,pull,hint,1530,418,,,,Step_0,Одно нажатие. Субкадры задаёт pull_k по scene_t
+pull_up,"scene == ""pull"" && pull_k <= 0.7",spr_tish,target,1594,470,,,77,Step_0,"Сначала вверх. Кадр 5 до 0,7, затем кадр 7"
+pull_to_land,"scene == ""pull"" && pull_k > 0.7",spr_tish,target,1462,470,,,110,Step_0,"Сдвиг влево завершается на шаге 110. Конец верёвки следует за (tish_x,tish_fy − 26)"
+resolved_help,"scene == ""pull"" && scene_t == 130",scene,state,,,,,130,Step_0,"tish_outcome = ""rescued"", stage = ""resolved"", затем rescued_talk и free"
+talk_safe,"T3.tish_outcome == ""rescued"" && E",tish,hint,1462,418,,,,Step_0,"Спокойная реплика. Тиш в кадре 7 на полу, лицом влево"
+rope_loose,"T3.tish_outcome == ""rescued"" && scene != ""pull""",rope_drop,endpoint,1576,500,,,,Draw_0,Свободный конец после спасения
+back,_m.x <= 0 && (Left || A),rm_trial3_corridor,body_left_threshold,0,,,,,Step_0,"Возврат в коридор с меткой right, без фиксации ухода"
+exit_block,_mx >= 2480 && !T3.theft_done,obj_max_side,body_left_reset,2450,,,,,Step_0,Макс остаётся в комнате до кражи
+choice_exit,"_mx >= 2480 && _pending && T3.tish_intent != ""leave""",obj_max_side,body_left_reset,2426,,,,,Step_0,Открыть повторный выбор после сдвига тела Макс влево
+leave_talk,"_mx >= 2480 && _pending && T3.tish_intent == ""leave""",obj_max_side,center_x_threshold,2480,,,,,Step_0,"Реплика Макс, пока tish_outcome сохраняет pending"
+resolved_leave,"scene == ""leave_talk"" && !_dlg",scene,state,,,,,,Step_0,"tish_outcome = ""left"", stage = ""resolved"". Переход в rm_trial3_sword с меткой left"
+exit,"_mx >= 2480 && T3.theft_done && T3.tish_outcome != ""pending""",rm_trial3_sword,center_x_threshold,2480,,,,,Step_0,Переход с меткой left. Не ждать арки X = 2540

@@ -1,0 +1,15 @@
+repo_path,git_blob_sha,copy,line_ranges
+max_farm_demo/objects/obj_trial3_tish/Create_0.gml,bd2bff941db08da57f7e28ca63cc95c17e56779a,code/Create_0.gml,all
+max_farm_demo/objects/obj_trial3_tish/Draw_0.gml,f2252ad32cf120a9b0bec1fa4cf739c172a395ce,code/Draw_0.gml,all
+max_farm_demo/objects/obj_trial3_tish/Draw_64.gml,ad2e5df5a672ebdf1dbed4762bd4b497767e1749,code/Draw_64.gml,all
+max_farm_demo/objects/obj_trial3_tish/Draw_73.gml,feef32e8d9dd343cf965170d47e3f11328de3de6,code/Draw_73.gml,all
+max_farm_demo/rooms/rm_trial3_tish/RoomCreationCode.gml,2c5eabaa09f633a7b1d895d28b5df4846c229441,code/RoomCreationCode.gml,all
+max_farm_demo/objects/obj_trial3_tish/Step_0.gml,6645345f7fc2f31d8d0ddc892b354c3ae2caf718,code/Step_0.gml,all
+max_farm_demo/scripts/scr_cave_side/scr_cave_side.gml,bae2eb068cabf7a31d3d80c350b4cc9312afb03f,code/cave.gml,all
+max_farm_demo/objects/obj_max_side/Draw_0.gml,d9ec64d11d3631e94bfe513d148ef84d21e2210e,code/maxDraw.gml,all
+max_farm_demo/rooms/rm_trial3_tish/rm_trial3_tish.yy,9fdb6de52acb84b2cef42f32d6ba04378d595094,code/rm_trial3_tish.yy,all
+max_farm_demo/scripts/scr_trial3/scr_trial3.gml,4471bc24114e08296592aef9c7313332ec9adb18,code/scr_trial3.gml,all
+max_farm_demo/sprites/spr_barn_rope/spr_barn_rope.yy,55b54b43df3be29afc9d08052c9919f2bb3ba169,code/spr_barn_rope.yy,all
+max_farm_demo/sprites/spr_max_idle_right/spr_max_idle_right.yy,55c18b52e8cb50a6acc8f3fb790e38db8bc6fb49,code/spr_max_idle_right.yy,all
+max_farm_demo/sprites/spr_tish/spr_tish.yy,33efb8de22c7b116d8cd60b3462ff7f58fbd7103,code/spr_tish.yy,all
+max_farm_demo/sprites/spr_village_crate/spr_village_crate.yy,9568573ed11d455e70027426e07f5ba3976640d0,code/spr_village_crate.yy,all
