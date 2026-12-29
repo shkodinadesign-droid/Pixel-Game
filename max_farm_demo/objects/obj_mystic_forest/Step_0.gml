@@ -2,7 +2,7 @@
 // Роща (избушка и пруд): лягушонок с прыг-печеньем — пока бег не открыт. Если экземпляра в комнате нет — создаём сами (12-28).
 if (!dark && !run_unlocked() && !instance_exists(obj_frog_cookie) && !variable_instance_exists(id, "frog_cookie_made")) {
     frog_cookie_made = true;
-    instance_create_depth(330, 470, -470, obj_frog_cookie);
+    instance_create_depth(2284, 832, -832, obj_frog_cookie);   // у камня со знаком (obj_mf_rune 2232,829)
 }
 // сова ухает время от времени
 owl_timer -= 1;

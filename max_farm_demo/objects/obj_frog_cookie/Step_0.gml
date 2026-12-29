@@ -2,13 +2,13 @@
 tt++; if (hint_t > 0) hint_t--;
 var _m = instance_exists(obj_max) ? obj_max : noone;
 switch (state) {
-    case "wait":                                     // стоит на тропе у входа, машет; Макс подходит (или прошло 2 с) — подпрыгивает к ней
+    case "wait":                                     // стоит у камня со знаком, машет; Макс подходит — подпрыгивает к ней
     case "hidden":
         room_t++;
         spr = (tt div 90) mod 2 ? spr_frog_wave : spr_frog_idle_down;
         var _free = !global.control_locked || room_t > 180;   // подстраховка: блокировка без диалога — через 3 с всё равно
         var _near = _m != noone && point_distance(x, y, max_fx(), max_fy()) < 170;
-        if (_m != noone && (_near || room_t > 120) && _free && !instance_exists(obj_ui_dialog_seq)) {
+        if (_m != noone && _near && _free && !instance_exists(obj_ui_dialog_seq)) {
             // встаёт рядом с Макс: справа, потом снизу, сверху, слева — первое свободное место не у края комнаты
             var _try = [[48, 0], [40, 36], [40, -36], [0, 52], [0, -52], [-48, 0]];
             var _bx = max_fx() + 48, _by = max_fy();
