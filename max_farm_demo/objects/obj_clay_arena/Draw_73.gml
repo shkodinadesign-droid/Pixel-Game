@@ -1,20 +1,78 @@
-// ===== ПЕРВОЕ ИСПЫТАНИЕ (DRAW END): свет, предупреждения поверх темноты, частицы =====
-var _m = max_side;
-light_surf = cave_light_begin(light_surf, make_color_rgb(196, 190, 204));    // арена светлая, тёмно-серая — края и опасности видны
-if (instance_exists(_m) && global.has_lantern) {
-    var _lx = cave_lantern_x(_m), _ly = cave_lantern_y(_m);
-    cave_light_circle(_lx, _ly, 220 + sin(flick / 9) * 3, make_color_rgb(70, 52, 26));
-    cave_light_circle(_lx, _ly, 80, make_color_rgb(40, 30, 14));
+// obj_clay_arena · Draw End · страж, свет, опасности, подсказки
+// Мировые координаты 960 × 1080. Камера, Макс и столкновения остаются в проекте.
+var _cg_m = max_side;
+var _cg_have = instance_exists(_cg_m);
+var _cg_lit = _cg_have && global.has_lantern && !global.lantern_away;
+var _cg_lx = 0, _cg_ly = 0;
+if (_cg_lit) {
+    _cg_lx = round(cave_lantern_x(_cg_m));
+    _cg_ly = round(cave_lantern_y(_cg_m));
 }
-cave_deco_lights(flick);
-if (state == "done") cave_light_circle(944, SUMMIT - 30, 90, make_color_rgb(70, 80, 110));   // из открытого выхода тянет прохладой
-cave_light_end(light_surf);
-side_draw_edges(0.45);
-cave_deco_glow(flick);
+draw_set_color(c_white);
+draw_set_alpha(1);
+gpu_set_blendmode(bm_normal);
 
-// --- страж, камни, глина: поверх света ---
-var _sh = (g_shake > 0) ? g_shake : 0;
-cave_draw_clay(gx + random_range(-_sh, _sh), F - gr + random_range(-_sh, _sh), gr, g_ang, g_eye, g_arm, g_arm_up, g_mood);
+// Глиняный страж
+var _sh = max(0, g_shake);
+var _cg_gx = gx + random_range(-_sh, _sh);
+var _cg_gy = F + random_range(-_sh, _sh);
+cave_draw_clay(_cg_gx, _cg_gy - gr, gr, g_ang, g_eye, g_arm, g_arm_up, g_mood); // C196
+var _cg_pose = g_eye >= 1 && g_arm >= 0.6 && g_arm_up <= 0.02 && g_mood != "calm" && g_mood != "shy";
+
+// Свет фонарей
+gpu_set_blendmode(bm_add);
+draw_sprite_ext(spr_cga_lamp_light_814, 0, 814, 262, 1, 1, 0, c_white, 0.94 + 0.06 * sin(flick / 11 + 1)); // C197 Свет фонаря
+draw_sprite_ext(spr_cga_lamp_light_596, 0, 596, 214, 1, 1, 0, c_white, 0.94 + 0.06 * sin(flick / 11 + 2)); // C198 Свет фонаря
+draw_sprite_ext(spr_cga_lamp_light_329, 0, 329, 104, 1, 1, 0, c_white, 0.94 + 0.06 * sin(flick / 11 + 3)); // C199 Свет фонаря
+draw_sprite_ext(spr_cga_lamp_light_367, 0, 367, 215, 1, 1, 0, c_white, 0.94 + 0.06 * sin(flick / 11 + 4)); // C200 Свет фонаря
+draw_sprite_ext(spr_cga_lamp_light_114, 0, 114, 389, 1, 1, 0, c_white, 0.94 + 0.06 * sin(flick / 11 + 5)); // C201 Свет фонаря
+draw_sprite_ext(spr_cga_lamp_light_888, 0, 888, 480, 1, 1, 0, c_white, 0.94 + 0.06 * sin(flick / 11 + 6)); // C202 Свет фонаря
+draw_sprite_ext(spr_cga_lamp_light_344, 0, 344, 726, 1, 1, 0, c_white, 0.94 + 0.06 * sin(flick / 11 + 0)); // C203 Свет фонаря
+draw_sprite_ext(spr_cga_lamp_light_250, 0, 250, 797, 1, 1, 0, c_white, 0.94 + 0.06 * sin(flick / 11 + 1)); // C204 Свет фонаря
+draw_sprite_ext(spr_cga_lamp_light_294, 0, 294, 692, 1, 1, 0, c_white, 0.94 + 0.06 * sin(flick / 11 + 2)); // C205 Свет фонаря
+draw_sprite_ext(spr_cga_lamp_light_676, 0, 676, 709, 1, 1, 0, c_white, 0.94 + 0.06 * sin(flick / 11 + 3)); // C206 Свет фонаря
+
+// Свечение и искры
+draw_sprite_ext(spr_cga_light_147, 0, 147, 944, 1, 1, 0, c_white, 0.94 + 0.06 * sin(flick / 11 + 4)); // C207 Свет · левая жаровня
+draw_sprite_ext(spr_cga_light_799, 0, 799, 945, 1, 1, 0, c_white, 0.94 + 0.06 * sin(flick / 11 + 5)); // C208 Свет · правая жаровня
+draw_sprite_ext(spr_cga_light_880, 0, 880, 996, 1, 1, 0, c_white, 1); // C209 Свет · большой кристалл
+draw_sprite_ext(spr_cga_light_721, 0, 721, 1006, 1, 1, 0, c_white, 1); // C210 Свет · голубые грибы
+draw_sprite_ext(spr_cga_light_760, 0, 760, 1006, 1, 1, 0, c_white, 0.94 + 0.06 * sin(flick / 11 + 1)); // C211 Свет · свечи справа
+draw_sprite_ext(spr_cga_light_109, 0, 109, 1001, 1, 1, 0, c_white, 1); // C212 Свет · янтарь
+draw_sprite_ext(spr_cga_light_227, 0, 227, 1006, 1, 1, 0, c_white, 0.94 + 0.06 * sin(flick / 11 + 3)); // C213 Свет · свечи слева
+if (_cg_lit) draw_sprite_ext(spr_cga_light_285, 0, _cg_lx, _cg_ly, 1, 1, 0, c_white, 0.94 + 0.06 * sin(flick / 9)); // C214 Свет · фонарь Макс
+draw_sprite_ext(spr_cga_light_86, 0, 86, 518, 1, 1, 0, c_white, 1); // C215 Свет · аметист слева
+draw_sprite_ext(spr_cga_light_158, 0, 158, 526, 1, 1, 0, c_white, 1); // C216 Свет · грибы шахты
+draw_sprite_ext(spr_cga_light_713, 0, 713, 524, 1, 1, 0, c_white, 1); // C217 Свет · аметист справа
+draw_sprite_ext(spr_cga_light_666, 0, 666, 526, 1, 1, 0, c_white, 1); // C218 Свет · грибы у лаза
+draw_sprite_ext(spr_cga_light_387, 0, 387, 522, 1, 1, 0, c_white, 0.94 + 0.06 * sin(flick / 11 + 2)); // C219 Свет · свечи шахты
+draw_sprite_ext(spr_cga_flame_147, 0, 147, 940, 1, 1, 0, c_white, 0.94 + 0.06 * sin(flick / 11 + 3)); // C220 Искры над огнём
+draw_sprite_ext(spr_cga_flame_800, 0, 800, 940, 1, 1, 0, c_white, 0.94 + 0.06 * sin(flick / 11 + 4)); // C221 Искры над огнём
+if (_cg_pose) draw_sprite_ext(spr_cga_eyes, 0, round(_cg_gx) + 7, round(_cg_gy) - 60, 1, 1, 0, c_white, 1); // C222 Свет в глазах
+if (_cg_pose) draw_sprite_ext(spr_cga_chest, 0, round(_cg_gx) + 7, round(_cg_gy) - 35, 1, 1, 0, c_white, 1); // C223 Спираль на груди
+draw_sprite_ext(spr_cga_sprites, 0, 103, 220, 1, 1, 0, c_white, 1); // C224 Холодные огоньки
+
+// Виньетка
+gpu_set_blendmode_ext(bm_zero, bm_src_colour);
+draw_sprite_ext(spr_cga_mask_shaft, 0, 0, 0, 1, 1, 0, c_white, 1); // C225 Маска шахты
+draw_sprite_ext(spr_cga_mask_hall, 0, 0, 540, 1, 1, 0, c_white, 1); // C226 Маска арены
+
+// Холод у выхода
+gpu_set_blendmode(bm_add);
+draw_sprite_ext(spr_cga_exit_glow, 0, 937, 77, 1, 1, 0, c_white, (state == "done" ? 1 : 0.97 + 0.03 * cos(flick / 28))); // C227 Свет из ледяного зала
+gpu_set_blendmode(bm_normal);
+draw_set_color(c_white);
+draw_set_alpha(1);
+
+// Свет открывшегося проёма. Переключение по исходному состоянию арены.
+if (state == "done") {
+    gpu_set_blendmode(bm_add);
+    draw_circle_colour(944, SUMMIT - 30, 90, make_color_rgb(70, 80, 110), c_black, false);
+    gpu_set_blendmode(bm_normal);
+}
+draw_set_color(c_white);
+draw_set_alpha(1);
+// Сохраняем исходную отрисовку всего боя поверх оформления.
 for (var i = 0; i < array_length(rocks); i++) {
     var r = rocks[i];
     if (r.st != "fall" && r.st != "crumble") continue;
@@ -74,3 +132,6 @@ if (clay_y < F) {
 for (var i = 0; i < array_length(parts); i++) { var p = parts[i]; draw_set_color(p.c); draw_rectangle(p.x, p.y, p.x + 1, p.y + 1, false); }
 draw_set_color(c_white);
 cave_fx_draw();
+gpu_set_blendmode(bm_normal);
+draw_set_color(c_white);
+draw_set_alpha(1);

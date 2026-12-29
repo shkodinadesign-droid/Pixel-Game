@@ -1,0 +1,393 @@
+{
+  "repo": "shkodinadesign-droid/Pixel-Game",
+  "branch": "forest-v2",
+  "commit": "de57d805581e4582a38e61f302ac1aeebc83b817",
+  "root": "max_farm_demo",
+  "yyp": "max_farm_demo/max_farm_demo.yyp",
+  "IDEVersion": "2026.1.0.27",
+  "match": true,
+  "compared": 16,
+  "gitBlobs": {
+    "rooms/rm_cave_arena/rm_cave_arena.yy": "0a079f3baf41b4cd338d0fb2789aae78b102d4e7",
+    "rooms/rm_cave_arena/RoomCreationCode.gml": "ed9c96ee31b247a082f2a82fb7167bac536d73e6",
+    "objects/obj_clay_arena/obj_clay_arena.yy": "317e699e4eac252a5554cfaf3784afe75af4bf84",
+    "objects/obj_clay_arena/Create_0.gml": "4719eba82c621116e97ca6398bdbb44732f1db23",
+    "objects/obj_clay_arena/Draw_0.gml": "96b4324254afa04bd223a6da2493d284a64f2600",
+    "objects/obj_clay_arena/Draw_64.gml": "376ba4df481a98806bd0b01760a4677f88684be8",
+    "objects/obj_clay_arena/Draw_73.gml": "264ea8f2cab03e44422e37acdb99f4ab097aa6bb",
+    "objects/obj_clay_arena/Step_0.gml": "cbc14b7f876bbbf9f7193158fc5b3ab786f81b69",
+    "scripts/scr_cave_side/scr_cave_side.gml": "bae2eb068cabf7a31d3d80c350b4cc9312afb03f",
+    "objects/obj_max_side/Draw_0.gml": "d9ec64d11d3631e94bfe513d148ef84d21e2210e",
+    "sprites/spr_clay_guardian/4b6cba75-262b-493c-954d-5beca610f842.png": "a3fc28543b41b83daca62b6d5f503d65ab3a1300",
+    "sprites/spr_clay_guardian/316c1410-2abf-4548-be87-e880224cec5a.png": "e1519d23483e91855178eab461a2afc68d82ff93",
+    "sprites/spr_clay_guardian/dc274b6e-88ab-4059-b7da-4910ec9d45aa.png": "ed729fbbb837de1f7e32271a7b288a973c7d26fb",
+    "sprites/spr_max_idle_right/d98aaa60-cb2d-49e5-97e0-f60e3b413647.png": "bdb11f60404000ec2ae29b09f62c10350af8a98d",
+    "sprites/spr_clay_guardian/45781c50-ef48-45c6-b4f8-2cd6227b8867.png": "8e96aa03bd64213debbabc449ece693791b00c35",
+    "sprites/spr_clay_guardian/44812e2f-70fa-4cc2-8420-6a2386e751a8.png": "fabe7a56d2eb0bb544697163eb8a34432219b06f"
+  },
+  "inspectedBlobs": {
+    "max_farm_demo.yyp": "2de9d66602ed24bf492da231ae170b311fb6f872",
+    "objects/obj_clay_arena/Step_2.gml": "b9d5a482d8c3971c9b73f4cf166b5daba30d3632",
+    "objects/obj_clay_arena/CleanUp_0.gml": "78e0d9863f819f392707060dd6426b3471936b2c",
+    "objects/obj_max_side/Create_0.gml": "b736804b738c2e77d7c5155c0b207fe7f2e547e6",
+    "sprites/spr_clay_guardian/spr_clay_guardian.yy": "91fedabce3d847037fcc22d55373094ac3297e22",
+    "sprites/spr_max_idle_right/spr_max_idle_right.yy": "55c18b52e8cb50a6acc8f3fb790e38db8bc6fb49",
+    "sprites/spr_swc_grotto/spr_swc_grotto.yy": "5126d4a4a192552a256b80f130332066a887a47f"
+  },
+  "project": {
+    "parent": {
+      "name": "Sprites",
+      "path": "folders/Sprites.yy"
+    },
+    "textureGroupId": {
+      "name": "Default",
+      "path": "texturegroups/Default"
+    },
+    "resourceEntry": {
+      "id": {
+        "name": "<sprite>",
+        "path": "sprites/<sprite>/<sprite>.yy"
+      }
+    },
+    "prefixCounts": {
+      "spr_swc_": 132,
+      "spr_cga_": 0,
+      "spr_cag_": 0,
+      "spr_ca_": 0,
+      "spr_cla_": 0,
+      "spr_clay_arena_": 0,
+      "spr_clay_": 4,
+      "spr_cac_": 0,
+      "spr_cgv_": 0,
+      "spr_cgc_": 0
+    },
+    "resourceOrderTracked": false
+  },
+  "room": "rm_cave_arena",
+  "instance": {
+    "name": "inst_CA_CTRL",
+    "object": "obj_clay_arena",
+    "layer": "Instances_1",
+    "x": 32,
+    "y": 32,
+    "depthCreate": 290
+  },
+  "width": 960,
+  "height": 1080,
+  "view": [
+    960,
+    540
+  ],
+  "fps": 60,
+  "solids": [
+    {
+      "kind": "stone",
+      "box": [
+        0,
+        0,
+        960,
+        24
+      ]
+    },
+    {
+      "kind": "stone",
+      "box": [
+        0,
+        540,
+        760,
+        564
+      ]
+    },
+    {
+      "kind": "stone",
+      "box": [
+        0,
+        24,
+        32,
+        540
+      ]
+    },
+    {
+      "kind": "stone",
+      "box": [
+        0,
+        564,
+        32,
+        940
+      ]
+    },
+    {
+      "kind": "stone",
+      "box": [
+        928,
+        24,
+        960,
+        48
+      ]
+    },
+    {
+      "kind": "stone",
+      "box": [
+        928,
+        108,
+        960,
+        1020
+      ]
+    },
+    {
+      "kind": "floor",
+      "box": [
+        0,
+        1020,
+        960,
+        1080
+      ]
+    }
+  ],
+  "ledges": [
+    {
+      "index": "M1",
+      "kind": "ledge",
+      "oneway": true,
+      "box": [
+        400,
+        900,
+        500,
+        914
+      ]
+    },
+    {
+      "index": "M2",
+      "kind": "ledge",
+      "oneway": true,
+      "box": [
+        560,
+        828,
+        660,
+        842
+      ]
+    },
+    {
+      "index": "M3",
+      "kind": "ledge",
+      "oneway": true,
+      "box": [
+        700,
+        756,
+        790,
+        770
+      ]
+    },
+    {
+      "index": "M4",
+      "kind": "ledge",
+      "oneway": true,
+      "box": [
+        820,
+        684,
+        928,
+        698
+      ]
+    },
+    {
+      "index": "S1",
+      "kind": "ledge",
+      "oneway": true,
+      "box": [
+        760,
+        612,
+        840,
+        626
+      ]
+    },
+    {
+      "index": "U1",
+      "kind": "ledge",
+      "oneway": true,
+      "box": [
+        560,
+        468,
+        680,
+        482
+      ]
+    },
+    {
+      "index": "U2",
+      "kind": "ledge",
+      "oneway": true,
+      "box": [
+        400,
+        396,
+        500,
+        410
+      ]
+    },
+    {
+      "index": "U3",
+      "kind": "ledge",
+      "oneway": true,
+      "box": [
+        240,
+        324,
+        340,
+        338
+      ]
+    },
+    {
+      "index": "U4",
+      "kind": "ledge",
+      "oneway": true,
+      "box": [
+        80,
+        252,
+        180,
+        266
+      ]
+    },
+    {
+      "index": "U5",
+      "kind": "ledge",
+      "oneway": true,
+      "box": [
+        240,
+        180,
+        340,
+        194
+      ]
+    },
+    {
+      "index": "SUMMIT",
+      "kind": "ledge",
+      "oneway": true,
+      "box": [
+        400,
+        108,
+        928,
+        122
+      ]
+    }
+  ],
+  "closedBars": [
+    [
+      0,
+      940,
+      32,
+      1020
+    ],
+    [
+      928,
+      48,
+      960,
+      108
+    ]
+  ],
+  "stepRocks": [
+    [
+      332,
+      976,
+      384,
+      1020
+    ],
+    [
+      574,
+      976,
+      626,
+      1020
+    ]
+  ],
+  "deco": [
+    [
+      "stal_b",
+      170,
+      564
+    ],
+    [
+      "root_a",
+      300,
+      564
+    ],
+    [
+      "stal_c",
+      470,
+      564
+    ],
+    [
+      "moss",
+      640,
+      564
+    ],
+    [
+      "mush_b",
+      70,
+      1020
+    ],
+    [
+      "skull",
+      250,
+      1020
+    ],
+    [
+      "crystal_big",
+      880,
+      1020
+    ],
+    [
+      "mush_c",
+      820,
+      1020
+    ],
+    [
+      "stal_a",
+      150,
+      24
+    ],
+    [
+      "root_a",
+      520,
+      24
+    ],
+    [
+      "mush_b",
+      120,
+      540
+    ],
+    [
+      "moss",
+      300,
+      540
+    ]
+  ],
+  "spawns": [
+    [
+      8,
+      980
+    ],
+    [
+      890,
+      68
+    ]
+  ],
+  "back": "rm_cave",
+  "exit": "rm_trial_2_ice",
+  "sideBody": [
+    14,
+    40
+  ],
+  "preview": {
+    "state": "wake",
+    "t": 65,
+    "max": [
+      284,
+      980
+    ],
+    "lantern": [
+      285,
+      1005
+    ],
+    "guardian": [
+      480,
+      1020
+    ],
+    "frame": 3
+  }
+}

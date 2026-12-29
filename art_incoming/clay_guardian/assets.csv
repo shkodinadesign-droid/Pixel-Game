@@ -1,0 +1,215 @@
+sprite,file,label,width,height,ox,oy,mode,import,kind,sourcePath
+spr_cga_shaft,art/ground/spr_cga_shaft.png,Аркады шахты,960,540,0,0,normal,true,shaft,source/vista.png
+spr_cga_hall,art/ground/spr_cga_hall.png,Подземное озеро,960,540,0,0,normal,true,hall,source/vista.png
+spr_cga_mist,art/fx/spr_cga_mist.png,Сиреневая дымка,571,688,0,0,add,true,mist,
+spr_cga_river,art/fx/spr_cga_river.png,Блики на озере,758,80,0,0,add,true,river,
+spr_cga_spray_205,art/fx/spr_cga_spray_205.png,Водяная пыль,61,105,30,93,add,true,spray_205,
+spr_cga_spray_759,art/fx/spr_cga_spray_759.png,Водяная пыль,61,177,30,165,add,true,spray_759,
+spr_cga_spray_594,art/fx/spr_cga_spray_594.png,Водяная пыль,77,25,38,13,add,true,spray_594,
+spr_cga_spray_228,art/fx/spr_cga_spray_228.png,Водяная пыль,77,276,38,264,add,true,spray_228,
+spr_cga_spray_627,art/fx/spr_cga_spray_627.png,Водяная пыль,61,132,30,120,add,true,spray_627,
+spr_cga_spray_736,art/fx/spr_cga_spray_736.png,Водяная пыль,45,154,22,142,add,true,spray_736,
+spr_cga_spray_438,art/fx/spr_cga_spray_438.png,Водяная пыль,61,148,30,136,add,true,spray_438,
+spr_cga_dust,art/fx/spr_cga_dust.png,Пылинки в глубине,866,944,0,0,add,true,dust,
+spr_cga_column_01,art/new/spr_cga_column_01.png,Колонна святилища,81,501,40,501,normal,true,column,source/column.png
+spr_cga_column_02,art/new/spr_cga_column_02.png,Колонна святилища,81,610,40,610,normal,true,column,source/column.png
+spr_cga_flag_01,art/new/spr_cga_flag_01.png,Знамя Хранителя,59,74,29,74,normal,true,flag,source/flag.png
+spr_cga_flag_02,art/new/spr_cga_flag_02.png,Знамя Хранителя,65,81,32,81,normal,true,flag,source/flag.png
+spr_cga_column_03,art/new/spr_cga_column_03.png,Колонна святилища,81,387,40,387,normal,true,column,source/column.png
+spr_cga_column_04,art/new/spr_cga_column_04.png,Колонна святилища,81,387,40,387,normal,true,column,source/column.png
+spr_cga_banner,art/new/spr_cga_banner.png,Знамя стража,72,106,36,0,normal,true,banner,source/banner.png
+spr_cga_chain_01,art/new/spr_cga_chain_01.png,Подвес со звёздами,197,102,98,0,normal,true,chain,source/chain.png
+spr_cga_chain_02,art/new/spr_cga_chain_02.png,Подвес со звёздами,168,87,84,0,normal,true,chain,source/chain.png
+spr_cga_wire_814,art/new/spr_cga_wire_814.png,Цепь фонаря,5,122,2,0,normal,true,wire_814,
+spr_cga_lamp_01,art/new/spr_cga_lamp_01.png,Подвесной фонарь,20,49,9,49,normal,true,lamp,source/lamp.png
+spr_cga_wire_596,art/new/spr_cga_wire_596.png,Цепь фонаря,5,90,2,0,normal,true,wire_596,
+spr_cga_lamp_02,art/new/spr_cga_lamp_02.png,Подвесной фонарь,14,35,7,35,normal,true,lamp,source/lamp.png
+spr_cga_wire_329,art/new/spr_cga_wire_329.png,Цепь фонаря,5,66,2,0,normal,true,wire_329,
+spr_cga_lamp_03,art/new/spr_cga_lamp_03.png,Подвесной фонарь,15,39,7,39,normal,true,lamp,source/lamp.png
+spr_cga_wire_367,art/new/spr_cga_wire_367.png,Цепь фонаря,5,170,2,0,normal,true,wire_367,
+spr_cga_lamp_04,art/new/spr_cga_lamp_04.png,Подвесной фонарь,19,49,9,49,normal,true,lamp,source/lamp.png
+spr_cga_wire_114,art/new/spr_cga_wire_114.png,Цепь фонаря,5,90,2,0,normal,true,wire_114,
+spr_cga_lamp_05,art/new/spr_cga_lamp_05.png,Подвесной фонарь,18,46,9,46,normal,true,lamp,source/lamp.png
+spr_cga_wire_888,art/new/spr_cga_wire_888.png,Цепь фонаря,5,170,2,0,normal,true,wire_888,
+spr_cga_lamp_06,art/new/spr_cga_lamp_06.png,Подвесной фонарь,17,42,8,42,normal,true,lamp,source/lamp.png
+spr_cga_wire_344,art/new/spr_cga_wire_344.png,Цепь фонаря,5,146,2,0,normal,true,wire_344,
+spr_cga_lamp_07,art/new/spr_cga_lamp_07.png,Подвесной фонарь,22,55,10,55,normal,true,lamp,source/lamp.png
+spr_cga_wire_250,art/new/spr_cga_wire_250.png,Цепь фонаря,5,226,2,0,normal,true,wire_250,
+spr_cga_lamp_08,art/new/spr_cga_lamp_08.png,Подвесной фонарь,17,44,8,43,normal,true,lamp,source/lamp.png
+spr_cga_wire_294,art/new/spr_cga_wire_294.png,Цепь фонаря,5,130,2,0,normal,true,wire_294,
+spr_cga_lamp_09,art/new/spr_cga_lamp_09.png,Подвесной фонарь,11,28,5,28,normal,true,lamp,source/lamp.png
+spr_cga_chain_03,art/new/spr_cga_chain_03.png,Подвес со звёздами,172,89,86,0,normal,true,chain,source/chain.png
+spr_cga_wire_676,art/new/spr_cga_wire_676.png,Цепь фонаря,5,138,2,0,normal,true,wire_676,
+spr_cga_lamp_10,art/new/spr_cga_lamp_10.png,Подвесной фонарь,18,45,8,45,normal,true,lamp,source/lamp.png
+spr_cga_roof,art/ground/spr_cga_roof.png,Потолок шахты,960,24,0,0,normal,true,roof,
+spr_cga_divide,art/ground/spr_cga_divide.png,Перекрытие с лазом справа,760,24,0,0,normal,true,divide,
+spr_cga_left_hi,art/ground/spr_cga_left_hi.png,Шахта · слева,32,516,0,0,normal,true,left_hi,
+spr_cga_left_lo,art/ground/spr_cga_left_lo.png,Арена · слева,32,376,0,0,normal,true,left_lo,
+spr_cga_right_hi,art/ground/spr_cga_right_hi.png,Камень над выходом,32,24,0,0,normal,true,right_hi,
+spr_cga_right_lo,art/ground/spr_cga_right_lo.png,Стена справа,32,912,0,0,normal,true,right_lo,
+spr_cga_floor,art/ground/spr_cga_floor.png,Пол арены,960,60,0,0,normal,true,floor,
+spr_cga_slab,art/ground/spr_cga_slab.png,Входная плита,32,80,0,0,normal,true,slab,
+spr_cga_exit,art/ground/spr_cga_exit.png,Плита выхода,32,60,0,0,normal,true,exit,
+spr_cga_vault_01,art/new/spr_cga_vault_01.png,Свод с аметистами,189,123,94,0,normal,true,vault,source/vault.png
+spr_cga_vault_02,art/new/spr_cga_vault_02.png,Свод с аметистами,171,111,86,0,normal,true,vault,source/vault.png
+spr_cga_vault_03,art/new/spr_cga_vault_03.png,Свод с аметистами,140,91,70,0,normal,true,vault,source/vault.png
+spr_cga_vault_04,art/new/spr_cga_vault_04.png,Свод с аметистами,130,84,65,0,normal,true,vault,source/vault.png
+spr_cga_vault_05,art/new/spr_cga_vault_05.png,Свод с аметистами,130,84,65,0,normal,true,vault,source/vault.png
+spr_cga_vault_06,art/new/spr_cga_vault_06.png,Свод с аметистами,131,85,66,0,normal,true,vault,source/vault.png
+spr_cga_vault_07,art/new/spr_cga_vault_07.png,Свод с аметистами,157,102,78,0,normal,true,vault,source/vault.png
+spr_cga_vault_08,art/new/spr_cga_vault_08.png,Свод с аметистами,139,90,69,0,normal,true,vault,source/vault.png
+spr_cga_vault_09,art/new/spr_cga_vault_09.png,Свод с аметистами,230,150,115,0,normal,true,vault,source/vault.png
+spr_cga_vault_10,art/new/spr_cga_vault_10.png,Свод с аметистами,153,99,77,0,normal,true,vault,source/vault.png
+spr_cga_vault_11,art/new/spr_cga_vault_11.png,Свод с аметистами,182,118,91,0,normal,true,vault,source/vault.png
+spr_cga_vault_12,art/new/spr_cga_vault_12.png,Свод с аметистами,140,91,70,0,normal,true,vault,source/vault.png
+spr_cga_vault_13,art/new/spr_cga_vault_13.png,Свод с аметистами,139,90,69,0,normal,true,vault,source/vault.png
+spr_cga_roots_01,art/new/spr_cga_roots_01.png,Корни со светящимися цветами,180,148,89,0,normal,true,roots,source/roots.png
+spr_cga_bells_01,art/new/spr_cga_bells_01.png,Сталактиты с колокольчиками,86,68,43,0,normal,true,bells,source/bells.png
+spr_cga_roots_02,art/new/spr_cga_roots_02.png,Корни со светящимися цветами,94,77,47,0,normal,true,roots,source/roots.png
+spr_cga_roots_03,art/new/spr_cga_roots_03.png,Корни со светящимися цветами,191,157,95,0,normal,true,roots,source/roots.png
+spr_cga_bells_02,art/new/spr_cga_bells_02.png,Сталактиты с колокольчиками,80,63,40,0,normal,true,bells,source/bells.png
+spr_cga_roots_04,art/new/spr_cga_roots_04.png,Корни со светящимися цветами,123,101,61,0,normal,true,roots,source/roots.png
+spr_cga_roots_05,art/new/spr_cga_roots_05.png,Корни со светящимися цветами,142,117,71,0,normal,true,roots,source/roots.png
+spr_cga_roots_06,art/new/spr_cga_roots_06.png,Корни со светящимися цветами,106,87,53,0,normal,true,roots,source/roots.png
+spr_cga_cave_stal_b_01,art/variants/spr_cga_cave_stal_b_01.png,Двойной сталактит,44,49,22,0,normal,true,stal_b,spr_cave_deco_stal_b
+spr_cga_cave_root_a_01,art/variants/spr_cga_cave_root_a_01.png,Корень,40,66,20,0,normal,true,root_a,spr_cave_deco_root_a
+spr_cga_cave_stal_c_01,art/variants/spr_cga_cave_stal_c_01.png,Короткий сталактит,36,32,18,0,normal,true,stal_c,spr_cave_deco_stal_c
+spr_cga_moss,art/variants/spr_cga_moss.png,Мох,49,46,24,0,normal,true,moss,spr_cave_deco_moss
+spr_cga_cave_stal_a_01,art/variants/spr_cga_cave_stal_a_01.png,Длинный сталактит,39,48,19,0,normal,true,stal_a,spr_cave_deco_stal_a
+spr_cga_cave_root_a_02,art/variants/spr_cga_cave_root_a_02.png,Корень,40,66,20,0,normal,true,root_a,spr_cave_deco_root_a
+spr_cga_cave_mush_b_01,art/variants/spr_cga_cave_mush_b_01.png,Лиловые грибы,33,28,16,28,normal,true,mush_b,spr_cave_deco_mush_b
+spr_cga_cave_rock_small_01,art/variants/spr_cga_cave_rock_small_01.png,Камень,29,20,14,20,normal,true,rock_small,spr_cave_deco_rock_small
+spr_cga_lip,art/new/spr_cga_lip.png,Кромка перекрытия,727,7,0,0,normal,true,lip,
+spr_cga_moon,art/fx/spr_cga_moon.png,Лунный свет в шахте,230,422,209,1,add,true,moon,
+spr_cga_reflex,art/fx/spr_cga_reflex.png,Свет за мостом,91,316,0,0,add,true,reflex,
+spr_cga_breach,art/fx/spr_cga_breach.png,Ореол трещины,303,393,222,42,add,true,breach,
+spr_cga_dust_moon,art/fx/spr_cga_dust_moon.png,Пыльца в луче,622,505,0,0,add,true,dust_moon,
+spr_cga_falls_229,art/fx/spr_cga_falls_229.png,Струя водопада,9,61,0,0,add,true,falls_229,
+spr_cga_falls_434,art/fx/spr_cga_falls_434.png,Струя водопада,8,67,0,0,add,true,falls_434,
+spr_cga_falls_735,art/fx/spr_cga_falls_735.png,Струя водопада,9,57,0,0,add,true,falls_735,
+spr_cga_falls_622,art/fx/spr_cga_falls_622.png,Струя водопада,9,52,0,0,add,true,falls_622,
+spr_cga_falls_205,art/fx/spr_cga_falls_205.png,Струя водопада,9,58,0,0,add,true,falls_205,
+spr_cga_falls_760,art/fx/spr_cga_falls_760.png,Струя водопада,8,55,0,0,add,true,falls_760,
+spr_cga_ripple_205,art/fx/spr_cga_ripple_205.png,Брызги у воды,103,61,51,30,add,true,ripple_205,
+spr_cga_ripple_591,art/fx/spr_cga_ripple_591.png,Брызги у воды,103,61,51,30,add,true,ripple_591,
+spr_cga_ripple_756,art/fx/spr_cga_ripple_756.png,Брызги у воды,103,61,51,30,add,true,ripple_756,
+spr_cga_ripple_326,art/fx/spr_cga_ripple_326.png,Брызги у воды,103,61,51,30,add,true,ripple_326,
+spr_cga_farfires,art/fx/spr_cga_farfires.png,Далёкие огни,759,781,0,0,add,true,farfires,
+spr_cga_roots_glow,art/fx/spr_cga_roots_glow.png,Свет в корнях,769,638,0,0,add,true,roots_glow,
+spr_cga_guard_amber,art/fx/spr_cga_guard_amber.png,Свет за стражем,173,173,86,86,add,true,guard_amber,
+spr_cga_max_amber,art/fx/spr_cga_max_amber.png,Свет за Макс,137,115,68,57,add,true,max_amber,
+spr_cga_shards,art/fx/spr_cga_shards.png,Золотая пыль над ареной,108,117,0,0,add,true,shards,
+spr_cga_seal_shadow,art/fx/spr_cga_seal_shadow.png,Тень печати,381,385,190,192,normal,true,seal_shadow,
+spr_cga_seal_halo,art/fx/spr_cga_seal_halo.png,Янтарный ореол,331,353,165,176,add,true,seal_halo,
+spr_cga_seal_runes,art/fx/spr_cga_seal_runes.png,Кольцо рун,229,229,114,114,add,true,seal_runes,
+spr_cga_seal,art/new/spr_cga_seal.png,Глиняная печать,122,122,61,122,normal,true,seal,source/seal.png
+spr_cga_seal_glow,art/fx/spr_cga_seal_glow.png,Сияние спирали,164,147,82,81,add,true,seal_glow,
+spr_cga_seal_stars,art/fx/spr_cga_seal_stars.png,Искры вокруг печати,240,233,124,110,add,true,seal_stars,
+spr_cga_seal_trail,art/fx/spr_cga_seal_trail.png,След золотых искр,63,123,0,0,add,true,seal_trail,
+spr_cga_ledge_m1,art/ground/spr_cga_ledge_m1.png,Уступ M1,100,28,0,3,normal,true,ledge_m1,spr_cave_ledge
+spr_cga_ledge_m2,art/ground/spr_cga_ledge_m2.png,Уступ M2,100,28,0,3,normal,true,ledge_m2,spr_cave_ledge
+spr_cga_brace_small,art/new/spr_cga_brace_small.png,Опора с самоцветом,62,34,31,0,normal,true,brace,source/brace.png
+spr_cga_ledge_m3,art/ground/spr_cga_ledge_m3.png,Уступ M3,90,28,0,3,normal,true,ledge_m3,spr_cave_ledge
+spr_cga_ledge_m4,art/ground/spr_cga_ledge_m4.png,Уступ M4,108,28,0,3,normal,true,ledge_m4,spr_cave_ledge
+spr_cga_ledge_s1,art/ground/spr_cga_ledge_s1.png,Уступ S1,80,28,0,3,normal,true,ledge_s1,spr_cave_ledge
+spr_cga_ledge_u1,art/ground/spr_cga_ledge_u1.png,Уступ U1,120,28,0,3,normal,true,ledge_u1,spr_cave_ledge
+spr_cga_ledge_u2,art/ground/spr_cga_ledge_u2.png,Уступ U2,100,28,0,3,normal,true,ledge_u2,spr_cave_ledge
+spr_cga_ledge_u3,art/ground/spr_cga_ledge_u3.png,Уступ U3,100,28,0,3,normal,true,ledge_u3,spr_cave_ledge
+spr_cga_ledge_u4,art/ground/spr_cga_ledge_u4.png,Уступ U4,100,28,0,3,normal,true,ledge_u4,spr_cave_ledge
+spr_cga_ledge_u5,art/ground/spr_cga_ledge_u5.png,Уступ U5,100,28,0,3,normal,true,ledge_u5,spr_cave_ledge
+spr_cga_brace_large,art/new/spr_cga_brace_large.png,Опора с самоцветом,78,43,39,0,normal,true,brace,source/brace.png
+spr_cga_ledge_summit,art/ground/spr_cga_ledge_summit.png,Уступ SUMMIT,528,28,0,3,normal,true,ledge_summit,spr_cave_ledge
+spr_cga_west_trim,art/ground/spr_cga_west_trim.png,Оковка входа,32,80,0,0,normal,true,west_trim,
+spr_cga_spiral,art/new/spr_cga_spiral.png,Медальон со спиралью,23,24,11,24,normal,true,spiral,source/spiral.png
+spr_cga_amber_lock,art/fx/spr_cga_amber_lock.png,Свет медальона,52,71,16,35,add,true,amber_lock,
+spr_cga_east_trim,art/ground/spr_cga_east_trim.png,Оковка выхода,32,60,0,0,normal,true,east_trim,
+spr_cga_frost_lock,art/fx/spr_cga_frost_lock.png,Свет медальона,51,71,35,35,add,true,frost_lock,
+spr_cga_cave_stalag_big_01,art/variants/spr_cga_cave_stalag_big_01.png,Большие сталагмиты,73,83,36,83,normal,true,stalag_big,spr_cave_deco_stalag_big
+spr_cga_fern_01,art/new/spr_cga_fern_01.png,Скалы и папоротник,101,85,50,85,normal,true,fern,source/fern.png
+spr_cga_jewel_01,art/new/spr_cga_jewel_01.png,Аметист,34,34,17,34,normal,true,jewel,source/jewel.png
+spr_cga_cave_rock_small_02,art/variants/spr_cga_cave_rock_small_02.png,Камень,32,23,16,23,normal,true,rock_small,spr_cave_deco_rock_small
+spr_cga_shroom_01,art/new/spr_cga_shroom_01.png,Голубые грибы,27,23,13,23,normal,true,shroom,source/shroom.png
+spr_cga_cave_stalag_small_01,art/variants/spr_cga_cave_stalag_small_01.png,Малые сталагмиты,38,41,19,41,normal,true,stalag_small,spr_cave_deco_stalag_small
+spr_cga_fern_02,art/new/spr_cga_fern_02.png,Скалы и папоротник,56,47,28,47,normal,true,fern,source/fern.png
+spr_cga_cave_rock_small_03,art/variants/spr_cga_cave_rock_small_03.png,Камень,22,15,11,15,normal,true,rock_small,spr_cave_deco_rock_small
+spr_cga_candles_01,art/new/spr_cga_candles_01.png,Свечи,24,22,12,22,normal,true,candles,source/candles.png
+spr_cga_fern_03,art/new/spr_cga_fern_03.png,Скалы и папоротник,62,52,30,52,normal,true,fern,source/fern.png
+spr_cga_jewel_02,art/new/spr_cga_jewel_02.png,Аметист,29,29,14,29,normal,true,jewel,source/jewel.png
+spr_cga_shroom_02,art/new/spr_cga_shroom_02.png,Голубые грибы,30,25,15,25,normal,true,shroom,source/shroom.png
+spr_cga_cave_rock_big_01,art/variants/spr_cga_cave_rock_big_01.png,Крупный валун,56,43,28,43,normal,true,rock_big,spr_cave_deco_rock_big
+spr_cga_cave_stalag_big_02,art/variants/spr_cga_cave_stalag_big_02.png,Большие сталагмиты,85,97,42,97,normal,true,stalag_big,spr_cave_deco_stalag_big
+spr_cga_fern_04,art/new/spr_cga_fern_04.png,Скалы и папоротник,123,104,61,104,normal,true,fern,source/fern.png
+spr_cga_fern_05,art/new/spr_cga_fern_05.png,Скалы и папоротник,82,69,41,69,normal,true,fern,source/fern.png
+spr_cga_cave_rock_small_04,art/variants/spr_cga_cave_rock_small_04.png,Камень,36,26,18,26,normal,true,rock_small,spr_cave_deco_rock_small
+spr_cga_cave_rock_small_05,art/variants/spr_cga_cave_rock_small_05.png,Камень,18,13,9,13,normal,true,rock_small,spr_cave_deco_rock_small
+spr_cga_cave_stalag_big_03,art/variants/spr_cga_cave_stalag_big_03.png,Большие сталагмиты,93,105,46,105,normal,true,stalag_big,spr_cave_deco_stalag_big
+spr_cga_fern_06,art/new/spr_cga_fern_06.png,Скалы и папоротник,117,99,58,99,normal,true,fern,source/fern.png
+spr_cga_cave_rock_big_02,art/variants/spr_cga_cave_rock_big_02.png,Крупный валун,52,40,26,40,normal,true,rock_big,spr_cave_deco_rock_big
+spr_cga_fern_07,art/new/spr_cga_fern_07.png,Скалы и папоротник,101,85,50,85,normal,true,fern,source/fern.png
+spr_cga_cave_rock_small_06,art/variants/spr_cga_cave_rock_small_06.png,Камень,27,19,13,19,normal,true,rock_small,spr_cave_deco_rock_small
+spr_cga_fern_08,art/new/spr_cga_fern_08.png,Скалы и папоротник,48,41,24,41,normal,true,fern,source/fern.png
+spr_cga_fire,art/new/spr_cga_fire.png,Жаровня со спиралью,49,102,24,102,normal,true,fire,source/fire.png
+spr_cga_amber_01,art/new/spr_cga_amber_01.png,Янтарная друза,39,33,19,33,normal,true,amber,source/amber.png
+spr_cga_pots_01,art/new/spr_cga_pots_01.png,Сосуды с ростком,48,40,24,40,normal,true,pots,source/pots.png
+spr_cga_candles_02,art/new/spr_cga_candles_02.png,Свечи,20,18,10,18,normal,true,candles,source/candles.png
+spr_cga_shroom_03,art/new/spr_cga_shroom_03.png,Голубые грибы,27,22,13,22,normal,true,shroom,source/shroom.png
+spr_cga_candles_03,art/new/spr_cga_candles_03.png,Свечи,30,27,15,27,normal,true,candles,source/candles.png
+spr_cga_jewel_03,art/new/spr_cga_jewel_03.png,Аметист,30,30,15,30,normal,true,jewel,source/jewel.png
+spr_cga_cave_mush_c_01,art/variants/spr_cga_cave_mush_c_01.png,Малые грибы,20,13,10,13,normal,true,mush_c,spr_cave_deco_mush_c
+spr_cga_cave_mush_b_02,art/variants/spr_cga_cave_mush_b_02.png,Лиловые грибы,33,28,16,28,normal,true,mush_b,spr_cave_deco_mush_b
+spr_cga_cave_skull_01,art/variants/spr_cga_cave_skull_01.png,Череп,24,21,12,21,normal,true,skull,spr_cave_deco_skull
+spr_cga_cave_crystal_big_01,art/variants/spr_cga_cave_crystal_big_01.png,Крупный кристалл,56,44,28,44,normal,true,crystal_big,spr_cave_deco_crystal_big
+spr_cga_cave_mush_c_02,art/variants/spr_cga_cave_mush_c_02.png,Малые грибы,28,18,14,18,normal,true,mush_c,spr_cave_deco_mush_c
+spr_cga_pool_721,art/fx/spr_cga_pool_721.png,Отсвет у пола,127,63,63,31,add,true,pool_721,
+spr_cga_pool_812,art/fx/spr_cga_pool_812.png,Отсвет у пола,165,63,82,31,add,true,pool_812,
+spr_cga_pool_872,art/fx/spr_cga_pool_872.png,Отсвет у пола,135,63,67,31,add,true,pool_872,
+spr_cga_pool_475,art/fx/spr_cga_pool_475.png,Отсвет у пола,191,63,95,31,add,true,pool_475,
+spr_cga_pool_291,art/fx/spr_cga_pool_291.png,Отсвет у пола,163,63,81,31,add,true,pool_291,
+spr_cga_pool_185,art/fx/spr_cga_pool_185.png,Отсвет у пола,151,63,75,31,add,true,pool_185,
+spr_cga_pool_139,art/fx/spr_cga_pool_139.png,Отсвет у пола,131,63,65,31,add,true,pool_139,
+spr_cga_shadow_max,art/fx/spr_cga_shadow_max.png,Контактная тень Макс,33,7,16,3,normal,true,shadow_max,
+spr_cga_shadow_guardian,art/fx/spr_cga_shadow_guardian.png,Контактная тень стража,87,7,43,3,normal,true,shadow_guardian,
+spr_cga_shadow_110,art/fx/spr_cga_shadow_110.png,Контактная тень,59,7,29,3,normal,true,shadow_110,
+spr_cga_shadow_799,art/fx/spr_cga_shadow_799.png,Контактная тень,57,7,28,3,normal,true,shadow_799,
+spr_cga_shadow_194,art/fx/spr_cga_shadow_194.png,Контактная тень,63,7,31,3,normal,true,shadow_194,
+spr_cga_shadow_881,art/fx/spr_cga_shadow_881.png,Контактная тень,95,7,47,3,normal,true,shadow_881,
+spr_cga_shadow_249,art/fx/spr_cga_shadow_249.png,Контактная тень,25,7,12,3,normal,true,shadow_249,
+spr_cga_fern_09,art/new/spr_cga_fern_09.png,Скалы и папоротник,114,96,57,96,normal,true,fern,source/fern.png
+spr_cga_cave_stalag_big_04,art/variants/spr_cga_cave_stalag_big_04.png,Большие сталагмиты,70,79,35,79,normal,true,stalag_big,spr_cave_deco_stalag_big
+spr_cga_fern_10,art/new/spr_cga_fern_10.png,Скалы и папоротник,90,76,44,76,normal,true,fern,source/fern.png
+spr_cga_fern_11,art/new/spr_cga_fern_11.png,Скалы и папоротник,105,88,52,88,normal,true,fern,source/fern.png
+spr_cga_fern_12,art/new/spr_cga_fern_12.png,Скалы и папоротник,105,88,52,88,normal,true,fern,source/fern.png
+spr_cga_cave_stalag_big_05,art/variants/spr_cga_cave_stalag_big_05.png,Большие сталагмиты,74,84,37,84,normal,true,stalag_big,spr_cave_deco_stalag_big
+spr_cga_jewel_04,art/new/spr_cga_jewel_04.png,Аметист,36,36,18,36,normal,true,jewel,source/jewel.png
+spr_cga_shroom_04,art/new/spr_cga_shroom_04.png,Голубые грибы,24,20,12,20,normal,true,shroom,source/shroom.png
+spr_cga_lamp_light_814,art/fx/spr_cga_lamp_light_814.png,Свет фонаря,167,167,83,83,add,true,lamp_light_814,
+spr_cga_lamp_light_596,art/fx/spr_cga_lamp_light_596.png,Свет фонаря,119,119,59,59,add,true,lamp_light_596,
+spr_cga_lamp_light_329,art/fx/spr_cga_lamp_light_329.png,Свет фонаря,133,133,66,66,add,true,lamp_light_329,
+spr_cga_lamp_light_367,art/fx/spr_cga_lamp_light_367.png,Свет фонаря,165,165,82,82,add,true,lamp_light_367,
+spr_cga_lamp_light_114,art/fx/spr_cga_lamp_light_114.png,Свет фонаря,159,159,79,79,add,true,lamp_light_114,
+spr_cga_lamp_light_888,art/fx/spr_cga_lamp_light_888.png,Свет фонаря,143,143,71,71,add,true,lamp_light_888,
+spr_cga_lamp_light_344,art/fx/spr_cga_lamp_light_344.png,Свет фонаря,189,189,94,94,add,true,lamp_light_344,
+spr_cga_lamp_light_250,art/fx/spr_cga_lamp_light_250.png,Свет фонаря,149,149,74,74,add,true,lamp_light_250,
+spr_cga_lamp_light_294,art/fx/spr_cga_lamp_light_294.png,Свет фонаря,97,97,48,48,add,true,lamp_light_294,
+spr_cga_lamp_light_676,art/fx/spr_cga_lamp_light_676.png,Свет фонаря,153,153,76,76,add,true,lamp_light_676,
+spr_cga_light_147,art/fx/spr_cga_light_147.png,Свет · левая жаровня,205,205,102,102,add,true,light_147,
+spr_cga_light_799,art/fx/spr_cga_light_799.png,Свет · правая жаровня,185,185,92,92,add,true,light_799,
+spr_cga_light_880,art/fx/spr_cga_light_880.png,Свет · большой кристалл,141,141,70,70,add,true,light_880,
+spr_cga_light_721,art/fx/spr_cga_light_721.png,Свет · голубые грибы,73,73,36,36,add,true,light_721,
+spr_cga_light_760,art/fx/spr_cga_light_760.png,Свет · свечи справа,81,81,40,40,add,true,light_760,
+spr_cga_light_109,art/fx/spr_cga_light_109.png,Свет · янтарь,91,91,45,45,add,true,light_109,
+spr_cga_light_227,art/fx/spr_cga_light_227.png,Свет · свечи слева,67,67,33,33,add,true,light_227,
+spr_cga_light_285,art/fx/spr_cga_light_285.png,Свет · фонарь Макс,113,113,56,56,add,true,light_285,
+spr_cga_light_86,art/fx/spr_cga_light_86.png,Свет · аметист слева,109,109,54,54,add,true,light_86,
+spr_cga_light_158,art/fx/spr_cga_light_158.png,Свет · грибы шахты,75,75,37,37,add,true,light_158,
+spr_cga_light_713,art/fx/spr_cga_light_713.png,Свет · аметист справа,83,83,41,41,add,true,light_713,
+spr_cga_light_666,art/fx/spr_cga_light_666.png,Свет · грибы у лаза,55,55,27,27,add,true,light_666,
+spr_cga_light_387,art/fx/spr_cga_light_387.png,Свет · свечи шахты,91,91,45,45,add,true,light_387,
+spr_cga_flame_147,art/fx/spr_cga_flame_147.png,Искры над огнём,231,231,115,115,add,true,flame_147,
+spr_cga_flame_800,art/fx/spr_cga_flame_800.png,Искры над огнём,231,231,115,115,add,true,flame_800,
+spr_cga_eyes,art/fx/spr_cga_eyes.png,Свет в глазах,35,23,17,11,add,true,eyes,
+spr_cga_chest,art/fx/spr_cga_chest.png,Спираль на груди,35,35,17,17,add,true,chest,
+spr_cga_sprites,art/fx/spr_cga_sprites.png,Холодные огоньки,654,764,0,0,add,true,sprites,
+spr_cga_mask_shaft,art/fx/spr_cga_mask_shaft.png,Маска шахты,960,540,0,0,mul,true,mask_shaft,
+spr_cga_mask_hall,art/fx/spr_cga_mask_hall.png,Маска арены,960,540,0,0,mul,true,mask_hall,
+spr_cga_exit_glow,art/fx/spr_cga_exit_glow.png,Свет из ледяного зала,93,125,70,62,add,true,exit_glow,

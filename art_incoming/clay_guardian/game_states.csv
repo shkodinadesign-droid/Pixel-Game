@@ -1,0 +1,42 @@
+id,condition,subject,anchor,x,y,width,height,steps,event,note_ru
+entry,"global.side_spawn != ""trial2"" before Create",obj_max_side,top_left_hitbox,8,980,14,40,,Create_0,Нижний вход из rm_cave
+return,"global.side_spawn == ""trial2"" before Create",obj_max_side,top_left_hitbox,890,68,14,40,,Create_0,Вход сверху из ледяного зала. facing = -1
+entry_slab,instance_exists(slab),slab,top_left_hitbox,0,940,32,slab.y2-940,50,Step_0,Создаётся при max_side.x > 70 в enter. В closing низ плиты идёт от 941 до 1020. Рисовать только видимую часть
+exit_block,instance_exists(exit_block),exit_block,top_left_hitbox,928,48,32,60,,Create_0,Есть до finish_win(). После победы обе преграды отсутствуют
+wake_trigger,"state == ""lump"" && !global.control_locked && max_cx() > 290",obj_clay_arena,center_x_threshold,290,,,,,Step_0,Строго правее порога. Остановить Макс для пробуждения
+max_sample,"state == ""wake"" && t == 65",obj_max_side,top_left_hitbox,284,980,14,40,,Step_0,Контрольный пример. При движении не фиксировать координаты
+max_draw,instance_exists(max_side),spr_max_idle_right | spr_max_idle_left | spr_max_walk_right | spr_max_walk_left,sprite_origin,max_side.x-9,max_side.y-7,,,,obj_max_side/Draw_0,"В эскизе (275,973). Учитывать поворот, прыжок и мигание"
+belt,global.has_lantern && !global.lantern_away,obj_max_side,center,cave_lantern_x(max_side),cave_lantern_y(max_side),5,7,,obj_max_side/Draw_0,"В эскизе (285,1005). X = max_side.x + 7 - facing * 6. Y = max_side.y + 25"
+guardian_wake,"state == ""wake""",spr_clay_guardian,foot_origin,480,1020,,,75,Draw_73,Пробуждение. До t=60 есть дрожание. На t=65 кадр 3 или 4. После t=74 начинается talk1
+guardian_idle,"g_mood == ""angry"" && g_arm >= 0.6 && g_arm_up <= 0.02",spr_clay_guardian,foot_origin,gx + jitterX,F + jitterY,,,,Draw_73,"Оба смещения равны тем, что использует cave_draw_clay. При привязке света не вызывать random_range повторно"
+transform,"state == ""transform""",spr_clay_guardian | spr_clay_ball,center,gx,F-gr,,,45,Step_0,"gr меняется от 44 до 28 за 40 шагов. Далее to_edge, движение до X 900"
+roll,"state == ""p1""",spr_clay_ball,center,gx,992,56,56,,Draw_73,X 60…900 с учётом радиуса 28. Зона урона радиусом 24. В stun урона нет. При spin есть визуальная тряска
+guard_left,"state == ""p2"" || state == ""p3""",spr_clay_guardian,foot_origin,74,1020,,,,Draw_73,"Волны, замах и удар видны у левого края. При затоплении страж может скрыться под глиной"
+wave_1,"state == ""p2"" && wave_i == 0",rocks,target_center_x,"clamp(max_cx(),130,890)",r.gy,52,44,60,Step_0,"4 цели на шагах волны 0, 75, 150, 225. steps = длительность предупреждения"
+wave_2,"state == ""p2"" && wave_i == 1",rocks,target_center_x,120+80*i,r.gy,52,44,55,Step_0,10 целей с i=0…9 через 14 шагов. После падения рассыпаются
+wave_3,"state == ""p2"" && wave_i == 2",rocks,target_center_x,150|250|358|460|680|780|870,r.gy,52,44,80,Step_0,7 целей через 3 шага. Просвет от X 486 до 654
+shadow,"r.st == ""warn"" || r.st == ""fall""",rocks,ellipse_top_left,r.x-hw,r.gy-5,2*hw,8,,Draw_73,"hw = 52*(0.3 + 0.25*k). В warn k = r.t/r.warn, в fall k = 1. Крошка начинается с Y 564"
+fall,"r.st == ""fall"" || r.st == ""crumble""",spr_cave_rock,draw_top_left,r.x-30,r.y-4,60,50,,Draw_73,При старте падения r.y = 520. Коллайдер 52×44. Обычный камень рассыпается за 18 шагов
+start_p3,start_p3(),obj_max_side,top_left_hitbox,233,980,14,40,,Create_0,Третья фаза начинается с пола. Задержка глины 150 шагов
+B1_fall,start_p3(),rocks,target_center_x,358,1020,52,44,60,Create_0,"Упреждение в шагах, stay = true. После приземления переходит в kind rock"
+B1,"kind == ""rock"" && x1 == 332",obj_side_solid,top_left_hitbox,332,976,52,44,,Draw_0,"Остаётся после посадки глыбы, при сбросе p3 и повторном посещении после победы"
+B1_draw,"kind == ""rock"" && x1 == 332",spr_cave_rock,draw_top_left,328,972,60,50,,Draw_0,"Та же глыба, отрисовка поверх соответствующего коллайдера один раз"
+B2_fall,start_p3(),rocks,target_center_x,600,1020,52,44,85,Create_0,"Упреждение в шагах, stay = true. После приземления переходит в kind rock"
+B2,"kind == ""rock"" && x1 == 574",obj_side_solid,top_left_hitbox,574,976,52,44,,Draw_0,"Остаётся после посадки глыбы, при сбросе p3 и повторном посещении после победы"
+B2_draw,"kind == ""rock"" && x1 == 574",spr_cave_rock,draw_top_left,570,972,60,50,,Draw_0,"Та же глыба, отрисовка поверх соответствующего коллайдера один раз"
+clay,clay_y < F,clay,surface_start,0,clay_y,960,F-clay_y,,Draw_73,"Поверх стража, окружения и камней. Кромка ±2. Подъём от 1020 до 124 со скоростью 0.6…2.6 px за шаг"
+checkpoint,"state == ""p3"" && max_side.on_ground && max_side.y + 40 <= 541",clay_cp,foot_y_threshold,,541,,,,Step_0,Условие сохранения контрольной точки. Выход в шахту через X 760…928
+clay_hit,"state == ""p3"" && max_side.y + 40 > clay_y + 6",hurt(true),foot_y_threshold,,clay_y+6,,,,Step_0,Глина вызывает немедленный запуск сброса независимо от остатка сердечек
+retry_1,"hit_t == 30 && state == ""p1""",obj_max_side,top_left_hitbox,160,980,14,40,,Step_0,"start_p1(). Первый прокат, шар справа"
+retry_2,"hit_t == 30 && state == ""p2""",obj_max_side,top_left_hitbox,480,980,14,40,,Step_0,wave_i = 0. Начинается первая волна
+retry_3a,"hit_t == 30 && state == ""p3"" && !clay_cp",obj_max_side,top_left_hitbox,233,980,14,40,,Step_0,Глина Y 1020. Обе глыбы на месте. Пауза 60 шагов
+retry_3b,"hit_t == 30 && state == ""p3"" && clay_cp",obj_max_side,top_left_hitbox,700,500,14,40,,Step_0,Глина Y 630. Обе глыбы на месте. Пауза 60 шагов
+win_trigger,"state == ""p3"" && max_side.on_ground && max_side.y + 40 <= 109 && max_side.x >= 806",obj_max_side,left_x_and_foot_y_threshold,806,109,,,60,Step_0,Начало win_still. Остановка на 60 шагов
+drain,"state == ""win_drain""",spr_clay_guardian,foot_origin,"lerp(72,480,min(1,t/110))",1020,,,120,Step_0,Глина уходит от Y 124 до 1022 за 110 шагов. На шаге 120 начинается talk_win
+guard_done,"state == ""talk_win"" || state == ""done""",spr_clay_guardian,foot_origin,480,1020,,,,Draw_73,"В разговоре смущённый кадр 9, после разговора спокойный 8"
+exit_light,"state == ""done""",cave_light_circle,center,944,78,180,180,,Draw_73,Исходная подсветка открытого прохода радиусом 90. Один раз
+to_ice,"state == ""done"" && !global.control_locked && max_side.x >= 912 && max_side.y + 40 <= 109",obj_max_side,left_x_and_foot_y_threshold,912,109,,,,Step_0,Переход в rm_trial_2_ice
+ice_spawn,room_goto(rm_trial_2_ice),obj_max,target_room_top_left,464,430,,,,Step_0,Координаты уже в ледяном зале. Направление up
+to_cave,"(state == ""enter"" || state == ""done"") && !global.control_locked && max_side.x <= 0 && left_pressed",obj_max_side,left_x_threshold,0,,,,,Step_0,"Удерживать стрелку влево или A. Переход в rm_cave с global.side_spawn = ""right"""
+retry_label,retry_t > 0,Ещё раз!,gui_center,gui_width/2,70,,,80,Draw_64,Текст поверх сцены в координатах GUI
+win_plate,banner_t > 0,ui_plate,gui_top_left,gui_width/2-190,90,380,78,240,Draw_64,Текстовые центры Y 118 и 146. Не встраивать в фон

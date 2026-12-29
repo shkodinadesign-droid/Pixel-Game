@@ -1,0 +1,83 @@
+id,order,sprite,label,layer,event,source,condition,x,y,ox,oy,sx,sy,width,height,left,top,blend,file,kind,live,anchor,sourcePath,rawScale,rawTint
+C003,3,spr_cga_mist,Сиреневая дымка,Дальние огни,Draw_0,свет,всегда,119,372,0,0,1,1,571,688,119,372,add,art/fx/spr_cga_mist.png,mist,,,,1,FFFFFF
+C004,4,spr_cga_river,Блики на озере,Дальние огни,Draw_0,свет,всегда,108,931,0,0,1,1,758,80,108,931,add,art/fx/spr_cga_river.png,river,,,,1,FFFFFF
+C005,5,spr_cga_spray_205,Водяная пыль,Дальние огни,Draw_0,свет,всегда,205,951,30,93,1,1,61,105,175,858,add,art/fx/spr_cga_spray_205.png,spray_205,,,,1,FFFFFF
+C006,6,spr_cga_spray_759,Водяная пыль,Дальние огни,Draw_0,свет,всегда,759,951,30,165,1,1,61,177,729,786,add,art/fx/spr_cga_spray_759.png,spray_759,,,,1,FFFFFF
+C007,7,spr_cga_spray_594,Водяная пыль,Дальние огни,Draw_0,свет,всегда,594,951,38,13,1,1,77,25,556,938,add,art/fx/spr_cga_spray_594.png,spray_594,,,,1,FFFFFF
+C008,8,spr_cga_spray_228,Водяная пыль,Дальние огни,Draw_0,свет,всегда,228,346,38,264,1,1,77,276,190,82,add,art/fx/spr_cga_spray_228.png,spray_228,,,,1,FFFFFF
+C009,9,spr_cga_spray_627,Водяная пыль,Дальние огни,Draw_0,свет,всегда,627,444,30,120,1,1,61,132,597,324,add,art/fx/spr_cga_spray_627.png,spray_627,,,,1,FFFFFF
+C010,10,spr_cga_spray_736,Водяная пыль,Дальние огни,Draw_0,свет,всегда,736,244,22,142,1,1,45,154,714,102,add,art/fx/spr_cga_spray_736.png,spray_736,,,,1,FFFFFF
+C011,11,spr_cga_spray_438,Водяная пыль,Дальние огни,Draw_0,свет,всегда,438,408,30,136,1,1,61,148,408,272,add,art/fx/spr_cga_spray_438.png,spray_438,,,,1,FFFFFF
+C012,12,spr_cga_dust,Пылинки в глубине,Дальние огни,Draw_0,свет,всегда,46,54,0,0,1,1,866,944,46,54,add,art/fx/spr_cga_dust.png,dust,,,,1,FFFFFF
+C084,84,spr_cga_moon,Лунный свет в шахте,"Луч, водопады и самоцветы",Draw_0,свет,всегда,553,22,209,1,1,1,230,422,344,21,add,art/fx/spr_cga_moon.png,moon,,,,1,FFFFFF
+C085,85,spr_cga_reflex,Свет за мостом,"Луч, водопады и самоцветы",Draw_0,свет,всегда,680,131,0,0,1,1,91,316,680,131,add,art/fx/spr_cga_reflex.png,reflex,,,,1,FFFFFF
+C086,86,spr_cga_breach,Ореол трещины,"Луч, водопады и самоцветы",Draw_0,свет,всегда,555,42,222,42,1,1,303,393,333,0,add,art/fx/spr_cga_breach.png,breach,,,,1,FFFFFF
+C087,87,spr_cga_dust_moon,Пыльца в луче,"Луч, водопады и самоцветы",Draw_0,свет,всегда,153,48,0,0,1,1,622,505,153,48,add,art/fx/spr_cga_dust_moon.png,dust_moon,,,,1,FFFFFF
+C088,88,spr_cga_falls_229,Струя водопада,"Луч, водопады и самоцветы",Draw_0,свет,всегда,225,224,0,0,1,1,9,61,225,224,add,art/fx/spr_cga_falls_229.png,falls_229,,,,1,FFFFFF
+C089,89,spr_cga_falls_434,Струя водопада,"Луч, водопады и самоцветы",Draw_0,свет,всегда,430,355,0,0,1,1,8,67,430,355,add,art/fx/spr_cga_falls_434.png,falls_434,,,,1,FFFFFF
+C090,90,spr_cga_falls_735,Струя водопада,"Луч, водопады и самоцветы",Draw_0,свет,всегда,731,179,0,0,1,1,9,57,731,179,add,art/fx/spr_cga_falls_735.png,falls_735,,,,1,FFFFFF
+C091,91,spr_cga_falls_622,Струя водопада,"Луч, водопады и самоцветы",Draw_0,свет,всегда,618,401,0,0,1,1,9,52,618,401,add,art/fx/spr_cga_falls_622.png,falls_622,,,,1,FFFFFF
+C092,92,spr_cga_falls_205,Струя водопада,"Луч, водопады и самоцветы",Draw_0,свет,всегда,201,881,0,0,1,1,9,58,201,881,add,art/fx/spr_cga_falls_205.png,falls_205,,,,1,FFFFFF
+C093,93,spr_cga_falls_760,Струя водопада,"Луч, водопады и самоцветы",Draw_0,свет,всегда,756,802,0,0,1,1,8,55,756,802,add,art/fx/spr_cga_falls_760.png,falls_760,,,,1,FFFFFF
+C094,94,spr_cga_ripple_205,Брызги у воды,"Луч, водопады и самоцветы",Draw_0,свет,всегда,205,951,51,30,1,1,103,61,154,921,add,art/fx/spr_cga_ripple_205.png,ripple_205,,,,1,FFFFFF
+C095,95,spr_cga_ripple_591,Брызги у воды,"Луч, водопады и самоцветы",Draw_0,свет,всегда,591,953,51,30,1,1,103,61,540,923,add,art/fx/spr_cga_ripple_591.png,ripple_591,,,,1,FFFFFF
+C096,96,spr_cga_ripple_756,Брызги у воды,"Луч, водопады и самоцветы",Draw_0,свет,всегда,756,951,51,30,1,1,103,61,705,921,add,art/fx/spr_cga_ripple_756.png,ripple_756,,,,1,FFFFFF
+C097,97,spr_cga_ripple_326,Брызги у воды,"Луч, водопады и самоцветы",Draw_0,свет,всегда,326,953,51,30,1,1,103,61,275,923,add,art/fx/spr_cga_ripple_326.png,ripple_326,,,,1,FFFFFF
+C098,98,spr_cga_farfires,Далёкие огни,"Луч, водопады и самоцветы",Draw_0,свет,всегда,92,131,0,0,1,1,759,781,92,131,add,art/fx/spr_cga_farfires.png,farfires,,,,1,FFFFFF
+C099,99,spr_cga_roots_glow,Свет в корнях,"Луч, водопады и самоцветы",Draw_0,свет,всегда,0,27,0,0,1,1,769,638,0,27,add,art/fx/spr_cga_roots_glow.png,roots_glow,,,,1,FFFFFF
+C100,100,spr_cga_guard_amber,Свет за стражем,"Луч, водопады и самоцветы",Draw_0,свет,позиция стража,474,950,86,86,1,1,173,173,388,864,add,art/fx/spr_cga_guard_amber.png,guard_amber,guardAmber,"gx − 6, F − 70, яркость g_eye",,1,FFFFFF
+C101,101,spr_cga_max_amber,Свет за Макс,"Луч, водопады и самоцветы",Draw_0,свет,фонарь Макс,294,992,68,57,1,1,137,115,226,935,add,art/fx/spr_cga_max_amber.png,max_amber,beltBack,"фонарь + (9 × facing, −13)",,1,FFFFFF
+C102,102,spr_cga_shards,Золотая пыль над ареной,"Луч, водопады и самоцветы",Draw_0,свет,всегда,422,853,0,0,1,1,108,117,422,853,add,art/fx/spr_cga_shards.png,shards,,,,1,FFFFFF
+C103,103,spr_cga_seal_shadow,Тень печати,Печать стража,Draw_0,тень,всегда,480,763,190,192,1,1,381,385,290,571,normal,art/fx/spr_cga_seal_shadow.png,seal_shadow,,,,1,FFFFFF
+C104,104,spr_cga_seal_halo,Янтарный ореол,Печать стража,Draw_0,свет,всегда,480,763,165,176,1,1,331,353,315,587,add,art/fx/spr_cga_seal_halo.png,seal_halo,,,,1,FFFFFF
+C105,105,spr_cga_seal_runes,Кольцо рун,Печать стража,Draw_0,свет,всегда,480,763,114,114,1,1,229,229,366,649,add,art/fx/spr_cga_seal_runes.png,seal_runes,,,,1,FFFFFF
+C107,107,spr_cga_seal_glow,Сияние спирали,Печать стража,Draw_0,свет,всегда,480,763,82,81,1,1,164,147,398,682,add,art/fx/spr_cga_seal_glow.png,seal_glow,,,,1,FFFFFF
+C108,108,spr_cga_seal_stars,Искры вокруг печати,Печать стража,Draw_0,свет,всегда,480,763,124,110,1,1,240,233,356,653,add,art/fx/spr_cga_seal_stars.png,seal_stars,,,,1,FFFFFF
+C109,109,spr_cga_seal_trail,След золотых искр,Печать стража,Draw_0,свет,всегда,452,840,0,0,1,1,63,123,452,840,add,art/fx/spr_cga_seal_trail.png,seal_trail,,,,1,FFFFFF
+C131,131,spr_cga_amber_lock,Свет медальона,Медальоны и ворота,Draw_0,свет,вход полностью закрыт,16,980,16,35,1,1,52,71,0,945,add,art/fx/spr_cga_amber_lock.png,amber_lock,westFx,,,1,FFFFFF
+C134,134,spr_cga_frost_lock,Свет медальона,Медальоны и ворота,Draw_0,свет,instance_exists(exit_block),944,78,35,35,1,1,51,71,909,43,add,art/fx/spr_cga_frost_lock.png,frost_lock,eastFx,,,1,FFFFFF
+C172,172,spr_cga_pool_721,Отсвет у пола,"Камни, растения и жаровни",Draw_0,свет,всегда,721,1018,63,31,1,1,127,63,658,987,add,art/fx/spr_cga_pool_721.png,pool_721,,,,1,FFFFFF
+C173,173,spr_cga_pool_812,Отсвет у пола,"Камни, растения и жаровни",Draw_0,свет,всегда,812,1018,82,31,1,1,165,63,730,987,add,art/fx/spr_cga_pool_812.png,pool_812,,,,1,FFFFFF
+C174,174,spr_cga_pool_872,Отсвет у пола,"Камни, растения и жаровни",Draw_0,свет,всегда,872,1018,67,31,1,1,135,63,805,987,add,art/fx/spr_cga_pool_872.png,pool_872,,,,1,FFFFFF
+C175,175,spr_cga_pool_475,Отсвет у пола,"Камни, растения и жаровни",Draw_0,свет,позиция стража,475,1018,95,31,1,1,191,63,380,987,add,art/fx/spr_cga_pool_475.png,pool_475,guardPool,"gx − 5, F − 2, яркость g_arm",,1,FFFFFF
+C176,176,spr_cga_pool_291,Отсвет у пола,"Камни, растения и жаровни",Draw_0,свет,фонарь Макс и опора,291,1018,81,31,1,1,163,63,210,987,add,art/fx/spr_cga_pool_291.png,pool_291,beltPool,"центр Макс, низ коллайдера − 2",,1,FFFFFF
+C177,177,spr_cga_pool_185,Отсвет у пола,"Камни, растения и жаровни",Draw_0,свет,всегда,185,1018,75,31,1,1,151,63,110,987,add,art/fx/spr_cga_pool_185.png,pool_185,,,,1,FFFFFF
+C178,178,spr_cga_pool_139,Отсвет у пола,"Камни, растения и жаровни",Draw_0,свет,всегда,139,1018,65,31,1,1,131,63,74,987,add,art/fx/spr_cga_pool_139.png,pool_139,,,,1,FFFFFF
+C179,179,spr_cga_shadow_max,Контактная тень Макс,"Камни, растения и жаровни",Draw_0,тень,Макс на опоре,291,1019,16,3,1,1,33,7,275,1016,normal,art/fx/spr_cga_shadow_max.png,shadow_max,shadowMax,"центр Макс, низ коллайдера − 1",,1,FFFFFF
+C180,180,spr_cga_shadow_guardian,Контактная тень стража,"Камни, растения и жаровни",Draw_0,тень,позиция стража,480,1019,43,3,1,1,87,7,437,1016,normal,art/fx/spr_cga_shadow_guardian.png,shadow_guardian,shadowGuardian,"gx, F − 1. X-масштаб по gr / 44",,1,FFFFFF
+C181,181,spr_cga_shadow_110,Контактная тень,"Камни, растения и жаровни",Draw_0,тень,всегда,110,1019,29,3,1,1,59,7,81,1016,normal,art/fx/spr_cga_shadow_110.png,shadow_110,,,,1,FFFFFF
+C182,182,spr_cga_shadow_799,Контактная тень,"Камни, растения и жаровни",Draw_0,тень,всегда,799,1019,28,3,1,1,57,7,771,1016,normal,art/fx/spr_cga_shadow_799.png,shadow_799,,,,1,FFFFFF
+C183,183,spr_cga_shadow_194,Контактная тень,"Камни, растения и жаровни",Draw_0,тень,всегда,194,1019,31,3,1,1,63,7,163,1016,normal,art/fx/spr_cga_shadow_194.png,shadow_194,,,,1,FFFFFF
+C184,184,spr_cga_shadow_881,Контактная тень,"Камни, растения и жаровни",Draw_0,тень,всегда,881,1019,47,3,1,1,95,7,834,1016,normal,art/fx/spr_cga_shadow_881.png,shadow_881,,,,1,FFFFFF
+C185,185,spr_cga_shadow_249,Контактная тень,"Камни, растения и жаровни",Draw_0,тень,всегда,249,1019,12,3,1,1,25,7,237,1016,normal,art/fx/spr_cga_shadow_249.png,shadow_249,,,,1,FFFFFF
+C197,197,spr_cga_lamp_light_814,Свет фонаря,Свет фонарей,Draw_73,свет,всегда,814,262,83,83,1,1,167,167,731,179,add,art/fx/spr_cga_lamp_light_814.png,lamp_light_814,,,,1,FFFFFF
+C198,198,spr_cga_lamp_light_596,Свет фонаря,Свет фонарей,Draw_73,свет,всегда,596,214,59,59,1,1,119,119,537,155,add,art/fx/spr_cga_lamp_light_596.png,lamp_light_596,,,,1,FFFFFF
+C199,199,spr_cga_lamp_light_329,Свет фонаря,Свет фонарей,Draw_73,свет,всегда,329,104,66,66,1,1,133,133,263,38,add,art/fx/spr_cga_lamp_light_329.png,lamp_light_329,,,,1,FFFFFF
+C200,200,spr_cga_lamp_light_367,Свет фонаря,Свет фонарей,Draw_73,свет,всегда,367,215,82,82,1,1,165,165,285,133,add,art/fx/spr_cga_lamp_light_367.png,lamp_light_367,,,,1,FFFFFF
+C201,201,spr_cga_lamp_light_114,Свет фонаря,Свет фонарей,Draw_73,свет,всегда,114,389,79,79,1,1,159,159,35,310,add,art/fx/spr_cga_lamp_light_114.png,lamp_light_114,,,,1,FFFFFF
+C202,202,spr_cga_lamp_light_888,Свет фонаря,Свет фонарей,Draw_73,свет,всегда,888,480,71,71,1,1,143,143,817,409,add,art/fx/spr_cga_lamp_light_888.png,lamp_light_888,,,,1,FFFFFF
+C203,203,spr_cga_lamp_light_344,Свет фонаря,Свет фонарей,Draw_73,свет,всегда,344,726,94,94,1,1,189,189,250,632,add,art/fx/spr_cga_lamp_light_344.png,lamp_light_344,,,,1,FFFFFF
+C204,204,spr_cga_lamp_light_250,Свет фонаря,Свет фонарей,Draw_73,свет,всегда,250,797,74,74,1,1,149,149,176,723,add,art/fx/spr_cga_lamp_light_250.png,lamp_light_250,,,,1,FFFFFF
+C205,205,spr_cga_lamp_light_294,Свет фонаря,Свет фонарей,Draw_73,свет,всегда,294,692,48,48,1,1,97,97,246,644,add,art/fx/spr_cga_lamp_light_294.png,lamp_light_294,,,,1,FFFFFF
+C206,206,spr_cga_lamp_light_676,Свет фонаря,Свет фонарей,Draw_73,свет,всегда,676,709,76,76,1,1,153,153,600,633,add,art/fx/spr_cga_lamp_light_676.png,lamp_light_676,,,,1,FFFFFF
+C207,207,spr_cga_light_147,Свет · левая жаровня,Свечение и искры,Draw_73,свет,всегда,147,944,102,102,1,1,205,205,45,842,add,art/fx/spr_cga_light_147.png,light_147,,,,1,FFFFFF
+C208,208,spr_cga_light_799,Свет · правая жаровня,Свечение и искры,Draw_73,свет,всегда,799,945,92,92,1,1,185,185,707,853,add,art/fx/spr_cga_light_799.png,light_799,,,,1,FFFFFF
+C209,209,spr_cga_light_880,Свет · большой кристалл,Свечение и искры,Draw_73,свет,всегда,880,996,70,70,1,1,141,141,810,926,add,art/fx/spr_cga_light_880.png,light_880,,,,1,FFFFFF
+C210,210,spr_cga_light_721,Свет · голубые грибы,Свечение и искры,Draw_73,свет,всегда,721,1006,36,36,1,1,73,73,685,970,add,art/fx/spr_cga_light_721.png,light_721,,,,1,FFFFFF
+C211,211,spr_cga_light_760,Свет · свечи справа,Свечение и искры,Draw_73,свет,всегда,760,1006,40,40,1,1,81,81,720,966,add,art/fx/spr_cga_light_760.png,light_760,,,,1,FFFFFF
+C212,212,spr_cga_light_109,Свет · янтарь,Свечение и искры,Draw_73,свет,всегда,109,1001,45,45,1,1,91,91,64,956,add,art/fx/spr_cga_light_109.png,light_109,,,,1,FFFFFF
+C213,213,spr_cga_light_227,Свет · свечи слева,Свечение и искры,Draw_73,свет,всегда,227,1006,33,33,1,1,67,67,194,973,add,art/fx/spr_cga_light_227.png,light_227,,,,1,FFFFFF
+C214,214,spr_cga_light_285,Свет · фонарь Макс,Свечение и искры,Draw_73,свет,фонарь Макс,285,1005,56,56,1,1,113,113,229,949,add,art/fx/spr_cga_light_285.png,light_285,beltLight,cave_lantern_x/y,,1,FFFFFF
+C215,215,spr_cga_light_86,Свет · аметист слева,Свечение и искры,Draw_73,свет,всегда,86,518,54,54,1,1,109,109,32,464,add,art/fx/spr_cga_light_86.png,light_86,,,,1,FFFFFF
+C216,216,spr_cga_light_158,Свет · грибы шахты,Свечение и искры,Draw_73,свет,всегда,158,526,37,37,1,1,75,75,121,489,add,art/fx/spr_cga_light_158.png,light_158,,,,1,FFFFFF
+C217,217,spr_cga_light_713,Свет · аметист справа,Свечение и искры,Draw_73,свет,всегда,713,524,41,41,1,1,83,83,672,483,add,art/fx/spr_cga_light_713.png,light_713,,,,1,FFFFFF
+C218,218,spr_cga_light_666,Свет · грибы у лаза,Свечение и искры,Draw_73,свет,всегда,666,526,27,27,1,1,55,55,639,499,add,art/fx/spr_cga_light_666.png,light_666,,,,1,FFFFFF
+C219,219,spr_cga_light_387,Свет · свечи шахты,Свечение и искры,Draw_73,свет,всегда,387,522,45,45,1,1,91,91,342,477,add,art/fx/spr_cga_light_387.png,light_387,,,,1,FFFFFF
+C220,220,spr_cga_flame_147,Искры над огнём,Свечение и искры,Draw_73,свет,всегда,147,940,115,115,1,1,231,231,32,825,add,art/fx/spr_cga_flame_147.png,flame_147,,,,1,FFFFFF
+C221,221,spr_cga_flame_800,Искры над огнём,Свечение и искры,Draw_73,свет,всегда,800,940,115,115,1,1,231,231,685,825,add,art/fx/spr_cga_flame_800.png,flame_800,,,,1,FFFFFF
+C222,222,spr_cga_eyes,Свет в глазах,Свечение и искры,Draw_73,свет,страж стоит с опущенными руками,487,960,17,11,1,1,35,23,470,949,add,art/fx/spr_cga_eyes.png,eyes,eyes,"X стража + 7, Y ног − 60",,1,FFFFFF
+C223,223,spr_cga_chest,Спираль на груди,Свечение и искры,Draw_73,свет,страж стоит с опущенными руками,487,985,17,17,1,1,35,35,470,968,add,art/fx/spr_cga_chest.png,chest,chest,"X стража + 7, Y ног − 35",,1,FFFFFF
+C224,224,spr_cga_sprites,Холодные огоньки,Свечение и искры,Draw_73,свет,всегда,103,220,0,0,1,1,654,764,103,220,add,art/fx/spr_cga_sprites.png,sprites,,,,1,FFFFFF
+C225,225,spr_cga_mask_shaft,Маска шахты,Виньетка,Draw_73,свет,всегда,0,0,0,0,1,1,960,540,0,0,mul,art/fx/spr_cga_mask_shaft.png,mask_shaft,grade,,,1,FFFFFF
+C226,226,spr_cga_mask_hall,Маска арены,Виньетка,Draw_73,свет,всегда,0,540,0,0,1,1,960,540,0,540,mul,art/fx/spr_cga_mask_hall.png,mask_hall,grade,,,1,FFFFFF
+C227,227,spr_cga_exit_glow,Свет из ледяного зала,Холод у выхода,Draw_73,свет,всегда,937,77,70,62,1,1,93,125,867,15,add,art/fx/spr_cga_exit_glow.png,exit_glow,exitGlow,в done добавляется холодный свет проёма,,1,FFFFFF

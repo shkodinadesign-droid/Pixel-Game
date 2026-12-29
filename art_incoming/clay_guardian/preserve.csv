@@ -1,0 +1,16 @@
+id,order,sprite,label,layer,event,source,condition,x,y,ox,oy,sx,sy,width,height,left,top,blend,file,kind,live,anchor,sourcePath,rawScale,rawTint
+C074,74,spr_cga_cave_stal_b_01,Двойной сталактит,Свод и корни,Draw_0,вариант из игры,всегда,170,564,22,0,1,1,44,49,148,564,normal,art/variants/spr_cga_cave_stal_b_01.png,stal_b,,,spr_cave_deco_stal_b,1,9F8DD4
+C075,75,spr_cga_cave_root_a_01,Корень,Свод и корни,Draw_0,вариант из игры,всегда,300,564,20,0,1,1,40,66,280,564,normal,art/variants/spr_cga_cave_root_a_01.png,root_a,,,spr_cave_deco_root_a,1,9F8DD4
+C076,76,spr_cga_cave_stal_c_01,Короткий сталактит,Свод и корни,Draw_0,вариант из игры,всегда,470,564,18,0,1,1,36,32,452,564,normal,art/variants/spr_cga_cave_stal_c_01.png,stal_c,,,spr_cave_deco_stal_c,1,9F8DD4
+C077,77,spr_cga_moss,Мох,Свод и корни,Draw_0,вариант из игры,всегда,640,564,24,0,1,1,49,46,616,564,normal,art/variants/spr_cga_moss.png,moss,,,spr_cave_deco_moss,1,768A9E
+C078,78,spr_cga_cave_stal_a_01,Длинный сталактит,Свод и корни,Draw_0,вариант из игры,всегда,150,24,19,0,1,1,39,48,131,24,normal,art/variants/spr_cga_cave_stal_a_01.png,stal_a,,,spr_cave_deco_stal_a,1,9F8DD4
+C079,79,spr_cga_cave_root_a_02,Корень,Свод и корни,Draw_0,вариант из игры,всегда,520,24,20,0,1,1,40,66,500,24,normal,art/variants/spr_cga_cave_root_a_02.png,root_a,,,spr_cave_deco_root_a,1,9F8DD4
+C080,80,spr_cga_cave_mush_b_01,Лиловые грибы,Свод и корни,Draw_0,вариант из игры,всегда,120,540,16,28,1,1,33,28,104,512,normal,art/variants/spr_cga_cave_mush_b_01.png,mush_b,,,spr_cave_deco_mush_b,1,9F8DD4
+C081,81,spr_cga_moss,Мох,Свод и корни,Draw_0,вариант из игры,всегда,300,540,24,0,1,1,49,46,276,540,normal,art/variants/spr_cga_moss.png,moss,,,spr_cave_deco_moss,1,768A9E
+C168,168,spr_cga_cave_mush_b_02,Лиловые грибы,"Камни, растения и жаровни",Draw_0,вариант из игры,всегда,70,1020,16,28,1,1,33,28,54,992,normal,art/variants/spr_cga_cave_mush_b_02.png,mush_b,,,spr_cave_deco_mush_b,1,FFFFFF
+C169,169,spr_cga_cave_skull_01,Череп,"Камни, растения и жаровни",Draw_0,вариант из игры,всегда,250,1020,12,21,1,1,24,21,238,999,normal,art/variants/spr_cga_cave_skull_01.png,skull,,,spr_cave_deco_skull,1,FFFFFF
+C170,170,spr_cga_cave_crystal_big_01,Крупный кристалл,"Камни, растения и жаровни",Draw_0,вариант из игры,всегда,880,1020,28,44,1,1,56,44,852,976,normal,art/variants/spr_cga_cave_crystal_big_01.png,crystal_big,,,spr_cave_deco_crystal_big,1,FFFFFF
+C171,171,spr_cga_cave_mush_c_02,Малые грибы,"Камни, растения и жаровни",Draw_0,вариант из игры,всегда,820,1020,14,18,1,1,28,18,806,1002,normal,art/variants/spr_cga_cave_mush_c_02.png,mush_c,,,spr_cave_deco_mush_c,1,FFFFFF
+C194,194,belt_preview,Фонарь на поясе,Макс,obj_max_side,игра,фонарь Макс,285,1005,2,3,1,1,5,7,283,1002,normal,references/belt_preview.png,belt_preview,belt,cave_lantern_x/y,,1,FFFFFF
+C195,195,spr_max_idle_right,Макс перед диалогом,Макс,obj_max_side,игра,позиция Макс,275,973,0,0,1,1,32,48,275,973,normal,references/spr_max_idle_right.png,spr_max_idle_right,max,"max_side.x − 9, max_side.y − 7",,1,FFFFFF
+C196,196,spr_clay_guardian_3,Пробуждение стража,Глиняный страж,Draw_73,игра,позиция стража,480,1020,51,93,1,1,100,100,429,927,normal,references/spr_clay_guardian_3.png,spr_clay_guardian_3,guardian,"cave_draw_clay, gx и F с дрожью. В примере кадр 3",,1,FFFFFF
