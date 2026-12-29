@@ -331,6 +331,10 @@ function storage_init() {
     ds_map_add(global.item_database, "dew_leaf",      { name: "Росный лист",          category: "other", sell_price: 6,  grow_days: 0, icon: spr_opt("spr_dew_leaf_icon") });
     ds_map_add(global.item_database, "forest_mushroom", { name: "Лесной гриб",       category: "other", sell_price: 6,  grow_days: 0, icon: spr_forest_mushroom_icon });   // приносит ежонок (b86)
     ds_map_add(global.item_database, "kit_pen",       { name: "Домик и загон",        category: "other", sell_price: 0,  grow_days: 0, icon: spr_kit_pen_case_icon });       // набор изобретателя (b86)
+    ds_map_add(global.item_database, "dress_plum", { name: "Бальное платье", category: "other", sell_price: 30, grow_days: 0, icon: spr_dress_plum_icon });   // ателье Бамбан (b88)
+    ds_map_add(global.item_database, "dress_sky", { name: "Небесное платье", category: "other", sell_price: 22, grow_days: 0, icon: spr_dress_sky_icon });   // ателье Бамбан (b88)
+    ds_map_add(global.item_database, "dress_meadow", { name: "Луговое платье", category: "other", sell_price: 22, grow_days: 0, icon: spr_dress_meadow_icon });   // ателье Бамбан (b88)
+    ds_map_add(global.item_database, "cloak_forest", { name: "Лесной плащ", category: "other", sell_price: 27, grow_days: 0, icon: spr_cloak_forest_icon });   // ателье Бамбан (b88)
     ds_map_add(global.item_database, "glow_mushroom", { name: "Светящийся гриб",      category: "other", sell_price: 10, grow_days: 0, icon: spr_opt("spr_glow_mushroom_icon") });
     ds_map_add(global.item_database, "ruby",          { name: "Рубинчик",             category: "other", sell_price: 15, grow_days: 0, icon: spr_ruby_icon });   // из Гилберта, для крафта
     ds_map_add(global.item_database, "spice_lavender", { name: "Лунная лаванда",  category: "other", sell_price: 3, grow_days: 0, icon: spr_spice_lavender_icon });   // приправы кота Мау
@@ -539,6 +543,10 @@ function hotbar_add_item(item_id) {
         case "moon_feather":       _spr = spr_opt("spr_moon_feather_icon");  break;   // волшебные ингредиенты (scr_battle)
         case "dew_leaf":           _spr = spr_opt("spr_dew_leaf_icon");      break;
         case "glow_mushroom":      _spr = spr_opt("spr_glow_mushroom_icon"); break;
+        case "dress_plum": _spr = spr_dress_plum_icon; break;   // ателье Бамбан (b88)
+        case "dress_sky": _spr = spr_dress_sky_icon; break;   // ателье Бамбан (b88)
+        case "dress_meadow": _spr = spr_dress_meadow_icon; break;   // ателье Бамбан (b88)
+        case "cloak_forest": _spr = spr_cloak_forest_icon; break;   // ателье Бамбан (b88)
         case "forest_mushroom":    _spr = spr_forest_mushroom_icon;          break;   // приносит ежонок (b86)
         case "kit_pen":            _spr = spr_kit_pen_case_icon;             break;   // набор «Домик и загон» (b86)
         case "star_pollen":        _spr = spr_opt("spr_star_pollen_icon");   break;

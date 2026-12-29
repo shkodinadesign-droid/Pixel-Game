@@ -1,0 +1,112 @@
+{
+  "spr_bamban_portrait_anim": {
+    "width": 56,
+    "height": 56,
+    "frames": 5,
+    "origin": [
+      0,
+      0
+    ],
+    "fps": 0
+  },
+  "spr_bamban_face": {
+    "width": 112,
+    "height": 112,
+    "frames": 5,
+    "origin": [
+      0,
+      0
+    ],
+    "fps": 0
+  },
+  "spr_bamban_idle_down": {
+    "width": 32,
+    "height": 56,
+    "frames": 2,
+    "origin": [
+      16,
+      55
+    ],
+    "fps": 0
+  },
+  "spr_bamban_walk_down": {
+    "width": 32,
+    "height": 56,
+    "frames": 4,
+    "origin": [
+      16,
+      55
+    ],
+    "fps": 6
+  },
+  "spr_bamban_idle_up": {
+    "width": 32,
+    "height": 56,
+    "frames": 2,
+    "origin": [
+      16,
+      55
+    ],
+    "fps": 0
+  },
+  "spr_bamban_walk_up": {
+    "width": 32,
+    "height": 56,
+    "frames": 4,
+    "origin": [
+      16,
+      55
+    ],
+    "fps": 6
+  },
+  "spr_bamban_idle_left": {
+    "width": 32,
+    "height": 56,
+    "frames": 2,
+    "origin": [
+      16,
+      55
+    ],
+    "fps": 0
+  },
+  "spr_bamban_walk_left": {
+    "width": 32,
+    "height": 56,
+    "frames": 8,
+    "origin": [
+      16,
+      55
+    ],
+    "fps": 10
+  },
+  "spr_bamban_idle_right": {
+    "width": 32,
+    "height": 56,
+    "frames": 2,
+    "origin": [
+      16,
+      55
+    ],
+    "fps": 0
+  },
+  "spr_bamban_walk_right": {
+    "width": 32,
+    "height": 56,
+    "frames": 8,
+    "origin": [
+      16,
+      55
+    ],
+    "fps": 10
+  },
+  "spr_bamban_talk": {
+    "width": 48,
+    "height": 56,
+    "frames": 4,
+    "origin": [
+      24,
+      55
+    ],
+    "fps": 0
+  }
+}

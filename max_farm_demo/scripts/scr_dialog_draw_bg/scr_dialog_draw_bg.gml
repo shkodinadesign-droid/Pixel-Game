@@ -100,7 +100,8 @@ function scr_dialog_portrait_pixel(_sprite)
         case spr_keeper_portrait:         return spr_keeper_face;
         case spr_clay_guardian_portrait:  return spr_clay_guardian_face;
         case spr_doctor_portrait_anim:    return spr_doctor_face;    // гладкий 112: 0 спокоен, 1 рад, 2 задумался, 3 удивлён, 4 подмигивает
-        case spr_inventor_portrait_anim:  return spr_inventor_face;  // гладкий 112: 0 слушает, 1 смеётся, 2 думает, 3 удивлён, 4 подмигивает
+        case spr_inventor_portrait_anim:  return spr_inventor_face;
+        case spr_bamban_portrait_anim:    return spr_bamban_face;    // Мадам Бамбан: 0/1 говорит, 2 моргает, 3 губы, 4 в сторону (b88)  // гладкий 112: 0 слушает, 1 смеётся, 2 думает, 3 удивлён, 4 подмигивает
         case spr_bear_portrait:           return spr_bear_face;      // медвежонок: 0-4 как у доктора, 5 — с баночкой мёда
         case spr_tish:                    return spr_tish_face;
         case spr_puf_portrait:            return spr_puf_face;       // лес магии (12-17): совёнок Пуф
