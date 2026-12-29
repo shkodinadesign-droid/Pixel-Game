@@ -1,0 +1,61 @@
+id,order,sprite,label,layer,event,source,condition,x,y,ox,oy,sx,sy,width,height,left,top,blend,file,kind,live,anchor,sourcePath,rawScale,rawTint
+S002,2,spr_swc_water_178,Блики водопада,Дальний план,Draw_0,свет,всегда,178,386,71,215,1,1,143,262,107,171,add,art/fx/spr_swc_water_178.png,water_178,,,,1,FFFFFF
+S003,3,spr_swc_water_280,Блики водопада,Дальний план,Draw_0,свет,всегда,280,386,71,227,1,1,143,274,209,159,add,art/fx/spr_swc_water_280.png,water_280,,,,1,FFFFFF
+S004,4,spr_swc_water_379,Блики водопада,Дальний план,Draw_0,свет,всегда,379,386,71,204,1,1,143,251,308,182,add,art/fx/spr_swc_water_379.png,water_379,,,,1,FFFFFF
+S005,5,spr_swc_far_glow,Огоньки у дальнего моста,Дальний план,Draw_0,свет,всегда,189,314,0,0,1,1,431,62,189,314,add,art/fx/spr_swc_far_glow.png,far_glow,,,,1,FFFFFF
+S045,45,spr_swc_crack,Трещина в своде,Свет в гроте,Draw_0,свет,всегда,752,79,37,79,1,1,76,108,715,0,add,art/fx/spr_swc_crack.png,crack,,,,1,FFFFFF
+S046,46,spr_swc_ceiling_fx,Блики в камнях и корнях,Свет в гроте,Draw_0,свет,всегда,0,0,0,0,1,1,960,217,0,0,add,art/fx/spr_swc_ceiling_fx.png,ceiling_fx,,,,1,FFFFFF
+S047,47,spr_swc_shaft,Лунный луч,Свет в гроте,Draw_0,свет,всегда,755,80,57,0,1,1,205,403,698,80,add,art/fx/spr_swc_shaft.png,shaft,,,,1,FFFFFF
+S048,48,spr_swc_spill,Отражённый свет над озером,Свет в гроте,Draw_0,свет,всегда,227,79,0,0,1,1,198,326,227,79,add,art/fx/spr_swc_spill.png,spill,,,,1,FFFFFF
+S049,49,spr_swc_source,Свет из трещины,Свет в гроте,Draw_0,свет,всегда,754,93,139,93,1,1,279,327,615,0,add,art/fx/spr_swc_source.png,source,,,,1,FFFFFF
+S050,50,spr_swc_relic,Ореол меча,Свет в гроте,Draw_0,свет,!T3.sword_received,790,394,91,122,1,1,183,245,699,272,add,art/fx/spr_swc_relic.png,relic,,,,1,FFFFFF
+S051,51,spr_swc_exit,Свет правого выхода,Свет в гроте,Draw_0,свет,всегда,950,422,116,131,1,1,126,249,834,291,add,art/fx/spr_swc_exit.png,exit,,,,1,FFFFFF
+S052,52,spr_swc_stardust,Пыльца в луче,Свет в гроте,Draw_0,свет,всегда,719,103,0,0,1,1,149,316,719,103,add,art/fx/spr_swc_stardust.png,stardust,,,,1,FFFFFF
+S053,53,spr_swc_air,Пылинки у выхода и над озером,Свет в гроте,Draw_0,свет,всегда,294,146,0,0,1,1,666,316,294,146,add,art/fx/spr_swc_air.png,air,,,,1,FFFFFF
+S054,54,spr_swc_seal_cores,Гнёзда трёх звёзд,Печать,Draw_0,магия,!T3.sword_received,790,331,59,73,1,1,115,50,731,258,normal,art/fx/spr_swc_seal_cores.png,seal_cores,,,,1,FFFFFF
+S055,55,spr_swc_seal,Печать трёх испытаний,Печать,Draw_0,магия,!T3.sword_received,790,331,147,147,1,1,295,295,643,184,add,art/fx/spr_swc_seal.png,seal,,,,1,FFFFFF
+S079,79,spr_swc_pool_730,Отсвет на земле,Камни и растения,Draw_0,свет,всегда,730,468,67,35,1,1,135,71,663,433,add,art/fx/spr_swc_pool_730.png,pool_730,,,,1,FFFFFF
+S080,80,spr_swc_pool_790,Отсвет на земле,Камни и растения,Draw_0,свет,!T3.sword_received,790,468,66,35,1,1,133,71,724,433,add,art/fx/spr_swc_pool_790.png,pool_790,,,,1,FFFFFF
+S081,81,spr_swc_pool_850,Отсвет на земле,Камни и растения,Draw_0,свет,всегда,850,468,60,35,1,1,121,71,790,433,add,art/fx/spr_swc_pool_850.png,pool_850,,,,1,FFFFFF
+S082,82,spr_swc_pool_926,Отсвет на земле,Камни и растения,Draw_0,свет,всегда,926,468,87,35,1,1,121,71,839,433,add,art/fx/spr_swc_pool_926.png,pool_926,,,,1,FFFFFF
+S083,83,spr_swc_pool_654,Отсвет на земле,Камни и растения,Draw_0,свет,keeper_alpha,654,468,60,34,1,1,121,69,594,434,add,art/fx/spr_swc_pool_654.png,pool_654,keeperFX,,,1,FFFFFF
+S084,84,spr_swc_pool_391,Отсвет на земле,Камни и растения,Draw_0,свет,фонарь Макс,391,468,89,35,1,1,179,71,302,433,add,art/fx/spr_swc_pool_391.png,pool_391,beltPool,,,1,FFFFFF
+S085,85,spr_swc_pool_239,Отсвет на земле,Камни и растения,Draw_0,свет,всегда,239,468,67,35,1,1,135,71,172,433,add,art/fx/spr_swc_pool_239.png,pool_239,,,,1,FFFFFF
+S086,86,spr_swc_pool_165,Отсвет на земле,Камни и растения,Draw_0,свет,всегда,165,468,37,35,1,1,75,71,128,433,add,art/fx/spr_swc_pool_165.png,pool_165,,,,1,FFFFFF
+S087,87,spr_swc_pool_114,Отсвет на земле,Камни и растения,Draw_0,свет,всегда,114,468,64,35,1,1,129,71,50,433,add,art/fx/spr_swc_pool_114.png,pool_114,,,,1,FFFFFF
+S088,88,spr_swc_pool_552,Отсвет на земле,Камни и растения,Draw_0,свет,всегда,552,468,41,34,1,1,83,69,511,434,add,art/fx/spr_swc_pool_552.png,pool_552,,,,1,FFFFFF
+S089,89,spr_swc_shadow_max,Контактная тень Макс,Камни и растения,Draw_0,тень,позиция Макс,394,469,19,3,1,1,39,7,375,466,normal,art/fx/spr_swc_shadow_max.png,shadow_max,shadowMax,,,1,FFFFFF
+S090,90,spr_swc_shadow_keeper,Контактная тень Хранителя,Камни и растения,Draw_0,тень,keeper_alpha,653,469,37,3,1,1,75,7,616,466,normal,art/fx/spr_swc_shadow_keeper.png,shadow_keeper,shadowKeeper,,,1,FFFFFF
+S091,91,spr_swc_shadow_792,Контактная тень,Камни и растения,Draw_0,тень,всегда,792,469,45,3,1,1,91,7,747,466,normal,art/fx/spr_swc_shadow_792.png,shadow_792,,,,1,FFFFFF
+S092,92,spr_swc_shadow_105,Контактная тень,Камни и растения,Draw_0,тень,всегда,105,469,26,3,1,1,53,7,79,466,normal,art/fx/spr_swc_shadow_105.png,shadow_105,,,,1,FFFFFF
+S093,93,spr_swc_shadow_239,Контактная тень,Камни и растения,Draw_0,тень,всегда,239,469,30,3,1,1,61,7,209,466,normal,art/fx/spr_swc_shadow_239.png,shadow_239,,,,1,FFFFFF
+S094,94,spr_swc_shadow_425,Контактная тень,Камни и растения,Draw_0,тень,всегда,425,469,13,3,1,1,27,7,412,466,normal,art/fx/spr_swc_shadow_425.png,shadow_425,,,,1,FFFFFF
+S095,95,spr_swc_shadow_730,Контактная тень,Камни и растения,Draw_0,тень,всегда,730,469,24,3,1,1,49,7,706,466,normal,art/fx/spr_swc_shadow_730.png,shadow_730,,,,1,FFFFFF
+S096,96,spr_swc_shadow_860,Контактная тень,Камни и растения,Draw_0,тень,всегда,860,469,51,3,1,1,103,7,809,466,normal,art/fx/spr_swc_shadow_860.png,shadow_860,,,,1,FFFFFF
+S097,97,spr_swc_lake_stars,Искры на воде,Свет у пола,Draw_0,свет,всегда,124,305,0,0,1,1,485,152,124,305,add,art/fx/spr_swc_lake_stars.png,lake_stars,,,,1,FFFFFF
+S098,98,spr_swc_max_warm,Тёплый свет за Макс,Свет у пола,Draw_0,свет,фонарь Макс,388,455,96,57,1,1,199,115,292,398,add,art/fx/spr_swc_max_warm.png,max_warm,beltBack,,,1,FFFFFF
+S099,99,spr_swc_keeper_aura,Свет Хранителя,Свет у пола,Draw_0,свет,keeper_alpha,653,439,65,56,1,1,131,113,588,383,add,art/fx/spr_swc_keeper_aura.png,keeper_aura,keeperFX,,,1,FFFFFF
+S111,111,spr_swc_front_45,Отблеск аметиста,Передний план,Draw_73,свет,всегда,0,474,0,0,1,1,92,66,0,474,add,art/fx/spr_swc_front_45.png,front_45,,,,1,FFFFFF
+S113,113,spr_swc_front_145,Отблеск аметиста,Передний план,Draw_73,свет,всегда,100,496,0,0,1,1,91,44,100,496,add,art/fx/spr_swc_front_145.png,front_145,,,,1,FFFFFF
+S115,115,spr_swc_front_911,Отблеск аметиста,Передний план,Draw_73,свет,всегда,865,490,0,0,1,1,93,50,865,490,add,art/fx/spr_swc_front_911.png,front_911,,,,1,FFFFFF
+S116,116,spr_swc_rim,Кромка настила,Передний план,Draw_73,свет,всегда,38,469,0,0,1,1,809,1,38,469,add,art/fx/spr_swc_rim.png,rim,,,,1,FFFFFF
+S117,117,spr_swc_lantern_64,Свет подвесного фонаря,Огоньки,Draw_73,свет,всегда,64,315,64,106,1,1,171,213,0,209,add,art/fx/spr_swc_lantern_64.png,lantern_64,,,,1,FFFFFF
+S118,118,spr_swc_lantern_512,Свет подвесного фонаря,Огоньки,Draw_73,свет,всегда,512,205,82,82,1,1,165,165,430,123,add,art/fx/spr_swc_lantern_512.png,lantern_512,,,,1,FFFFFF
+S119,119,spr_swc_lantern_594,Свет подвесного фонаря,Огоньки,Draw_73,свет,всегда,594,257,61,61,1,1,123,123,533,196,add,art/fx/spr_swc_lantern_594.png,lantern_594,,,,1,FFFFFF
+S120,120,spr_swc_shine_232_388,Сияние · свечи,Огоньки,Draw_73,свет,всегда,232,388,53,53,1,1,107,107,179,335,add,art/fx/spr_swc_shine_232_388.png,shine_232_388,,,,1,FFFFFF
+S121,121,spr_swc_shine_254_455,Сияние · свечи,Огоньки,Draw_73,свет,всегда,254,455,36,36,1,1,73,73,218,419,add,art/fx/spr_swc_shine_254_455.png,shine_254_455,,,,1,FFFFFF
+S122,122,spr_swc_shine_829_456,Сияние · свечи,Огоньки,Draw_73,свет,всегда,829,456,46,46,1,1,93,93,783,410,add,art/fx/spr_swc_shine_829_456.png,shine_829_456,,,,1,FFFFFF
+S123,123,spr_swc_shine_167_452,Сияние · грибы,Огоньки,Draw_73,свет,всегда,167,452,36,36,1,1,73,73,131,416,add,art/fx/spr_swc_shine_167_452.png,shine_167_452,,,,1,FFFFFF
+S124,124,spr_swc_shine_551_454,Сияние · грибы,Огоньки,Draw_73,свет,всегда,551,454,34,34,1,1,69,69,517,420,add,art/fx/spr_swc_shine_551_454.png,shine_551_454,,,,1,FFFFFF
+S125,125,spr_swc_shine_730_443,Сияние · аметист,Огоньки,Draw_73,свет,всегда,730,443,70,70,1,1,141,141,660,373,add,art/fx/spr_swc_shine_730_443.png,shine_730_443,,,,1,FFFFFF
+S126,126,spr_swc_shine_851_458,Сияние · самоцвет,Огоньки,Draw_73,свет,всегда,851,458,31,31,1,1,63,63,820,427,add,art/fx/spr_swc_shine_851_458.png,shine_851_458,,,,1,FFFFFF
+S127,127,spr_swc_shine_638_416,Сияние · посох,Огоньки,Draw_73,свет,keeper_alpha,638,416,28,28,1,1,57,57,610,388,add,art/fx/spr_swc_shine_638_416.png,shine_638_416,keeperFX,,,1,FFFFFF
+S128,128,spr_swc_shine_110_441,Сияние · аметист,Огоньки,Draw_73,свет,всегда,110,441,67,67,1,1,135,135,43,374,add,art/fx/spr_swc_shine_110_441.png,shine_110_441,,,,1,FFFFFF
+S129,129,spr_swc_shine_790_445,Сияние · постамент,Огоньки,Draw_73,свет,всегда,790,445,23,23,1,1,47,47,767,422,add,art/fx/spr_swc_shine_790_445.png,shine_790_445,,,,1,FFFFFF
+S130,130,spr_swc_shine_790_389,Сияние · меч,Огоньки,Draw_73,свет,!T3.sword_received,790,389,50,50,1,1,101,101,740,339,add,art/fx/spr_swc_shine_790_389.png,shine_790_389,,,,1,FFFFFF
+S131,131,spr_swc_shine_790_413,Сияние · меч,Огоньки,Draw_73,свет,!T3.sword_received,790,413,34,34,1,1,69,69,756,379,add,art/fx/spr_swc_shine_790_413.png,shine_790_413,,,,1,FFFFFF
+S132,132,spr_swc_shine_388_455,Сияние · фонарь Макс,Огоньки,Draw_73,свет,фонарь Макс,388,455,50,50,1,1,101,101,338,405,add,art/fx/spr_swc_shine_388_455.png,shine_388_455,beltLight,,,1,FFFFFF
+S135,135,spr_swc_gold_dust,Золотая россыпь у печати,Огоньки,Draw_73,свет,!T3.sword_received,790,409,341,148,1,1,452,190,449,261,add,art/fx/spr_swc_gold_dust.png,gold_dust,,,,1,FFFFFF
+S136,136,spr_swc_staff,Искра на посохе,Огоньки,Draw_73,свет,keeper_alpha,638,415,18,18,1,1,47,37,620,397,add,art/fx/spr_swc_staff.png,staff,keeperFX,,,1,FFFFFF
+S137,137,spr_swc_grade,Затемнение по краям,Цвет зала,Draw_73,свет,всегда,0,0,0,0,1,1,960,540,0,0,mul,art/fx/spr_swc_grade.png,grade,grade,,,1,FFFFFF
+S138,138,spr_swc_lift,Холодный оттенок,Цвет зала,Draw_73,свет,всегда,0,0,0,0,1,1,960,540,0,0,add,art/fx/spr_swc_lift.png,lift,lift,,,1,FFFFFF

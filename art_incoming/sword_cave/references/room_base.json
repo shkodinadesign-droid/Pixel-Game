@@ -1,0 +1,81 @@
+{
+  "repository": "shkodinadesign-droid/Pixel-Game",
+  "branch": "forest-v2",
+  "base": "max_farm_demo",
+  "gitBlobs": {
+    "rooms/rm_trial3_sword/rm_trial3_sword.yy": "585c252c9bd7f1f35247d8b8051d9faa0ea0d7c8",
+    "objects/obj_trial3_sword/Draw_64.gml": "6c2fe3499146631fb3ce5a266d77db1f5af220bc",
+    "objects/obj_trial3_sword/Step_0.gml": "4065d925c29fcd55f0ef43dab2fb3f49a55f8638",
+    "objects/obj_max_side/Draw_0.gml": "d9ec64d11d3631e94bfe513d148ef84d21e2210e",
+    "objects/obj_trial3_sword/Draw_0.gml": "86abd459d62b2ff2d1bf571307eaf0fe439b41ff",
+    "scripts/scr_cave_side/scr_cave_side.gml": "bae2eb068cabf7a31d3d80c350b4cc9312afb03f",
+    "objects/obj_trial3_sword/Draw_73.gml": "de3a9c0e8fad4a3cc6ac546c2d04024380628779",
+    "objects/obj_trial3_sword/Create_0.gml": "b460e793fa9467802975b5887376db3d97eccd52"
+  },
+  "room": "rm_trial3_sword",
+  "instance": {
+    "name": "inst_T3_SWORD",
+    "object": "obj_trial3_sword",
+    "layer": "Instances_1",
+    "x": 32,
+    "y": 32,
+    "depthCreate": 290
+  },
+  "width": 960,
+  "height": 540,
+  "solids": [
+    {
+      "kind": "stone",
+      "box": [
+        0,
+        0,
+        960,
+        80
+      ]
+    },
+    {
+      "kind": "floor",
+      "box": [
+        0,
+        470,
+        960,
+        540
+      ]
+    }
+  ],
+  "spawns": [
+    [
+      40,
+      430
+    ],
+    [
+      900,
+      430
+    ]
+  ],
+  "back": "rm_trial3_tish",
+  "exit": "rm_mystic_forest",
+  "sideBody": [
+    14,
+    40
+  ],
+  "maxPreview": [
+    387,
+    430
+  ],
+  "triggers": {
+    "dialog": "x + 7 > 440",
+    "keeper": [
+      660,
+      470
+    ],
+    "altar": [
+      790,
+      470
+    ],
+    "altarRange": "abs(x + 7 - 790) < 40",
+    "keeperRange": "abs(x + 7 - 660) < 50",
+    "left": "x <= 0 && left",
+    "right": "x >= 945 && T3.keeper_talk_seen"
+  }
+}

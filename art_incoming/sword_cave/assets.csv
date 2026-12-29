@@ -1,0 +1,133 @@
+sprite,file,label,width,height,ox,oy,mode,import,kind,sourcePath
+spr_swc_grotto,art/ground/spr_swc_grotto.png,"Подземное озеро, арки и водопады",960,390,0,0,normal,true,grotto,source/grotto.png
+spr_swc_water_178,art/fx/spr_swc_water_178.png,Блики водопада,143,262,71,215,add,true,water_178,
+spr_swc_water_280,art/fx/spr_swc_water_280.png,Блики водопада,143,274,71,227,add,true,water_280,
+spr_swc_water_379,art/fx/spr_swc_water_379.png,Блики водопада,143,251,71,204,add,true,water_379,
+spr_swc_far_glow,art/fx/spr_swc_far_glow.png,Огоньки у дальнего моста,431,62,0,0,add,true,far_glow,
+spr_swc_archway,art/new/spr_swc_archway.png,Входная арка,200,278,100,278,normal,true,archway,source/archway.png
+spr_swc_flag_01,art/new/spr_swc_flag_01.png,Знамя Хранителя,57,72,29,72,normal,true,flag,source/flag.png
+spr_swc_column_01,art/new/spr_swc_column_01.png,Колонна святилища,81,315,40,315,normal,true,column,source/column.png
+spr_swc_column_02,art/new/spr_swc_column_02.png,Колонна святилища,81,315,40,315,normal,true,column,source/column.png
+spr_swc_flag_02,art/new/spr_swc_flag_02.png,Знамя Хранителя,63,79,31,79,normal,true,flag,source/flag.png
+spr_swc_chain_01,art/new/spr_swc_chain_01.png,Подвес со звёздами,178,92,88,0,normal,true,chain,source/chain.png
+spr_swc_chain_02,art/new/spr_swc_chain_02.png,Подвес со звёздами,178,92,88,0,normal,true,chain,source/chain.png
+spr_swc_wire_64,art/new/spr_swc_wire_64.png,Цепь фонаря,5,218,2,0,normal,true,wire_64,
+spr_swc_lamp_01,art/new/spr_swc_lamp_01.png,Подвесной фонарь,23,57,11,57,normal,true,lamp,source/lamp.png
+spr_swc_wire_512,art/new/spr_swc_wire_512.png,Цепь фонаря,5,114,2,0,normal,true,wire_512,
+spr_swc_lamp_02,art/new/spr_swc_lamp_02.png,Подвесной фонарь,17,44,8,44,normal,true,lamp,source/lamp.png
+spr_swc_wire_594,art/new/spr_swc_wire_594.png,Цепь фонаря,5,178,2,0,normal,true,wire_594,
+spr_swc_lamp_03,art/new/spr_swc_lamp_03.png,Подвесной фонарь,13,33,6,33,normal,true,lamp,source/lamp.png
+spr_swc_ceiling,art/ground/spr_swc_ceiling.png,Каменная кладка потолка,960,80,0,0,normal,true,ceiling,
+spr_swc_floor,art/ground/spr_swc_floor.png,Настил и основание,960,70,0,0,normal,true,floor,
+spr_swc_cave_stal_a_01,art/variants/spr_swc_cave_stal_a_01.png,Длинный сталактит,39,48,19,0,normal,true,stal_a,spr_cave_deco_stal_a
+spr_swc_cave_root_a_01,art/variants/spr_swc_cave_root_a_01.png,Корень,40,66,20,0,normal,true,root_a,spr_cave_deco_root_a
+spr_swc_cave_stal_c_01,art/variants/spr_swc_cave_stal_c_01.png,Короткий сталактит,36,32,18,0,normal,true,stal_c,spr_cave_deco_stal_c
+spr_swc_cave_moss_01,art/variants/spr_swc_cave_moss_01.png,Мох,49,46,24,0,normal,true,moss,spr_cave_deco_moss
+spr_swc_vault_01,art/new/spr_swc_vault_01.png,Свод с аметистами,194,126,97,0,normal,true,vault,source/vault.png
+spr_swc_vault_02,art/new/spr_swc_vault_02.png,Свод с аметистами,142,92,71,0,normal,true,vault,source/vault.png
+spr_swc_vault_03,art/new/spr_swc_vault_03.png,Свод с аметистами,158,103,79,0,normal,true,vault,source/vault.png
+spr_swc_vault_04,art/new/spr_swc_vault_04.png,Свод с аметистами,112,73,56,0,normal,true,vault,source/vault.png
+spr_swc_vault_05,art/new/spr_swc_vault_05.png,Свод с аметистами,178,116,89,0,normal,true,vault,source/vault.png
+spr_swc_vault_06,art/new/spr_swc_vault_06.png,Свод с аметистами,131,85,66,0,normal,true,vault,source/vault.png
+spr_swc_vault_07,art/new/spr_swc_vault_07.png,Свод с аметистами,184,119,92,0,normal,true,vault,source/vault.png
+spr_swc_roots_01,art/new/spr_swc_roots_01.png,Корни со светящимися цветами,181,149,90,0,normal,true,roots,source/roots.png
+spr_swc_bells_01,art/new/spr_swc_bells_01.png,Сталактиты с колокольчиками,75,59,37,0,normal,true,bells,source/bells.png
+spr_swc_bells_02,art/new/spr_swc_bells_02.png,Сталактиты с колокольчиками,77,61,38,0,normal,true,bells,source/bells.png
+spr_swc_roots_02,art/new/spr_swc_roots_02.png,Корни со светящимися цветами,149,123,74,0,normal,true,roots,source/roots.png
+spr_swc_roots_03,art/new/spr_swc_roots_03.png,Корни со светящимися цветами,133,109,66,0,normal,true,roots,source/roots.png
+spr_swc_vault_08,art/new/spr_swc_vault_08.png,Свод с аметистами,261,170,130,0,normal,true,vault,source/vault.png
+spr_swc_vault_09,art/new/spr_swc_vault_09.png,Свод с аметистами,203,132,102,0,normal,true,vault,source/vault.png
+spr_swc_vault_10,art/new/spr_swc_vault_10.png,Свод с аметистами,180,117,90,0,normal,true,vault,source/vault.png
+spr_swc_vault_11,art/new/spr_swc_vault_11.png,Свод с аметистами,153,99,77,0,normal,true,vault,source/vault.png
+spr_swc_vault_12,art/new/spr_swc_vault_12.png,Свод с аметистами,230,150,115,0,normal,true,vault,source/vault.png
+spr_swc_vault_13,art/new/spr_swc_vault_13.png,Свод с аметистами,200,130,100,0,normal,true,vault,source/vault.png
+spr_swc_vault_14,art/new/spr_swc_vault_14.png,Свод с аметистами,252,164,126,0,normal,true,vault,source/vault.png
+spr_swc_crack,art/fx/spr_swc_crack.png,Трещина в своде,76,108,37,79,add,true,crack,
+spr_swc_ceiling_fx,art/fx/spr_swc_ceiling_fx.png,Блики в камнях и корнях,960,217,0,0,add,true,ceiling_fx,
+spr_swc_shaft,art/fx/spr_swc_shaft.png,Лунный луч,205,403,57,0,add,true,shaft,
+spr_swc_spill,art/fx/spr_swc_spill.png,Отражённый свет над озером,198,326,0,0,add,true,spill,
+spr_swc_source,art/fx/spr_swc_source.png,Свет из трещины,279,327,139,93,add,true,source,
+spr_swc_relic,art/fx/spr_swc_relic.png,Ореол меча,183,245,91,122,add,true,relic,
+spr_swc_exit,art/fx/spr_swc_exit.png,Свет правого выхода,126,249,116,131,add,true,exit,
+spr_swc_stardust,art/fx/spr_swc_stardust.png,Пыльца в луче,149,316,0,0,add,true,stardust,
+spr_swc_air,art/fx/spr_swc_air.png,Пылинки у выхода и над озером,666,316,0,0,add,true,air,
+spr_swc_seal_cores,art/fx/spr_swc_seal_cores.png,Гнёзда трёх звёзд,115,50,59,73,normal,true,seal_cores,
+spr_swc_seal,art/fx/spr_swc_seal.png,Печать трёх испытаний,295,295,147,147,add,true,seal,
+spr_swc_cave_stalag_big_01,art/variants/spr_swc_cave_stalag_big_01.png,Большие сталагмиты,70,79,35,79,normal,true,stalag_big,spr_cave_deco_stalag_big
+spr_swc_fern_01,art/new/spr_swc_fern_01.png,Скалы и папоротник,118,99,58,99,normal,true,fern,source/fern.png
+spr_swc_cave_rock_big_01,art/variants/spr_swc_cave_rock_big_01.png,Крупный валун,56,43,28,43,normal,true,rock_big,spr_cave_deco_rock_big
+spr_swc_fern_02,art/new/spr_swc_fern_02.png,Скалы и папоротник,65,54,32,54,normal,true,fern,source/fern.png
+spr_swc_cave_rock_small_01,art/variants/spr_swc_cave_rock_small_01.png,Камень,32,23,16,23,normal,true,rock_small,spr_cave_deco_rock_small
+spr_swc_cave_rock_small_02,art/variants/spr_swc_cave_rock_small_02.png,Камень,33,23,16,23,normal,true,rock_small,spr_cave_deco_rock_small
+spr_swc_fern_03,art/new/spr_swc_fern_03.png,Скалы и папоротник,101,85,50,85,normal,true,fern,source/fern.png
+spr_swc_cave_rock_big_02,art/variants/spr_swc_cave_rock_big_02.png,Крупный валун,45,34,22,34,normal,true,rock_big,spr_cave_deco_rock_big
+spr_swc_cave_stalag_small_01,art/variants/spr_swc_cave_stalag_small_01.png,Малые сталагмиты,37,40,18,40,normal,true,stalag_small,spr_cave_deco_stalag_small
+spr_swc_fern_04,art/new/spr_swc_fern_04.png,Скалы и папоротник,90,76,45,76,normal,true,fern,source/fern.png
+spr_swc_cave_pillar_01,art/variants/spr_swc_cave_pillar_01.png,Разбитая колонна,61,66,30,66,normal,true,pillar,spr_cave_deco_pillar
+spr_swc_cave_rune_01,art/variants/spr_swc_cave_rune_01.png,Рунный камень,115,68,57,68,normal,true,rune,spr_cave_deco_rune
+spr_swc_cave_crystal_big_01,art/variants/spr_swc_cave_crystal_big_01.png,Крупный кристалл,56,44,28,44,normal,true,crystal_big,spr_cave_deco_crystal_big
+spr_swc_cave_crystal_small_01,art/variants/spr_swc_cave_crystal_small_01.png,Малый кристалл,23,19,11,19,normal,true,crystal_small,spr_cave_deco_crystal_small
+spr_swc_cave_mush_b_01,art/variants/spr_swc_cave_mush_b_01.png,Грибы справа от Макс,33,28,16,28,normal,true,mush_b,spr_cave_deco_mush_b
+spr_swc_jewel_01,art/new/spr_swc_jewel_01.png,Аметист,51,51,25,51,normal,true,jewel,source/jewel.png
+spr_swc_cave_crystal_small_02,art/variants/spr_swc_cave_crystal_small_02.png,Малый кристалл,23,19,11,19,normal,true,crystal_small,spr_cave_deco_crystal_small
+spr_swc_shroom_01,art/new/spr_swc_shroom_01.png,Голубые грибы,37,31,18,31,normal,true,shroom,source/shroom.png
+spr_swc_cave_mush_c_01,art/variants/spr_swc_cave_mush_c_01.png,Малые грибы,25,16,12,16,normal,true,mush_c,spr_cave_deco_mush_c
+spr_swc_shroom_02,art/new/spr_swc_shroom_02.png,Голубые грибы,29,24,14,24,normal,true,shroom,source/shroom.png
+spr_swc_candles_01,art/new/spr_swc_candles_01.png,Свечи,30,27,15,27,normal,true,candles,source/candles.png
+spr_swc_candles_02,art/new/spr_swc_candles_02.png,Свечи,23,21,12,21,normal,true,candles,source/candles.png
+spr_swc_candles_03,art/new/spr_swc_candles_03.png,Свечи,23,21,11,21,normal,true,candles,source/candles.png
+spr_swc_pool_730,art/fx/spr_swc_pool_730.png,Отсвет на земле,135,71,67,35,add,true,pool_730,
+spr_swc_pool_790,art/fx/spr_swc_pool_790.png,Отсвет на земле,133,71,66,35,add,true,pool_790,
+spr_swc_pool_850,art/fx/spr_swc_pool_850.png,Отсвет на земле,121,71,60,35,add,true,pool_850,
+spr_swc_pool_926,art/fx/spr_swc_pool_926.png,Отсвет на земле,121,71,87,35,add,true,pool_926,
+spr_swc_pool_654,art/fx/spr_swc_pool_654.png,Отсвет на земле,121,69,60,34,add,true,pool_654,
+spr_swc_pool_391,art/fx/spr_swc_pool_391.png,Отсвет на земле,179,71,89,35,add,true,pool_391,
+spr_swc_pool_239,art/fx/spr_swc_pool_239.png,Отсвет на земле,135,71,67,35,add,true,pool_239,
+spr_swc_pool_165,art/fx/spr_swc_pool_165.png,Отсвет на земле,75,71,37,35,add,true,pool_165,
+spr_swc_pool_114,art/fx/spr_swc_pool_114.png,Отсвет на земле,129,71,64,35,add,true,pool_114,
+spr_swc_pool_552,art/fx/spr_swc_pool_552.png,Отсвет на земле,83,69,41,34,add,true,pool_552,
+spr_swc_shadow_max,art/fx/spr_swc_shadow_max.png,Контактная тень Макс,39,7,19,3,normal,true,shadow_max,
+spr_swc_shadow_keeper,art/fx/spr_swc_shadow_keeper.png,Контактная тень Хранителя,75,7,37,3,normal,true,shadow_keeper,
+spr_swc_shadow_792,art/fx/spr_swc_shadow_792.png,Контактная тень,91,7,45,3,normal,true,shadow_792,
+spr_swc_shadow_105,art/fx/spr_swc_shadow_105.png,Контактная тень,53,7,26,3,normal,true,shadow_105,
+spr_swc_shadow_239,art/fx/spr_swc_shadow_239.png,Контактная тень,61,7,30,3,normal,true,shadow_239,
+spr_swc_shadow_425,art/fx/spr_swc_shadow_425.png,Контактная тень,27,7,13,3,normal,true,shadow_425,
+spr_swc_shadow_730,art/fx/spr_swc_shadow_730.png,Контактная тень,49,7,24,3,normal,true,shadow_730,
+spr_swc_shadow_860,art/fx/spr_swc_shadow_860.png,Контактная тень,103,7,51,3,normal,true,shadow_860,
+spr_swc_lake_stars,art/fx/spr_swc_lake_stars.png,Искры на воде,485,152,0,0,add,true,lake_stars,
+spr_swc_max_warm,art/fx/spr_swc_max_warm.png,Тёплый свет за Макс,199,115,96,57,add,true,max_warm,
+spr_swc_keeper_aura,art/fx/spr_swc_keeper_aura.png,Свет Хранителя,131,113,65,56,add,true,keeper_aura,
+spr_swc_sword,art/new/spr_swc_sword.png,Меч героя,30,69,15,69,normal,true,sword,source/sword.png
+spr_swc_plinth,art/new/spr_swc_plinth.png,Постамент со спиралью,61,40,30,40,normal,true,plinth,source/plinth.png
+spr_swc_fern_05,art/new/spr_swc_fern_05.png,Скалы и папоротник,154,129,76,129,normal,true,fern,source/fern.png
+spr_swc_fern_06,art/new/spr_swc_fern_06.png,Скалы и папоротник,101,85,50,85,normal,true,fern,source/fern.png
+spr_swc_fern_07,art/new/spr_swc_fern_07.png,Скалы и папоротник,86,72,42,72,normal,true,fern,source/fern.png
+spr_swc_fern_08,art/new/spr_swc_fern_08.png,Скалы и папоротник,111,94,55,93,normal,true,fern,source/fern.png
+spr_swc_fern_09,art/new/spr_swc_fern_09.png,Скалы и папоротник,150,127,75,127,normal,true,fern,source/fern.png
+spr_swc_jewel_02,art/new/spr_swc_jewel_02.png,Аметист,34,34,17,34,normal,true,jewel,source/jewel.png
+spr_swc_front_45,art/fx/spr_swc_front_45.png,Отблеск аметиста,92,66,0,0,add,true,front_45,
+spr_swc_jewel_03,art/new/spr_swc_jewel_03.png,Аметист,30,30,15,30,normal,true,jewel,source/jewel.png
+spr_swc_front_145,art/fx/spr_swc_front_145.png,Отблеск аметиста,91,44,0,0,add,true,front_145,
+spr_swc_jewel_04,art/new/spr_swc_jewel_04.png,Аметист,42,42,21,42,normal,true,jewel,source/jewel.png
+spr_swc_front_911,art/fx/spr_swc_front_911.png,Отблеск аметиста,93,50,0,0,add,true,front_911,
+spr_swc_rim,art/fx/spr_swc_rim.png,Кромка настила,809,1,0,0,add,true,rim,
+spr_swc_lantern_64,art/fx/spr_swc_lantern_64.png,Свет подвесного фонаря,171,213,64,106,add,true,lantern_64,
+spr_swc_lantern_512,art/fx/spr_swc_lantern_512.png,Свет подвесного фонаря,165,165,82,82,add,true,lantern_512,
+spr_swc_lantern_594,art/fx/spr_swc_lantern_594.png,Свет подвесного фонаря,123,123,61,61,add,true,lantern_594,
+spr_swc_shine_232_388,art/fx/spr_swc_shine_232_388.png,Сияние · свечи,107,107,53,53,add,true,shine_232_388,
+spr_swc_shine_254_455,art/fx/spr_swc_shine_254_455.png,Сияние · свечи,73,73,36,36,add,true,shine_254_455,
+spr_swc_shine_829_456,art/fx/spr_swc_shine_829_456.png,Сияние · свечи,93,93,46,46,add,true,shine_829_456,
+spr_swc_shine_167_452,art/fx/spr_swc_shine_167_452.png,Сияние · грибы,73,73,36,36,add,true,shine_167_452,
+spr_swc_shine_551_454,art/fx/spr_swc_shine_551_454.png,Сияние · грибы,69,69,34,34,add,true,shine_551_454,
+spr_swc_shine_730_443,art/fx/spr_swc_shine_730_443.png,Сияние · аметист,141,141,70,70,add,true,shine_730_443,
+spr_swc_shine_851_458,art/fx/spr_swc_shine_851_458.png,Сияние · самоцвет,63,63,31,31,add,true,shine_851_458,
+spr_swc_shine_638_416,art/fx/spr_swc_shine_638_416.png,Сияние · посох,57,57,28,28,add,true,shine_638_416,
+spr_swc_shine_110_441,art/fx/spr_swc_shine_110_441.png,Сияние · аметист,135,135,67,67,add,true,shine_110_441,
+spr_swc_shine_790_445,art/fx/spr_swc_shine_790_445.png,Сияние · постамент,47,47,23,23,add,true,shine_790_445,
+spr_swc_shine_790_389,art/fx/spr_swc_shine_790_389.png,Сияние · меч,101,101,50,50,add,true,shine_790_389,
+spr_swc_shine_790_413,art/fx/spr_swc_shine_790_413.png,Сияние · меч,69,69,34,34,add,true,shine_790_413,
+spr_swc_shine_388_455,art/fx/spr_swc_shine_388_455.png,Сияние · фонарь Макс,101,101,50,50,add,true,shine_388_455,
+spr_swc_gold_dust,art/fx/spr_swc_gold_dust.png,Золотая россыпь у печати,452,190,341,148,add,true,gold_dust,
+spr_swc_staff,art/fx/spr_swc_staff.png,Искра на посохе,47,37,18,18,add,true,staff,
+spr_swc_grade,art/fx/spr_swc_grade.png,Затемнение по краям,960,540,0,0,mul,true,grade,
+spr_swc_lift,art/fx/spr_swc_lift.png,Холодный оттенок,960,540,0,0,add,true,lift,

@@ -1,0 +1,15 @@
+id,order,sprite,label,layer,event,source,condition,x,y,ox,oy,sx,sy,width,height,left,top,blend,file,kind,live,anchor,sourcePath,rawScale,rawTint
+S022,22,spr_swc_cave_stal_a_01,Длинный сталактит,Границы,Draw_0,вариант из игры,всегда,120,80,19,0,1,1,39,48,101,80,normal,art/variants/spr_swc_cave_stal_a_01.png,stal_a,,,spr_cave_deco_stal_a,1,B798D7
+S023,23,spr_swc_cave_root_a_01,Корень,Границы,Draw_0,вариант из игры,всегда,330,80,20,0,1,1,40,66,310,80,normal,art/variants/spr_swc_cave_root_a_01.png,root_a,,,spr_cave_deco_root_a,1,B798D7
+S024,24,spr_swc_cave_stal_c_01,Короткий сталактит,Границы,Draw_0,вариант из игры,всегда,560,80,18,0,1,1,36,32,542,80,normal,art/variants/spr_swc_cave_stal_c_01.png,stal_c,,,spr_cave_deco_stal_c,1,B798D7
+S025,25,spr_swc_cave_moss_01,Мох,Границы,Draw_0,вариант из игры,всегда,880,80,24,0,-1,1,49,46,855,80,normal,art/variants/spr_swc_cave_moss_01.png,moss,,,spr_cave_deco_moss,-1,B798D7
+S066,66,spr_swc_cave_pillar_01,Разбитая колонна,Камни и растения,Draw_0,вариант из игры,всегда,240,470,30,66,1,1,61,66,210,404,normal,art/variants/spr_swc_cave_pillar_01.png,pillar,,,spr_cave_deco_pillar,1,968CA0
+S067,67,spr_swc_cave_rune_01,Рунный камень,Камни и растения,Draw_0,вариант из игры,всегда,860,470,57,68,1,1,115,68,803,402,normal,art/variants/spr_swc_cave_rune_01.png,rune,,,spr_cave_deco_rune,1,968CA0
+S068,68,spr_swc_cave_crystal_big_01,Крупный кристалл,Камни и растения,Draw_0,вариант из игры,всегда,730,470,28,44,1,1,56,44,702,426,normal,art/variants/spr_swc_cave_crystal_big_01.png,crystal_big,,,spr_cave_deco_crystal_big,1,FFFFFF
+S069,69,spr_swc_cave_crystal_small_01,Малый кристалл,Камни и растения,Draw_0,вариант из игры,всегда,852,470,11,19,1,1,23,19,841,451,normal,art/variants/spr_swc_cave_crystal_small_01.png,crystal_small,,,spr_cave_deco_crystal_small,1,FFFFFF
+S070,70,spr_swc_cave_mush_b_01,Грибы справа от Макс,Камни и растения,Draw_0,вариант из игры,всегда,420,470,16,28,1,1,33,28,404,442,normal,art/variants/spr_swc_cave_mush_b_01.png,mush_b,,,spr_cave_deco_mush_b,1,FFFFFF
+S102,102,spr_cave_keeper,Хранитель,Хранитель,Draw_73,игра,keeper_alpha,660,470,33,86,-1,1,104,89,589,384,normal,references/spr_cave_keeper.png,spr_cave_keeper,keeper,"KEEPER_X, FLOOR_Y",,1,FFFFFF
+S103,103,belt_preview,Фонарь на поясе,Макс,obj_max_side,игра,фонарь Макс,388,455,2,3,1,1,5,7,386,452,normal,references/belt_preview.png,belt_preview,belt,cave_lantern_x/y,,1,FFFFFF
+S104,104,spr_max_idle_right,Макс перед диалогом,Макс,obj_max_side,игра,позиция Макс,378,423,0,0,1,1,32,48,378,423,normal,references/spr_max_idle_right.png,spr_max_idle_right,max,"max_side.x − 9, max_side.y − 7",,1,FFFFFF
+S133,133,motepreview,Капли и пыль,Огоньки,Draw_73,игра,случайные частицы,279,380,0,0,1,1,1,4,279,380,normal,references/motepreview.png,motepreview,cave_fx_draw,,,1,FFFFFF
+S134,134,firepreview,Светлячки,Огоньки,Draw_73,игра,случайные частицы,18,70,0,0,1,1,907,390,18,70,add,references/firepreview.png,firepreview,cave_fx_draw,,,1,FFFFFF

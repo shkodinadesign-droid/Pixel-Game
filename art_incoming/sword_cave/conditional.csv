@@ -1,0 +1,23 @@
+id,order,sprite,label,layer,event,source,condition,x,y,ox,oy,sx,sy,width,height,left,top,blend,file,kind,live,anchor,sourcePath,rawScale,rawTint
+S050,50,spr_swc_relic,Ореол меча,Свет в гроте,Draw_0,свет,!T3.sword_received,790,394,91,122,1,1,183,245,699,272,add,art/fx/spr_swc_relic.png,relic,,,,1,FFFFFF
+S054,54,spr_swc_seal_cores,Гнёзда трёх звёзд,Печать,Draw_0,магия,!T3.sword_received,790,331,59,73,1,1,115,50,731,258,normal,art/fx/spr_swc_seal_cores.png,seal_cores,,,,1,FFFFFF
+S055,55,spr_swc_seal,Печать трёх испытаний,Печать,Draw_0,магия,!T3.sword_received,790,331,147,147,1,1,295,295,643,184,add,art/fx/spr_swc_seal.png,seal,,,,1,FFFFFF
+S080,80,spr_swc_pool_790,Отсвет на земле,Камни и растения,Draw_0,свет,!T3.sword_received,790,468,66,35,1,1,133,71,724,433,add,art/fx/spr_swc_pool_790.png,pool_790,,,,1,FFFFFF
+S083,83,spr_swc_pool_654,Отсвет на земле,Камни и растения,Draw_0,свет,keeper_alpha,654,468,60,34,1,1,121,69,594,434,add,art/fx/spr_swc_pool_654.png,pool_654,keeperFX,,,1,FFFFFF
+S084,84,spr_swc_pool_391,Отсвет на земле,Камни и растения,Draw_0,свет,фонарь Макс,391,468,89,35,1,1,179,71,302,433,add,art/fx/spr_swc_pool_391.png,pool_391,beltPool,,,1,FFFFFF
+S089,89,spr_swc_shadow_max,Контактная тень Макс,Камни и растения,Draw_0,тень,позиция Макс,394,469,19,3,1,1,39,7,375,466,normal,art/fx/spr_swc_shadow_max.png,shadow_max,shadowMax,,,1,FFFFFF
+S090,90,spr_swc_shadow_keeper,Контактная тень Хранителя,Камни и растения,Draw_0,тень,keeper_alpha,653,469,37,3,1,1,75,7,616,466,normal,art/fx/spr_swc_shadow_keeper.png,shadow_keeper,shadowKeeper,,,1,FFFFFF
+S098,98,spr_swc_max_warm,Тёплый свет за Макс,Свет у пола,Draw_0,свет,фонарь Макс,388,455,96,57,1,1,199,115,292,398,add,art/fx/spr_swc_max_warm.png,max_warm,beltBack,,,1,FFFFFF
+S099,99,spr_swc_keeper_aura,Свет Хранителя,Свет у пола,Draw_0,свет,keeper_alpha,653,439,65,56,1,1,131,113,588,383,add,art/fx/spr_swc_keeper_aura.png,keeper_aura,keeperFX,,,1,FFFFFF
+S100,100,spr_swc_sword,Меч героя,Алтарь,Draw_0,новый,!T3.sword_received,790,436,15,69,1,1,30,69,775,367,normal,art/new/spr_swc_sword.png,sword,,,source/sword.png,1,FFFFFF
+S102,102,spr_cave_keeper,Хранитель,Хранитель,Draw_73,игра,keeper_alpha,660,470,33,86,-1,1,104,89,589,384,normal,references/spr_cave_keeper.png,spr_cave_keeper,keeper,"KEEPER_X, FLOOR_Y",,1,FFFFFF
+S103,103,belt_preview,Фонарь на поясе,Макс,obj_max_side,игра,фонарь Макс,388,455,2,3,1,1,5,7,386,452,normal,references/belt_preview.png,belt_preview,belt,cave_lantern_x/y,,1,FFFFFF
+S104,104,spr_max_idle_right,Макс перед диалогом,Макс,obj_max_side,игра,позиция Макс,378,423,0,0,1,1,32,48,378,423,normal,references/spr_max_idle_right.png,spr_max_idle_right,max,"max_side.x − 9, max_side.y − 7",,1,FFFFFF
+S127,127,spr_swc_shine_638_416,Сияние · посох,Огоньки,Draw_73,свет,keeper_alpha,638,416,28,28,1,1,57,57,610,388,add,art/fx/spr_swc_shine_638_416.png,shine_638_416,keeperFX,,,1,FFFFFF
+S130,130,spr_swc_shine_790_389,Сияние · меч,Огоньки,Draw_73,свет,!T3.sword_received,790,389,50,50,1,1,101,101,740,339,add,art/fx/spr_swc_shine_790_389.png,shine_790_389,,,,1,FFFFFF
+S131,131,spr_swc_shine_790_413,Сияние · меч,Огоньки,Draw_73,свет,!T3.sword_received,790,413,34,34,1,1,69,69,756,379,add,art/fx/spr_swc_shine_790_413.png,shine_790_413,,,,1,FFFFFF
+S132,132,spr_swc_shine_388_455,Сияние · фонарь Макс,Огоньки,Draw_73,свет,фонарь Макс,388,455,50,50,1,1,101,101,338,405,add,art/fx/spr_swc_shine_388_455.png,shine_388_455,beltLight,,,1,FFFFFF
+S133,133,motepreview,Капли и пыль,Огоньки,Draw_73,игра,случайные частицы,279,380,0,0,1,1,1,4,279,380,normal,references/motepreview.png,motepreview,cave_fx_draw,,,1,FFFFFF
+S134,134,firepreview,Светлячки,Огоньки,Draw_73,игра,случайные частицы,18,70,0,0,1,1,907,390,18,70,add,references/firepreview.png,firepreview,cave_fx_draw,,,1,FFFFFF
+S135,135,spr_swc_gold_dust,Золотая россыпь у печати,Огоньки,Draw_73,свет,!T3.sword_received,790,409,341,148,1,1,452,190,449,261,add,art/fx/spr_swc_gold_dust.png,gold_dust,,,,1,FFFFFF
+S136,136,spr_swc_staff,Искра на посохе,Огоньки,Draw_73,свет,keeper_alpha,638,415,18,18,1,1,47,37,620,397,add,art/fx/spr_swc_staff.png,staff,keeperFX,,,1,FFFFFF
