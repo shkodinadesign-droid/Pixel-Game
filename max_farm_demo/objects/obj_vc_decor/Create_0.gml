@@ -53,3 +53,8 @@ for (var i = 0; i < array_length(_d); i++) {
     _o.sprite_index = _d[i][0];
     if (_d[i][0] == spr_vc_fountain) fountain = _o;
 }
+
+// b90: оживление — фонтан, блики на реке, флажки и листья (после украшений: эффекты находят свои спрайты)
+instance_create_depth(0, 0, 633, obj_vc_fx_ground);
+instance_create_depth(0, 0, 0, obj_vc_fx_fountain);
+instance_create_depth(0, 0, -1500, obj_vc_fx_air);
