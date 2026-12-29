@@ -9,7 +9,7 @@
 #macro PIX_DEBUG true    // ВРЕМЕННО: F8 — вкл/выкл исправление, F9 — заморозить Макс (стойка влево, кадр 1), F10 — снимок
 
 function pixel_output_init() {
-    if (!variable_global_exists("pix_fix")) global.pix_fix = !PIX_DEBUG;   // в отладке стартуем со старым выводом — снять «до»
+    if (!variable_global_exists("pix_fix")) global.pix_fix = true;   // чёткий вывод всегда (F8 в отладке — сравнить со старым)
     if (!variable_global_exists("pix_freeze")) global.pix_freeze = false;
     if (!variable_global_exists("pix_dump")) global.pix_dump = 0;
 }

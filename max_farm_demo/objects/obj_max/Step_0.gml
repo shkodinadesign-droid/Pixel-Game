@@ -329,6 +329,7 @@ if ((keyboard_check_pressed(ord("E")) || keyboard_check_pressed(vk_space)) && so
 var _moved = false;
 if (!place_meeting(x + move_x, y, obj_solid)) { x += move_x; if (move_x != 0) _moved = true; }
 if (!place_meeting(x, y + move_y, obj_solid)) { y += move_y; if (move_y != 0) _moved = true; }
+x = round(x); y = round(y);   // всегда целый пиксель — иначе после дробного сдвига спрайт «ломается»
 
 // ---------- звук шагов ----------
 if (_moved && !global.control_locked) {

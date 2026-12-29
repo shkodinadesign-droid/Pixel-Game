@@ -468,7 +468,7 @@ function shish_meet_pages() {
 // =====================================================================================================
 // ===== БЕГ: прыг-печенье лягушонка (obj_frog_cookie, начало тропы в лес магии) =====
 // Shift — бег (obj_max Step), открывается, когда Макс съела печенье. global.run_unlocked.
-#macro RUN_MULT 1.6
+#macro RUN_MULT 1.5   // 2*1.5 = 3 px/кадр — целое, пиксели не плывут
 function run_unlocked() { return variable_global_exists("run_unlocked") && global.run_unlocked; }
 function frog_cookie_pages1() {
     return [
