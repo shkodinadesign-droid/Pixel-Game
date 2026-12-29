@@ -10,10 +10,18 @@
 #macro HH_BED_DAYS     1       // рост: до следующего игрового утра (баланс — здесь)
 #macro HH_SCENE_R      150     // домашняя сцена — когда Макс подошла к крыльцу ближе этого
 #macro HH_SLEEP_HOUR   20      // с этого часа ёжик спит в тёплом уголке (до утра)
+#macro HH_TRIP_OUT     13      // после обеда убегает в лес за грибами (b86)
+#macro HH_TRIP_BACK    17      // в 17:00 возвращается с грибами
+#macro HH_GIFT_SMALL   1       // грибов за поход без домика
+#macro HH_GIFT_HOUSE   3       // в домике
+#macro HH_STASH_DAYS   3       // грибы у дома копятся максимум за столько дней
+#macro HH_PEN_X        650     // домик с загоном (spr_hh_pen_*), левый верх в rm_farm — место проверено у колодца
+#macro HH_PEN_Y        574
 
 function hhp_init() {
     if (!variable_global_exists("hhp")) global.hhp = {};
-    var _d = { backpack: false, home_scene: false, bed_made: false, bed_state: "empty", bed_day_start: -1, bed_day_ready: -1 };
+    var _d = { backpack: false, home_scene: false, bed_made: false, bed_state: "empty", bed_day_start: -1, bed_day_ready: -1,
+                house_built: false, trip_day: -1, trip_done: true, stash: 0 };   // b86: домик, поход в лес, грибы у дома
     var _k = variable_struct_get_names(_d);
     for (var i = 0; i < array_length(_k); i++)
         if (!variable_struct_exists(global.hhp, _k[i])) global.hhp[$ _k[i]] = _d[$ _k[i]];
@@ -23,6 +31,24 @@ function hh_carried()     { mz_init(); return global.mz.friend == "carried"; }
 function hh_homed()       { mz_init(); return global.mz.friend == "homed"; }
 function hh_hour()        { return instance_exists(obj_day_controller) ? obj_day_controller.hour : 12; }
 function hh_sleep_time()  { var _h = hh_hour(); return _h >= HH_SLEEP_HOUR || _h < 6; }
+function hh_gift()        { hhp_init(); return global.hhp.house_built ? HH_GIFT_HOUSE : HH_GIFT_SMALL; }
+/// Поход в лес завершился (17:00 или уже новый день) — грибы у дома. Считается лениво, где бы ни была Макс.
+function hh_trip_update() {
+    hhp_init();
+    if (!hh_homed() || global.hhp.trip_done || global.hhp.trip_day < 0) return;
+    if (battle_day() > global.hhp.trip_day || hh_hour() >= HH_TRIP_BACK) {
+        global.hhp.trip_done = true;
+        global.hhp.stash = min(global.hhp.stash + hh_gift(), hh_gift() * HH_STASH_DAYS);
+    }
+}
+/// Ежонок сейчас в лесу (13:00-17:00 сегодняшнего похода)
+function hh_away() {
+    hhp_init(); hh_trip_update();
+    return hh_homed() && !global.hhp.trip_done && global.hhp.trip_day == battle_day() && hh_hour() >= HH_TRIP_OUT;
+}
+/// Где лежат принесённые грибы: в загоне у калитки / у крыльца
+function hh_stash_x() { return global.hhp.house_built ? HH_PEN_X + 50 : MZ_FRIEND_FARM_X; }        // у крыльца — ниже, чтобы E не перехватывал почтовый ящик (радиус 48)
+function hh_stash_y() { return global.hhp.house_built ? HH_PEN_Y + 118 : MZ_FRIEND_FARM_Y + 18; }
 
 /// Лесник отдаёт походный рюкзачок (один раз): радость Макс и иконка над ней
 function hhp_give_backpack() {
@@ -68,6 +94,7 @@ function hh_talk_pages() {
     hhp_init();
     if (global.hhp.bed_state == "ready")   return [forest_page("hedgehog", ["Гриб готов! Светится, как фонарик. Фыр!"], 3)];
     if (global.hhp.bed_state == "growing") return [forest_page("hedgehog", ["Тш-ш... Грибница спит. К утру проснётся", "и вырастит гриб."], 3)];
+    if (hh_hour() < HH_TRIP_OUT) return [forest_page("hedgehog", ["После обеда побегу в лес за грибами.", "К пяти вернусь! Фыр!"], 3)];
     var _l = [
         ["Тут у крыльца тепло-тепло. Фыр!"],
         ["Земля у тебя мягкая. Хорошо копается!"],
@@ -82,6 +109,8 @@ function hh_talk_pages() {
 /// Готовый гриб ждёт сбора — за пропущенные дни урожай не копится.
 function hhp_new_day() {
     hhp_init();
+    hh_trip_update();                                            // вчерашний поход — грибы у дома
+    if (hh_homed()) { global.hhp.trip_day = battle_day(); global.hhp.trip_done = false; }   // сегодня — снова в лес после обеда
     if (global.hhp.bed_state == "growing" && battle_day() >= global.hhp.bed_day_ready) global.hhp.bed_state = "ready";
 }
 /// E у грибницы (obj_mycelium) или «Грибница» в меню ёжика
@@ -152,6 +181,28 @@ function hh_on_event(_e) {
         case "hh_pet":
             with (obj_mz_friend) pet_start();
             break;
+        case "hh_house_build":                                       // поселить ежонка в домик (набор изобретателя)
+            if (global.hhp.house_built || inventory_get_amount("kit_pen") < 1) break;
+            inventory_remove("kit_pen", 1);
+            global.hhp.house_built = true;
+            hh_room_start();                                         // загон и место для грибов — сразу
+            with (obj_hh_stash) { x = hh_stash_x(); y = hh_stash_y(); }
+            with (obj_mz_friend) if (farm) { fstate = "idle"; farm_go(N_PEN, 1.2, "idle"); }
+            audio_play_sound(snd_ui_click, 0, false, 0.8, 0, 1.3);
+            dialog_seq_start([
+                forest_page("hedgehog", ["Это мне?! Крыша, сено и калитка!"], 3),
+                forest_page("max",      ["Твой собственный домик. Нравится?"], 1),
+                forest_page("hedgehog", ["Очень! Теперь буду приносить из леса", "больше грибов. Фыр!"], 3)
+            ], "");
+            break;
+        case "hh_take_mushrooms":                                    // забрать грибы у дома ежонка
+            hh_trip_update();
+            if (global.hhp.stash <= 0) break;
+            var _n = global.hhp.stash; global.hhp.stash = 0;         // одна транзакция — повторное E ничего не даст
+            inventory_add("forest_mushroom", _n);
+            audio_play_sound(snd_ui_click, 0, false, 0.8, 0, 1.5);
+            dialog_seq_start([mz_note("", ["Лесной гриб +" + string(_n)])], "");
+            break;
         case "hh_talk":
             if (!global.hhp.bed_made) { hh_on_event("hh_home_done"); break; }   // ежонок из старой версии (tamed): грибница ещё не устроена
             dialog_seq_start(hh_talk_pages(), "");
@@ -192,6 +243,8 @@ function hh_room_start() {
         with (_s) scene_init("release_wait");
     }
     if (global.hhp.bed_made && !instance_exists(obj_mycelium)) instance_create_depth(HH_BED_X, HH_BED_Y, -HH_BED_Y + 24, obj_mycelium);
+    if (global.hhp.house_built && !instance_exists(obj_hh_pen)) instance_create_depth(HH_PEN_X, HH_PEN_Y, 0, obj_hh_pen);   // b86
+    if (hh_homed() && !instance_exists(obj_hh_stash)) instance_create_depth(hh_stash_x(), hh_stash_y(), 0, obj_hh_stash);
 }
 
 /// Журнал: отнести ёжика домой

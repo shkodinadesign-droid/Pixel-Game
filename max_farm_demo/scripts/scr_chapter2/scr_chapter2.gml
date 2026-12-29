@@ -502,6 +502,7 @@ function bear_intro_pages() {
 #macro PREP_BALMS           2     // сколько снадобий подорожника взять в первый поход
 #macro SWORD_UPGRADE_PRICE  25    // первое улучшение меча у кузнеца, монет
 #macro SPRINKLER_PRICE      35    // «Дождик номер один», монет
+#macro KIT_PEN_PRICE        120   // набор «Домик и загон» (b86, цена предварительная)
 #macro SPRINKLER_FIRST_SPRAY 240  // кадров брызг сразу после установки поливалки
 #macro SPRINKLER_RADIUS     2     // клеток во все стороны (квадрат 5x5)
 #macro SOIL_CELL            32    // клетка грядки, пикселей
@@ -684,5 +685,9 @@ function inventor_intro_pages() {
     return _p;
 }
 function inventor_stock() {
-    return [{ id: "sprinkler", spr: spr_sprinkler_icon, col: make_color_rgb(176,120,56), name: "Дождик номер один", price: SPRINKLER_PRICE }];
+    var _s = [{ id: "sprinkler", spr: spr_sprinkler_icon, col: make_color_rgb(176,120,56), name: "Дождик номер один", price: SPRINKLER_PRICE }];
+    hhp_init();                                       // домик ежонка: один на ферму — пока не поставлен и не лежит в сумке (b86)
+    if (!global.hhp.house_built && inventory_get_amount("kit_pen") == 0)
+        array_push(_s, { id: "kit_pen", spr: spr_kit_pen_case_icon, col: make_color_rgb(150,90,50), name: "Домик и загон", price: KIT_PEN_PRICE });
+    return _s;
 }

@@ -1,3 +1,4 @@
+if (farm && fstate == "gone") exit;                         // в лесу за грибами (b86)
 var _xs = 1, _z = 0;
 if (farm) {
     _xs = farm_face;
@@ -7,6 +8,7 @@ if (farm) {
 draw_sprite_ext(sprite_index, image_index, round(x), round(y - _z), _xs, 1, 0, c_white, image_alpha * fade_in);
 if (farm) {
     if (fstate == "pet") hh_draw_heart(x, y - 24 - (70 - pet_t) * 0.25, min(1, pet_t / 20));
+    if (carry) draw_sprite_ext(spr_forest_mushroom_brown, 0, round(x), round(y - 20), 0.5, 0.5, 0, c_white, 1);   // origin гриба — низ по центру   // несёт гриб из леса
     if (fstate == "dig" && (t div 6) mod 2) {                 // комочки земли из-под лапок
         draw_set_color(make_color_rgb(92, 66, 46));
         draw_point(round(x - farm_face * 10), round(y - 3 - (t mod 6))); draw_point(round(x - farm_face * 13), round(y - 1 - (t mod 4)));

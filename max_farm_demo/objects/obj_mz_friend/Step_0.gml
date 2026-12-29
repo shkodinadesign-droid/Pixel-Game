@@ -14,6 +14,16 @@ if (!farm) {                                                  // ---------- в �
 
 // ---------- на ферме: живёт во дворе ----------
 var _bed = global.hhp.bed_state;
+N_HOME = home_node();
+// b86: после обеда — в лес за грибами (убегает за край фермы), в 17:00 возвращается и несёт грибы к дому
+var _away = hh_away();
+if (_away && fstate != "gone" && !(fstate == "walk" && after == "gone")) { carry = false; farm_go(N_EDGE, 1.2, "gone"); }
+if (fstate == "gone") {
+    near = false;
+    if (!_away) { node = N_EDGE; x = NODES[node][0]; y = NODES[node][1]; carry = true; farm_go(N_HOME, 1.2, "idle"); }
+    exit;
+}
+if (carry && fstate != "walk") carry = false;
 switch (fstate) {
     case "walk":
         if (ri >= array_length(route)) { fstate = after; ftimer = (after == "dig") ? hold : irandom_range(90, 240); break; }
@@ -66,5 +76,8 @@ with (obj_mycelium) if (point_distance(x, y - 2, max_fx(), max_fy()) < _md) othe
 if (!near || global.control_locked || instance_exists(obj_ui_dialog_seq) || instance_exists(obj_ui_choice) || instance_exists(obj_hh_scene)) exit;
 if (!keyboard_check_pressed(ord("E"))) exit;
 if (fstate == "sleep") { dialog_seq_start([mz_note("", ["Ежонок сладко сопит клубочком.", "Не будем будить."])], ""); exit; }
-if (global.hhp.bed_made) mz_choice("Ежонок", "", ["Погладить", "Поговорить", "Грибница", "Пока"], ["hh_pet", "hh_talk", "hh_bed", ""]);
-else                     mz_choice("Ежонок", "", ["Погладить", "Поговорить", "Пока"], ["hh_pet", "hh_talk", ""]);
+var _o = ["Погладить", "Поговорить"], _e = ["hh_pet", "hh_talk"];
+if (global.hhp.bed_made) { array_push(_o, "Грибница"); array_push(_e, "hh_bed"); }
+if (!global.hhp.house_built && inventory_get_amount("kit_pen") > 0) { array_push(_o, "Поселить в домик"); array_push(_e, "hh_house_build"); }   // b86
+array_push(_o, "Пока"); array_push(_e, "");
+mz_choice("Ежонок", "", _o, _e);

@@ -329,6 +329,8 @@ function storage_init() {
     // --- Лес магии: волшебные ингредиенты (дарят отпущенные враги, кот Мау теперь продаёт приправы; scr_battle) ---
     ds_map_add(global.item_database, "moon_feather",  { name: "Лунное пёрышко",       category: "other", sell_price: 8,  grow_days: 0, icon: spr_opt("spr_moon_feather_icon") });
     ds_map_add(global.item_database, "dew_leaf",      { name: "Росный лист",          category: "other", sell_price: 6,  grow_days: 0, icon: spr_opt("spr_dew_leaf_icon") });
+    ds_map_add(global.item_database, "forest_mushroom", { name: "Лесной гриб",       category: "other", sell_price: 6,  grow_days: 0, icon: spr_forest_mushroom_icon });   // приносит ежонок (b86)
+    ds_map_add(global.item_database, "kit_pen",       { name: "Домик и загон",        category: "other", sell_price: 0,  grow_days: 0, icon: spr_kit_pen_case_icon });       // набор изобретателя (b86)
     ds_map_add(global.item_database, "glow_mushroom", { name: "Светящийся гриб",      category: "other", sell_price: 10, grow_days: 0, icon: spr_opt("spr_glow_mushroom_icon") });
     ds_map_add(global.item_database, "ruby",          { name: "Рубинчик",             category: "other", sell_price: 15, grow_days: 0, icon: spr_ruby_icon });   // из Гилберта, для крафта
     ds_map_add(global.item_database, "spice_lavender", { name: "Лунная лаванда",  category: "other", sell_price: 3, grow_days: 0, icon: spr_spice_lavender_icon });   // приправы кота Мау
@@ -537,6 +539,8 @@ function hotbar_add_item(item_id) {
         case "moon_feather":       _spr = spr_opt("spr_moon_feather_icon");  break;   // волшебные ингредиенты (scr_battle)
         case "dew_leaf":           _spr = spr_opt("spr_dew_leaf_icon");      break;
         case "glow_mushroom":      _spr = spr_opt("spr_glow_mushroom_icon"); break;
+        case "forest_mushroom":    _spr = spr_forest_mushroom_icon;          break;   // приносит ежонок (b86)
+        case "kit_pen":            _spr = spr_kit_pen_case_icon;             break;   // набор «Домик и загон» (b86)
         case "star_pollen":        _spr = spr_opt("spr_star_pollen_icon");   break;
         case "ruby":               _spr = spr_ruby_icon;                     break;   // рубинчик (Гилберт)
         case "spice_lavender":     _spr = spr_spice_lavender_icon;           break;   // приправы кота Мау
