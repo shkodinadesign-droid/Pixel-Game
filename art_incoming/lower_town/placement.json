@@ -1,0 +1,4306 @@
+{
+  "room": "rm_lower_town",
+  "project": "max_farm_demo",
+  "branch": "forest-v2",
+  "width": 1280,
+  "height": 1024,
+  "grid": 32,
+  "ground": [
+    {
+      "sprite": "spr_ltq_ground_detail",
+      "file": "art/ground/spr_ltq_ground_detail.png",
+      "origin": [
+        0,
+        0
+      ],
+      "x": 0,
+      "y": 0,
+      "width": 1280,
+      "height": 1024,
+      "depth": 390
+    },
+    {
+      "sprite": "spr_ltq_ground_shading",
+      "file": "art/ground/spr_ltq_ground_shading.png",
+      "origin": [
+        0,
+        0
+      ],
+      "x": 0,
+      "y": 0,
+      "width": 1280,
+      "height": 1024,
+      "depth": 380
+    }
+  ],
+  "assets": {
+    "spr_village3_fence_long": {
+      "file": "references/existing/spr_village3_fence_long.png",
+      "width": 114,
+      "height": 28,
+      "origin": [
+        57,
+        27
+      ],
+      "frames": 1,
+      "import": false,
+      "label": "spr_village3_fence_long"
+    },
+    "spr_nature_flowers_white": {
+      "file": "references/existing/spr_nature_flowers_white.png",
+      "width": 22,
+      "height": 15,
+      "origin": [
+        11,
+        14
+      ],
+      "frames": 1,
+      "import": false,
+      "label": "spr_nature_flowers_white"
+    },
+    "spr_nature_rocks_grass": {
+      "file": "references/existing/spr_nature_rocks_grass.png",
+      "width": 27,
+      "height": 16,
+      "origin": [
+        13,
+        15
+      ],
+      "frames": 1,
+      "import": false,
+      "label": "spr_nature_rocks_grass"
+    },
+    "spr_nature_lupine": {
+      "file": "references/existing/spr_nature_lupine.png",
+      "width": 21,
+      "height": 19,
+      "origin": [
+        10,
+        18
+      ],
+      "frames": 1,
+      "import": false,
+      "label": "spr_nature_lupine"
+    },
+    "spr_nature_flowers_orange": {
+      "file": "references/existing/spr_nature_flowers_orange.png",
+      "width": 19,
+      "height": 16,
+      "origin": [
+        9,
+        15
+      ],
+      "frames": 1,
+      "import": false,
+      "label": "spr_nature_flowers_orange"
+    },
+    "spr_village_crates": {
+      "file": "references/existing/spr_village_crates.png",
+      "width": 43,
+      "height": 36,
+      "origin": [
+        21,
+        35
+      ],
+      "frames": 1,
+      "import": false,
+      "label": "spr_village_crates"
+    },
+    "spr_lt_drying_rack": {
+      "file": "references/existing/spr_lt_drying_rack.png",
+      "width": 91,
+      "height": 61,
+      "origin": [
+        45,
+        60
+      ],
+      "frames": 1,
+      "import": false,
+      "label": "spr_lt_drying_rack"
+    },
+    "spr_vc_lamp": {
+      "file": "references/existing/spr_vc_lamp.png",
+      "width": 68,
+      "height": 112,
+      "origin": [
+        0,
+        0
+      ],
+      "frames": 1,
+      "import": false,
+      "label": "spr_vc_lamp"
+    },
+    "spr_village_barrel": {
+      "file": "references/existing/spr_village_barrel.png",
+      "width": 29,
+      "height": 36,
+      "origin": [
+        14,
+        35
+      ],
+      "frames": 1,
+      "import": false,
+      "label": "spr_village_barrel"
+    },
+    "spr_vc_flowers": {
+      "file": "references/existing/spr_vc_flowers.png",
+      "width": 72,
+      "height": 39,
+      "origin": [
+        0,
+        0
+      ],
+      "frames": 1,
+      "import": false,
+      "label": "spr_vc_flowers"
+    },
+    "spr_nature_bush_flowers": {
+      "file": "references/existing/spr_nature_bush_flowers.png",
+      "width": 49,
+      "height": 34,
+      "origin": [
+        24,
+        33
+      ],
+      "frames": 1,
+      "import": false,
+      "label": "spr_nature_bush_flowers"
+    },
+    "spr_ltq_poppies": {
+      "file": "art/new/spr_ltq_poppies.png",
+      "width": 45,
+      "height": 39,
+      "origin": [
+        0,
+        0
+      ],
+      "frames": 1,
+      "import": true,
+      "label": "Клумба с маками"
+    },
+    "spr_ltq_flags": {
+      "file": "art/new/spr_ltq_flags.png",
+      "width": 183,
+      "height": 46,
+      "origin": [
+        0,
+        0
+      ],
+      "frames": 1,
+      "import": true,
+      "label": "Гирлянда у въезда"
+    },
+    "spr_ltq_lavender": {
+      "file": "art/new/spr_ltq_lavender.png",
+      "width": 70,
+      "height": 39,
+      "origin": [
+        0,
+        0
+      ],
+      "frames": 1,
+      "import": true,
+      "label": "Лаванда"
+    },
+    "spr_lt_signal_meter": {
+      "file": "references/existing/spr_lt_signal_meter.png",
+      "width": 40,
+      "height": 44,
+      "origin": [
+        20,
+        43
+      ],
+      "frames": 1,
+      "import": false,
+      "label": "spr_lt_signal_meter"
+    },
+    "spr_ltq_vane": {
+      "file": "art/new/spr_ltq_vane.png",
+      "width": 58,
+      "height": 91,
+      "origin": [
+        0,
+        0
+      ],
+      "frames": 1,
+      "import": true,
+      "label": "Флюгер изобретателя"
+    },
+    "spr_lt_workbench": {
+      "file": "references/existing/spr_lt_workbench.png",
+      "width": 76,
+      "height": 62,
+      "origin": [
+        38,
+        61
+      ],
+      "frames": 1,
+      "import": false,
+      "label": "spr_lt_workbench"
+    },
+    "spr_village3_pot": {
+      "file": "references/existing/spr_village3_pot.png",
+      "width": 32,
+      "height": 31,
+      "origin": [
+        16,
+        30
+      ],
+      "frames": 1,
+      "import": false,
+      "label": "spr_village3_pot"
+    },
+    "spr_ltq_arrow": {
+      "file": "art/new/spr_ltq_arrow.png",
+      "width": 51,
+      "height": 60,
+      "origin": [
+        0,
+        0
+      ],
+      "frames": 1,
+      "import": true,
+      "label": "Указатель"
+    },
+    "spr_lt_bench_white_small": {
+      "file": "references/existing/spr_lt_bench_white_small.png",
+      "width": 55,
+      "height": 39,
+      "origin": [
+        27,
+        38
+      ],
+      "frames": 1,
+      "import": false,
+      "label": "spr_lt_bench_white_small"
+    },
+    "spr_ltq_arch": {
+      "file": "art/new/spr_ltq_arch.png",
+      "width": 106,
+      "height": 107,
+      "origin": [
+        0,
+        0
+      ],
+      "frames": 1,
+      "import": true,
+      "label": "Арка с розами"
+    },
+    "spr_village_planter_square": {
+      "file": "references/existing/spr_village_planter_square.png",
+      "width": 29,
+      "height": 32,
+      "origin": [
+        14,
+        31
+      ],
+      "frames": 1,
+      "import": false,
+      "label": "spr_village_planter_square"
+    },
+    "spr_village3_planter_long": {
+      "file": "references/existing/spr_village3_planter_long.png",
+      "width": 71,
+      "height": 23,
+      "origin": [
+        35,
+        22
+      ],
+      "frames": 1,
+      "import": false,
+      "label": "spr_village3_planter_long"
+    },
+    "spr_bee": {
+      "file": "references/existing/spr_bee_frame0.png",
+      "width": 4,
+      "height": 3,
+      "origin": [
+        2,
+        1
+      ],
+      "frames": 2,
+      "import": false,
+      "label": "spr_bee",
+      "frame_reference": 0
+    },
+    "spr_ltq_hive": {
+      "file": "art/new/spr_ltq_hive.png",
+      "width": 48,
+      "height": 49,
+      "origin": [
+        0,
+        0
+      ],
+      "frames": 1,
+      "import": true,
+      "label": "Улей"
+    },
+    "spr_ltq_honey": {
+      "file": "art/new/spr_ltq_honey.png",
+      "width": 53,
+      "height": 46,
+      "origin": [
+        0,
+        0
+      ],
+      "frames": 1,
+      "import": true,
+      "label": "Мёд и плетёный улей"
+    },
+    "spr_village3_fence_short": {
+      "file": "references/existing/spr_village3_fence_short.png",
+      "width": 38,
+      "height": 28,
+      "origin": [
+        19,
+        27
+      ],
+      "frames": 1,
+      "import": false,
+      "label": "spr_village3_fence_short"
+    },
+    "spr_ltq_barrel": {
+      "file": "art/new/spr_ltq_barrel.png",
+      "width": 36,
+      "height": 31,
+      "origin": [
+        0,
+        0
+      ],
+      "frames": 1,
+      "import": true,
+      "label": "Бочка для закалки"
+    },
+    "spr_ltq_roses": {
+      "file": "art/new/spr_ltq_roses.png",
+      "width": 39,
+      "height": 36,
+      "origin": [
+        0,
+        0
+      ],
+      "frames": 1,
+      "import": true,
+      "label": "Розы в горшках"
+    },
+    "spr_ltq_armor": {
+      "file": "art/new/spr_ltq_armor.png",
+      "width": 69,
+      "height": 66,
+      "origin": [
+        0,
+        0
+      ],
+      "frames": 1,
+      "import": true,
+      "label": "Стойка с доспехами"
+    },
+    "spr_ltq_coal": {
+      "file": "art/new/spr_ltq_coal.png",
+      "width": 78,
+      "height": 62,
+      "origin": [
+        0,
+        0
+      ],
+      "frames": 1,
+      "import": true,
+      "label": "Тележка с рудой"
+    },
+    "spr_ltq_tailor": {
+      "file": "art/new/spr_ltq_tailor.png",
+      "width": 58,
+      "height": 71,
+      "origin": [
+        0,
+        0
+      ],
+      "frames": 1,
+      "import": true,
+      "label": "Вывеска ателье"
+    },
+    "spr_village_lamp": {
+      "file": "references/existing/spr_village_lamp.png",
+      "width": 27,
+      "height": 84,
+      "origin": [
+        13,
+        83
+      ],
+      "frames": 1,
+      "import": false,
+      "label": "spr_village_lamp"
+    },
+    "spr_village3_planter_lupine": {
+      "file": "references/existing/spr_village3_planter_lupine.png",
+      "width": 36,
+      "height": 33,
+      "origin": [
+        18,
+        32
+      ],
+      "frames": 1,
+      "import": false,
+      "label": "spr_village3_planter_lupine"
+    },
+    "spr_vc_bench": {
+      "file": "references/existing/spr_vc_bench.png",
+      "width": 71,
+      "height": 50,
+      "origin": [
+        0,
+        0
+      ],
+      "frames": 1,
+      "import": false,
+      "label": "spr_vc_bench"
+    }
+  },
+  "edits": [
+    {
+      "id": "inst_47D16752",
+      "object": "obj_vn_tree_big",
+      "layer": "Decor",
+      "sprite": "spr_nature_tree_big",
+      "from": [
+        544,
+        96
+      ],
+      "to": [
+        534,
+        79
+      ],
+      "depth_ref": -79
+    },
+    {
+      "id": "inst_51E7B6EE",
+      "object": "obj_vn_tree_big",
+      "layer": "Decor",
+      "sprite": "spr_nature_tree_big",
+      "from": [
+        704,
+        128
+      ],
+      "to": [
+        722,
+        116
+      ],
+      "depth_ref": -116
+    },
+    {
+      "id": "inst_1E74FF9C",
+      "object": "obj_vn_tree_mid",
+      "layer": "Decor",
+      "sprite": "spr_nature_tree_mid",
+      "from": [
+        480,
+        128
+      ],
+      "to": [
+        474,
+        109
+      ],
+      "depth_ref": -109
+    },
+    {
+      "id": "inst_LT_039",
+      "object": "obj_vn_tree_mid",
+      "layer": "Decor",
+      "sprite": "spr_nature_tree_mid",
+      "from": [
+        760,
+        170
+      ],
+      "to": [
+        791,
+        177
+      ],
+      "depth_ref": -177
+    },
+    {
+      "id": "inst_648F95D3",
+      "object": "obj_vn_tree_big",
+      "layer": "Decor",
+      "sprite": "spr_nature_tree_big",
+      "from": [
+        544,
+        192
+      ],
+      "to": [
+        510,
+        170
+      ],
+      "depth_ref": -170
+    },
+    {
+      "id": "inst_4B1DF242",
+      "object": "obj_vn_pine",
+      "layer": "Decor",
+      "sprite": "spr_nature_pine",
+      "from": [
+        96,
+        256
+      ],
+      "to": [
+        18,
+        254
+      ],
+      "depth_ref": -254
+    },
+    {
+      "id": "inst_71A679C5",
+      "object": "obj_vn_tree_big",
+      "layer": "Decor",
+      "sprite": "spr_nature_tree_big",
+      "from": [
+        1280,
+        288
+      ],
+      "to": [
+        1319,
+        290
+      ],
+      "depth_ref": -290
+    },
+    {
+      "id": "inst_4067C3D7",
+      "object": "obj_forest_stump_mushrooms",
+      "layer": "Decor",
+      "sprite": "spr_forest_stump_mushrooms",
+      "from": [
+        512,
+        288
+      ],
+      "to": [
+        448,
+        269
+      ],
+      "depth_ref": -269
+    },
+    {
+      "id": "inst_B6B1874",
+      "object": "obj_village_lamp",
+      "layer": "Decor",
+      "sprite": "spr_village_lamp",
+      "from": [
+        736,
+        320
+      ],
+      "to": [
+        929,
+        881
+      ],
+      "depth_ref": -881
+    },
+    {
+      "id": "inst_471CE450",
+      "object": "obj_vn_pine",
+      "layer": "Decor",
+      "sprite": "spr_nature_pine",
+      "from": [
+        96,
+        352
+      ],
+      "to": [
+        79,
+        343
+      ],
+      "depth_ref": -343
+    },
+    {
+      "id": "inst_7F9CE441",
+      "object": "obj_vn_bush_round",
+      "layer": "Decor",
+      "sprite": "spr_nature_bush_round",
+      "from": [
+        512,
+        352
+      ],
+      "to": [
+        513,
+        115
+      ],
+      "depth_ref": -115
+    },
+    {
+      "id": "inst_3F29EED2",
+      "object": "obj_vn_tree_big",
+      "layer": "Decor",
+      "sprite": "spr_nature_tree_big",
+      "from": [
+        0,
+        384
+      ],
+      "to": [
+        -16,
+        382
+      ],
+      "depth_ref": -382
+    },
+    {
+      "id": "inst_E6A9586",
+      "object": "obj_vn_grass_01",
+      "layer": "Decor",
+      "sprite": "spr_nature_grass_01",
+      "from": [
+        1184,
+        384
+      ],
+      "to": [
+        1166,
+        471
+      ],
+      "depth_ref": -471
+    },
+    {
+      "id": "inst_2FD8D924",
+      "object": "obj_vn_bush_round",
+      "layer": "Decor",
+      "sprite": "spr_nature_bush_round",
+      "from": [
+        512,
+        416
+      ],
+      "to": [
+        507,
+        367
+      ],
+      "depth_ref": -367
+    },
+    {
+      "id": "inst_62385E53",
+      "object": "obj_vn_tree_mid",
+      "layer": "Decor",
+      "sprite": "spr_nature_tree_mid",
+      "from": [
+        1280,
+        416
+      ],
+      "to": [
+        1310,
+        425
+      ],
+      "depth_ref": -425
+    },
+    {
+      "id": "inst_631DA2AE",
+      "object": "obj_vn_grass_01",
+      "layer": "Decor",
+      "sprite": "spr_nature_grass_01",
+      "from": [
+        1184,
+        416
+      ],
+      "to": [
+        1179,
+        508
+      ],
+      "depth_ref": -508
+    },
+    {
+      "id": "inst_LT_045",
+      "object": "obj_vn_flowers_white",
+      "layer": "Decor",
+      "sprite": "spr_nature_flowers_white",
+      "from": [
+        1050,
+        430
+      ],
+      "to": [
+        1077,
+        473
+      ],
+      "depth_ref": -473
+    },
+    {
+      "id": "inst_LT_040",
+      "object": "obj_vn_bush_round",
+      "layer": "Decor",
+      "sprite": "spr_nature_bush_round",
+      "from": [
+        768,
+        480
+      ],
+      "to": [
+        794,
+        481
+      ],
+      "depth_ref": -481
+    },
+    {
+      "id": "inst_4DC5D760",
+      "object": "obj_vn_bush_round",
+      "layer": "Decor",
+      "sprite": "spr_nature_bush_round",
+      "from": [
+        896,
+        480
+      ],
+      "to": [
+        862,
+        478
+      ],
+      "depth_ref": -478
+    },
+    {
+      "id": "inst_5770BAAF",
+      "object": "obj_vn_bush_round",
+      "layer": "Decor",
+      "sprite": "spr_nature_bush_round",
+      "from": [
+        960,
+        480
+      ],
+      "to": [
+        965,
+        480
+      ],
+      "depth_ref": -480
+    },
+    {
+      "id": "inst_39C626B6",
+      "object": "obj_vn_tree_big",
+      "layer": "Decor",
+      "sprite": "spr_nature_tree_big",
+      "from": [
+        1216,
+        512
+      ],
+      "to": [
+        1261,
+        555
+      ],
+      "depth_ref": -555
+    },
+    {
+      "id": "inst_36A6FC58",
+      "object": "obj_village_lamp",
+      "layer": "Decor",
+      "sprite": "spr_village_lamp",
+      "from": [
+        736,
+        512
+      ],
+      "to": [
+        738,
+        505
+      ],
+      "depth_ref": -505
+    },
+    {
+      "id": "inst_18C31DE8",
+      "object": "obj_vn_pine",
+      "layer": "Decor",
+      "sprite": "spr_nature_pine",
+      "from": [
+        96,
+        544
+      ],
+      "to": [
+        102,
+        575
+      ],
+      "depth_ref": -575
+    },
+    {
+      "id": "inst_4F28831",
+      "object": "obj_vn_pine",
+      "layer": "Decor",
+      "sprite": "spr_nature_pine",
+      "from": [
+        1024,
+        576
+      ],
+      "to": [
+        991,
+        593
+      ],
+      "depth_ref": -593
+    },
+    {
+      "id": "inst_49949DD9",
+      "object": "obj_vn_pine",
+      "layer": "Decor",
+      "sprite": "spr_nature_pine",
+      "from": [
+        768,
+        576
+      ],
+      "to": [
+        747,
+        596
+      ],
+      "depth_ref": -596
+    },
+    {
+      "id": "inst_LT_036",
+      "object": "obj_vn_tree_big",
+      "layer": "Decor",
+      "sprite": "spr_nature_tree_big",
+      "from": [
+        1120,
+        608
+      ],
+      "to": [
+        1112,
+        608
+      ],
+      "depth_ref": -608
+    },
+    {
+      "id": "inst_66E5F34F",
+      "object": "obj_vn_tree_big",
+      "layer": "Decor",
+      "sprite": "spr_nature_tree_big",
+      "from": [
+        320,
+        608
+      ],
+      "to": [
+        354,
+        630
+      ],
+      "depth_ref": -630
+    },
+    {
+      "id": "inst_694F0EDE",
+      "object": "obj_vn_tree_big",
+      "layer": "Decor",
+      "sprite": "spr_nature_tree_big",
+      "from": [
+        1248,
+        608
+      ],
+      "to": [
+        1240,
+        621
+      ],
+      "depth_ref": -621
+    },
+    {
+      "id": "inst_LT_034",
+      "object": "obj_vn_tree_mid",
+      "layer": "Decor",
+      "sprite": "spr_nature_tree_mid",
+      "from": [
+        420,
+        640
+      ],
+      "to": [
+        423,
+        605
+      ],
+      "depth_ref": -605
+    },
+    {
+      "id": "inst_12984D1",
+      "object": "obj_vn_pine",
+      "layer": "Decor",
+      "sprite": "spr_nature_pine",
+      "from": [
+        256,
+        640
+      ],
+      "to": [
+        265,
+        627
+      ],
+      "depth_ref": -627
+    },
+    {
+      "id": "inst_620EB437",
+      "object": "obj_vn_tree_big",
+      "layer": "Decor",
+      "sprite": "spr_nature_tree_big",
+      "from": [
+        512,
+        640
+      ],
+      "to": [
+        499,
+        632
+      ],
+      "depth_ref": -632
+    },
+    {
+      "id": "inst_73BD2699",
+      "object": "obj_vn_flowers_orange",
+      "layer": "Decor",
+      "sprite": "spr_nature_flowers_orange",
+      "from": [
+        832,
+        640
+      ],
+      "to": [
+        855,
+        620
+      ],
+      "depth_ref": -620
+    },
+    {
+      "id": "inst_2BEF611F",
+      "object": "obj_vn_pine",
+      "layer": "Decor",
+      "sprite": "spr_nature_pine",
+      "from": [
+        864,
+        640
+      ],
+      "to": [
+        855,
+        610
+      ],
+      "depth_ref": -610
+    },
+    {
+      "id": "inst_65C533B0",
+      "object": "obj_vn_pine",
+      "layer": "Decor",
+      "sprite": "spr_nature_pine",
+      "from": [
+        768,
+        672
+      ],
+      "to": [
+        799,
+        604
+      ],
+      "depth_ref": -604
+    },
+    {
+      "id": "inst_LT_046",
+      "object": "obj_vn_lupine",
+      "layer": "Decor",
+      "sprite": "spr_nature_lupine",
+      "from": [
+        800,
+        704
+      ],
+      "to": [
+        802,
+        691
+      ],
+      "depth_ref": -691
+    },
+    {
+      "id": "inst_LT_004",
+      "object": "obj_lt_garden_bed",
+      "layer": "Decor",
+      "sprite": "spr_lt_garden_bed",
+      "from": [
+        512,
+        736
+      ],
+      "to": [
+        785,
+        954
+      ],
+      "depth_ref": -954
+    },
+    {
+      "id": "inst_54ADC83F",
+      "object": "obj_vn_tree_big",
+      "layer": "Decor",
+      "sprite": "spr_nature_tree_big",
+      "from": [
+        32,
+        736
+      ],
+      "to": [
+        19,
+        734
+      ],
+      "depth_ref": -734
+    },
+    {
+      "id": "inst_LT_048",
+      "object": "obj_vn_lupine",
+      "layer": "Decor",
+      "sprite": "spr_nature_lupine",
+      "from": [
+        1040,
+        820
+      ],
+      "to": [
+        1032,
+        907
+      ],
+      "depth_ref": -907
+    },
+    {
+      "id": "inst_1314590E",
+      "object": "obj_vn_bush_round",
+      "layer": "Decor",
+      "sprite": "spr_nature_bush_round",
+      "from": [
+        544,
+        832
+      ],
+      "to": [
+        522,
+        959
+      ],
+      "depth_ref": -959
+    },
+    {
+      "id": "inst_1FCDC2D2",
+      "object": "obj_vn_bush_wide",
+      "layer": "Decor",
+      "sprite": "spr_nature_bush_wide",
+      "from": [
+        864,
+        832
+      ],
+      "to": [
+        855,
+        829
+      ],
+      "depth_ref": -829
+    },
+    {
+      "id": "inst_48661E03",
+      "object": "obj_vn_pine",
+      "layer": "Decor",
+      "sprite": "spr_nature_pine",
+      "from": [
+        928,
+        864
+      ],
+      "to": [
+        882,
+        949
+      ],
+      "depth_ref": -949
+    },
+    {
+      "id": "inst_2D34292",
+      "object": "obj_vn_tree_big",
+      "layer": "Decor",
+      "sprite": "spr_nature_tree_big",
+      "from": [
+        1024,
+        864
+      ],
+      "to": [
+        968,
+        964
+      ],
+      "depth_ref": -964
+    },
+    {
+      "id": "inst_46A68D70",
+      "object": "obj_vn_grass_01",
+      "layer": "Decor",
+      "sprite": "spr_nature_grass_01",
+      "from": [
+        736,
+        896
+      ],
+      "to": [
+        714,
+        913
+      ],
+      "depth_ref": -913
+    },
+    {
+      "id": "inst_587B78A5",
+      "object": "obj_vn_tree_big",
+      "layer": "Decor",
+      "sprite": "spr_nature_tree_big",
+      "from": [
+        192,
+        928
+      ],
+      "to": [
+        169,
+        945
+      ],
+      "depth_ref": -945
+    },
+    {
+      "id": "inst_97F9349",
+      "object": "obj_vn_tree_mid",
+      "layer": "Decor",
+      "sprite": "spr_nature_tree_mid",
+      "from": [
+        288,
+        928
+      ],
+      "to": [
+        220,
+        993
+      ],
+      "depth_ref": -993
+    },
+    {
+      "id": "inst_35F2DC0C",
+      "object": "obj_vn_tree_mid",
+      "layer": "Decor",
+      "sprite": "spr_nature_tree_mid",
+      "from": [
+        352,
+        928
+      ],
+      "to": [
+        289,
+        972
+      ],
+      "depth_ref": -972
+    },
+    {
+      "id": "inst_307B365",
+      "object": "obj_vn_tree_mid",
+      "layer": "Decor",
+      "sprite": "spr_nature_tree_mid",
+      "from": [
+        416,
+        928
+      ],
+      "to": [
+        403,
+        951
+      ],
+      "depth_ref": -951
+    },
+    {
+      "id": "inst_485F2D5C",
+      "object": "obj_vn_tree_mid",
+      "layer": "Decor",
+      "sprite": "spr_nature_tree_mid",
+      "from": [
+        480,
+        928
+      ],
+      "to": [
+        463,
+        952
+      ],
+      "depth_ref": -952
+    },
+    {
+      "id": "inst_3AAA5BD2",
+      "object": "obj_vn_bush_round",
+      "layer": "Decor",
+      "sprite": "spr_nature_bush_round",
+      "from": [
+        544,
+        928
+      ],
+      "to": [
+        534,
+        1029
+      ],
+      "depth_ref": -1029
+    },
+    {
+      "id": "inst_3ACE2381",
+      "object": "obj_vn_flowers_orange",
+      "layer": "Decor",
+      "sprite": "spr_nature_flowers_orange",
+      "from": [
+        1248,
+        928
+      ],
+      "to": [
+        1171,
+        908
+      ],
+      "depth_ref": -908
+    },
+    {
+      "id": "inst_4005F51E",
+      "object": "obj_vn_tree_big",
+      "layer": "Decor",
+      "sprite": "spr_nature_tree_big",
+      "from": [
+        1280,
+        928
+      ],
+      "to": [
+        1312,
+        941
+      ],
+      "depth_ref": -941
+    },
+    {
+      "id": "inst_55DCA6E3",
+      "object": "obj_vn_tree_big",
+      "layer": "Decor",
+      "sprite": "spr_nature_tree_big",
+      "from": [
+        0,
+        960
+      ],
+      "to": [
+        20,
+        970
+      ],
+      "depth_ref": -970
+    },
+    {
+      "id": "inst_24C1F3C",
+      "object": "obj_vn_tree_big",
+      "layer": "Decor",
+      "sprite": "spr_nature_tree_big",
+      "from": [
+        1248,
+        1056
+      ],
+      "to": [
+        1250,
+        1047
+      ],
+      "depth_ref": -1047
+    },
+    {
+      "id": "inst_3613B19B",
+      "object": "obj_vn_bush_round",
+      "layer": "Decor",
+      "sprite": "spr_nature_bush_round",
+      "from": [
+        512,
+        384
+      ],
+      "to": null
+    },
+    {
+      "id": "inst_130CB9B",
+      "object": "obj_vn_bush_round",
+      "layer": "Decor",
+      "sprite": "spr_nature_bush_round",
+      "from": [
+        512,
+        448
+      ],
+      "to": null
+    },
+    {
+      "id": "inst_2B4E8F2",
+      "object": "obj_vn_bush_round",
+      "layer": "Decor",
+      "sprite": "spr_nature_bush_round",
+      "from": [
+        832,
+        480
+      ],
+      "to": null
+    },
+    {
+      "id": "inst_5D51B7F",
+      "object": "obj_vn_bush_round",
+      "layer": "Decor",
+      "sprite": "spr_nature_bush_round",
+      "from": [
+        960,
+        480
+      ],
+      "to": null
+    },
+    {
+      "id": "inst_6A57C346",
+      "object": "obj_vn_bush_wide",
+      "layer": "Decor",
+      "sprite": "spr_nature_bush_wide",
+      "from": [
+        800,
+        832
+      ],
+      "to": null
+    }
+  ],
+  "additions": [
+    {
+      "id": "LQ001",
+      "sprite": "spr_village3_fence_long",
+      "x": 389,
+      "y": 85,
+      "origin": [
+        57,
+        27
+      ],
+      "scaleX": 1,
+      "scaleY": 1,
+      "depth_ref": -85,
+      "left": 332,
+      "top": 58,
+      "width": 114,
+      "height": 28,
+      "zone": "Двор изобретателя"
+    },
+    {
+      "id": "LQ002",
+      "sprite": "spr_nature_flowers_white",
+      "x": 1098,
+      "y": 96,
+      "origin": [
+        11,
+        14
+      ],
+      "scaleX": 1,
+      "scaleY": 1,
+      "depth_ref": -96,
+      "left": 1087,
+      "top": 82,
+      "width": 22,
+      "height": 15,
+      "zone": "Лечебница и сад"
+    },
+    {
+      "id": "LQ003",
+      "sprite": "spr_nature_rocks_grass",
+      "x": 715,
+      "y": 105,
+      "origin": [
+        13,
+        15
+      ],
+      "scaleX": 1,
+      "scaleY": 1,
+      "depth_ref": -105,
+      "left": 702,
+      "top": 90,
+      "width": 27,
+      "height": 16,
+      "zone": "Лечебница и сад"
+    },
+    {
+      "id": "LQ004",
+      "sprite": "spr_nature_flowers_white",
+      "x": 749,
+      "y": 106,
+      "origin": [
+        11,
+        14
+      ],
+      "scaleX": 1,
+      "scaleY": 1,
+      "depth_ref": -106,
+      "left": 738,
+      "top": 92,
+      "width": 22,
+      "height": 15,
+      "zone": "Лечебница и сад"
+    },
+    {
+      "id": "LQ005",
+      "sprite": "spr_nature_lupine",
+      "x": 388,
+      "y": 114,
+      "origin": [
+        10,
+        18
+      ],
+      "scaleX": 1,
+      "scaleY": 1,
+      "depth_ref": -114,
+      "left": 378,
+      "top": 96,
+      "width": 21,
+      "height": 19,
+      "zone": "Двор изобретателя"
+    },
+    {
+      "id": "LQ006",
+      "sprite": "spr_nature_flowers_orange",
+      "x": 1025,
+      "y": 120,
+      "origin": [
+        9,
+        15
+      ],
+      "scaleX": 1,
+      "scaleY": 1,
+      "depth_ref": -120,
+      "left": 1016,
+      "top": 105,
+      "width": 19,
+      "height": 16,
+      "zone": "Лечебница и сад"
+    },
+    {
+      "id": "LQ007",
+      "sprite": "spr_nature_lupine",
+      "x": 88,
+      "y": 124,
+      "origin": [
+        10,
+        18
+      ],
+      "scaleX": 1,
+      "scaleY": 1,
+      "depth_ref": -124,
+      "left": 78,
+      "top": 106,
+      "width": 21,
+      "height": 19,
+      "zone": "Двор изобретателя"
+    },
+    {
+      "id": "LQ008",
+      "sprite": "spr_village3_fence_long",
+      "x": 790,
+      "y": 126,
+      "origin": [
+        57,
+        27
+      ],
+      "scaleX": 1,
+      "scaleY": 1,
+      "depth_ref": -126,
+      "left": 733,
+      "top": 99,
+      "width": 114,
+      "height": 28,
+      "zone": "Лечебница и сад"
+    },
+    {
+      "id": "LQ009",
+      "sprite": "spr_village3_fence_long",
+      "x": 901,
+      "y": 126,
+      "origin": [
+        57,
+        27
+      ],
+      "scaleX": 1,
+      "scaleY": 1,
+      "depth_ref": -126,
+      "left": 844,
+      "top": 99,
+      "width": 114,
+      "height": 28,
+      "zone": "Лечебница и сад"
+    },
+    {
+      "id": "LQ010",
+      "sprite": "spr_village3_fence_long",
+      "x": 1011,
+      "y": 126,
+      "origin": [
+        57,
+        27
+      ],
+      "scaleX": 1,
+      "scaleY": 1,
+      "depth_ref": -126,
+      "left": 954,
+      "top": 99,
+      "width": 114,
+      "height": 28,
+      "zone": "Лечебница и сад"
+    },
+    {
+      "id": "LQ011",
+      "sprite": "spr_village3_fence_long",
+      "x": 1121,
+      "y": 126,
+      "origin": [
+        57,
+        27
+      ],
+      "scaleX": 1,
+      "scaleY": 1,
+      "depth_ref": -126,
+      "left": 1064,
+      "top": 99,
+      "width": 114,
+      "height": 28,
+      "zone": "Лечебница и сад"
+    },
+    {
+      "id": "LQ012",
+      "sprite": "spr_village3_fence_long",
+      "x": 130,
+      "y": 135,
+      "origin": [
+        57,
+        27
+      ],
+      "scaleX": 1,
+      "scaleY": 1,
+      "depth_ref": -135,
+      "left": 73,
+      "top": 108,
+      "width": 114,
+      "height": 28,
+      "zone": "Двор изобретателя"
+    },
+    {
+      "id": "LQ013",
+      "sprite": "spr_nature_flowers_orange",
+      "x": 723,
+      "y": 147,
+      "origin": [
+        9,
+        15
+      ],
+      "scaleX": 1,
+      "scaleY": 1,
+      "depth_ref": -147,
+      "left": 714,
+      "top": 132,
+      "width": 19,
+      "height": 16,
+      "zone": "Лечебница и сад"
+    },
+    {
+      "id": "LQ014",
+      "sprite": "spr_village3_fence_long",
+      "x": 438,
+      "y": 165,
+      "origin": [
+        57,
+        27
+      ],
+      "scaleX": 1,
+      "scaleY": 1,
+      "depth_ref": -165,
+      "left": 381,
+      "top": 138,
+      "width": 114,
+      "height": 28,
+      "zone": "Двор изобретателя"
+    },
+    {
+      "id": "LQ015",
+      "sprite": "spr_nature_lupine",
+      "x": 808,
+      "y": 168,
+      "origin": [
+        10,
+        18
+      ],
+      "scaleX": 1,
+      "scaleY": 1,
+      "depth_ref": -168,
+      "left": 798,
+      "top": 150,
+      "width": 21,
+      "height": 19,
+      "zone": "Лечебница и сад"
+    },
+    {
+      "id": "LQ016",
+      "sprite": "spr_nature_flowers_orange",
+      "x": 517,
+      "y": 174,
+      "origin": [
+        9,
+        15
+      ],
+      "scaleX": 1,
+      "scaleY": 1,
+      "depth_ref": -174,
+      "left": 508,
+      "top": 159,
+      "width": 19,
+      "height": 16,
+      "zone": "Двор изобретателя"
+    },
+    {
+      "id": "LQ017",
+      "sprite": "spr_nature_flowers_orange",
+      "x": 404,
+      "y": 188,
+      "origin": [
+        9,
+        15
+      ],
+      "scaleX": 1,
+      "scaleY": 1,
+      "depth_ref": -188,
+      "left": 395,
+      "top": 173,
+      "width": 19,
+      "height": 16,
+      "zone": "Двор изобретателя"
+    },
+    {
+      "id": "LQ018",
+      "sprite": "spr_nature_flowers_orange",
+      "x": 1170,
+      "y": 201,
+      "origin": [
+        9,
+        15
+      ],
+      "scaleX": 1,
+      "scaleY": 1,
+      "depth_ref": -201,
+      "left": 1161,
+      "top": 186,
+      "width": 19,
+      "height": 16,
+      "zone": "Лечебница и сад"
+    },
+    {
+      "id": "LQ019",
+      "sprite": "spr_village_crates",
+      "x": 477,
+      "y": 229,
+      "origin": [
+        21,
+        35
+      ],
+      "scaleX": 1,
+      "scaleY": 1,
+      "depth_ref": -229,
+      "left": 456,
+      "top": 194,
+      "width": 43,
+      "height": 36,
+      "zone": "Двор изобретателя"
+    },
+    {
+      "id": "LQ020",
+      "sprite": "spr_lt_drying_rack",
+      "x": 102,
+      "y": 233,
+      "origin": [
+        45,
+        60
+      ],
+      "scaleX": 1,
+      "scaleY": 1,
+      "depth_ref": -233,
+      "left": 57,
+      "top": 173,
+      "width": 91,
+      "height": 61,
+      "zone": "Двор изобретателя"
+    },
+    {
+      "id": "LQ021",
+      "sprite": "spr_nature_rocks_grass",
+      "x": 501,
+      "y": 245,
+      "origin": [
+        13,
+        15
+      ],
+      "scaleX": 1,
+      "scaleY": 1,
+      "depth_ref": -245,
+      "left": 488,
+      "top": 230,
+      "width": 27,
+      "height": 16,
+      "zone": "Двор изобретателя"
+    },
+    {
+      "id": "LQ022",
+      "sprite": "spr_vc_lamp",
+      "x": 499,
+      "y": 160,
+      "origin": [
+        0,
+        0
+      ],
+      "scaleX": 1,
+      "scaleY": 1,
+      "depth_ref": -271,
+      "left": 499,
+      "top": 160,
+      "width": 68,
+      "height": 112,
+      "zone": "Главная улица"
+    },
+    {
+      "id": "LQ023",
+      "sprite": "spr_vc_lamp",
+      "x": 681,
+      "y": 160,
+      "origin": [
+        0,
+        0
+      ],
+      "scaleX": 1,
+      "scaleY": 1,
+      "depth_ref": -271,
+      "left": 681,
+      "top": 160,
+      "width": 68,
+      "height": 112,
+      "zone": "Главная улица"
+    },
+    {
+      "id": "LQ024",
+      "sprite": "spr_village_barrel",
+      "x": 103,
+      "y": 273,
+      "origin": [
+        14,
+        35
+      ],
+      "scaleX": 1,
+      "scaleY": 1,
+      "depth_ref": -273,
+      "left": 89,
+      "top": 238,
+      "width": 29,
+      "height": 36,
+      "zone": "Двор изобретателя"
+    },
+    {
+      "id": "LQ025",
+      "sprite": "spr_nature_flowers_white",
+      "x": 467,
+      "y": 279,
+      "origin": [
+        11,
+        14
+      ],
+      "scaleX": 1,
+      "scaleY": 1,
+      "depth_ref": -279,
+      "left": 456,
+      "top": 265,
+      "width": 22,
+      "height": 15,
+      "zone": "Двор изобретателя"
+    },
+    {
+      "id": "LQ026",
+      "sprite": "spr_nature_flowers_orange",
+      "x": 147,
+      "y": 295,
+      "origin": [
+        9,
+        15
+      ],
+      "scaleX": 1,
+      "scaleY": 1,
+      "depth_ref": -295,
+      "left": 138,
+      "top": 280,
+      "width": 19,
+      "height": 16,
+      "zone": "Двор изобретателя"
+    },
+    {
+      "id": "LQ027",
+      "sprite": "spr_vc_flowers",
+      "x": 466,
+      "y": 277,
+      "origin": [
+        0,
+        0
+      ],
+      "scaleX": 1,
+      "scaleY": 1,
+      "depth_ref": -315,
+      "left": 466,
+      "top": 277,
+      "width": 72,
+      "height": 39,
+      "zone": "Главная улица"
+    },
+    {
+      "id": "LQ028",
+      "sprite": "spr_vc_flowers",
+      "x": 686,
+      "y": 277,
+      "origin": [
+        0,
+        0
+      ],
+      "scaleX": 1,
+      "scaleY": 1,
+      "depth_ref": -315,
+      "left": 686,
+      "top": 277,
+      "width": 72,
+      "height": 39,
+      "zone": "Главная улица"
+    },
+    {
+      "id": "LQ029",
+      "sprite": "spr_nature_bush_flowers",
+      "x": 99,
+      "y": 341,
+      "origin": [
+        24,
+        33
+      ],
+      "scaleX": 1,
+      "scaleY": 1,
+      "depth_ref": -341,
+      "left": 75,
+      "top": 308,
+      "width": 49,
+      "height": 34,
+      "zone": "Двор изобретателя"
+    },
+    {
+      "id": "LQ030",
+      "sprite": "spr_ltq_poppies",
+      "x": 838,
+      "y": 312,
+      "origin": [
+        0,
+        0
+      ],
+      "scaleX": 1,
+      "scaleY": 1,
+      "depth_ref": -350,
+      "left": 838,
+      "top": 312,
+      "width": 45,
+      "height": 39,
+      "zone": "Лечебница и сад"
+    },
+    {
+      "id": "LQ031",
+      "sprite": "spr_ltq_poppies",
+      "x": 1022,
+      "y": 312,
+      "origin": [
+        0,
+        0
+      ],
+      "scaleX": 1,
+      "scaleY": 1,
+      "depth_ref": -350,
+      "left": 1022,
+      "top": 312,
+      "width": 45,
+      "height": 39,
+      "zone": "Лечебница и сад"
+    },
+    {
+      "id": "LQ032",
+      "sprite": "spr_ltq_poppies",
+      "x": 1141,
+      "y": 320,
+      "origin": [
+        0,
+        0
+      ],
+      "scaleX": 1,
+      "scaleY": 1,
+      "depth_ref": -358,
+      "left": 1141,
+      "top": 320,
+      "width": 45,
+      "height": 39,
+      "zone": "Лечебница и сад"
+    },
+    {
+      "id": "LQ033",
+      "sprite": "spr_nature_flowers_orange",
+      "x": 134,
+      "y": 380,
+      "origin": [
+        9,
+        15
+      ],
+      "scaleX": 1,
+      "scaleY": 1,
+      "depth_ref": -380,
+      "left": 125,
+      "top": 365,
+      "width": 19,
+      "height": 16,
+      "zone": "Двор изобретателя"
+    },
+    {
+      "id": "LQ034",
+      "sprite": "spr_ltq_flags",
+      "x": 533,
+      "y": 189,
+      "origin": [
+        0,
+        0
+      ],
+      "scaleX": 1,
+      "scaleY": 1,
+      "depth_ref": -380,
+      "left": 533,
+      "top": 189,
+      "width": 183,
+      "height": 46,
+      "zone": "Главная улица"
+    },
+    {
+      "id": "LQ035",
+      "sprite": "spr_ltq_lavender",
+      "x": 744,
+      "y": 343,
+      "origin": [
+        0,
+        0
+      ],
+      "scaleX": 1,
+      "scaleY": 1,
+      "depth_ref": -381,
+      "left": 744,
+      "top": 343,
+      "width": 70,
+      "height": 39,
+      "zone": "Лечебница и сад"
+    },
+    {
+      "id": "LQ036",
+      "sprite": "spr_ltq_lavender",
+      "x": 819,
+      "y": 343,
+      "origin": [
+        0,
+        0
+      ],
+      "scaleX": 1,
+      "scaleY": 1,
+      "depth_ref": -381,
+      "left": 819,
+      "top": 343,
+      "width": 70,
+      "height": 39,
+      "zone": "Лечебница и сад"
+    },
+    {
+      "id": "LQ037",
+      "sprite": "spr_nature_lupine",
+      "x": 1240,
+      "y": 381,
+      "origin": [
+        10,
+        18
+      ],
+      "scaleX": 1,
+      "scaleY": 1,
+      "depth_ref": -381,
+      "left": 1230,
+      "top": 363,
+      "width": 21,
+      "height": 19,
+      "zone": "Лечебница и сад"
+    },
+    {
+      "id": "LQ038",
+      "sprite": "spr_lt_signal_meter",
+      "x": 473,
+      "y": 405,
+      "origin": [
+        20,
+        43
+      ],
+      "scaleX": 1,
+      "scaleY": 1,
+      "depth_ref": -405,
+      "left": 453,
+      "top": 362,
+      "width": 40,
+      "height": 44,
+      "zone": "Двор изобретателя"
+    },
+    {
+      "id": "LQ039",
+      "sprite": "spr_nature_flowers_orange",
+      "x": 1255,
+      "y": 418,
+      "origin": [
+        9,
+        15
+      ],
+      "scaleX": 1,
+      "scaleY": 1,
+      "depth_ref": -418,
+      "left": 1246,
+      "top": 403,
+      "width": 19,
+      "height": 16,
+      "zone": "Лечебница и сад"
+    },
+    {
+      "id": "LQ040",
+      "sprite": "spr_ltq_vane",
+      "x": 84,
+      "y": 330,
+      "origin": [
+        0,
+        0
+      ],
+      "scaleX": 1,
+      "scaleY": 1,
+      "depth_ref": -420,
+      "left": 84,
+      "top": 330,
+      "width": 58,
+      "height": 91,
+      "zone": "Двор изобретателя"
+    },
+    {
+      "id": "LQ041",
+      "sprite": "spr_lt_workbench",
+      "x": 404,
+      "y": 423,
+      "origin": [
+        38,
+        61
+      ],
+      "scaleX": 1,
+      "scaleY": 1,
+      "depth_ref": -423,
+      "left": 366,
+      "top": 362,
+      "width": 76,
+      "height": 62,
+      "zone": "Двор изобретателя"
+    },
+    {
+      "id": "LQ042",
+      "sprite": "spr_nature_flowers_white",
+      "x": 25,
+      "y": 424,
+      "origin": [
+        11,
+        14
+      ],
+      "scaleX": 1,
+      "scaleY": 1,
+      "depth_ref": -424,
+      "left": 14,
+      "top": 410,
+      "width": 22,
+      "height": 15,
+      "zone": "Двор изобретателя"
+    },
+    {
+      "id": "LQ043",
+      "sprite": "spr_village3_pot",
+      "x": 304,
+      "y": 451,
+      "origin": [
+        16,
+        30
+      ],
+      "scaleX": 1,
+      "scaleY": 1,
+      "depth_ref": -451,
+      "left": 288,
+      "top": 421,
+      "width": 32,
+      "height": 31,
+      "zone": "Двор изобретателя"
+    },
+    {
+      "id": "LQ044",
+      "sprite": "spr_ltq_arrow",
+      "x": 502,
+      "y": 399,
+      "origin": [
+        0,
+        0
+      ],
+      "scaleX": 1,
+      "scaleY": 1,
+      "depth_ref": -458,
+      "left": 502,
+      "top": 399,
+      "width": 51,
+      "height": 60,
+      "zone": "Главная улица"
+    },
+    {
+      "id": "LQ045",
+      "sprite": "spr_lt_bench_white_small",
+      "x": 1203,
+      "y": 458,
+      "origin": [
+        27,
+        38
+      ],
+      "scaleX": 1,
+      "scaleY": 1,
+      "depth_ref": -458,
+      "left": 1176,
+      "top": 420,
+      "width": 55,
+      "height": 39,
+      "zone": "Лечебница и сад"
+    },
+    {
+      "id": "LQ046",
+      "sprite": "spr_ltq_poppies",
+      "x": 1230,
+      "y": 427,
+      "origin": [
+        0,
+        0
+      ],
+      "scaleX": 1,
+      "scaleY": 1,
+      "depth_ref": -465,
+      "left": 1230,
+      "top": 427,
+      "width": 45,
+      "height": 39,
+      "zone": "Лечебница и сад"
+    },
+    {
+      "id": "LQ047",
+      "sprite": "spr_ltq_poppies",
+      "x": 1009,
+      "y": 430,
+      "origin": [
+        0,
+        0
+      ],
+      "scaleX": 1,
+      "scaleY": 1,
+      "depth_ref": -468,
+      "left": 1009,
+      "top": 430,
+      "width": 45,
+      "height": 39,
+      "zone": "Лечебница и сад"
+    },
+    {
+      "id": "LQ048",
+      "sprite": "spr_ltq_arch",
+      "x": 1062,
+      "y": 365,
+      "origin": [
+        0,
+        0
+      ],
+      "scaleX": 1,
+      "scaleY": 1,
+      "depth_ref": -471,
+      "left": 1062,
+      "top": 365,
+      "width": 106,
+      "height": 107,
+      "zone": "Лечебница и сад"
+    },
+    {
+      "id": "LQ049",
+      "sprite": "spr_nature_lupine",
+      "x": 909,
+      "y": 473,
+      "origin": [
+        10,
+        18
+      ],
+      "scaleX": 1,
+      "scaleY": 1,
+      "depth_ref": -473,
+      "left": 899,
+      "top": 455,
+      "width": 21,
+      "height": 19,
+      "zone": "Лечебница и сад"
+    },
+    {
+      "id": "LQ050",
+      "sprite": "spr_village_planter_square",
+      "x": 59,
+      "y": 492,
+      "origin": [
+        14,
+        31
+      ],
+      "scaleX": 1,
+      "scaleY": 1,
+      "depth_ref": -492,
+      "left": 45,
+      "top": 461,
+      "width": 29,
+      "height": 32,
+      "zone": "Двор изобретателя"
+    },
+    {
+      "id": "LQ051",
+      "sprite": "spr_village3_planter_long",
+      "x": 150,
+      "y": 493,
+      "origin": [
+        35,
+        22
+      ],
+      "scaleX": 1,
+      "scaleY": 1,
+      "depth_ref": -493,
+      "left": 115,
+      "top": 471,
+      "width": 71,
+      "height": 23,
+      "zone": "Двор изобретателя"
+    },
+    {
+      "id": "LQ052",
+      "sprite": "spr_village3_planter_long",
+      "x": 341,
+      "y": 494,
+      "origin": [
+        35,
+        22
+      ],
+      "scaleX": 1,
+      "scaleY": 1,
+      "depth_ref": -494,
+      "left": 306,
+      "top": 472,
+      "width": 71,
+      "height": 23,
+      "zone": "Двор изобретателя"
+    },
+    {
+      "id": "LQ053",
+      "sprite": "spr_village3_planter_long",
+      "x": 436,
+      "y": 494,
+      "origin": [
+        35,
+        22
+      ],
+      "scaleX": 1,
+      "scaleY": 1,
+      "depth_ref": -494,
+      "left": 401,
+      "top": 472,
+      "width": 71,
+      "height": 23,
+      "zone": "Двор изобретателя"
+    },
+    {
+      "id": "LQ054",
+      "sprite": "spr_nature_flowers_white",
+      "x": 1173,
+      "y": 514,
+      "origin": [
+        11,
+        14
+      ],
+      "scaleX": 1,
+      "scaleY": 1,
+      "depth_ref": -514,
+      "left": 1162,
+      "top": 500,
+      "width": 22,
+      "height": 15,
+      "zone": "Лечебница и сад"
+    },
+    {
+      "id": "LQ055",
+      "sprite": "spr_nature_flowers_orange",
+      "x": 846,
+      "y": 522,
+      "origin": [
+        9,
+        15
+      ],
+      "scaleX": 1,
+      "scaleY": 1,
+      "depth_ref": -522,
+      "left": 837,
+      "top": 507,
+      "width": 19,
+      "height": 16,
+      "zone": "Лечебница и сад"
+    },
+    {
+      "id": "LQ056",
+      "sprite": "spr_ltq_lavender",
+      "x": 1014,
+      "y": 491,
+      "origin": [
+        0,
+        0
+      ],
+      "scaleX": 1,
+      "scaleY": 1,
+      "depth_ref": -529,
+      "left": 1014,
+      "top": 491,
+      "width": 70,
+      "height": 39,
+      "zone": "Лечебница и сад"
+    },
+    {
+      "id": "LQ057",
+      "sprite": "spr_ltq_lavender",
+      "x": 1129,
+      "y": 491,
+      "origin": [
+        0,
+        0
+      ],
+      "scaleX": 1,
+      "scaleY": 1,
+      "depth_ref": -529,
+      "left": 1129,
+      "top": 491,
+      "width": 70,
+      "height": 39,
+      "zone": "Лечебница и сад"
+    },
+    {
+      "id": "LQ058",
+      "sprite": "spr_nature_flowers_white",
+      "x": 777,
+      "y": 544,
+      "origin": [
+        11,
+        14
+      ],
+      "scaleX": 1,
+      "scaleY": 1,
+      "depth_ref": -544,
+      "left": 766,
+      "top": 530,
+      "width": 22,
+      "height": 15,
+      "zone": "Лечебница и сад"
+    },
+    {
+      "id": "LQ059",
+      "sprite": "spr_nature_lupine",
+      "x": 890,
+      "y": 552,
+      "origin": [
+        10,
+        18
+      ],
+      "scaleX": 1,
+      "scaleY": 1,
+      "depth_ref": -552,
+      "left": 880,
+      "top": 534,
+      "width": 21,
+      "height": 19,
+      "zone": "Лечебница и сад"
+    },
+    {
+      "id": "LQ060",
+      "sprite": "spr_nature_flowers_white",
+      "x": 1143,
+      "y": 577,
+      "origin": [
+        11,
+        14
+      ],
+      "scaleX": 1,
+      "scaleY": 1,
+      "depth_ref": -577,
+      "left": 1132,
+      "top": 563,
+      "width": 22,
+      "height": 15,
+      "zone": "Пасека и южный сквер"
+    },
+    {
+      "id": "LQ061",
+      "sprite": "spr_nature_flowers_white",
+      "x": 184,
+      "y": 583,
+      "origin": [
+        11,
+        14
+      ],
+      "scaleX": 1,
+      "scaleY": 1,
+      "depth_ref": -583,
+      "left": 173,
+      "top": 569,
+      "width": 22,
+      "height": 15,
+      "zone": "Кузница и юго-запад"
+    },
+    {
+      "id": "LQ062",
+      "sprite": "spr_nature_lupine",
+      "x": 1240,
+      "y": 584,
+      "origin": [
+        10,
+        18
+      ],
+      "scaleX": 1,
+      "scaleY": 1,
+      "depth_ref": -584,
+      "left": 1230,
+      "top": 566,
+      "width": 21,
+      "height": 19,
+      "zone": "Пасека и южный сквер"
+    },
+    {
+      "id": "LQ063",
+      "sprite": "spr_nature_flowers_orange",
+      "x": 1011,
+      "y": 587,
+      "origin": [
+        9,
+        15
+      ],
+      "scaleX": 1,
+      "scaleY": 1,
+      "depth_ref": -587,
+      "left": 1002,
+      "top": 572,
+      "width": 19,
+      "height": 16,
+      "zone": "Пасека и южный сквер"
+    },
+    {
+      "id": "LQ064",
+      "sprite": "spr_nature_lupine",
+      "x": 478,
+      "y": 612,
+      "origin": [
+        10,
+        18
+      ],
+      "scaleX": 1,
+      "scaleY": 1,
+      "depth_ref": -612,
+      "left": 468,
+      "top": 594,
+      "width": 21,
+      "height": 19,
+      "zone": "Кузница и юго-запад"
+    },
+    {
+      "id": "LQ065",
+      "sprite": "spr_nature_flowers_white",
+      "x": 418,
+      "y": 618,
+      "origin": [
+        11,
+        14
+      ],
+      "scaleX": 1,
+      "scaleY": 1,
+      "depth_ref": -618,
+      "left": 407,
+      "top": 604,
+      "width": 22,
+      "height": 15,
+      "zone": "Кузница и юго-запад"
+    },
+    {
+      "id": "LQ066",
+      "sprite": "spr_nature_rocks_grass",
+      "x": 71,
+      "y": 652,
+      "origin": [
+        13,
+        15
+      ],
+      "scaleX": 1,
+      "scaleY": 1,
+      "depth_ref": -652,
+      "left": 58,
+      "top": 637,
+      "width": 27,
+      "height": 16,
+      "zone": "Кузница и юго-запад"
+    },
+    {
+      "id": "LQ067",
+      "sprite": "spr_nature_lupine",
+      "x": 457,
+      "y": 656,
+      "origin": [
+        10,
+        18
+      ],
+      "scaleX": 1,
+      "scaleY": 1,
+      "depth_ref": -656,
+      "left": 447,
+      "top": 638,
+      "width": 21,
+      "height": 19,
+      "zone": "Кузница и юго-запад"
+    },
+    {
+      "id": "LQ068",
+      "sprite": "spr_ltq_hive",
+      "x": 865,
+      "y": 625,
+      "origin": [
+        0,
+        0
+      ],
+      "scaleX": 1,
+      "scaleY": 1,
+      "depth_ref": -673,
+      "left": 865,
+      "top": 625,
+      "width": 48,
+      "height": 49,
+      "zone": "Пасека и южный сквер"
+    },
+    {
+      "id": "LQ069",
+      "sprite": "spr_ltq_hive",
+      "x": 811,
+      "y": 636,
+      "origin": [
+        0,
+        0
+      ],
+      "scaleX": 1,
+      "scaleY": 1,
+      "depth_ref": -684,
+      "left": 811,
+      "top": 636,
+      "width": 48,
+      "height": 49,
+      "zone": "Пасека и южный сквер"
+    },
+    {
+      "id": "LQ070",
+      "sprite": "spr_nature_flowers_orange",
+      "x": 520,
+      "y": 690,
+      "origin": [
+        9,
+        15
+      ],
+      "scaleX": 1,
+      "scaleY": 1,
+      "depth_ref": -690,
+      "left": 511,
+      "top": 675,
+      "width": 19,
+      "height": 16,
+      "zone": "Кузница и юго-запад"
+    },
+    {
+      "id": "LQ071",
+      "sprite": "spr_nature_lupine",
+      "x": 31,
+      "y": 705,
+      "origin": [
+        10,
+        18
+      ],
+      "scaleX": 1,
+      "scaleY": 1,
+      "depth_ref": -705,
+      "left": 21,
+      "top": 687,
+      "width": 21,
+      "height": 19,
+      "zone": "Кузница и юго-запад"
+    },
+    {
+      "id": "LQ072",
+      "sprite": "spr_village3_fence_long",
+      "x": 102,
+      "y": 722,
+      "origin": [
+        57,
+        27
+      ],
+      "scaleX": 1,
+      "scaleY": 1,
+      "depth_ref": -722,
+      "left": 45,
+      "top": 695,
+      "width": 114,
+      "height": 28,
+      "zone": "Кузница и юго-запад"
+    },
+    {
+      "id": "LQ073",
+      "sprite": "spr_ltq_honey",
+      "x": 985,
+      "y": 682,
+      "origin": [
+        0,
+        0
+      ],
+      "scaleX": 1,
+      "scaleY": 1,
+      "depth_ref": -727,
+      "left": 985,
+      "top": 682,
+      "width": 53,
+      "height": 46,
+      "zone": "Пасека и южный сквер"
+    },
+    {
+      "id": "LQ074",
+      "sprite": "spr_ltq_lavender",
+      "x": 835,
+      "y": 689,
+      "origin": [
+        0,
+        0
+      ],
+      "scaleX": 1,
+      "scaleY": 1,
+      "depth_ref": -727,
+      "left": 835,
+      "top": 689,
+      "width": 70,
+      "height": 39,
+      "zone": "Пасека и южный сквер"
+    },
+    {
+      "id": "LQ075",
+      "sprite": "spr_ltq_lavender",
+      "x": 752,
+      "y": 689,
+      "origin": [
+        0,
+        0
+      ],
+      "scaleX": 1,
+      "scaleY": 1,
+      "depth_ref": -727,
+      "left": 752,
+      "top": 689,
+      "width": 70,
+      "height": 39,
+      "zone": "Пасека и южный сквер"
+    },
+    {
+      "id": "LQ076",
+      "sprite": "spr_village_crates",
+      "x": 76,
+      "y": 731,
+      "origin": [
+        21,
+        35
+      ],
+      "scaleX": 1,
+      "scaleY": 1,
+      "depth_ref": -731,
+      "left": 55,
+      "top": 696,
+      "width": 43,
+      "height": 36,
+      "zone": "Кузница и юго-запад"
+    },
+    {
+      "id": "LQ077",
+      "sprite": "spr_nature_lupine",
+      "x": 390,
+      "y": 736,
+      "origin": [
+        10,
+        18
+      ],
+      "scaleX": 1,
+      "scaleY": 1,
+      "depth_ref": -736,
+      "left": 380,
+      "top": 718,
+      "width": 21,
+      "height": 19,
+      "zone": "Кузница и юго-запад"
+    },
+    {
+      "id": "LQ078",
+      "sprite": "spr_vc_lamp",
+      "x": 485,
+      "y": 633,
+      "origin": [
+        0,
+        0
+      ],
+      "scaleX": 1,
+      "scaleY": 1,
+      "depth_ref": -744,
+      "left": 485,
+      "top": 633,
+      "width": 68,
+      "height": 112,
+      "zone": "Главная улица"
+    },
+    {
+      "id": "LQ079",
+      "sprite": "spr_vc_lamp",
+      "x": 695,
+      "y": 633,
+      "origin": [
+        0,
+        0
+      ],
+      "scaleX": 1,
+      "scaleY": 1,
+      "depth_ref": -744,
+      "left": 695,
+      "top": 633,
+      "width": 68,
+      "height": 112,
+      "zone": "Главная улица"
+    },
+    {
+      "id": "LQ080",
+      "sprite": "spr_village3_fence_short",
+      "x": 67,
+      "y": 776,
+      "origin": [
+        19,
+        27
+      ],
+      "scaleX": 1,
+      "scaleY": 1,
+      "depth_ref": -776,
+      "left": 48,
+      "top": 749,
+      "width": 38,
+      "height": 28,
+      "zone": "Кузница и юго-запад"
+    },
+    {
+      "id": "LQ081",
+      "sprite": "spr_ltq_barrel",
+      "x": 155,
+      "y": 777,
+      "origin": [
+        0,
+        0
+      ],
+      "scaleX": 1,
+      "scaleY": 1,
+      "depth_ref": -807,
+      "left": 155,
+      "top": 777,
+      "width": 36,
+      "height": 31,
+      "zone": "Кузница и юго-запад"
+    },
+    {
+      "id": "LQ082",
+      "sprite": "spr_nature_flowers_white",
+      "x": 33,
+      "y": 811,
+      "origin": [
+        11,
+        14
+      ],
+      "scaleX": 1,
+      "scaleY": 1,
+      "depth_ref": -811,
+      "left": 22,
+      "top": 797,
+      "width": 22,
+      "height": 15,
+      "zone": "Кузница и юго-запад"
+    },
+    {
+      "id": "LQ083",
+      "sprite": "spr_ltq_roses",
+      "x": 1057,
+      "y": 778,
+      "origin": [
+        0,
+        0
+      ],
+      "scaleX": 1,
+      "scaleY": 1,
+      "depth_ref": -813,
+      "left": 1057,
+      "top": 778,
+      "width": 39,
+      "height": 36,
+      "zone": "Ателье и юго-восток"
+    },
+    {
+      "id": "LQ084",
+      "sprite": "spr_ltq_roses",
+      "x": 1246,
+      "y": 778,
+      "origin": [
+        0,
+        0
+      ],
+      "scaleX": -1,
+      "scaleY": 1,
+      "depth_ref": -813,
+      "left": 1207,
+      "top": 778,
+      "width": 39,
+      "height": 36,
+      "zone": "Ателье и юго-восток"
+    },
+    {
+      "id": "LQ085",
+      "sprite": "spr_ltq_armor",
+      "x": 373,
+      "y": 750,
+      "origin": [
+        0,
+        0
+      ],
+      "scaleX": 1,
+      "scaleY": 1,
+      "depth_ref": -815,
+      "left": 373,
+      "top": 750,
+      "width": 69,
+      "height": 66,
+      "zone": "Кузница и юго-запад"
+    },
+    {
+      "id": "LQ086",
+      "sprite": "spr_ltq_coal",
+      "x": 450,
+      "y": 754,
+      "origin": [
+        0,
+        0
+      ],
+      "scaleX": 1,
+      "scaleY": 1,
+      "depth_ref": -815,
+      "left": 450,
+      "top": 754,
+      "width": 78,
+      "height": 62,
+      "zone": "Кузница и юго-запад"
+    },
+    {
+      "id": "LQ087",
+      "sprite": "spr_ltq_tailor",
+      "x": 982,
+      "y": 763,
+      "origin": [
+        0,
+        0
+      ],
+      "scaleX": 1,
+      "scaleY": 1,
+      "depth_ref": -833,
+      "left": 982,
+      "top": 763,
+      "width": 58,
+      "height": 71,
+      "zone": "Ателье и юго-восток"
+    },
+    {
+      "id": "LQ088",
+      "sprite": "spr_village_lamp",
+      "x": 80,
+      "y": 835,
+      "origin": [
+        13,
+        83
+      ],
+      "scaleX": 1,
+      "scaleY": 1,
+      "depth_ref": -835,
+      "left": 67,
+      "top": 752,
+      "width": 27,
+      "height": 84,
+      "zone": "Кузница и юго-запад"
+    },
+    {
+      "id": "LQ089",
+      "sprite": "spr_village_planter_square",
+      "x": 962,
+      "y": 846,
+      "origin": [
+        14,
+        31
+      ],
+      "scaleX": 1,
+      "scaleY": 1,
+      "depth_ref": -846,
+      "left": 948,
+      "top": 815,
+      "width": 29,
+      "height": 32,
+      "zone": "Ателье и юго-восток"
+    },
+    {
+      "id": "LQ090",
+      "sprite": "spr_nature_flowers_white",
+      "x": 140,
+      "y": 850,
+      "origin": [
+        11,
+        14
+      ],
+      "scaleX": 1,
+      "scaleY": 1,
+      "depth_ref": -850,
+      "left": 129,
+      "top": 836,
+      "width": 22,
+      "height": 15,
+      "zone": "Кузница и юго-запад"
+    },
+    {
+      "id": "LQ091",
+      "sprite": "spr_nature_flowers_orange",
+      "x": 92,
+      "y": 857,
+      "origin": [
+        9,
+        15
+      ],
+      "scaleX": 1,
+      "scaleY": 1,
+      "depth_ref": -857,
+      "left": 83,
+      "top": 842,
+      "width": 19,
+      "height": 16,
+      "zone": "Кузница и юго-запад"
+    },
+    {
+      "id": "LQ092",
+      "sprite": "spr_vc_flowers",
+      "x": 973,
+      "y": 837,
+      "origin": [
+        0,
+        0
+      ],
+      "scaleX": 1,
+      "scaleY": 1,
+      "depth_ref": -875,
+      "left": 973,
+      "top": 837,
+      "width": 72,
+      "height": 39,
+      "zone": "Ателье и юго-восток"
+    },
+    {
+      "id": "LQ093",
+      "sprite": "spr_village3_planter_lupine",
+      "x": 745,
+      "y": 876,
+      "origin": [
+        18,
+        32
+      ],
+      "scaleX": 1,
+      "scaleY": 1,
+      "depth_ref": -876,
+      "left": 727,
+      "top": 844,
+      "width": 36,
+      "height": 33,
+      "zone": "Пасека и южный сквер"
+    },
+    {
+      "id": "LQ094",
+      "sprite": "spr_vc_bench",
+      "x": 781,
+      "y": 828,
+      "origin": [
+        0,
+        0
+      ],
+      "scaleX": 1,
+      "scaleY": 1,
+      "depth_ref": -877,
+      "left": 781,
+      "top": 828,
+      "width": 71,
+      "height": 50,
+      "zone": "Пасека и южный сквер"
+    },
+    {
+      "id": "LQ095",
+      "sprite": "spr_vc_bench",
+      "x": 1102,
+      "y": 829,
+      "origin": [
+        0,
+        0
+      ],
+      "scaleX": 1,
+      "scaleY": 1,
+      "depth_ref": -878,
+      "left": 1102,
+      "top": 829,
+      "width": 71,
+      "height": 50,
+      "zone": "Ателье и юго-восток"
+    },
+    {
+      "id": "LQ096",
+      "sprite": "spr_ltq_roses",
+      "x": 1061,
+      "y": 845,
+      "origin": [
+        0,
+        0
+      ],
+      "scaleX": 1,
+      "scaleY": 1,
+      "depth_ref": -880,
+      "left": 1061,
+      "top": 845,
+      "width": 39,
+      "height": 36,
+      "zone": "Ателье и юго-восток"
+    },
+    {
+      "id": "LQ097",
+      "sprite": "spr_ltq_roses",
+      "x": 1207,
+      "y": 847,
+      "origin": [
+        0,
+        0
+      ],
+      "scaleX": -1,
+      "scaleY": 1,
+      "depth_ref": -882,
+      "left": 1168,
+      "top": 847,
+      "width": 39,
+      "height": 36,
+      "zone": "Ателье и юго-восток"
+    },
+    {
+      "id": "LQ098",
+      "sprite": "spr_village3_planter_lupine",
+      "x": 488,
+      "y": 891,
+      "origin": [
+        18,
+        32
+      ],
+      "scaleX": 1,
+      "scaleY": 1,
+      "depth_ref": -891,
+      "left": 470,
+      "top": 859,
+      "width": 36,
+      "height": 33,
+      "zone": "Кузница и юго-запад"
+    },
+    {
+      "id": "LQ099",
+      "sprite": "spr_village3_fence_long",
+      "x": 79,
+      "y": 895,
+      "origin": [
+        57,
+        27
+      ],
+      "scaleX": 1,
+      "scaleY": 1,
+      "depth_ref": -895,
+      "left": 22,
+      "top": 868,
+      "width": 114,
+      "height": 28,
+      "zone": "Кузница и юго-запад"
+    },
+    {
+      "id": "LQ100",
+      "sprite": "spr_village3_fence_long",
+      "x": 189,
+      "y": 895,
+      "origin": [
+        57,
+        27
+      ],
+      "scaleX": 1,
+      "scaleY": 1,
+      "depth_ref": -895,
+      "left": 132,
+      "top": 868,
+      "width": 114,
+      "height": 28,
+      "zone": "Кузница и юго-запад"
+    },
+    {
+      "id": "LQ101",
+      "sprite": "spr_village3_planter_long",
+      "x": 395,
+      "y": 897,
+      "origin": [
+        35,
+        22
+      ],
+      "scaleX": 1,
+      "scaleY": 1,
+      "depth_ref": -897,
+      "left": 360,
+      "top": 875,
+      "width": 71,
+      "height": 23,
+      "zone": "Кузница и юго-запад"
+    },
+    {
+      "id": "LQ102",
+      "sprite": "spr_village3_planter_long",
+      "x": 291,
+      "y": 900,
+      "origin": [
+        35,
+        22
+      ],
+      "scaleX": 1,
+      "scaleY": 1,
+      "depth_ref": -900,
+      "left": 256,
+      "top": 878,
+      "width": 71,
+      "height": 23,
+      "zone": "Кузница и юго-запад"
+    },
+    {
+      "id": "LQ103",
+      "sprite": "spr_village_lamp",
+      "x": 522,
+      "y": 901,
+      "origin": [
+        13,
+        83
+      ],
+      "scaleX": 1,
+      "scaleY": 1,
+      "depth_ref": -901,
+      "left": 509,
+      "top": 818,
+      "width": 27,
+      "height": 84,
+      "zone": "Кузница и юго-запад"
+    },
+    {
+      "id": "LQ104",
+      "sprite": "spr_village3_planter_lupine",
+      "x": 160,
+      "y": 907,
+      "origin": [
+        18,
+        32
+      ],
+      "scaleX": 1,
+      "scaleY": 1,
+      "depth_ref": -907,
+      "left": 142,
+      "top": 875,
+      "width": 36,
+      "height": 33,
+      "zone": "Кузница и юго-запад"
+    },
+    {
+      "id": "LQ105",
+      "sprite": "spr_nature_flowers_orange",
+      "x": 171,
+      "y": 908,
+      "origin": [
+        9,
+        15
+      ],
+      "scaleX": 1,
+      "scaleY": 1,
+      "depth_ref": -908,
+      "left": 162,
+      "top": 893,
+      "width": 19,
+      "height": 16,
+      "zone": "Кузница и юго-запад"
+    },
+    {
+      "id": "LQ106",
+      "sprite": "spr_village_lamp",
+      "x": 336,
+      "y": 912,
+      "origin": [
+        13,
+        83
+      ],
+      "scaleX": 1,
+      "scaleY": 1,
+      "depth_ref": -912,
+      "left": 323,
+      "top": 829,
+      "width": 27,
+      "height": 84,
+      "zone": "Кузница и юго-запад"
+    },
+    {
+      "id": "LQ107",
+      "sprite": "spr_nature_lupine",
+      "x": 106,
+      "y": 947,
+      "origin": [
+        10,
+        18
+      ],
+      "scaleX": 1,
+      "scaleY": 1,
+      "depth_ref": -947,
+      "left": 96,
+      "top": 929,
+      "width": 21,
+      "height": 19,
+      "zone": "Кузница и юго-запад"
+    },
+    {
+      "id": "LQ108",
+      "sprite": "spr_nature_rocks_grass",
+      "x": 197,
+      "y": 947,
+      "origin": [
+        13,
+        15
+      ],
+      "scaleX": 1,
+      "scaleY": 1,
+      "depth_ref": -947,
+      "left": 184,
+      "top": 932,
+      "width": 27,
+      "height": 16,
+      "zone": "Кузница и юго-запад"
+    },
+    {
+      "id": "LQ109",
+      "sprite": "spr_nature_flowers_white",
+      "x": 734,
+      "y": 948,
+      "origin": [
+        11,
+        14
+      ],
+      "scaleX": 1,
+      "scaleY": 1,
+      "depth_ref": -948,
+      "left": 723,
+      "top": 934,
+      "width": 22,
+      "height": 15,
+      "zone": "Пасека и южный сквер"
+    },
+    {
+      "id": "LQ110",
+      "sprite": "spr_vc_lamp",
+      "x": 1198,
+      "y": 842,
+      "origin": [
+        0,
+        0
+      ],
+      "scaleX": 1,
+      "scaleY": 1,
+      "depth_ref": -953,
+      "left": 1198,
+      "top": 842,
+      "width": 68,
+      "height": 112,
+      "zone": "Ателье и юго-восток"
+    },
+    {
+      "id": "LQ111",
+      "sprite": "spr_nature_flowers_white",
+      "x": 1086,
+      "y": 953,
+      "origin": [
+        11,
+        14
+      ],
+      "scaleX": 1,
+      "scaleY": 1,
+      "depth_ref": -953,
+      "left": 1075,
+      "top": 939,
+      "width": 22,
+      "height": 15,
+      "zone": "Ателье и юго-восток"
+    },
+    {
+      "id": "LQ112",
+      "sprite": "spr_nature_lupine",
+      "x": 855,
+      "y": 958,
+      "origin": [
+        10,
+        18
+      ],
+      "scaleX": 1,
+      "scaleY": 1,
+      "depth_ref": -958,
+      "left": 845,
+      "top": 940,
+      "width": 21,
+      "height": 19,
+      "zone": "Пасека и южный сквер"
+    },
+    {
+      "id": "LQ113",
+      "sprite": "spr_nature_flowers_orange",
+      "x": 387,
+      "y": 976,
+      "origin": [
+        9,
+        15
+      ],
+      "scaleX": 1,
+      "scaleY": 1,
+      "depth_ref": -976,
+      "left": 378,
+      "top": 961,
+      "width": 19,
+      "height": 16,
+      "zone": "Кузница и юго-запад"
+    },
+    {
+      "id": "LQ114",
+      "sprite": "spr_nature_flowers_white",
+      "x": 1214,
+      "y": 982,
+      "origin": [
+        11,
+        14
+      ],
+      "scaleX": 1,
+      "scaleY": 1,
+      "depth_ref": -982,
+      "left": 1203,
+      "top": 968,
+      "width": 22,
+      "height": 15,
+      "zone": "Ателье и юго-восток"
+    },
+    {
+      "id": "LQ115",
+      "sprite": "spr_nature_lupine",
+      "x": 1067,
+      "y": 988,
+      "origin": [
+        10,
+        18
+      ],
+      "scaleX": 1,
+      "scaleY": 1,
+      "depth_ref": -988,
+      "left": 1057,
+      "top": 970,
+      "width": 21,
+      "height": 19,
+      "zone": "Ателье и юго-восток"
+    },
+    {
+      "id": "LQ116",
+      "sprite": "spr_nature_flowers_white",
+      "x": 440,
+      "y": 989,
+      "origin": [
+        11,
+        14
+      ],
+      "scaleX": 1,
+      "scaleY": 1,
+      "depth_ref": -989,
+      "left": 429,
+      "top": 975,
+      "width": 22,
+      "height": 15,
+      "zone": "Кузница и юго-запад"
+    },
+    {
+      "id": "LQ117",
+      "sprite": "spr_nature_flowers_white",
+      "x": 100,
+      "y": 989,
+      "origin": [
+        11,
+        14
+      ],
+      "scaleX": 1,
+      "scaleY": 1,
+      "depth_ref": -989,
+      "left": 89,
+      "top": 975,
+      "width": 22,
+      "height": 15,
+      "zone": "Кузница и юго-запад"
+    },
+    {
+      "id": "LQ118",
+      "sprite": "spr_nature_flowers_orange",
+      "x": 793,
+      "y": 991,
+      "origin": [
+        9,
+        15
+      ],
+      "scaleX": 1,
+      "scaleY": 1,
+      "depth_ref": -991,
+      "left": 784,
+      "top": 976,
+      "width": 19,
+      "height": 16,
+      "zone": "Пасека и южный сквер"
+    }
+  ],
+  "ambient": {
+    "sparrow_slots": [
+      [
+        779,
+        238
+      ],
+      [
+        815,
+        238
+      ]
+    ],
+    "apiary_bees": [
+      {
+        "id": "bee_1",
+        "sprite": "spr_bee",
+        "x": 874,
+        "y": 639,
+        "origin": [
+          2,
+          1
+        ],
+        "scaleX": 1,
+        "scaleY": 1,
+        "depth_ref": -640,
+        "left": 872,
+        "top": 638,
+        "width": 4,
+        "height": 3
+      },
+      {
+        "id": "bee_2",
+        "sprite": "spr_bee",
+        "x": 822,
+        "y": 651,
+        "origin": [
+          2,
+          1
+        ],
+        "scaleX": 1,
+        "scaleY": 1,
+        "depth_ref": -652,
+        "left": 820,
+        "top": 650,
+        "width": 4,
+        "height": 3
+      },
+      {
+        "id": "bee_3",
+        "sprite": "spr_bee",
+        "x": 867,
+        "y": 680,
+        "origin": [
+          2,
+          1
+        ],
+        "scaleX": 1,
+        "scaleY": 1,
+        "depth_ref": -681,
+        "left": 865,
+        "top": 679,
+        "width": 4,
+        "height": 3
+      }
+    ]
+  },
+  "reference_order": [
+    "fx_000",
+    "fx_001",
+    "fx_002",
+    "fx_003",
+    "fx_004",
+    "fx_005",
+    "fx_006",
+    "fx_007",
+    "fx_008",
+    "fx_009",
+    "fx_010",
+    "fx_011",
+    "fx_012",
+    "fx_013",
+    "fx_014",
+    "inst_5565989C",
+    "inst_FEA4D00",
+    "inst_AF4DFB4",
+    "inst_4963B1B6",
+    "inst_5EF98311",
+    "inst_5AD3FD44",
+    "inst_16DFA457",
+    "inst_119DECAB",
+    "inst_852535E",
+    "inst_1AA787CC",
+    "inst_47D16752",
+    "LQ001",
+    "inst_7A5CFFE5",
+    "inst_4D98BEEB",
+    "inst_4D129381",
+    "inst_189E86A",
+    "inst_6DD667C2",
+    "inst_1B23EDB7",
+    "inst_6AF846F4",
+    "inst_2C74CD4A",
+    "LQ002",
+    "LQ003",
+    "LQ004",
+    "inst_1E74FF9C",
+    "LQ005",
+    "inst_7F9CE441",
+    "inst_51E7B6EE",
+    "inst_591250E8",
+    "LQ006",
+    "LQ007",
+    "LQ008",
+    "LQ009",
+    "LQ010",
+    "LQ011",
+    "inst_LT_035",
+    "inst_F567C3A",
+    "inst_45F463B1",
+    "inst_7C7F55CD",
+    "inst_2177CDE6",
+    "inst_56CEC30B",
+    "inst_10D4BC33",
+    "inst_6AD381A0",
+    "LQ012",
+    "LQ013",
+    "inst_6CF5CA8B",
+    "inst_405F42CC",
+    "LQ014",
+    "LQ015",
+    "inst_648F95D3",
+    "LQ016",
+    "inst_LT_039",
+    "LQ017",
+    "inst_3ED5E7E3",
+    "inst_60545CEB",
+    "inst_23438968",
+    "inst_6957D6BF",
+    "LQ018",
+    "inst_9522DB6",
+    "inst_7F370108",
+    "inst_61D72FC2",
+    "inst_76799F41",
+    "inst_F019532",
+    "inst_25BE1016",
+    "LQ019",
+    "LQ020",
+    "fx_200",
+    "LQ021",
+    "inst_4B1DF242",
+    "inst_18854C54",
+    "inst_4067C3D7",
+    "LQ022",
+    "LQ023",
+    "LQ024",
+    "LQ025",
+    "inst_5C292C72",
+    "inst_4076B529",
+    "inst_71A679C5",
+    "LQ026",
+    "LQ027",
+    "LQ028",
+    "inst_LT_026",
+    "inst_LT_025",
+    "inst_19615F96",
+    "inst_6557C302",
+    "inst_LT_024",
+    "inst_66B9A77B",
+    "fx_072",
+    "fx_073",
+    "LQ029",
+    "inst_471CE450",
+    "LQ030",
+    "LQ031",
+    "inst_LT_006",
+    "inst_LT_005",
+    "inst_716251EF",
+    "LQ032",
+    "inst_2FD8D924",
+    "LQ033",
+    "LQ034",
+    "LQ035",
+    "LQ036",
+    "LQ037",
+    "inst_3F29EED2",
+    "inst_24B0F36C",
+    "LQ038",
+    "inst_LT_002",
+    "inst_3D40E7BF",
+    "inst_77F6F4E1",
+    "LQ039",
+    "inst_LT_000",
+    "LQ040",
+    "LQ041",
+    "LQ042",
+    "inst_62385E53",
+    "LQ043",
+    "LQ044",
+    "LQ045",
+    "LQ046",
+    "LQ047",
+    "inst_E6A9586",
+    "LQ048",
+    "inst_LT_045",
+    "LQ049",
+    "inst_4DC5D760",
+    "inst_5770BAAF",
+    "inst_LT_040",
+    "inst_LT_023",
+    "inst_LT_022",
+    "inst_LT_021",
+    "inst_LT_020",
+    "inst_LT_019",
+    "inst_LT_018",
+    "inst_LT_017",
+    "inst_LT_016",
+    "inst_LT_015",
+    "inst_LT_014",
+    "inst_LT_013",
+    "inst_LT_012",
+    "inst_LT_011",
+    "LQ050",
+    "LQ051",
+    "LQ052",
+    "LQ053",
+    "inst_36A6FC58",
+    "inst_631DA2AE",
+    "inst_7B6C0DDE",
+    "LQ054",
+    "LQ055",
+    "LQ056",
+    "LQ057",
+    "inst_7DB9B11",
+    "LQ058",
+    "LQ059",
+    "inst_39C626B6",
+    "inst_18C31DE8",
+    "inst_LT_044",
+    "inst_LT_043",
+    "inst_1E57062A",
+    "LQ060",
+    "LQ061",
+    "LQ062",
+    "LQ063",
+    "inst_4F28831",
+    "inst_49949DD9",
+    "inst_LT_031",
+    "inst_65C533B0",
+    "inst_LT_034",
+    "inst_LT_036",
+    "inst_431B2D17",
+    "inst_50B6AF84",
+    "inst_F7D98D9",
+    "inst_2BEF611F",
+    "LQ064",
+    "LQ065",
+    "inst_73BD2699",
+    "inst_694F0EDE",
+    "inst_12984D1",
+    "inst_66E5F34F",
+    "inst_620EB437",
+    "inst_43723C20",
+    "inst_55E06AA1",
+    "inst_4DF5ACB9",
+    "bee_1",
+    "bee_2",
+    "LQ066",
+    "LQ067",
+    "inst_1F597BF7",
+    "inst_65FBE4AF",
+    "LQ068",
+    "bee_3",
+    "LQ069",
+    "inst_LT_030",
+    "LQ070",
+    "inst_LT_046",
+    "fx_139",
+    "fx_140",
+    "inst_4D2AF12F",
+    "LQ071",
+    "LQ072",
+    "LQ073",
+    "LQ074",
+    "LQ075",
+    "LQ076",
+    "inst_54ADC83F",
+    "inst_LT_003",
+    "LQ077",
+    "LQ078",
+    "LQ079",
+    "inst_BD0D567",
+    "LQ080",
+    "inst_LT88_93FF0D",
+    "inst_LT_029",
+    "inst_LT_028",
+    "LQ081",
+    "LQ082",
+    "LQ083",
+    "LQ084",
+    "LQ085",
+    "LQ086",
+    "inst_LTL_SMITH",
+    "inst_1FCDC2D2",
+    "inst_6CD20438",
+    "inst_21203840",
+    "inst_F4EE25E",
+    "LQ087",
+    "LQ088",
+    "LQ089",
+    "LQ090",
+    "LQ091",
+    "inst_75E756F0",
+    "inst_55C43AD9",
+    "LQ092",
+    "LQ093",
+    "LQ094",
+    "LQ095",
+    "inst_LT_047",
+    "LQ096",
+    "inst_B6B1874",
+    "LQ097",
+    "LQ098",
+    "LQ099",
+    "LQ100",
+    "inst_50B615F6",
+    "LQ101",
+    "LQ102",
+    "LQ103",
+    "inst_LT_048",
+    "LQ104",
+    "inst_3ACE2381",
+    "LQ105",
+    "LQ106",
+    "inst_46A68D70",
+    "inst_52D18FDF",
+    "inst_18232A34",
+    "inst_61BA709C",
+    "inst_4005F51E",
+    "inst_587B78A5",
+    "LQ107",
+    "LQ108",
+    "LQ109",
+    "inst_48661E03",
+    "inst_307B365",
+    "inst_485F2D5C",
+    "LQ110",
+    "LQ111",
+    "inst_LT_004",
+    "LQ112",
+    "inst_1314590E",
+    "inst_LT_032",
+    "inst_358712A8",
+    "inst_7AB259B0",
+    "inst_2D68296B",
+    "inst_73CDB366",
+    "inst_377BB05",
+    "inst_2D34292",
+    "inst_55DCA6E3",
+    "inst_35F2DC0C",
+    "LQ113",
+    "LQ114",
+    "LQ115",
+    "LQ116",
+    "LQ117",
+    "LQ118",
+    "inst_232C2D7A",
+    "inst_5E547D4C",
+    "inst_73BA9356",
+    "inst_8A9B427",
+    "inst_40D44F23",
+    "inst_2853FC31",
+    "inst_26C4079B",
+    "inst_7C1DC851",
+    "inst_97F9349",
+    "inst_LT_038",
+    "inst_3AAA5BD2",
+    "inst_24C1F3C",
+    "inst_LT_042",
+    "inst_LT_033",
+    "inst_4D17405",
+    "inst_61E1D378",
+    "inst_413C5996",
+    "inst_6F51F5DD",
+    "inst_4BD87F3C"
+  ],
+  "proposed_walls": [
+    {
+      "id": "LQ001",
+      "x": 334,
+      "y": 79,
+      "width": 110,
+      "height": 6
+    },
+    {
+      "id": "LQ008",
+      "x": 735,
+      "y": 120,
+      "width": 110,
+      "height": 6
+    },
+    {
+      "id": "LQ009",
+      "x": 846,
+      "y": 120,
+      "width": 110,
+      "height": 6
+    },
+    {
+      "id": "LQ010",
+      "x": 956,
+      "y": 120,
+      "width": 110,
+      "height": 6
+    },
+    {
+      "id": "LQ011",
+      "x": 1066,
+      "y": 120,
+      "width": 110,
+      "height": 6
+    },
+    {
+      "id": "LQ012",
+      "x": 75,
+      "y": 129,
+      "width": 110,
+      "height": 6
+    },
+    {
+      "id": "LQ014",
+      "x": 383,
+      "y": 159,
+      "width": 110,
+      "height": 6
+    },
+    {
+      "id": "LQ019",
+      "x": 461,
+      "y": 220,
+      "width": 33,
+      "height": 9
+    },
+    {
+      "id": "LQ020",
+      "x": 62,
+      "y": 228,
+      "width": 80,
+      "height": 5
+    },
+    {
+      "id": "LQ022",
+      "x": 526,
+      "y": 264,
+      "width": 13,
+      "height": 7
+    },
+    {
+      "id": "LQ023",
+      "x": 708,
+      "y": 264,
+      "width": 13,
+      "height": 7
+    },
+    {
+      "id": "LQ024",
+      "x": 92,
+      "y": 266,
+      "width": 23,
+      "height": 7
+    },
+    {
+      "id": "LQ027",
+      "x": 471,
+      "y": 307,
+      "width": 62,
+      "height": 8
+    },
+    {
+      "id": "LQ028",
+      "x": 691,
+      "y": 307,
+      "width": 62,
+      "height": 8
+    },
+    {
+      "id": "LQ029",
+      "x": 86,
+      "y": 335,
+      "width": 27,
+      "height": 6
+    },
+    {
+      "id": "LQ030",
+      "x": 843,
+      "y": 344,
+      "width": 34,
+      "height": 6
+    },
+    {
+      "id": "LQ031",
+      "x": 1027,
+      "y": 344,
+      "width": 34,
+      "height": 6
+    },
+    {
+      "id": "LQ032",
+      "x": 1146,
+      "y": 352,
+      "width": 34,
+      "height": 6
+    },
+    {
+      "id": "LQ035",
+      "x": 750,
+      "y": 375,
+      "width": 58,
+      "height": 6
+    },
+    {
+      "id": "LQ036",
+      "x": 825,
+      "y": 375,
+      "width": 58,
+      "height": 6
+    },
+    {
+      "id": "LQ038",
+      "x": 459,
+      "y": 398,
+      "width": 27,
+      "height": 7
+    },
+    {
+      "id": "LQ040",
+      "x": 99,
+      "y": 413,
+      "width": 27,
+      "height": 7
+    },
+    {
+      "id": "LQ041",
+      "x": 372,
+      "y": 414,
+      "width": 64,
+      "height": 9
+    },
+    {
+      "id": "LQ043",
+      "x": 295,
+      "y": 446,
+      "width": 18,
+      "height": 5
+    },
+    {
+      "id": "LQ044",
+      "x": 522,
+      "y": 452,
+      "width": 10,
+      "height": 6
+    },
+    {
+      "id": "LQ045",
+      "x": 1180,
+      "y": 451,
+      "width": 46,
+      "height": 7
+    },
+    {
+      "id": "LQ046",
+      "x": 1235,
+      "y": 459,
+      "width": 34,
+      "height": 6
+    },
+    {
+      "id": "LQ047",
+      "x": 1014,
+      "y": 462,
+      "width": 34,
+      "height": 6
+    },
+    {
+      "id": "LQ048",
+      "x": 1071,
+      "y": 462,
+      "width": 21,
+      "height": 9
+    },
+    {
+      "id": "LQ048",
+      "x": 1138,
+      "y": 462,
+      "width": 20,
+      "height": 9
+    },
+    {
+      "id": "LQ050",
+      "x": 48,
+      "y": 485,
+      "width": 23,
+      "height": 7
+    },
+    {
+      "id": "LQ051",
+      "x": 119,
+      "y": 488,
+      "width": 62,
+      "height": 5
+    },
+    {
+      "id": "LQ052",
+      "x": 310,
+      "y": 489,
+      "width": 62,
+      "height": 5
+    },
+    {
+      "id": "LQ053",
+      "x": 405,
+      "y": 489,
+      "width": 62,
+      "height": 5
+    },
+    {
+      "id": "LQ056",
+      "x": 1020,
+      "y": 523,
+      "width": 58,
+      "height": 6
+    },
+    {
+      "id": "LQ057",
+      "x": 1135,
+      "y": 523,
+      "width": 58,
+      "height": 6
+    },
+    {
+      "id": "LQ068",
+      "x": 872,
+      "y": 664,
+      "width": 34,
+      "height": 9
+    },
+    {
+      "id": "LQ069",
+      "x": 818,
+      "y": 675,
+      "width": 34,
+      "height": 9
+    },
+    {
+      "id": "LQ072",
+      "x": 47,
+      "y": 716,
+      "width": 110,
+      "height": 6
+    },
+    {
+      "id": "LQ073",
+      "x": 990,
+      "y": 719,
+      "width": 43,
+      "height": 8
+    },
+    {
+      "id": "LQ074",
+      "x": 841,
+      "y": 721,
+      "width": 58,
+      "height": 6
+    },
+    {
+      "id": "LQ075",
+      "x": 758,
+      "y": 721,
+      "width": 58,
+      "height": 6
+    },
+    {
+      "id": "LQ076",
+      "x": 60,
+      "y": 722,
+      "width": 33,
+      "height": 9
+    },
+    {
+      "id": "LQ078",
+      "x": 512,
+      "y": 737,
+      "width": 13,
+      "height": 7
+    },
+    {
+      "id": "LQ079",
+      "x": 722,
+      "y": 737,
+      "width": 13,
+      "height": 7
+    },
+    {
+      "id": "LQ080",
+      "x": 51,
+      "y": 770,
+      "width": 31,
+      "height": 6
+    },
+    {
+      "id": "LQ081",
+      "x": 160,
+      "y": 797,
+      "width": 26,
+      "height": 10
+    },
+    {
+      "id": "LQ083",
+      "x": 1063,
+      "y": 807,
+      "width": 26,
+      "height": 6
+    },
+    {
+      "id": "LQ084",
+      "x": 1213,
+      "y": 807,
+      "width": 26,
+      "height": 6
+    },
+    {
+      "id": "LQ085",
+      "x": 378,
+      "y": 804,
+      "width": 58,
+      "height": 11
+    },
+    {
+      "id": "LQ086",
+      "x": 462,
+      "y": 805,
+      "width": 54,
+      "height": 10
+    },
+    {
+      "id": "LQ087",
+      "x": 986,
+      "y": 826,
+      "width": 12,
+      "height": 7
+    },
+    {
+      "id": "LQ088",
+      "x": 75,
+      "y": 829,
+      "width": 10,
+      "height": 6
+    },
+    {
+      "id": "LQ089",
+      "x": 951,
+      "y": 839,
+      "width": 23,
+      "height": 7
+    },
+    {
+      "id": "LQ092",
+      "x": 978,
+      "y": 867,
+      "width": 62,
+      "height": 8
+    },
+    {
+      "id": "LQ093",
+      "x": 732,
+      "y": 870,
+      "width": 25,
+      "height": 6
+    },
+    {
+      "id": "LQ094",
+      "x": 788,
+      "y": 867,
+      "width": 57,
+      "height": 10
+    },
+    {
+      "id": "LQ095",
+      "x": 1109,
+      "y": 868,
+      "width": 57,
+      "height": 10
+    },
+    {
+      "id": "LQ096",
+      "x": 1067,
+      "y": 874,
+      "width": 26,
+      "height": 6
+    },
+    {
+      "id": "LQ097",
+      "x": 1174,
+      "y": 876,
+      "width": 26,
+      "height": 6
+    },
+    {
+      "id": "LQ098",
+      "x": 475,
+      "y": 885,
+      "width": 25,
+      "height": 6
+    },
+    {
+      "id": "LQ099",
+      "x": 24,
+      "y": 889,
+      "width": 110,
+      "height": 6
+    },
+    {
+      "id": "LQ100",
+      "x": 134,
+      "y": 889,
+      "width": 110,
+      "height": 6
+    },
+    {
+      "id": "LQ101",
+      "x": 364,
+      "y": 892,
+      "width": 62,
+      "height": 5
+    },
+    {
+      "id": "LQ102",
+      "x": 260,
+      "y": 895,
+      "width": 62,
+      "height": 5
+    },
+    {
+      "id": "LQ103",
+      "x": 517,
+      "y": 895,
+      "width": 10,
+      "height": 6
+    },
+    {
+      "id": "LQ104",
+      "x": 147,
+      "y": 901,
+      "width": 25,
+      "height": 6
+    },
+    {
+      "id": "LQ106",
+      "x": 331,
+      "y": 906,
+      "width": 10,
+      "height": 6
+    },
+    {
+      "id": "LQ110",
+      "x": 1225,
+      "y": 946,
+      "width": 13,
+      "height": 7
+    }
+  ]
+}
