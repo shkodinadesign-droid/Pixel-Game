@@ -160,7 +160,7 @@ switch (phase) {
             global.rain_day = instance_exists(obj_day_controller) ? obj_day_controller.day_index : -1;  // утром идёт дождь
             global.control_locked      = false;
             if (instance_exists(obj_max)) obj_max.visible = true;
-            global.next_spawn_x = 96;
+            global.next_spawn_x = 336;   // у кровати (дом по центру, b81)
             global.next_spawn_y = 320;
             room_goto(rm_house_inside);
             instance_destroy();

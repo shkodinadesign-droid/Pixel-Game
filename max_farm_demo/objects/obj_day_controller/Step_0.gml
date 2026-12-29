@@ -269,7 +269,7 @@ if (variable_instance_exists(id, "_need_cave_start") && _need_cave_start) {
 // Тест-старт день 3: перенести Макса в дом на первом кадре
 if (variable_instance_exists(id, "_need_house_start") && _need_house_start) {
     _need_house_start = false;
-    global.next_spawn_x = 96;
+    global.next_spawn_x = 336;   // у кровати (дом по центру, b81)
     global.next_spawn_y = 320;
     room_goto(rm_house_inside);
     exit;
@@ -673,7 +673,7 @@ function day_start_new() {
 
     // День 2: Макс просыпается в своём доме у кровати
     if (day_index == 2) {
-        global.next_spawn_x = 96;
+        global.next_spawn_x = 336;   // у кровати (дом по центру, b81)
         global.next_spawn_y = 320;
         room_goto(rm_house_inside);
     }

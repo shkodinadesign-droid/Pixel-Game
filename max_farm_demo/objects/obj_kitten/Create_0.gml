@@ -45,7 +45,7 @@ sit_target_y = -1;
 kitten_room   = rm_farm;
 farm_door_x   = 496;   // дверь дома на ферме (цель ходьбы перед уходом)
 farm_door_y   = 240;
-house_bed_x   = 31;    // центр кровати в rm_house_inside (obj_bed x=32, y=288, origin bottom-center)
+house_bed_x   = 271;   // центр кровати в rm_house_inside (obj_bed x=272, y=288, origin bottom-center; дом по центру, b81)
 house_bed_y   = 252;
 farm_return_x = 540;   // точка появления на ферме утром (у подстилки)
 farm_return_y = 280;
