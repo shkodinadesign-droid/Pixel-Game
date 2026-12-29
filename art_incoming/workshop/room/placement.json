@@ -1,0 +1,410 @@
+{
+  "room": "rm_inventor_workshop",
+  "canvas": [
+    1366,
+    768
+  ],
+  "offset": [
+    331,
+    96
+  ],
+  "origin": "top_left",
+  "npc_interaction": [
+    352,
+    257
+  ],
+  "spawn": [
+    352,
+    497
+  ],
+  "props": [
+    {
+      "name": "spr_ws_window",
+      "left": 127,
+      "top": 39,
+      "width": 84,
+      "height": 84,
+      "shadow": 0
+    },
+    {
+      "name": "spr_ws_window",
+      "left": 493,
+      "top": 39,
+      "width": 84,
+      "height": 84,
+      "shadow": 0
+    },
+    {
+      "name": "spr_ws_drawing",
+      "left": 300,
+      "top": 40,
+      "width": 105,
+      "height": 81,
+      "shadow": 0
+    },
+    {
+      "name": "spr_ws_clock",
+      "left": 605,
+      "top": 25,
+      "width": 74,
+      "height": 93,
+      "shadow": 0
+    },
+    {
+      "name": "spr_ws_tools",
+      "left": 17,
+      "top": 47,
+      "width": 92,
+      "height": 60,
+      "shadow": 0
+    },
+    {
+      "name": "spr_ws_light",
+      "left": 220,
+      "top": 10,
+      "width": 41,
+      "height": 69,
+      "shadow": 0
+    },
+    {
+      "name": "spr_ws_light",
+      "left": 445,
+      "top": 10,
+      "width": 41,
+      "height": 69,
+      "shadow": 0
+    },
+    {
+      "name": "spr_lt_iron_shelf",
+      "left": 27,
+      "top": 139,
+      "width": 65,
+      "height": 72,
+      "shadow": 32
+    },
+    {
+      "name": "spr_lt_workbench",
+      "left": 103,
+      "top": 161,
+      "width": 76,
+      "height": 62,
+      "shadow": 37
+    },
+    {
+      "name": "spr_lt_wire_reel",
+      "left": 182,
+      "top": 187,
+      "width": 51,
+      "height": 46,
+      "shadow": 22
+    },
+    {
+      "name": "spr_ws_parts",
+      "left": 505,
+      "top": 155,
+      "width": 95,
+      "height": 75,
+      "shadow": 45
+    },
+    {
+      "name": "spr_ws_orrery",
+      "left": 532,
+      "top": 108,
+      "width": 58,
+      "height": 62,
+      "shadow": 0
+    },
+    {
+      "name": "spr_ws_books",
+      "left": 597,
+      "top": 126,
+      "width": 84,
+      "height": 111,
+      "shadow": 39
+    },
+    {
+      "name": "spr_ws_plant",
+      "left": 239,
+      "top": 171,
+      "width": 46,
+      "height": 49,
+      "shadow": 20
+    },
+    {
+      "name": "spr_lt_fan_0",
+      "left": 432,
+      "top": 171,
+      "width": 42,
+      "height": 54,
+      "shadow": 19
+    },
+    {
+      "name": "spr_ws_chair",
+      "left": 329,
+      "top": 197,
+      "width": 46,
+      "height": 62,
+      "shadow": 18
+    },
+    {
+      "name": "spr_ws_desk",
+      "left": 294,
+      "top": 218,
+      "width": 116,
+      "height": 70,
+      "shadow": 56
+    },
+    {
+      "name": "spr_ws_lamp",
+      "left": 292,
+      "top": 202,
+      "width": 29,
+      "height": 39,
+      "shadow": 0
+    },
+    {
+      "name": "spr_ws_tank",
+      "left": 34,
+      "top": 281,
+      "width": 79,
+      "height": 90,
+      "shadow": 36
+    },
+    {
+      "name": "spr_lt_pulley_crate",
+      "left": 131,
+      "top": 323,
+      "width": 56,
+      "height": 39,
+      "shadow": 26
+    },
+    {
+      "name": "spr_ws_coil",
+      "left": 203,
+      "top": 291,
+      "width": 55,
+      "height": 82,
+      "shadow": 25
+    },
+    {
+      "name": "spr_iv_bench",
+      "left": 497,
+      "top": 337,
+      "width": 114,
+      "height": 60,
+      "shadow": 54
+    },
+    {
+      "name": "spr_kit_green_case",
+      "left": 514,
+      "top": 292,
+      "width": 80,
+      "height": 65,
+      "shadow": 0
+    },
+    {
+      "name": "spr_iv_bench",
+      "left": 551,
+      "top": 453,
+      "width": 114,
+      "height": 60,
+      "shadow": 54
+    },
+    {
+      "name": "spr_kit_pen_case",
+      "left": 572,
+      "top": 417,
+      "width": 72,
+      "height": 56,
+      "shadow": 0
+    },
+    {
+      "name": "spr_kit_roll",
+      "left": 470,
+      "top": 467,
+      "width": 56,
+      "height": 30,
+      "shadow": 26
+    },
+    {
+      "name": "spr_lt_signal_meter",
+      "left": 630,
+      "top": 329,
+      "width": 40,
+      "height": 44,
+      "shadow": 17
+    },
+    {
+      "name": "spr_sprinkler",
+      "left": 447,
+      "top": 369,
+      "width": 24,
+      "height": 26,
+      "shadow": 10
+    },
+    {
+      "name": "spr_ws_armchair",
+      "left": 43,
+      "top": 446,
+      "width": 65,
+      "height": 66,
+      "shadow": 29
+    },
+    {
+      "name": "spr_ws_plant",
+      "left": 119,
+      "top": 476,
+      "width": 46,
+      "height": 49,
+      "shadow": 20
+    },
+    {
+      "name": "spr_ws_duck",
+      "left": 212,
+      "top": 438,
+      "width": 32,
+      "height": 27,
+      "shadow": 14
+    }
+  ],
+  "anim": [
+    {
+      "name": "spr_ws_seated_strip32",
+      "n": "seated",
+      "width": 48,
+      "height": 56,
+      "count": 32,
+      "fps": 8,
+      "positions": [
+        [
+          328,
+          203
+        ]
+      ]
+    },
+    {
+      "name": "spr_ws_assembly_strip32",
+      "n": "assembly",
+      "width": 128,
+      "height": 96,
+      "count": 32,
+      "fps": 8,
+      "positions": [
+        [
+          288,
+          192
+        ]
+      ]
+    },
+    {
+      "name": "spr_ws_fan_strip4",
+      "n": "fan",
+      "width": 42,
+      "height": 54,
+      "count": 4,
+      "fps": 8,
+      "positions": [
+        [
+          432,
+          171
+        ]
+      ]
+    },
+    {
+      "name": "spr_ws_lamp_glow_strip16",
+      "n": "lamp_glow",
+      "width": 80,
+      "height": 80,
+      "count": 16,
+      "fps": 8,
+      "positions": [
+        [
+          200,
+          25
+        ],
+        [
+          425,
+          25
+        ],
+        [
+          277,
+          176
+        ]
+      ]
+    },
+    {
+      "name": "spr_ws_bubble_strip16",
+      "n": "bubble",
+      "width": 32,
+      "height": 36,
+      "count": 16,
+      "fps": 8,
+      "positions": [
+        [
+          60,
+          310
+        ]
+      ]
+    },
+    {
+      "name": "spr_ws_arc_strip8",
+      "n": "arc",
+      "width": 32,
+      "height": 14,
+      "count": 8,
+      "fps": 8,
+      "positions": [
+        [
+          214,
+          290
+        ]
+      ]
+    },
+    {
+      "name": "spr_ws_shine_strip16",
+      "n": "shine",
+      "width": 16,
+      "height": 16,
+      "count": 16,
+      "fps": 8,
+      "positions": [
+        [
+          544,
+          321
+        ],
+        [
+          607,
+          445
+        ]
+      ]
+    },
+    {
+      "name": "spr_ws_sprinkler_strip8",
+      "n": "sprinkler",
+      "width": 48,
+      "height": 36,
+      "count": 8,
+      "fps": 8,
+      "positions": [
+        [
+          435,
+          359
+        ]
+      ]
+    },
+    {
+      "name": "spr_ws_duck_roll_strip32",
+      "n": "duck_roll",
+      "width": 96,
+      "height": 32,
+      "count": 32,
+      "fps": 8,
+      "positions": [
+        [
+          148,
+          435
+        ]
+      ]
+    }
+  ]
+}

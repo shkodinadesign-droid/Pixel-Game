@@ -1,4 +1,4 @@
-// ===== ИЗОБРЕТАТЕЛЬ У МАСТЕРСКОЙ (CREATE) — магазин поливалок (родитель obj_joshua_npc, как доктор) =====
+// ===== ИЗОБРЕТАТЕЛЬ — В МАСТЕРСКОЙ rm_inventor_workshop с b85 (CREATE) — магазин поливалок (родитель obj_joshua_npc, как доктор) =====
 // Знакомство по E (inventor_intro_pages, scr_chapter2) -> сразу витрина. После первой покупки, когда витрина
 // закрыта, — совет «Ставь возле грядок». Рядом стоит показательная поливалка и брызгает (Draw).
 // Спрайты v2 32x56, начало (16,55) — ступни (tools/characters/inventor_v2.py). У ног — невидимый obj_wall, чтобы Макс не проходила сквозь него.
@@ -34,5 +34,7 @@ var _lock = global.control_locked;    // родитель сбрасывает �
 event_inherited();
 global.control_locked = _lock;
 intro_timer = -1;                     // знакомство — только по E
-var _w = instance_create_depth(x - 10, y - 6, 0, obj_wall);   // препятствие у ног
-_w.image_xscale = 20 / 32; _w.image_yscale = 8 / 32;
+if (room != rm_inventor_workshop) {                            // в мастерской он сидит за столом — стол и так препятствие (b85)
+    var _w = instance_create_depth(x - 10, y - 6, 0, obj_wall);   // препятствие у ног
+    _w.image_xscale = 20 / 32; _w.image_yscale = 8 / 32;
+}

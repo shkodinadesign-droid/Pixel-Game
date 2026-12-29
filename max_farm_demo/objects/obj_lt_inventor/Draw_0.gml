@@ -1,4 +1,5 @@
 // ===== ИЗОБРЕТАТЕЛЬ (DRAW) — как у родителя + показательная поливалка рядом, брызгает (иногда — ему на ботинок) =====
+if (room == rm_inventor_workshop) exit;   // b85: в мастерской его рисует анимация сборки за столом (obj_ws_room)
 event_inherited();
 var _sx = x + 30, _sy = y + 2;
 draw_sprite(spr_sprinkler, 0, _sx, _sy);
