@@ -22,6 +22,8 @@ function mz_init() {
     for (var i = 0; i < array_length(_k); i++)
         if (!variable_struct_exists(global.mz, _k[i])) global.mz[$ _k[i]] = _d[$ _k[i]];
     if (!variable_global_exists("forest_friends")) global.forest_friends = [];   // ID приручённых существ
+    if (!variable_struct_exists(global.mz, "agreed")) global.mz.agreed = false;  // ежонок уже звал Макс в друзья (b80)
+    if (global.mz.friend == "tamed") global.mz.friend = "homed";                 // до b80: сразу жил на ферме — так и оставляем
 }
 
 /// Дары Мазагора: id, название, карточка, порядок, стоимость (ID предметов из global.item_database), эффект
@@ -228,32 +230,21 @@ function mz_on_event(_event) {
             if (!instance_exists(obj_mz_friend)) instance_create_depth(588, 428, -428, obj_mz_friend);
             dialog_seq_start(mz_peek_pages(), "");
             return true;
-        case "mz_friend_ask":
-            mz_choice("Макс:", "", ["Есть. Хочешь жить у меня?", "Давай ещё погуляем в лесу."], ["mz_friend_yes", ""]);
-            return true;
-        case "mz_friend_yes":
-            dialog_seq_start([forest_page("hedgehog", ["Только я во сне соплю. Совсем немножко."]),
-                              mz_note("", ["У Макс появился лесной друг!"])], "mz_friend_done");
-            return true;
-        case "mz_friend_done":
-            global.mz.friend = "tamed";
-            if (!array_contains(global.forest_friends, MZ_FRIEND_ID)) array_push(global.forest_friends, MZ_FRIEND_ID);
-            with (obj_mz_friend) leave_t = 0;                          // убегает — дальше живёт у дома Макс
-            audio_play_sound(snd_ui_click, 0, false, 0.8, 0, 1.4);
-            return true;
     }
-    return false;
+    return hh_on_event(_event);                                       // выбор ежонка, рюкзак, перенос, грибница (scr_hedgehog_pet, b80)
 }
 
 /// Вход в комнату (obj_camera Room Start): где сейчас ежонок — один экземпляр, по состоянию global.mz.friend
 function mz_room_start() {
     mz_init();
     var _f = global.mz.friend;
+    hh_room_start();                                                   // ферма: домашняя сцена, грибница (b80)
     if (room == rm_magic_path && _f == "peek") { global.mz.friend = "waiting"; _f = "waiting"; }   // ушла без разговора — ждёт у фонаря
     if (instance_exists(obj_mz_friend)) exit;
     if (room == rm_mazagor_hut && _f == "peek")    instance_create_depth(588, 428, -428, obj_mz_friend);
     if (room == rm_magic_path  && _f == "waiting") instance_create_depth(MZ_FRIEND_WAIT_X, MZ_FRIEND_WAIT_Y, -MZ_FRIEND_WAIT_Y, obj_mz_friend);
-    if (room == rm_farm        && _f == "tamed")   instance_create_depth(MZ_FRIEND_FARM_X, MZ_FRIEND_FARM_Y, -MZ_FRIEND_FARM_Y, obj_mz_friend);
+    if (room == rm_farm        && _f == "homed")   instance_create_depth(MZ_FRIEND_FARM_X, MZ_FRIEND_FARM_Y, -MZ_FRIEND_FARM_Y, obj_mz_friend);
+    // "carried" — экземпляра нет нигде: мордочка в рюкзаке на Макс
 }
 
 /// Журнал: задача "Голос леса" с прогрессом по каждому предмету; изученные дары

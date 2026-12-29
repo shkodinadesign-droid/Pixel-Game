@@ -1,4 +1,5 @@
 if (variable_global_exists("side_view") && global.side_view) exit;   // в пещере хотбара нет — руки заняты прыжками
+hh_draw_status();   // «Ежонок в рюкзаке» (scr_hedgehog_pet, b80)
 // ========== ИНВЕНТАРЬ - ПАНЕЛЬ ВНИЗУ ЭКРАНА ==========
 
 var gui_w = display_get_gui_width();

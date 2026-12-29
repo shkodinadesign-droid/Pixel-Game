@@ -323,7 +323,7 @@ function forest_on_dialog_finished(_event) {
         case "forester_gift":
             global.forester_talk_done = true;
             inventory_add("plantain_balm", 1);
-            audio_play_sound(snd_ui_click, 0, false, 0.8, 0, 1.6);
+            hhp_give_backpack();             // и походный рюкзачок (scr_hedgehog_pet, b80)
             break;
         default:
             if (mz_on_event(_event)) break;   // Мазагор, дары, ежонок (scr_mazagor, b71)
@@ -448,16 +448,17 @@ function forester_page(_lines, _face, _gesture) {
 /// @func forester_pages()
 /// @desc Первый разговор с лесником у камина (obj_forester, b69) -> событие forester_gift
 function forester_pages() {
-    return [
+    return array_concat([
         forester_page(["А, гостья! Заходи, не стесняйся.", "Погрейся у огня."], 5, 3),
         forest_page("max", ["Здравствуйте! Я Макс.", "Увидела ваш домик и решила заглянуть."]),
         forester_page(["А я здешний лесник.", "Много лет хожу по этим лесам -", "и по тем, что дальше, тоже."], 0, 0),
         forester_page(["Скажу тебе честно: дальше небезопасно.", "Там живут те, кто гостей не любит."], 2, 2),
         forester_page(["Если пойдёшь туда - будь готова к сражению.", "Меч держи под рукой и не теряй голову."], 2, 1),
         forester_page(["Вот, возьми в дорогу.", "Снадобье из подорожника - сам варил.", "Выпьешь - и силы вернутся."], 1, 1),
-        forest_page("max", ["Спасибо вам большое!", "Я буду осторожна."]),
+        forest_page("max", ["Спасибо вам большое!", "Я буду осторожна."])
+    ], forester_backpack_pages(), [   // b80: походный рюкзачок
         forester_page(["Ступай. И возвращайся целой."], 4, 3)
-    ];
+    ]);
 }
 
 // ---------- дедушка Джастина (obj_jh_grandpa, b75): реплики по очереди ----------

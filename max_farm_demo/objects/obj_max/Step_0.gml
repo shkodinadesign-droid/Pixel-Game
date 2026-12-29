@@ -138,6 +138,7 @@ if (_sw_lock) { move_x = 0; move_y = 0; state = "idle"; direction_facing = sw_di
 // бег: зажатый Shift — после прыг-печенья лягушонка (obj_frog_cookie, scr_battle run_unlocked)
 // (12-28 пробовали «бегать всегда, Shift — шагом», как в Stardew; автор вернул бег на Shift)
 var _run = (move_x != 0 || move_y != 0) && keyboard_check(vk_shift) && run_unlocked();
+is_running = _run;
 if (_run) {
     move_x *= RUN_MULT; move_y *= RUN_MULT; image_speed = 0.34;
     if (current_time div 120 != run_dust_t) {                  // пыль из-под ног

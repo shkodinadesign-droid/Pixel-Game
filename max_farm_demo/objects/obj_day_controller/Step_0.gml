@@ -726,6 +726,9 @@ function day_start_new() {
         }
         tree_update_sprite();
     }
+
+    // Грибница ежонка: утро — гриб готов (scr_hedgehog_pet, b80)
+    hhp_new_day();
 }
 
 /// @func day_force_sleep()

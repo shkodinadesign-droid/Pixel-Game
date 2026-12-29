@@ -66,6 +66,7 @@ act_side = 1;         // 1 — грядка справа, -1 — слева
 #macro ACT_WORK 14    // кадр, с которого рабочая фаза (эффект на грядке)
 #macro ACT_END  38
 joy_t    = 0;
+is_running = false;   // бежит (Shift) — для рюкзака с ежонком (b80)
 #macro JOY_LEN  70
 sleep_bed = noone; sleep_room = -1; sleep_x = 0; sleep_y = 0;
 
