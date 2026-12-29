@@ -467,9 +467,10 @@ function shish_meet_pages() {
 
 // =====================================================================================================
 // ===== БЕГ: прыг-печенье лягушонка (obj_frog_cookie, начало тропы в лес магии) =====
-// Shift — бег (obj_max Step), открывается, когда Макс съела печенье. global.run_unlocked.
+// Shift — бег (obj_max Step), открывается, когда Макс съела печенье. global.frog_cookie_eaten.
+// (флаг НЕ может зваться run_unlocked: функция скрипта — тоже global.run_unlocked, и проверка всегда была «правдой»)
 #macro RUN_MULT 1.5   // 2*1.5 = 3 px/кадр — целое, пиксели не плывут
-function run_unlocked() { return variable_global_exists("run_unlocked") && global.run_unlocked; }
+function run_unlocked() { return variable_global_exists("frog_cookie_eaten") && global.frog_cookie_eaten == true; }
 function frog_cookie_pages1() {
     return [
         forest_page("frog", ["Макс, привет! Я очень рад, что ты готова", "к большому приключению.", "Но там, впереди, опасно!"]),

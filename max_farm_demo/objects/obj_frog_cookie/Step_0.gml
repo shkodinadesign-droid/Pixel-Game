@@ -46,7 +46,7 @@ switch (state) {
         break;
     case "talk2":
         if (instance_exists(obj_ui_dialog_seq)) break;
-        global.run_unlocked = true; hint_t = 300;
+        global.frog_cookie_eaten = true; hint_t = 300;
         state = "leave"; t = 0; spr = spr_frog_walk_down;
         break;
     case "leave":                                    // упрыгивает обратно в кусты
