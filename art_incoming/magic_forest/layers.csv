@@ -1,0 +1,29 @@
+id,sprite,x,y,depth,mode,phase
+T001,spr_mpb_floor_nw,0,0,465,normal,instance
+T002,spr_mpb_floor_ne,1536,0,465,normal,instance
+T003,spr_mpb_floor_sw,0,1152,465,normal,instance
+T004,spr_mpb_floor_se,1536,1152,465,normal,instance
+T005,spr_mpb_shadow_nw,0,0,460,normal,instance
+T006,spr_mpb_shadow_ne,1536,0,460,normal,instance
+T007,spr_mpb_shadow_sw,0,1152,460,normal,instance
+T008,spr_mpb_shadow_se,1536,1152,460,normal,instance
+T009,spr_mpb_thicket_nw,0,0,450,normal,instance
+T010,spr_mpb_thicket_ne,1536,0,450,normal,instance
+T011,spr_mpb_thicket_sw,0,1152,450,normal,instance
+T012,spr_mpb_thicket_se,1536,1152,450,normal,instance
+T013,spr_mpb_dusk_nw,0,0,430,normal,Draw End
+T014,spr_mpb_dusk_ne,1536,0,430,normal,Draw End
+T015,spr_mpb_dusk_sw,0,1152,430,normal,Draw End
+T016,spr_mpb_dusk_se,1536,1152,430,normal,Draw End
+T017,spr_mpb_rays_nw,0,0,430,add,Draw End
+T018,spr_mpb_rays_ne,1536,0,430,add,Draw End
+T019,spr_mpb_rays_sw,0,1152,430,add,Draw End
+T020,spr_mpb_rays_se,1536,1152,430,add,Draw End
+T021,spr_mpb_glints_nw,0,0,430,add,Draw End
+T022,spr_mpb_glints_ne,1536,0,430,add,Draw End
+T023,spr_mpb_glints_sw,0,1152,430,add,Draw End
+T024,spr_mpb_glints_se,1536,1152,430,add,Draw End
+T025,spr_mpb_frame_nw,0,0,430,normal,Draw End
+T026,spr_mpb_frame_ne,1536,0,430,normal,Draw End
+T027,spr_mpb_frame_sw,0,1152,430,normal,Draw End
+T028,spr_mpb_frame_se,1536,1152,430,normal,Draw End

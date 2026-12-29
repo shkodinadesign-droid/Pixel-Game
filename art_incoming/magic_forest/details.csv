@@ -1,0 +1,34 @@
+id,sprite,x,y,depth,mode,phase
+D001,spr_mpb_step,600,292,455,normal,instance
+D002,spr_mpb_step,619,303,455,normal,instance
+D003,spr_mpb_step,603,316,455,normal,instance
+D004,spr_mpb_step,620,329,455,normal,instance
+D005,spr_mpb_step,608,342,455,normal,instance
+D006,spr_mpb_smoke,538,134,430,add,Draw End
+D007,spr_mpb_eyes,39,119,430,add,Draw End
+D008,spr_mpb_eyes,33,619,430,add,Draw End
+D009,spr_mpb_eyes,93,1472,430,add,Draw End
+D010,spr_mpb_eyes,342,1796,430,add,Draw End
+D011,spr_mpb_eyes,177,2219,430,add,Draw End
+D012,spr_mpb_eyes,1109,2174,430,add,Draw End
+D013,spr_mpb_eyes,1153,1958,430,add,Draw End
+D014,spr_mpb_eyes,1890,2206,430,add,Draw End
+D015,spr_mpb_eyes,2424,2091,430,add,Draw End
+D016,spr_mpb_eyes,3013,2185,430,add,Draw End
+D017,spr_mpb_eyes,2987,1394,430,add,Draw End
+D018,spr_mpb_eyes,2902,280,430,add,Draw End
+D019,spr_mpb_eyes,2621,115,430,add,Draw End
+D020,spr_mpb_eyes,2313,451,430,add,Draw End
+D021,spr_mpb_eyes,1670,221,430,add,Draw End
+D022,spr_mpb_eyes,982,367,430,add,Draw End
+D023,spr_mpb_eyes,803,1114,430,add,Draw End
+D024,spr_mpb_eyes,389,637,430,add,Draw End
+D025,spr_mpb_eyes,1569,1149,430,add,Draw End
+D026,spr_mpb_eyes,912,1059,430,add,Draw End
+D027,spr_mpb_eyes,611,1735,430,add,Draw End
+D028,spr_mpb_eyes,2355,1279,430,add,Draw End
+D029,spr_mpb_eyes,2472,1569,430,add,Draw End
+D030,spr_mpb_eyes,1654,1684,430,add,Draw End
+D031,spr_mpb_eyes,2886,1142,430,add,Draw End
+D032,spr_mpb_eyes,1265,143,430,add,Draw End
+D033,spr_mpb_eyes,1867,1077,430,add,Draw End

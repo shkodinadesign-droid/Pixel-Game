@@ -1,7 +1,9 @@
 // b98: в Роще свет и сумрак рисует obj_mfqwood_decor — здесь только живые светлячки
 // ВСТАВКА в начало существующего Draw End. Штатный код ниже оставить без изменений.
 // С новыми слоями сохраняем штатных подвижных светлячков и пропускаем второй сумрак.
-if (room == rm_mystic_forest && instance_exists(obj_mfqwood_decor)) {
+// b99: та же ветка — и для боевой тропы с obj_mpb_decor (свет и сумрак рисует контроллер)
+if ((room == rm_mystic_forest && instance_exists(obj_mfqwood_decor)) ||
+    (room == rm_magic_path && instance_exists(obj_mpb_decor))) {
     var _mf_cam = view_camera[0];
     var _mf_x = camera_get_view_x(_mf_cam), _mf_y = camera_get_view_y(_mf_cam);
     var _mf_w = camera_get_view_width(_mf_cam), _mf_h = camera_get_view_height(_mf_cam);
