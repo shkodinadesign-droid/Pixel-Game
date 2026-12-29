@@ -35,8 +35,8 @@
   "resourceVersion":"2.0",
   "solid":true,
   "spriteId":{
-    "name":"spr_coffee_table",
-    "path":"sprites/spr_coffee_table/spr_coffee_table.yy",
+    "name":"spr_maggie_idle_up",
+    "path":"sprites/spr_maggie_idle_up/spr_maggie_idle_up.yy",
   },
   "spriteMaskId":null,
   "visible":true,

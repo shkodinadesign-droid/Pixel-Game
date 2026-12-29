@@ -3,7 +3,9 @@ near_player = false;
 if (!instance_exists(obj_max)) exit;
 var _p  = instance_find(obj_max, 0);
 var _fx = (_p.bbox_left + _p.bbox_right) * 0.5, _fy = _p.bbox_bottom;
-near_player = point_distance(x + 20, y + 30, _fx, _fy) < 70;
+near_player = point_distance(x + 16, y + 56, _fx, _fy) < 64;   // ноги Мэгги у плиты (b79)
+talking = false;
+with (obj_ui_dialog_seq) if (array_length(pages) > 0 && page < array_length(pages) && pages[page].who == "maggie") other.talking = true;
 
 if (global.control_locked) exit;
 

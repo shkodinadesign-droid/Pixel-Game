@@ -1,6 +1,6 @@
 // rm_maggie_house — Creation Code
 
-// Дом Мэгги (собран на основе дома Макс, мебель расставлена иначе — потом дорисуем)
+// Дом Мэгги (b79): по образу дома лесника — комната с рамкой по центру, Мэгги у плиты.
 // Телепортируем игрока к двери
 if (instance_exists(obj_max) && variable_global_exists("spawn_x")) {
     obj_max.x = global.spawn_x;
