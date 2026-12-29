@@ -10,7 +10,7 @@ for (var i = 0; i < array_length(bees); i++) {
 // Дописать один раз в конец Draw_0 объекта obj_lt_bees, сохранив существующих пчёл.
 // Используем тики текущей пчелы, чтобы движение следовало игровой паузе.
 var _ltq_t = (array_length(bees) > 0) ? bees[0].t : 0;
-var _ltq_hives = [[874,639], [822,651], [867,680]];
+var _ltq_hives = [[874,543], [822,555], [867,584]];   // b92: ульи выше на 96
 for (var _ltq_i = 0; _ltq_i < array_length(_ltq_hives); _ltq_i++) {
     var _ltq_phase = _ltq_t / (32 + 5 * _ltq_i) + _ltq_i * 2;
     var _ltq_x = _ltq_hives[_ltq_i][0] + round(8 * sin(_ltq_phase));

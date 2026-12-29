@@ -61,23 +61,22 @@ var _pieces = [
     [spr_ltq_lavender, 1014, 491, 1, -529], // LQ056
     [spr_ltq_lavender, 1129, 491, 1, -529], // LQ057
     [spr_nature_flowers_white, 777, 544, 1, -544], // LQ058
-    [spr_nature_lupine, 890, 552, 1, -552], // LQ059
+    [spr_nature_lupine, 876, 676, 1, -676], // LQ059 (b92: из-под улья)
     [spr_nature_flowers_white, 1143, 577, 1, -577], // LQ060
     [spr_nature_flowers_white, 184, 583, 1, -583], // LQ061
     [spr_nature_lupine, 1240, 584, 1, -584], // LQ062
-    [spr_nature_flowers_orange, 1011, 587, 1, -587], // LQ063
     [spr_nature_lupine, 478, 612, 1, -612], // LQ064
     [spr_nature_flowers_white, 418, 618, 1, -618], // LQ065
     [spr_nature_rocks_grass, 71, 652, 1, -652], // LQ066
     [spr_nature_lupine, 457, 656, 1, -656], // LQ067
-    [spr_ltq_hive, 865, 625, 1, -673], // LQ068
-    [spr_ltq_hive, 811, 636, 1, -684], // LQ069
+    [spr_ltq_hive, 865, 529, 1, -577], // LQ068 (b92: выше на 96)
+    [spr_ltq_hive, 811, 540, 1, -588], // LQ069 (b92: выше на 96)
     [spr_nature_flowers_orange, 520, 690, 1, -690], // LQ070
     [spr_nature_lupine, 31, 705, 1, -705], // LQ071
     [spr_village3_fence_long, 102, 722, 1, -722], // LQ072
-    [spr_ltq_honey, 985, 682, 1, -727], // LQ073
-    [spr_ltq_lavender, 835, 689, 1, -727], // LQ074
-    [spr_ltq_lavender, 752, 689, 1, -727], // LQ075
+    [spr_ltq_honey, 985, 586, 1, -631], // LQ073 (b92: выше на 96)
+    [spr_ltq_lavender, 835, 593, 1, -631], // LQ074 (b92: выше на 96)
+    [spr_ltq_lavender, 752, 593, 1, -631], // LQ075 (b92: выше на 96)
     [spr_village_crates, 76, 731, 1, -731], // LQ076
     [spr_nature_lupine, 390, 736, 1, -736], // LQ077
     [spr_vc_lamp, 485, 633, 1, -744], // LQ078
@@ -171,12 +170,12 @@ if (_use_walls) {
         [405, 489, 62, 5], // LQ053
         [1020, 523, 58, 6], // LQ056
         [1135, 523, 58, 6], // LQ057
-        [872, 664, 34, 9], // LQ068
-        [818, 675, 34, 9], // LQ069
+        [872, 568, 34, 9], // LQ068 (b92)
+        [818, 579, 34, 9], // LQ069 (b92)
         [47, 716, 110, 6], // LQ072
-        [990, 719, 43, 8], // LQ073
-        [841, 721, 58, 6], // LQ074
-        [758, 721, 58, 6], // LQ075
+        [990, 623, 43, 8], // LQ073 (b92)
+        [841, 625, 58, 6], // LQ074 (b92)
+        [758, 625, 58, 6], // LQ075 (b92)
         [60, 722, 33, 9], // LQ076
         [512, 737, 13, 7], // LQ078
         [722, 737, 13, 7], // LQ079
