@@ -44,17 +44,6 @@ function pixel_output_draw() {
         gpu_set_texfilter(_f);
     }
     if (PIX_DEBUG && global.pix_dump > 0) pixel_debug_dump(_ww, _wh);
-    if (PIX_DEBUG && room == rm_mystic_forest) {   // ВРЕМЕННО: почему не появляется лягушонок
-        var _st = instance_exists(obj_frog_cookie) ? (obj_frog_cookie.state + " " + string(round(obj_frog_cookie.x)) + "," + string(round(obj_frog_cookie.y))) : "NONE";
-        var _txt = "frog: " + _st + " | run=" + string(run_unlocked()) + " lock=" + string(global.control_locked)
-            + " dlg=" + string(instance_exists(obj_ui_dialog_seq)) + " mf=" + string(instance_number(obj_mystic_forest))
-            + " | surf " + string(surface_get_width(application_surface)) + "x" + string(surface_get_height(application_surface))
-            + " win " + string(_ww) + "x" + string(_wh) + " fix=" + string(global.pix_fix);
-        draw_set_font(-1); draw_set_halign(fa_left); draw_set_valign(fa_top);
-        draw_set_color(c_black); draw_text(9, _wh - 21, _txt);
-        draw_set_color(c_yellow); draw_text(8, _wh - 22, _txt);
-        draw_set_color(c_white);
-    }
 }
 
 // Координата отрисовки персонажа: целый пиксель (без дробного сэмплинга)
