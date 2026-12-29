@@ -1,5 +1,9 @@
 // ===== ДЕРЕВНЯ: УКАЗАТЕЛЬ "ЛЕСНАЯ ТРОПА" (DRAW) =====
-draw_self();
+if (room == rm_forest_entrance && x == 192 && y == 864) {   // b95: в Предлесье — 1x, маска прежняя (0.59)
+    draw_sprite_ext(sprite_index, image_index, x, y, 1, 1, image_angle, image_blend, image_alpha);
+} else {
+    draw_self();
+}
 draw_set_font(fnt_ui);
 draw_set_halign(fa_center);
 draw_set_valign(fa_middle);

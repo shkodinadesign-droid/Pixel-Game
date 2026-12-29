@@ -1,0 +1,138 @@
+﻿id,zone,sprite,x,y,scaleX,scaleY,depth,left,top,width,height,file
+E001,Развилка,spr_feq_rocks,950,41,1,1,-42,950,41,60,33,art/new/spr_feq_rocks.png
+E002,Развилка,spr_feq_daisy,1016,67,1,1,-90,1016,67,29,24,art/new/spr_feq_daisy.png
+E003,Развилка,spr_feq_fern,794,61,1,1,-93,794,61,46,33,art/new/spr_feq_fern.png
+E004,Родник и колодец,spr_feq_log,450,60,-1,1,-94,359,60,91,48,art/new/spr_feq_log.png
+E005,Родник и колодец,spr_feq_owl,713,50,1,1,-109,713,50,61,60,art/new/spr_feq_owl.png
+E006,Развилка,spr_feq_daisy,794,90,1,1,-113,794,90,29,24,art/new/spr_feq_daisy.png
+E007,Развилка,spr_feq_log,878,79,1,1,-126,878,79,91,48,art/new/spr_feq_log.png
+E008,Поляна лягушонка,spr_feq_rocks,1590,94,1,1,-126,1590,94,60,33,art/new/spr_feq_rocks.png
+E009,Поляна лягушонка,spr_feq_bell,1316,106,1,1,-137,1316,106,39,32,art/new/spr_feq_bell.png
+E010,Развилка,spr_feq_wall,977,95,1,1,-143,977,95,91,49,art/new/spr_feq_wall.png
+E011,Родник и колодец,spr_feq_fern,143,122,-1,1,-154,97,122,46,33,art/new/spr_feq_fern.png
+E012,Поляна лягушонка,spr_feq_violet,1334,118,1,1,-164,1334,118,41,47,art/new/spr_feq_violet.png
+E013,Поляна лягушонка,spr_feq_ruin,1444,176,1,1,-191,1444,176,159,95,art/new/spr_feq_ruin.png
+E014,Родник и колодец,spr_feq_daisy,451,192,1,1,-215,451,192,29,24,art/new/spr_feq_daisy.png
+E015,Развилка,spr_feq_fern,1037,187,1,1,-219,1037,187,46,33,art/new/spr_feq_fern.png
+E016,Поляна лягушонка,spr_feq_rune,1597,201,1,1,-240,1597,201,66,68,art/new/spr_feq_rune.png
+E017,Родник и колодец,spr_feq_rocks,394,210,1,1,-242,394,210,60,33,art/new/spr_feq_rocks.png
+E018,Родник и колодец,spr_feq_rocks,720,218,1,1,-250,720,218,60,33,art/new/spr_feq_rocks.png
+E019,Развилка,spr_feq_lamp,810,276,-1,1,-274,745,276,65,78,art/new/spr_feq_lamp.png
+E020,Поляна лягушонка,spr_feq_bell,1580,245,1,1,-276,1580,245,39,32,art/new/spr_feq_bell.png
+E021,Поляна лягушонка,spr_feq_daisy,1642,256,1,1,-279,1642,256,29,24,art/new/spr_feq_daisy.png
+E022,Поляна лягушонка,spr_feq_wall,1375,262,1,1,-285,1375,262,91,49,art/new/spr_feq_wall.png
+E023,Поляна лягушонка,spr_feq_violet,1376,250,1,1,-285,1376,250,41,47,art/new/spr_feq_violet.png
+E024,Поляна лягушонка,spr_feq_bell,1337,268,1,1,-285,1337,268,39,32,art/new/spr_feq_bell.png
+E025,Родник и колодец,spr_feq_fern,476,263,1,1,-295,476,263,46,33,art/new/spr_feq_fern.png
+E026,Развилка,spr_feq_rocks,1123,270,1,1,-302,1123,270,60,33,art/new/spr_feq_rocks.png
+E027,Родник и колодец,spr_feq_daisy,296,282,1,1,-305,296,282,29,24,art/new/spr_feq_daisy.png
+E028,Развилка,spr_feq_fern,1157,287,1,1,-319,1157,287,46,33,art/new/spr_feq_fern.png
+E029,Поляна лягушонка,spr_feq_bell,1404,294,1,1,-325,1404,294,39,32,art/new/spr_feq_bell.png
+E030,Поляна лягушонка,spr_feq_fern,1357,297,1,1,-329,1357,297,46,33,art/new/spr_feq_fern.png
+E031,Родник и колодец,spr_feq_violet,469,285,1,1,-331,469,285,41,47,art/new/spr_feq_violet.png
+E032,Родник и колодец,spr_feq_violet,374,292,1,1,-338,374,292,41,47,art/new/spr_feq_violet.png
+E033,Развилка,spr_feq_daisy,1117,317,1,1,-340,1117,317,29,24,art/new/spr_feq_daisy.png
+E034,Родник и колодец,spr_feq_violet,32,298,1,1,-344,32,298,41,47,art/new/spr_feq_violet.png
+E035,Развилка,spr_feq_fern,1114,313,1,1,-345,1114,313,46,33,art/new/spr_feq_fern.png
+E036,Родник и колодец,spr_feq_daisy,488,327,1,1,-350,488,327,29,24,art/new/spr_feq_daisy.png
+E037,Развилка,spr_feq_bell,1173,322,1,1,-353,1173,322,39,32,art/new/spr_feq_bell.png
+E038,Развилка,spr_feq_violet,1011,312,1,1,-358,1011,312,41,47,art/new/spr_feq_violet.png
+E039,Родник и колодец,spr_feq_fern,721,330,-1,1,-362,675,330,46,33,art/new/spr_feq_fern.png
+E040,Поляна лягушонка,spr_feq_bell,1454,336,1,1,-367,1454,336,39,32,art/new/spr_feq_bell.png
+E041,Родник и колодец,spr_feq_violet,128,329,1,1,-375,128,329,41,47,art/new/spr_feq_violet.png
+E042,Родник и колодец,spr_feq_spring,491,258,1,1,-377,491,258,208,120,art/new/spr_feq_spring.png
+E043,Родник и колодец,spr_feq_daisy,661,356,1,1,-379,661,356,29,24,art/new/spr_feq_daisy.png
+E044,Родник и колодец,spr_feq_basket,554,349,-1,1,-385,514,349,40,37,art/new/spr_feq_basket.png
+E045,Развилка,spr_feq_violet,770,343,1,1,-389,770,343,41,47,art/new/spr_feq_violet.png
+E046,Родник и колодец,spr_feq_daisy,125,376,1,1,-399,125,376,29,24,art/new/spr_feq_daisy.png
+E047,Развилка,spr_feq_fern,795,375,-1,1,-407,749,375,46,33,art/new/spr_feq_fern.png
+E048,Родник и колодец,spr_feq_fern,676,375,1,1,-407,676,375,46,33,art/new/spr_feq_fern.png
+E049,Поляна лягушонка,spr_feq_fern,1517,379,1,1,-411,1517,379,46,33,art/new/spr_feq_fern.png
+E050,Родник и колодец,spr_feq_fern,71,385,1,1,-417,71,385,46,33,art/new/spr_feq_fern.png
+E051,Родник и колодец,spr_feq_violet,462,374,1,1,-420,462,374,41,47,art/new/spr_feq_violet.png
+E052,Родник и колодец,spr_feq_bench,569,384,1,1,-424,569,384,86,41,art/new/spr_feq_bench.png
+E053,Поляна лягушонка,spr_feq_bell,1497,403,1,1,-434,1497,403,39,32,art/new/spr_feq_bell.png
+E054,Родник и колодец,spr_feq_daisy,399,412,1,1,-435,399,412,29,24,art/new/spr_feq_daisy.png
+E055,Родник и колодец,spr_feq_fern,197,406,1,1,-438,197,406,46,33,art/new/spr_feq_fern.png
+E056,Развилка,spr_feq_lamp,1030,374,1,1,-451,1030,374,65,78,art/new/spr_feq_lamp.png
+E057,Поляна лягушонка,spr_feq_bell,1483,425,1,1,-456,1483,425,39,32,art/new/spr_feq_bell.png
+E058,Родник и колодец,spr_feq_wall,345,412,1,1,-460,345,412,91,49,art/new/spr_feq_wall.png
+E059,Родник и колодец,spr_feq_wall,646,417,1,1,-465,646,417,91,49,art/new/spr_feq_wall.png
+E060,Развилка,spr_feq_fern,942,457,1,1,-475,942,457,46,33,art/new/spr_feq_fern.png
+E061,Поляна лягушонка,spr_feq_rocks,1512,443,1,1,-475,1512,443,60,33,art/new/spr_feq_rocks.png
+E062,Родник и колодец,spr_feq_daisy,722,455,1,1,-478,722,455,29,24,art/new/spr_feq_daisy.png
+E063,Родник и колодец,spr_feq_fern,701,453,1,1,-485,701,453,46,33,art/new/spr_feq_fern.png
+E064,Развилка,spr_feq_daisy,1060,474,1,1,-497,1060,474,29,24,art/new/spr_feq_daisy.png
+E065,Поляна лягушонка,spr_feq_bell,1513,507,1,1,-538,1513,507,39,32,art/new/spr_feq_bell.png
+E066,Поляна лягушонка,spr_feq_rune,1539,487,1,1,-554,1539,487,66,68,art/new/spr_feq_rune.png
+E067,Поляна лягушонка,spr_feq_daisy,1414,533,1,1,-556,1414,533,29,24,art/new/spr_feq_daisy.png
+E068,Поляна лягушонка,spr_feq_fern,1422,532,1,1,-564,1422,532,46,33,art/new/spr_feq_fern.png
+E069,Вход и привал,spr_feq_fern,320,551,1,1,-575,320,551,46,33,art/new/spr_feq_fern.png
+E070,Вход и привал,spr_feq_fern,232,553,1,1,-585,232,553,46,33,art/new/spr_feq_fern.png
+E071,Вход и привал,spr_feq_rocks,122,579,1,1,-611,122,579,60,33,art/new/spr_feq_rocks.png
+E072,Южная арка,spr_feq_fern,1428,580,1,1,-612,1428,580,46,33,art/new/spr_feq_fern.png
+E073,Вход и привал,spr_feq_daisy,366,599,1,1,-622,366,599,29,24,art/new/spr_feq_daisy.png
+E074,Южная арка,spr_feq_rocks,1692,603,1,1,-635,1692,603,60,33,art/new/spr_feq_rocks.png
+E075,Вход и привал,spr_feq_fern,85,667,1,1,-671,85,667,46,33,art/new/spr_feq_fern.png
+E076,Вход и привал,spr_feq_violet,343,627,-1,1,-673,302,627,41,47,art/new/spr_feq_violet.png
+E077,Вход и привал,spr_feq_log,218,643,1,1,-690,218,643,91,48,art/new/spr_feq_log.png
+E078,Южная арка,spr_feq_log,1603,650,-1,1,-697,1512,650,91,48,art/new/spr_feq_log.png
+E079,Южная арка,spr_feq_fern,1578,672,1,1,-701,1578,672,46,33,art/new/spr_feq_fern.png
+E080,Южная арка,spr_feq_daisy,1503,685,1,1,-708,1503,685,29,24,art/new/spr_feq_daisy.png
+E081,Центральный сундук,spr_feq_rocks,1101,692,1,1,-724,1101,692,60,33,art/new/spr_feq_rocks.png
+E082,Центральный сундук,spr_feq_fern,920,697,1,1,-729,920,697,46,33,art/new/spr_feq_fern.png
+E083,Вход и привал,spr_feq_owl,334,674,1,1,-733,334,674,61,60,art/new/spr_feq_owl.png
+E084,Вход и привал,spr_feq_daisy,158,725,1,1,-735,158,725,29,24,art/new/spr_feq_daisy.png
+E085,Южная арка,spr_feq_daisy,1428,752,1,1,-753,1428,752,29,24,art/new/spr_feq_daisy.png
+E086,Центральный сундук,spr_feq_daisy,812,740,1,1,-763,812,740,29,24,art/new/spr_feq_daisy.png
+E087,Вход и привал,spr_feq_lamp,11,695,1,1,-767,11,695,65,78,art/new/spr_feq_lamp.png
+E088,Вход и привал,spr_feq_violet,332,728,1,1,-767,332,728,41,47,art/new/spr_feq_violet.png
+E089,Вход и привал,spr_feq_fern,385,748,-1,1,-767,339,748,46,33,art/new/spr_feq_fern.png
+E090,Вход и привал,spr_feq_rocks,360,756,-1,1,-767,300,756,60,33,art/new/spr_feq_rocks.png
+E091,Центральный сундук,spr_feq_lamp,937,693,-1,1,-770,872,693,65,78,art/new/spr_feq_lamp.png
+E092,Вход и привал,spr_feq_daisy,376,756,1,1,-779,376,756,29,24,art/new/spr_feq_daisy.png
+E093,Центральный сундук,spr_feq_violet,985,768,1,1,-814,985,768,41,47,art/new/spr_feq_violet.png
+E094,Южная арка,spr_feq_fern,1703,800,1,1,-832,1703,800,46,33,art/new/spr_feq_fern.png
+E095,Центральный сундук,spr_feq_fern,1050,806,1,1,-838,1050,806,46,33,art/new/spr_feq_fern.png
+E096,Вход и привал,spr_feq_violet,643,797,1,1,-843,643,797,41,47,art/new/spr_feq_violet.png
+E097,Вход и привал,spr_feq_rocks,550,815,1,1,-847,550,815,60,33,art/new/spr_feq_rocks.png
+E098,Вход и привал,spr_feq_fern,553,844,1,1,-876,553,844,46,33,art/new/spr_feq_fern.png
+E099,Центральный сундук,spr_feq_log,687,844,1,1,-891,687,844,91,48,art/new/spr_feq_log.png
+E100,Центральный сундук,spr_feq_daisy,746,872,1,1,-895,746,872,29,24,art/new/spr_feq_daisy.png
+E101,Южная арка,spr_feq_violet,1193,858,1,1,-904,1193,858,41,47,art/new/spr_feq_violet.png
+E102,Южная арка,spr_feq_bell,1657,873,1,1,-904,1657,873,39,32,art/new/spr_feq_bell.png
+E103,Центральный сундук,spr_feq_fern,803,873,1,1,-905,803,873,46,33,art/new/spr_feq_fern.png
+E104,Южная арка,spr_feq_arch,1208,785,1,1,-908,1208,785,209,124,art/new/spr_feq_arch.png
+E105,Южная арка,spr_feq_daisy,1411,889,1,1,-912,1411,889,29,24,art/new/spr_feq_daisy.png
+E106,Центральный сундук,spr_feq_daisy,959,891,1,1,-914,959,891,29,24,art/new/spr_feq_daisy.png
+E107,Южная арка,spr_feq_bell,1593,885,1,1,-916,1593,885,39,32,art/new/spr_feq_bell.png
+E108,Южная арка,spr_feq_daisy,1230,897,1,1,-920,1230,897,29,24,art/new/spr_feq_daisy.png
+E109,Южная арка,spr_feq_fern,1380,888,1,1,-920,1380,888,46,33,art/new/spr_feq_fern.png
+E110,Центральный сундук,spr_feq_rocks,890,889,1,1,-921,890,889,60,33,art/new/spr_feq_rocks.png
+E111,Вход и привал,spr_feq_lamp,455,845,-1,1,-922,390,845,65,78,art/new/spr_feq_lamp.png
+E112,Вход и привал,spr_feq_log,282,908,1,1,-955,282,908,91,48,art/new/spr_feq_log.png
+E113,Вход и привал,spr_feq_lamp,189,880,-1,1,-957,124,880,65,78,art/new/spr_feq_lamp.png
+E114,Центральный сундук,spr_feq_fern,1126,935,1,1,-967,1126,935,46,33,art/new/spr_feq_fern.png
+E115,Южная арка,spr_feq_wall,1478,921,-1,1,-969,1387,921,91,49,art/new/spr_feq_wall.png
+E116,Вход и привал,spr_feq_violet,171,925,1,1,-971,171,925,41,47,art/new/spr_feq_violet.png
+E117,Вход и привал,spr_feq_daisy,157,950,1,1,-973,157,950,29,24,art/new/spr_feq_daisy.png
+E118,Вход и привал,spr_feq_fern,523,941,1,1,-973,523,941,46,33,art/new/spr_feq_fern.png
+E119,Южная арка,spr_feq_violet,1592,927,1,1,-973,1592,927,41,47,art/new/spr_feq_violet.png
+E120,Южная арка,spr_feq_daisy,1544,951,1,1,-974,1544,951,29,24,art/new/spr_feq_daisy.png
+E121,Вход и привал,spr_feq_rest,563,881,1,1,-981,563,881,142,101,art/new/spr_feq_rest.png
+E122,Вход и привал,spr_feq_daisy,683,960,1,1,-983,683,960,29,24,art/new/spr_feq_daisy.png
+E123,Вход и привал,spr_feq_basket,564,954,1,1,-990,564,954,40,37,art/new/spr_feq_basket.png
+E124,Вход и привал,spr_feq_violet,690,961,1,1,-994,690,961,41,47,art/new/spr_feq_violet.png
+E125,Южная арка,spr_feq_rocks,1557,964,1,1,-996,1557,964,60,33,art/new/spr_feq_rocks.png
+E126,Вход и привал,spr_feq_violet,285,952,1,1,-998,285,952,41,47,art/new/spr_feq_violet.png
+E127,Вход и привал,spr_feq_fern,36,969,1,1,-1001,36,969,46,33,art/new/spr_feq_fern.png
+E128,Центральный сундук,spr_feq_wall,1074,954,1,1,-1002,1074,954,91,49,art/new/spr_feq_wall.png
+E129,Центральный сундук,spr_feq_violet,1038,957,1,1,-1003,1038,957,41,47,art/new/spr_feq_violet.png
+E130,Вход и привал,spr_feq_daisy,529,983,1,1,-1006,529,983,29,24,art/new/spr_feq_daisy.png
+E131,Центральный сундук,spr_feq_violet,1163,981,1,1,-1027,1163,981,41,47,art/new/spr_feq_violet.png
+E132,Центральный сундук,spr_feq_fern,803,996,-1,1,-1028,757,996,46,33,art/new/spr_feq_fern.png
+E133,Центральный сундук,spr_feq_rocks,791,1010,1,1,-1042,791,1010,60,33,art/new/spr_feq_rocks.png
+E134,Вход и привал,spr_feq_rocks,590,1014,1,1,-1046,590,1014,60,33,art/new/spr_feq_rocks.png
+E135,Вход и привал,spr_feq_rocks,34,1024,1,1,-1056,34,1024,60,33,art/new/spr_feq_rocks.png
+E136,Вход и привал,spr_feq_daisy,49,1036,-1,1,-1059,20,1036,29,24,art/new/spr_feq_daisy.png
+E137,Вход и привал,spr_feq_fern,479,1054,1,1,-1086,479,1054,46,33,art/new/spr_feq_fern.png
