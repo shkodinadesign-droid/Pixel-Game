@@ -1,11 +1,19 @@
 // ===== КОНЮШНЯ ДЖАСТИНА И ДЕДУШКИ (CREATE) — rm_village, b76 + Макс у лошадей b77 =====
 // Экземпляр — левый верх здания spr_js_stable (288x126). Все позиции от x,y: двигать всю группу этим экземпляром.
-// Стойло i = 0,1,2 (Белок, Корица, Черныш): центр X = x+66+78*i; лошадь (X-28, y+44); кормушка (X-29, y+100);
+// (до b89, без масштаба) Стойло i = 0,1,2 (Белок, Корица, Черныш): центр X = x+66+78*i; лошадь (X-28, y+44); кормушка (X-29, y+100);
 // ноги Джастина при ласке (X-26, y+126); ноги Макс: ласка (X-26, y+126), угощение (X-31, y+126).
 // Ведро (x, y+102), сено (x+254, y+89).
+// b89: конюшня меньше — локальный масштаб SC (эскиз V2). Смещения от x,y — через S(v), люди и сердечко не масштабируются.
 ch2_init();
-depth = -(y + 126);
-HX = [x + 66, x + 144, x + 222];
+SC = 0.875;
+S = function(_v) { return floor(_v * SC + 0.5); };
+U = [66, 144, 222];                          // центры стойл в исходных координатах спрайта
+HX = [x + S(U[0]), x + S(U[1]), x + S(U[2])];
+HORSE_X = [x + S(U[0] - 28), x + S(U[1] - 28), x + S(U[2] - 28)];   // лошадь и зона выбора стойла
+PET_X   = [x + S(U[0] - 26), x + S(U[1] - 26), x + S(U[2] - 26)];   // ноги при ласке (Джастин и Макс)
+TREAT_X = [x + S(U[0] - 31), x + S(U[1] - 31), x + S(U[2] - 31)];   // ноги Макс при угощении
+FEET_Y  = y + S(126);
+depth = -FEET_Y;
 HORSE_NAME  = ["Белок", "Корица", "Черныш"];
 horse_eat   = [spr_js_belok_eat,   spr_js_koritsa_eat,   spr_js_chernysh_eat];
 horse_pet   = [spr_js_belok_pet,   spr_js_koritsa_pet,   spr_js_chernysh_pet];
@@ -20,7 +28,7 @@ rk     = 0;
 state  = "stand";                            // stand / pet / walk
 st_t   = 0;                                  // общий таймер пары (с)
 WALK_T = 1.875; PET_T = 2; STAND_T = 1;
-jx = HX[0] - 26; jy = y + 126; jdir = 1; jframe = 0;
+jx = PET_X[0]; jy = FEET_Y; jdir = 1; jframe = 0;
 here = false;                                // Джастин сейчас во дворе
 
 // ---- Макс у лошади ----
@@ -33,8 +41,8 @@ mx_face = "right";
 near_stall = -1;
 
 // коллизия: основание здания и стойла с кормушками (без крыши и прозрачного поля), ведро и сено
-var _w = instance_create_depth(x, y + 64, 0, obj_wall);
-_w.image_xscale = 300 / sprite_get_width(spr_wall); _w.image_yscale = (120 - 64) / sprite_get_height(spr_wall);
+var _w = instance_create_depth(x, y + S(64), 0, obj_wall);
+_w.image_xscale = S(300) / sprite_get_width(spr_wall); _w.image_yscale = (S(120) - S(64)) / sprite_get_height(spr_wall);
 
 justin = instance_create_depth(jx, jy, -jy - 1, obj_js_justin);  justin.owner = id;
 maxact = instance_create_depth(0, 0, depth - 1, obj_js_maxact);  maxact.owner = id;
@@ -76,7 +84,7 @@ max_choose = function(_e) {
     if (justin_at(_s)) { mx_state = ""; mx_stall = -1; mx_cool = 15; return; }
     mx_kind = _kind;
     mx_x = obj_max.x; mx_y = obj_max.y;
-    mx_tx = HX[_s] - (_kind == "pet" ? 26 : 31) - 16; mx_ty = y + 126 - 48;
+    mx_tx = (_kind == "pet" ? PET_X[_s] : TREAT_X[_s]) - 16; mx_ty = FEET_Y - 48;
     mx_face = "right";
     global.control_locked = true;
     obj_max.visible = false;                 // Макс рисует obj_js_maxact — одна фигура

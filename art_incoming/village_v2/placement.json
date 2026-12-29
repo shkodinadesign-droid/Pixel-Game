@@ -1,0 +1,2184 @@
+{
+  "room": "rm_village",
+  "size": [
+    1600,
+    736
+  ],
+  "grid": 32,
+  "disable_layer": "village_plaza_ring_32",
+  "ground_details": [
+    "spr_vc_ground_detail",
+    "spr_vc_ground_shading"
+  ],
+  "edits": [
+    {
+      "id": "inst_JS_STABLE",
+      "object": "obj_justin_stable",
+      "from": [
+        520,
+        112
+      ],
+      "to": [
+        520,
+        48
+      ]
+    },
+    {
+      "id": "inst_JNHDOOR1",
+      "object": "obj_justin_house_door",
+      "from": [
+        388,
+        256
+      ],
+      "to": [
+        388,
+        192
+      ]
+    },
+    {
+      "id": "inst_JUSTIN_HOUSE",
+      "object": "obj_justin_house",
+      "from": [
+        384,
+        256
+      ],
+      "to": [
+        384,
+        192
+      ]
+    },
+    {
+      "id": "inst_VN_018",
+      "object": "obj_vn_bush_round",
+      "from": [
+        512,
+        352
+      ],
+      "to": null
+    },
+    {
+      "id": "inst_VN_032",
+      "object": "obj_vn_flowers_white",
+      "from": [
+        1184,
+        608
+      ],
+      "to": null
+    },
+    {
+      "id": "inst_VN_035",
+      "object": "obj_vn_flowers_white",
+      "from": [
+        762,
+        600
+      ],
+      "to": null
+    },
+    {
+      "id": "inst_VN_043",
+      "object": "obj_vn_grass_01",
+      "from": [
+        640,
+        608
+      ],
+      "to": null
+    },
+    {
+      "id": "inst_VN_044",
+      "object": "obj_vn_grass_02",
+      "from": [
+        1187,
+        676
+      ],
+      "to": null
+    },
+    {
+      "id": "inst_VN_051",
+      "object": "obj_vn_grass_01",
+      "from": [
+        864,
+        672
+      ],
+      "to": null
+    },
+    {
+      "id": "inst_VN_062",
+      "object": "obj_vn_leaves",
+      "from": [
+        480,
+        256
+      ],
+      "to": [
+        480,
+        192
+      ]
+    },
+    {
+      "id": "inst_12B18CE3",
+      "object": "obj_village3_fence_long",
+      "from": [
+        512,
+        192
+      ],
+      "to": [
+        512,
+        128
+      ]
+    },
+    {
+      "id": "inst_VCFD3892",
+      "object": "obj_village_barrel",
+      "from": [
+        488,
+        250
+      ],
+      "to": [
+        488,
+        186
+      ]
+    },
+    {
+      "id": "inst_381C692C",
+      "object": "obj_village_crate",
+      "from": [
+        480,
+        288
+      ],
+      "to": [
+        480,
+        224
+      ]
+    },
+    {
+      "id": "inst_4A40B492",
+      "object": "obj_village3_fence_long",
+      "from": [
+        800,
+        192
+      ],
+      "to": [
+        800,
+        128
+      ]
+    }
+  ],
+  "stable_scale": 0.875,
+  "additions": [
+    {
+      "id": 1,
+      "sprite": "spr_nature_pine",
+      "x": 600,
+      "y": 31,
+      "scaleX": 1,
+      "origin": [
+        33,
+        89
+      ],
+      "depth_ref": -33,
+      "left": 567,
+      "top": -58,
+      "width": 69,
+      "height": 92
+    },
+    {
+      "id": 2,
+      "sprite": "spr_nature_tree_big",
+      "x": 348,
+      "y": 35,
+      "scaleX": 1,
+      "origin": [
+        45,
+        93
+      ],
+      "depth_ref": -37,
+      "left": 303,
+      "top": -58,
+      "width": 93,
+      "height": 96
+    },
+    {
+      "id": 3,
+      "sprite": "spr_nature_tree_mid",
+      "x": 1293,
+      "y": 36,
+      "scaleX": 1,
+      "origin": [
+        30,
+        69
+      ],
+      "depth_ref": -38,
+      "left": 1263,
+      "top": -33,
+      "width": 63,
+      "height": 72
+    },
+    {
+      "id": 4,
+      "sprite": "spr_nature_tree_mid",
+      "x": 813,
+      "y": 39,
+      "scaleX": 1,
+      "origin": [
+        30,
+        69
+      ],
+      "depth_ref": -41,
+      "left": 783,
+      "top": -30,
+      "width": 63,
+      "height": 72
+    },
+    {
+      "id": 5,
+      "sprite": "spr_nature_tree_big",
+      "x": 1482,
+      "y": 39,
+      "scaleX": 1,
+      "origin": [
+        45,
+        93
+      ],
+      "depth_ref": -41,
+      "left": 1437,
+      "top": -54,
+      "width": 93,
+      "height": 96
+    },
+    {
+      "id": 6,
+      "sprite": "spr_nature_tree_mid",
+      "x": 1111,
+      "y": 40,
+      "scaleX": 1,
+      "origin": [
+        30,
+        69
+      ],
+      "depth_ref": -42,
+      "left": 1081,
+      "top": -29,
+      "width": 63,
+      "height": 72
+    },
+    {
+      "id": 7,
+      "sprite": "spr_nature_tree_mid",
+      "x": 268,
+      "y": 43,
+      "scaleX": 1,
+      "origin": [
+        30,
+        69
+      ],
+      "depth_ref": -45,
+      "left": 238,
+      "top": -26,
+      "width": 63,
+      "height": 72
+    },
+    {
+      "id": 8,
+      "sprite": "spr_nature_tree_big",
+      "x": 765,
+      "y": 54,
+      "scaleX": 1,
+      "origin": [
+        45,
+        93
+      ],
+      "depth_ref": -56,
+      "left": 720,
+      "top": -39,
+      "width": 93,
+      "height": 96
+    },
+    {
+      "id": 9,
+      "sprite": "spr_nature_tree_mid",
+      "x": 509,
+      "y": 55,
+      "scaleX": 1,
+      "origin": [
+        30,
+        69
+      ],
+      "depth_ref": -57,
+      "left": 479,
+      "top": -14,
+      "width": 63,
+      "height": 72
+    },
+    {
+      "id": 10,
+      "sprite": "spr_vc_lily",
+      "x": 206,
+      "y": 39,
+      "scaleX": 1,
+      "origin": [
+        0,
+        0
+      ],
+      "depth_ref": -57,
+      "left": 206,
+      "top": 39,
+      "width": 32,
+      "height": 19
+    },
+    {
+      "id": 11,
+      "sprite": "spr_nature_tree_big",
+      "x": 1041,
+      "y": 56,
+      "scaleX": 1,
+      "origin": [
+        45,
+        93
+      ],
+      "depth_ref": -58,
+      "left": 996,
+      "top": -37,
+      "width": 93,
+      "height": 96
+    },
+    {
+      "id": 12,
+      "sprite": "spr_nature_tree_big",
+      "x": 449,
+      "y": 58,
+      "scaleX": 1,
+      "origin": [
+        45,
+        93
+      ],
+      "depth_ref": -60,
+      "left": 404,
+      "top": -35,
+      "width": 93,
+      "height": 96
+    },
+    {
+      "id": 13,
+      "sprite": "spr_nature_pine",
+      "x": 872,
+      "y": 58,
+      "scaleX": 1,
+      "origin": [
+        33,
+        89
+      ],
+      "depth_ref": -60,
+      "left": 839,
+      "top": -31,
+      "width": 69,
+      "height": 92
+    },
+    {
+      "id": 14,
+      "sprite": "spr_nature_tree_big",
+      "x": 1249,
+      "y": 60,
+      "scaleX": 1,
+      "origin": [
+        45,
+        93
+      ],
+      "depth_ref": -62,
+      "left": 1204,
+      "top": -33,
+      "width": 93,
+      "height": 96
+    },
+    {
+      "id": 15,
+      "sprite": "spr_village3_fence_long",
+      "x": 320,
+      "y": 66,
+      "scaleX": 1,
+      "origin": [
+        57,
+        27
+      ],
+      "depth_ref": -66,
+      "left": 263,
+      "top": 39,
+      "width": 114,
+      "height": 28
+    },
+    {
+      "id": 16,
+      "sprite": "spr_village3_fence_long",
+      "x": 430,
+      "y": 66,
+      "scaleX": 1,
+      "origin": [
+        57,
+        27
+      ],
+      "depth_ref": -66,
+      "left": 373,
+      "top": 39,
+      "width": 114,
+      "height": 28
+    },
+    {
+      "id": 17,
+      "sprite": "spr_village3_fence_long",
+      "x": 540,
+      "y": 66,
+      "scaleX": 1,
+      "origin": [
+        57,
+        27
+      ],
+      "depth_ref": -66,
+      "left": 483,
+      "top": 39,
+      "width": 114,
+      "height": 28
+    },
+    {
+      "id": 18,
+      "sprite": "spr_village3_fence_long",
+      "x": 650,
+      "y": 66,
+      "scaleX": 1,
+      "origin": [
+        57,
+        27
+      ],
+      "depth_ref": -66,
+      "left": 593,
+      "top": 39,
+      "width": 114,
+      "height": 28
+    },
+    {
+      "id": 19,
+      "sprite": "spr_village3_fence_long",
+      "x": 760,
+      "y": 66,
+      "scaleX": 1,
+      "origin": [
+        57,
+        27
+      ],
+      "depth_ref": -66,
+      "left": 703,
+      "top": 39,
+      "width": 114,
+      "height": 28
+    },
+    {
+      "id": 20,
+      "sprite": "spr_village3_fence_long",
+      "x": 870,
+      "y": 66,
+      "scaleX": 1,
+      "origin": [
+        57,
+        27
+      ],
+      "depth_ref": -66,
+      "left": 813,
+      "top": 39,
+      "width": 114,
+      "height": 28
+    },
+    {
+      "id": 21,
+      "sprite": "spr_village3_fence_long",
+      "x": 980,
+      "y": 66,
+      "scaleX": 1,
+      "origin": [
+        57,
+        27
+      ],
+      "depth_ref": -66,
+      "left": 923,
+      "top": 39,
+      "width": 114,
+      "height": 28
+    },
+    {
+      "id": 22,
+      "sprite": "spr_village3_fence_long",
+      "x": 1090,
+      "y": 66,
+      "scaleX": 1,
+      "origin": [
+        57,
+        27
+      ],
+      "depth_ref": -66,
+      "left": 1033,
+      "top": 39,
+      "width": 114,
+      "height": 28
+    },
+    {
+      "id": 23,
+      "sprite": "spr_village3_fence_long",
+      "x": 1200,
+      "y": 66,
+      "scaleX": 1,
+      "origin": [
+        57,
+        27
+      ],
+      "depth_ref": -66,
+      "left": 1143,
+      "top": 39,
+      "width": 114,
+      "height": 28
+    },
+    {
+      "id": 24,
+      "sprite": "spr_village3_fence_long",
+      "x": 1310,
+      "y": 66,
+      "scaleX": 1,
+      "origin": [
+        57,
+        27
+      ],
+      "depth_ref": -66,
+      "left": 1253,
+      "top": 39,
+      "width": 114,
+      "height": 28
+    },
+    {
+      "id": 25,
+      "sprite": "spr_village3_fence_long",
+      "x": 1420,
+      "y": 66,
+      "scaleX": 1,
+      "origin": [
+        57,
+        27
+      ],
+      "depth_ref": -66,
+      "left": 1363,
+      "top": 39,
+      "width": 114,
+      "height": 28
+    },
+    {
+      "id": 26,
+      "sprite": "spr_village3_fence_long",
+      "x": 1530,
+      "y": 66,
+      "scaleX": 1,
+      "origin": [
+        57,
+        27
+      ],
+      "depth_ref": -66,
+      "left": 1473,
+      "top": 39,
+      "width": 114,
+      "height": 28
+    },
+    {
+      "id": 27,
+      "sprite": "spr_village3_hedge_long",
+      "x": 1388,
+      "y": 68,
+      "scaleX": 1,
+      "origin": [
+        29,
+        33
+      ],
+      "depth_ref": -68,
+      "left": 1359,
+      "top": 35,
+      "width": 59,
+      "height": 34
+    },
+    {
+      "id": 28,
+      "sprite": "spr_village3_hedge_long",
+      "x": 1446,
+      "y": 68,
+      "scaleX": -1,
+      "origin": [
+        29,
+        33
+      ],
+      "depth_ref": -68,
+      "left": 1416,
+      "top": 35,
+      "width": 59,
+      "height": 34
+    },
+    {
+      "id": 29,
+      "sprite": "spr_village3_hedge_long",
+      "x": 1166,
+      "y": 69,
+      "scaleX": 1,
+      "origin": [
+        29,
+        33
+      ],
+      "depth_ref": -69,
+      "left": 1137,
+      "top": 36,
+      "width": 59,
+      "height": 34
+    },
+    {
+      "id": 30,
+      "sprite": "spr_village3_hedge_long",
+      "x": 1224,
+      "y": 69,
+      "scaleX": -1,
+      "origin": [
+        29,
+        33
+      ],
+      "depth_ref": -69,
+      "left": 1194,
+      "top": 36,
+      "width": 59,
+      "height": 34
+    },
+    {
+      "id": 31,
+      "sprite": "spr_village3_hedge_long",
+      "x": 925,
+      "y": 70,
+      "scaleX": 1,
+      "origin": [
+        29,
+        33
+      ],
+      "depth_ref": -70,
+      "left": 896,
+      "top": 37,
+      "width": 59,
+      "height": 34
+    },
+    {
+      "id": 32,
+      "sprite": "spr_village3_hedge_long",
+      "x": 983,
+      "y": 70,
+      "scaleX": -1,
+      "origin": [
+        29,
+        33
+      ],
+      "depth_ref": -70,
+      "left": 953,
+      "top": 37,
+      "width": 59,
+      "height": 34
+    },
+    {
+      "id": 33,
+      "sprite": "spr_vc_reeds",
+      "x": 122,
+      "y": 44,
+      "scaleX": 1,
+      "origin": [
+        0,
+        0
+      ],
+      "depth_ref": -87,
+      "left": 122,
+      "top": 44,
+      "width": 37,
+      "height": 44
+    },
+    {
+      "id": 34,
+      "sprite": "spr_nature_flowers_white",
+      "x": 111,
+      "y": 117,
+      "scaleX": 1,
+      "origin": [
+        11,
+        14
+      ],
+      "depth_ref": -117,
+      "left": 100,
+      "top": 103,
+      "width": 22,
+      "height": 15
+    },
+    {
+      "id": 35,
+      "sprite": "spr_nature_tree_mid",
+      "x": 1072,
+      "y": 158,
+      "scaleX": 1,
+      "origin": [
+        30,
+        69
+      ],
+      "depth_ref": -160,
+      "left": 1042,
+      "top": 89,
+      "width": 63,
+      "height": 72
+    },
+    {
+      "id": 36,
+      "sprite": "spr_nature_lupine",
+      "x": 47,
+      "y": 165,
+      "scaleX": 1,
+      "origin": [
+        10,
+        18
+      ],
+      "depth_ref": -165,
+      "left": 37,
+      "top": 147,
+      "width": 21,
+      "height": 19
+    },
+    {
+      "id": 37,
+      "sprite": "spr_nature_flowers_white",
+      "x": 1055,
+      "y": 172,
+      "scaleX": 1,
+      "origin": [
+        11,
+        14
+      ],
+      "depth_ref": -172,
+      "left": 1044,
+      "top": 158,
+      "width": 22,
+      "height": 15
+    },
+    {
+      "id": 38,
+      "sprite": "spr_nature_tree_big",
+      "x": 1493,
+      "y": 172,
+      "scaleX": -1,
+      "origin": [
+        45,
+        93
+      ],
+      "depth_ref": -174,
+      "left": 1445,
+      "top": 79,
+      "width": 93,
+      "height": 96
+    },
+    {
+      "id": 39,
+      "sprite": "spr_nature_tree_mid",
+      "x": 90,
+      "y": 183,
+      "scaleX": 1,
+      "origin": [
+        30,
+        69
+      ],
+      "depth_ref": -185,
+      "left": 60,
+      "top": 114,
+      "width": 63,
+      "height": 72
+    },
+    {
+      "id": 40,
+      "sprite": "spr_nature_lupine",
+      "x": 1081,
+      "y": 188,
+      "scaleX": 1,
+      "origin": [
+        10,
+        18
+      ],
+      "depth_ref": -188,
+      "left": 1071,
+      "top": 170,
+      "width": 21,
+      "height": 19
+    },
+    {
+      "id": 41,
+      "sprite": "spr_vc_reeds",
+      "x": 230,
+      "y": 148,
+      "scaleX": 1,
+      "origin": [
+        0,
+        0
+      ],
+      "depth_ref": -191,
+      "left": 230,
+      "top": 148,
+      "width": 37,
+      "height": 44
+    },
+    {
+      "id": 42,
+      "sprite": "spr_nature_bush_flowers",
+      "x": 64,
+      "y": 216,
+      "scaleX": 1,
+      "origin": [
+        24,
+        33
+      ],
+      "depth_ref": -216,
+      "left": 40,
+      "top": 183,
+      "width": 49,
+      "height": 34
+    },
+    {
+      "id": 43,
+      "sprite": "spr_nature_tree_mid",
+      "x": 1552,
+      "y": 215,
+      "scaleX": 1,
+      "origin": [
+        30,
+        69
+      ],
+      "depth_ref": -217,
+      "left": 1522,
+      "top": 146,
+      "width": 63,
+      "height": 72
+    },
+    {
+      "id": 44,
+      "sprite": "spr_nature_flowers_white",
+      "x": 111,
+      "y": 246,
+      "scaleX": 1,
+      "origin": [
+        11,
+        14
+      ],
+      "depth_ref": -246,
+      "left": 100,
+      "top": 232,
+      "width": 22,
+      "height": 15
+    },
+    {
+      "id": 45,
+      "sprite": "spr_vc_mail",
+      "x": 437,
+      "y": 191,
+      "scaleX": 1,
+      "origin": [
+        0,
+        0
+      ],
+      "depth_ref": -246,
+      "left": 437,
+      "top": 191,
+      "width": 24,
+      "height": 56
+    },
+    {
+      "id": 46,
+      "sprite": "spr_vc_topiary",
+      "x": 1473,
+      "y": 204,
+      "scaleX": 1,
+      "origin": [
+        0,
+        0
+      ],
+      "depth_ref": -254,
+      "left": 1473,
+      "top": 204,
+      "width": 38,
+      "height": 51
+    },
+    {
+      "id": 47,
+      "sprite": "spr_vc_lily",
+      "x": 152,
+      "y": 243,
+      "scaleX": 1,
+      "origin": [
+        0,
+        0
+      ],
+      "depth_ref": -261,
+      "left": 152,
+      "top": 243,
+      "width": 32,
+      "height": 19
+    },
+    {
+      "id": 48,
+      "sprite": "spr_nature_flowers_white",
+      "x": 614,
+      "y": 281,
+      "scaleX": 1,
+      "origin": [
+        11,
+        14
+      ],
+      "depth_ref": -281,
+      "left": 603,
+      "top": 267,
+      "width": 22,
+      "height": 15
+    },
+    {
+      "id": 49,
+      "sprite": "spr_vc_reeds",
+      "x": 111,
+      "y": 250,
+      "scaleX": 1,
+      "origin": [
+        0,
+        0
+      ],
+      "depth_ref": -293,
+      "left": 111,
+      "top": 250,
+      "width": 37,
+      "height": 44
+    },
+    {
+      "id": 50,
+      "sprite": "spr_nature_lupine",
+      "x": 308,
+      "y": 298,
+      "scaleX": 1,
+      "origin": [
+        10,
+        18
+      ],
+      "depth_ref": -298,
+      "left": 298,
+      "top": 280,
+      "width": 21,
+      "height": 19
+    },
+    {
+      "id": 51,
+      "sprite": "spr_village_flower_bed",
+      "x": 1545,
+      "y": 307,
+      "scaleX": 1,
+      "origin": [
+        56,
+        65
+      ],
+      "depth_ref": -307,
+      "left": 1489,
+      "top": 242,
+      "width": 112,
+      "height": 66
+    },
+    {
+      "id": 52,
+      "sprite": "spr_nature_lupine",
+      "x": 481,
+      "y": 314,
+      "scaleX": 1,
+      "origin": [
+        10,
+        18
+      ],
+      "depth_ref": -314,
+      "left": 471,
+      "top": 296,
+      "width": 21,
+      "height": 19
+    },
+    {
+      "id": 53,
+      "sprite": "spr_nature_flowers_orange",
+      "x": 525,
+      "y": 316,
+      "scaleX": 1,
+      "origin": [
+        9,
+        15
+      ],
+      "depth_ref": -316,
+      "left": 516,
+      "top": 301,
+      "width": 19,
+      "height": 16
+    },
+    {
+      "id": 54,
+      "sprite": "spr_nature_flowers_orange",
+      "x": 267,
+      "y": 322,
+      "scaleX": 1,
+      "origin": [
+        9,
+        15
+      ],
+      "depth_ref": -322,
+      "left": 258,
+      "top": 307,
+      "width": 19,
+      "height": 16
+    },
+    {
+      "id": 55,
+      "sprite": "spr_vc_clock",
+      "x": 1183,
+      "y": 247,
+      "scaleX": 1,
+      "origin": [
+        0,
+        0
+      ],
+      "depth_ref": -344,
+      "left": 1183,
+      "top": 247,
+      "width": 41,
+      "height": 98
+    },
+    {
+      "id": 56,
+      "sprite": "spr_vc_topiary",
+      "x": 795,
+      "y": 295,
+      "scaleX": 1,
+      "origin": [
+        0,
+        0
+      ],
+      "depth_ref": -345,
+      "left": 795,
+      "top": 295,
+      "width": 38,
+      "height": 51
+    },
+    {
+      "id": 57,
+      "sprite": "spr_vc_topiary",
+      "x": 1053,
+      "y": 295,
+      "scaleX": 1,
+      "origin": [
+        0,
+        0
+      ],
+      "depth_ref": -345,
+      "left": 1053,
+      "top": 295,
+      "width": 38,
+      "height": 51
+    },
+    {
+      "id": 58,
+      "sprite": "spr_village3_planter_lupine",
+      "x": 1333,
+      "y": 346,
+      "scaleX": 1,
+      "origin": [
+        18,
+        32
+      ],
+      "depth_ref": -346,
+      "left": 1315,
+      "top": 314,
+      "width": 36,
+      "height": 33
+    },
+    {
+      "id": 59,
+      "sprite": "spr_village3_pot",
+      "x": 315,
+      "y": 347,
+      "scaleX": 1,
+      "origin": [
+        16,
+        30
+      ],
+      "depth_ref": -347,
+      "left": 299,
+      "top": 317,
+      "width": 32,
+      "height": 31
+    },
+    {
+      "id": 60,
+      "sprite": "spr_village3_pot",
+      "x": 416,
+      "y": 347,
+      "scaleX": 1,
+      "origin": [
+        16,
+        30
+      ],
+      "depth_ref": -347,
+      "left": 400,
+      "top": 317,
+      "width": 32,
+      "height": 31
+    },
+    {
+      "id": 61,
+      "sprite": "spr_vc_flowers",
+      "x": 724,
+      "y": 312,
+      "scaleX": 1,
+      "origin": [
+        0,
+        0
+      ],
+      "depth_ref": -350,
+      "left": 724,
+      "top": 312,
+      "width": 72,
+      "height": 39
+    },
+    {
+      "id": 62,
+      "sprite": "spr_vc_flowers",
+      "x": 1091,
+      "y": 312,
+      "scaleX": 1,
+      "origin": [
+        0,
+        0
+      ],
+      "depth_ref": -350,
+      "left": 1091,
+      "top": 312,
+      "width": 72,
+      "height": 39
+    },
+    {
+      "id": 63,
+      "sprite": "spr_vc_lamp",
+      "x": 672,
+      "y": 250,
+      "scaleX": 1,
+      "origin": [
+        0,
+        0
+      ],
+      "depth_ref": -361,
+      "left": 672,
+      "top": 250,
+      "width": 68,
+      "height": 112
+    },
+    {
+      "id": 64,
+      "sprite": "spr_nature_tree_mid",
+      "x": 13,
+      "y": 367,
+      "scaleX": 1,
+      "origin": [
+        30,
+        69
+      ],
+      "depth_ref": -369,
+      "left": -17,
+      "top": 298,
+      "width": 63,
+      "height": 72
+    },
+    {
+      "id": 65,
+      "sprite": "spr_vc_florist",
+      "x": 1220,
+      "y": 284,
+      "scaleX": 1,
+      "origin": [
+        0,
+        0
+      ],
+      "depth_ref": -374,
+      "left": 1220,
+      "top": 284,
+      "width": 98,
+      "height": 91
+    },
+    {
+      "id": 66,
+      "sprite": "spr_vc_lamp",
+      "x": 1406,
+      "y": 267,
+      "scaleX": 1,
+      "origin": [
+        0,
+        0
+      ],
+      "depth_ref": -378,
+      "left": 1406,
+      "top": 267,
+      "width": 68,
+      "height": 112
+    },
+    {
+      "id": 67,
+      "sprite": "spr_vc_bridge_flags",
+      "x": 92,
+      "y": 322,
+      "scaleX": 1,
+      "origin": [
+        0,
+        0
+      ],
+      "depth_ref": -380,
+      "left": 92,
+      "top": 322,
+      "width": 197,
+      "height": 46
+    },
+    {
+      "id": 68,
+      "sprite": "spr_village_lamp",
+      "x": 92,
+      "y": 384,
+      "scaleX": 1,
+      "origin": [
+        13,
+        83
+      ],
+      "depth_ref": -384,
+      "left": 79,
+      "top": 301,
+      "width": 27,
+      "height": 84
+    },
+    {
+      "id": 69,
+      "sprite": "spr_village3_planter_long",
+      "x": 39,
+      "y": 386,
+      "scaleX": 1,
+      "origin": [
+        35,
+        22
+      ],
+      "depth_ref": -386,
+      "left": 4,
+      "top": 364,
+      "width": 71,
+      "height": 23
+    },
+    {
+      "id": 70,
+      "sprite": "spr_village3_planter_long",
+      "x": 496,
+      "y": 386,
+      "scaleX": 1,
+      "origin": [
+        35,
+        22
+      ],
+      "depth_ref": -386,
+      "left": 461,
+      "top": 364,
+      "width": 71,
+      "height": 23
+    },
+    {
+      "id": 71,
+      "sprite": "spr_village3_planter_long",
+      "x": 603,
+      "y": 386,
+      "scaleX": 1,
+      "origin": [
+        35,
+        22
+      ],
+      "depth_ref": -386,
+      "left": 568,
+      "top": 364,
+      "width": 71,
+      "height": 23
+    },
+    {
+      "id": 72,
+      "sprite": "spr_vc_sign",
+      "x": 535,
+      "y": 332,
+      "scaleX": 1,
+      "origin": [
+        0,
+        0
+      ],
+      "depth_ref": -388,
+      "left": 535,
+      "top": 332,
+      "width": 32,
+      "height": 57
+    },
+    {
+      "id": 73,
+      "sprite": "spr_vc_fountain",
+      "x": 909,
+      "y": 349,
+      "scaleX": 1,
+      "origin": [
+        0,
+        0
+      ],
+      "depth_ref": -444,
+      "left": 909,
+      "top": 349,
+      "width": 102,
+      "height": 96
+    },
+    {
+      "id": 74,
+      "sprite": "spr_vc_spark",
+      "x": 969,
+      "y": 399,
+      "scaleX": 1,
+      "origin": [
+        0,
+        0
+      ],
+      "depth_ref": -450,
+      "left": 969,
+      "top": 399,
+      "width": 7,
+      "height": 7
+    },
+    {
+      "id": 75,
+      "sprite": "spr_vc_spark",
+      "x": 925,
+      "y": 411,
+      "scaleX": 1,
+      "origin": [
+        0,
+        0
+      ],
+      "depth_ref": -450,
+      "left": 925,
+      "top": 411,
+      "width": 7,
+      "height": 7
+    },
+    {
+      "id": 76,
+      "sprite": "spr_vc_spark",
+      "x": 946,
+      "y": 385,
+      "scaleX": 1,
+      "origin": [
+        0,
+        0
+      ],
+      "depth_ref": -450,
+      "left": 946,
+      "top": 385,
+      "width": 7,
+      "height": 7
+    },
+    {
+      "id": 77,
+      "sprite": "spr_vc_spark",
+      "x": 983,
+      "y": 412,
+      "scaleX": 1,
+      "origin": [
+        0,
+        0
+      ],
+      "depth_ref": -450,
+      "left": 983,
+      "top": 412,
+      "width": 7,
+      "height": 7
+    },
+    {
+      "id": 78,
+      "sprite": "spr_vc_bench",
+      "x": 1366,
+      "y": 428,
+      "scaleX": 1,
+      "origin": [
+        0,
+        0
+      ],
+      "depth_ref": -477,
+      "left": 1366,
+      "top": 428,
+      "width": 71,
+      "height": 50
+    },
+    {
+      "id": 79,
+      "sprite": "spr_village3_pot",
+      "x": 1353,
+      "y": 485,
+      "scaleX": 1,
+      "origin": [
+        16,
+        30
+      ],
+      "depth_ref": -485,
+      "left": 1337,
+      "top": 455,
+      "width": 32,
+      "height": 31
+    },
+    {
+      "id": 80,
+      "sprite": "spr_village3_pot",
+      "x": 1449,
+      "y": 485,
+      "scaleX": 1,
+      "origin": [
+        16,
+        30
+      ],
+      "depth_ref": -485,
+      "left": 1433,
+      "top": 455,
+      "width": 32,
+      "height": 31
+    },
+    {
+      "id": 81,
+      "sprite": "spr_village3_planter_long",
+      "x": 39,
+      "y": 490,
+      "scaleX": 1,
+      "origin": [
+        35,
+        22
+      ],
+      "depth_ref": -490,
+      "left": 4,
+      "top": 468,
+      "width": 71,
+      "height": 23
+    },
+    {
+      "id": 82,
+      "sprite": "spr_vc_flowers",
+      "x": 810,
+      "y": 454,
+      "scaleX": 1,
+      "origin": [
+        0,
+        0
+      ],
+      "depth_ref": -492,
+      "left": 810,
+      "top": 454,
+      "width": 72,
+      "height": 39
+    },
+    {
+      "id": 83,
+      "sprite": "spr_vc_flowers",
+      "x": 1070,
+      "y": 454,
+      "scaleX": 1,
+      "origin": [
+        0,
+        0
+      ],
+      "depth_ref": -492,
+      "left": 1070,
+      "top": 454,
+      "width": 72,
+      "height": 39
+    },
+    {
+      "id": 84,
+      "sprite": "spr_vc_bench",
+      "x": 1173,
+      "y": 443,
+      "scaleX": 1,
+      "origin": [
+        0,
+        0
+      ],
+      "depth_ref": -492,
+      "left": 1173,
+      "top": 443,
+      "width": 71,
+      "height": 50
+    },
+    {
+      "id": 85,
+      "sprite": "spr_vc_flowers",
+      "x": 1249,
+      "y": 454,
+      "scaleX": 1,
+      "origin": [
+        0,
+        0
+      ],
+      "depth_ref": -492,
+      "left": 1249,
+      "top": 454,
+      "width": 72,
+      "height": 39
+    },
+    {
+      "id": 86,
+      "sprite": "spr_vc_lily",
+      "x": 184,
+      "y": 498,
+      "scaleX": 1,
+      "origin": [
+        0,
+        0
+      ],
+      "depth_ref": -516,
+      "left": 184,
+      "top": 498,
+      "width": 32,
+      "height": 19
+    },
+    {
+      "id": 87,
+      "sprite": "spr_nature_flowers_orange",
+      "x": 267,
+      "y": 529,
+      "scaleX": 1,
+      "origin": [
+        9,
+        15
+      ],
+      "depth_ref": -529,
+      "left": 258,
+      "top": 514,
+      "width": 19,
+      "height": 16
+    },
+    {
+      "id": 88,
+      "sprite": "spr_village3_planter_lupine",
+      "x": 524,
+      "y": 532,
+      "scaleX": 1,
+      "origin": [
+        18,
+        32
+      ],
+      "depth_ref": -532,
+      "left": 506,
+      "top": 500,
+      "width": 36,
+      "height": 33
+    },
+    {
+      "id": 89,
+      "sprite": "spr_nature_flowers_white",
+      "x": 111,
+      "y": 564,
+      "scaleX": 1,
+      "origin": [
+        11,
+        14
+      ],
+      "depth_ref": -564,
+      "left": 100,
+      "top": 550,
+      "width": 22,
+      "height": 15
+    },
+    {
+      "id": 90,
+      "sprite": "spr_vc_reeds",
+      "x": 231,
+      "y": 524,
+      "scaleX": 1,
+      "origin": [
+        0,
+        0
+      ],
+      "depth_ref": -567,
+      "left": 231,
+      "top": 524,
+      "width": 37,
+      "height": 44
+    },
+    {
+      "id": 91,
+      "sprite": "spr_nature_tree_big",
+      "x": 39,
+      "y": 565,
+      "scaleX": 1,
+      "origin": [
+        45,
+        93
+      ],
+      "depth_ref": -567,
+      "left": -6,
+      "top": 472,
+      "width": 93,
+      "height": 96
+    },
+    {
+      "id": 92,
+      "sprite": "spr_nature_tree_big",
+      "x": 577,
+      "y": 587,
+      "scaleX": 1,
+      "origin": [
+        45,
+        93
+      ],
+      "depth_ref": -589,
+      "left": 532,
+      "top": 494,
+      "width": 93,
+      "height": 96
+    },
+    {
+      "id": 93,
+      "sprite": "spr_nature_lupine",
+      "x": 114,
+      "y": 599,
+      "scaleX": 1,
+      "origin": [
+        10,
+        18
+      ],
+      "depth_ref": -599,
+      "left": 104,
+      "top": 581,
+      "width": 21,
+      "height": 19
+    },
+    {
+      "id": 94,
+      "sprite": "spr_village3_pot",
+      "x": 636,
+      "y": 601,
+      "scaleX": 1,
+      "origin": [
+        16,
+        30
+      ],
+      "depth_ref": -601,
+      "left": 620,
+      "top": 571,
+      "width": 32,
+      "height": 31
+    },
+    {
+      "id": 95,
+      "sprite": "spr_village3_pot",
+      "x": 855,
+      "y": 601,
+      "scaleX": 1,
+      "origin": [
+        16,
+        30
+      ],
+      "depth_ref": -601,
+      "left": 839,
+      "top": 571,
+      "width": 32,
+      "height": 31
+    },
+    {
+      "id": 96,
+      "sprite": "spr_nature_flowers_white",
+      "x": 527,
+      "y": 609,
+      "scaleX": 1,
+      "origin": [
+        11,
+        14
+      ],
+      "depth_ref": -609,
+      "left": 516,
+      "top": 595,
+      "width": 22,
+      "height": 15
+    },
+    {
+      "id": 97,
+      "sprite": "spr_vc_bench",
+      "x": 655,
+      "y": 565,
+      "scaleX": 1,
+      "origin": [
+        0,
+        0
+      ],
+      "depth_ref": -614,
+      "left": 655,
+      "top": 565,
+      "width": 71,
+      "height": 50
+    },
+    {
+      "id": 98,
+      "sprite": "spr_vc_bench",
+      "x": 770,
+      "y": 565,
+      "scaleX": 1,
+      "origin": [
+        0,
+        0
+      ],
+      "depth_ref": -614,
+      "left": 770,
+      "top": 565,
+      "width": 71,
+      "height": 50
+    },
+    {
+      "id": 99,
+      "sprite": "spr_vc_lily",
+      "x": 154,
+      "y": 604,
+      "scaleX": 1,
+      "origin": [
+        0,
+        0
+      ],
+      "depth_ref": -622,
+      "left": 154,
+      "top": 604,
+      "width": 32,
+      "height": 19
+    },
+    {
+      "id": 100,
+      "sprite": "spr_nature_lupine",
+      "x": 1493,
+      "y": 628,
+      "scaleX": 1,
+      "origin": [
+        10,
+        18
+      ],
+      "depth_ref": -628,
+      "left": 1483,
+      "top": 610,
+      "width": 21,
+      "height": 19
+    },
+    {
+      "id": 101,
+      "sprite": "spr_nature_flowers_orange",
+      "x": 876,
+      "y": 629,
+      "scaleX": 1,
+      "origin": [
+        9,
+        15
+      ],
+      "depth_ref": -629,
+      "left": 867,
+      "top": 614,
+      "width": 19,
+      "height": 16
+    },
+    {
+      "id": 102,
+      "sprite": "spr_village_lamp",
+      "x": 595,
+      "y": 653,
+      "scaleX": 1,
+      "origin": [
+        13,
+        83
+      ],
+      "depth_ref": -653,
+      "left": 582,
+      "top": 570,
+      "width": 27,
+      "height": 84
+    },
+    {
+      "id": 103,
+      "sprite": "spr_vc_reeds",
+      "x": 117,
+      "y": 617,
+      "scaleX": 1,
+      "origin": [
+        0,
+        0
+      ],
+      "depth_ref": -660,
+      "left": 117,
+      "top": 617,
+      "width": 37,
+      "height": 44
+    },
+    {
+      "id": 104,
+      "sprite": "spr_nature_lupine",
+      "x": 578,
+      "y": 666,
+      "scaleX": 1,
+      "origin": [
+        10,
+        18
+      ],
+      "depth_ref": -666,
+      "left": 568,
+      "top": 648,
+      "width": 21,
+      "height": 19
+    },
+    {
+      "id": 105,
+      "sprite": "spr_nature_flowers_orange",
+      "x": 267,
+      "y": 667,
+      "scaleX": 1,
+      "origin": [
+        9,
+        15
+      ],
+      "depth_ref": -667,
+      "left": 258,
+      "top": 652,
+      "width": 19,
+      "height": 16
+    },
+    {
+      "id": 106,
+      "sprite": "spr_village_plaza_flowerbed",
+      "x": 750,
+      "y": 671,
+      "scaleX": 1,
+      "origin": [
+        33,
+        65
+      ],
+      "depth_ref": -671,
+      "left": 717,
+      "top": 606,
+      "width": 66,
+      "height": 66
+    },
+    {
+      "id": 107,
+      "sprite": "spr_vc_cafe",
+      "x": 1079,
+      "y": 583,
+      "scaleX": 1,
+      "origin": [
+        0,
+        0
+      ],
+      "depth_ref": -686,
+      "left": 1079,
+      "top": 583,
+      "width": 102,
+      "height": 104
+    },
+    {
+      "id": 108,
+      "sprite": "spr_vc_cafe",
+      "x": 1218,
+      "y": 583,
+      "scaleX": 1,
+      "origin": [
+        0,
+        0
+      ],
+      "depth_ref": -686,
+      "left": 1218,
+      "top": 583,
+      "width": 102,
+      "height": 104
+    },
+    {
+      "id": 109,
+      "sprite": "spr_vc_flowers",
+      "x": 602,
+      "y": 649,
+      "scaleX": 1,
+      "origin": [
+        0,
+        0
+      ],
+      "depth_ref": -687,
+      "left": 602,
+      "top": 649,
+      "width": 72,
+      "height": 39
+    },
+    {
+      "id": 110,
+      "sprite": "spr_vc_flowers",
+      "x": 824,
+      "y": 649,
+      "scaleX": 1,
+      "origin": [
+        0,
+        0
+      ],
+      "depth_ref": -687,
+      "left": 824,
+      "top": 649,
+      "width": 72,
+      "height": 39
+    },
+    {
+      "id": 111,
+      "sprite": "spr_vc_lamp",
+      "x": 1343,
+      "y": 579,
+      "scaleX": 1,
+      "origin": [
+        0,
+        0
+      ],
+      "depth_ref": -690,
+      "left": 1343,
+      "top": 579,
+      "width": 68,
+      "height": 112
+    },
+    {
+      "id": 112,
+      "sprite": "spr_vc_topiary",
+      "x": 1046,
+      "y": 643,
+      "scaleX": 1,
+      "origin": [
+        0,
+        0
+      ],
+      "depth_ref": -693,
+      "left": 1046,
+      "top": 643,
+      "width": 38,
+      "height": 51
+    },
+    {
+      "id": 113,
+      "sprite": "spr_vc_topiary",
+      "x": 1305,
+      "y": 643,
+      "scaleX": 1,
+      "origin": [
+        0,
+        0
+      ],
+      "depth_ref": -693,
+      "left": 1305,
+      "top": 643,
+      "width": 38,
+      "height": 51
+    },
+    {
+      "id": 114,
+      "sprite": "spr_nature_tree_small",
+      "x": 278,
+      "y": 697,
+      "scaleX": 1,
+      "origin": [
+        20,
+        47
+      ],
+      "depth_ref": -699,
+      "left": 258,
+      "top": 650,
+      "width": 42,
+      "height": 50
+    },
+    {
+      "id": 115,
+      "sprite": "spr_nature_tree_big",
+      "x": 1473,
+      "y": 698,
+      "scaleX": 1,
+      "origin": [
+        45,
+        93
+      ],
+      "depth_ref": -700,
+      "left": 1428,
+      "top": 605,
+      "width": 93,
+      "height": 96
+    },
+    {
+      "id": 116,
+      "sprite": "spr_vc_reeds",
+      "x": 222,
+      "y": 686,
+      "scaleX": 1,
+      "origin": [
+        0,
+        0
+      ],
+      "depth_ref": -729,
+      "left": 222,
+      "top": 686,
+      "width": 37,
+      "height": 44
+    },
+    {
+      "id": 117,
+      "sprite": "spr_village3_planter_long",
+      "x": 1130,
+      "y": 731,
+      "scaleX": 1,
+      "origin": [
+        35,
+        22
+      ],
+      "depth_ref": -731,
+      "left": 1095,
+      "top": 709,
+      "width": 71,
+      "height": 23
+    },
+    {
+      "id": 118,
+      "sprite": "spr_village3_planter_long",
+      "x": 1269,
+      "y": 731,
+      "scaleX": 1,
+      "origin": [
+        35,
+        22
+      ],
+      "depth_ref": -731,
+      "left": 1234,
+      "top": 709,
+      "width": 71,
+      "height": 23
+    },
+    {
+      "id": 119,
+      "sprite": "spr_nature_pine",
+      "x": 1587,
+      "y": 730,
+      "scaleX": 1,
+      "origin": [
+        33,
+        89
+      ],
+      "depth_ref": -732,
+      "left": 1554,
+      "top": 641,
+      "width": 69,
+      "height": 92
+    },
+    {
+      "id": 120,
+      "sprite": "spr_nature_tree_mid",
+      "x": 492,
+      "y": 735,
+      "scaleX": 1,
+      "origin": [
+        30,
+        69
+      ],
+      "depth_ref": -737,
+      "left": 462,
+      "top": 666,
+      "width": 63,
+      "height": 72
+    },
+    {
+      "id": 121,
+      "sprite": "spr_nature_tree_small",
+      "x": 1356,
+      "y": 745,
+      "scaleX": 1,
+      "origin": [
+        20,
+        47
+      ],
+      "depth_ref": -747,
+      "left": 1336,
+      "top": 698,
+      "width": 42,
+      "height": 50
+    },
+    {
+      "id": 122,
+      "sprite": "spr_village_flower_bed",
+      "x": 1384,
+      "y": 749,
+      "scaleX": 1,
+      "origin": [
+        56,
+        65
+      ],
+      "depth_ref": -749,
+      "left": 1328,
+      "top": 684,
+      "width": 112,
+      "height": 66
+    },
+    {
+      "id": 123,
+      "sprite": "spr_nature_tree_big",
+      "x": 390,
+      "y": 754,
+      "scaleX": 1,
+      "origin": [
+        45,
+        93
+      ],
+      "depth_ref": -756,
+      "left": 345,
+      "top": 661,
+      "width": 93,
+      "height": 96
+    },
+    {
+      "id": 124,
+      "sprite": "spr_nature_pine",
+      "x": 551,
+      "y": 758,
+      "scaleX": 1,
+      "origin": [
+        33,
+        89
+      ],
+      "depth_ref": -760,
+      "left": 518,
+      "top": 669,
+      "width": 69,
+      "height": 92
+    },
+    {
+      "id": 125,
+      "sprite": "spr_nature_tree_mid",
+      "x": 801,
+      "y": 772,
+      "scaleX": 1,
+      "origin": [
+        30,
+        69
+      ],
+      "depth_ref": -774,
+      "left": 771,
+      "top": 703,
+      "width": 63,
+      "height": 72
+    },
+    {
+      "id": 126,
+      "sprite": "spr_nature_pine",
+      "x": 308,
+      "y": 774,
+      "scaleX": 1,
+      "origin": [
+        33,
+        89
+      ],
+      "depth_ref": -776,
+      "left": 275,
+      "top": 685,
+      "width": 69,
+      "height": 92
+    }
+  ]
+}
