@@ -56,7 +56,7 @@ _click_prev = false;
 // Товары магазина (идентично chest item_defs); наследник может задать свои
 if (!variable_instance_exists(id, "shop_items")) shop_items = [
     { id: "coffee_beans",       spr: spr_cofee_icon,           col: make_color_rgb(100,60,20),   name: "К.зерна",      price: 8  },
-    { id: "tomato",             spr: -1,                       col: make_color_rgb(220,60,60),   name: "Томаты",       price: 4  },
+    { id: "tomato",             spr: spr_tomato_icon,                     col: make_color_rgb(220,60,60),   name: "Томаты",       price: 4  },
     { id: ITEM_POTATO_SEED,     spr: spr_potato_seed_icon,     col: make_color_rgb(220,170,50),  name: "Сем.картоф.",  price: 6  },
     { id: ITEM_SEED,            spr: spr_seed_carrot_icon,     col: make_color_rgb(160,200,80),  name: "Сем.моркови",  price: 5  },
     { id: ITEM_STRAWBERRY_SEED, spr: spr_strawberry_seed_icon, col: make_color_rgb(255,100,120), name: "Сем.клубники", price: 7  },

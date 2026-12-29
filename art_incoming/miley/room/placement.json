@@ -1,0 +1,396 @@
+{
+  "room": "rm_joshua_shop",
+  "canvas": [
+    1366,
+    768
+  ],
+  "offset": [
+    331,
+    96
+  ],
+  "origin": "top_left",
+  "npc": [
+    326,
+    225
+  ],
+  "spawn": [
+    352,
+    497
+  ],
+  "props": [
+    {
+      "name": "spr_window",
+      "left": 135,
+      "top": 57,
+      "width": 77,
+      "height": 57,
+      "shadow": 0
+    },
+    {
+      "name": "spr_window",
+      "left": 492,
+      "top": 57,
+      "width": 77,
+      "height": 57,
+      "shadow": 0
+    },
+    {
+      "name": "spr_ml_sign",
+      "left": 305,
+      "top": 41,
+      "width": 94,
+      "height": 64,
+      "shadow": 0
+    },
+    {
+      "name": "spr_ml_ivy",
+      "left": 37,
+      "top": 5,
+      "width": 51,
+      "height": 65,
+      "shadow": 0
+    },
+    {
+      "name": "spr_secret_door",
+      "left": 257,
+      "top": 101,
+      "width": 32,
+      "height": 64,
+      "shadow": 0
+    },
+    {
+      "name": "spr_ml_clock",
+      "left": 624,
+      "top": 32,
+      "width": 42,
+      "height": 46,
+      "shadow": 0
+    },
+    {
+      "name": "spr_ml_lamp",
+      "left": 220,
+      "top": 11,
+      "width": 44,
+      "height": 60,
+      "shadow": 0
+    },
+    {
+      "name": "spr_ml_lamp",
+      "left": 443,
+      "top": 11,
+      "width": 44,
+      "height": 60,
+      "shadow": 0
+    },
+    {
+      "name": "spr_storesh1",
+      "left": 24,
+      "top": 147,
+      "width": 111,
+      "height": 104,
+      "shadow": 51
+    },
+    {
+      "name": "spr_storesh2",
+      "left": 136,
+      "top": 147,
+      "width": 112,
+      "height": 104,
+      "shadow": 51
+    },
+    {
+      "name": "spr_storesh2",
+      "left": 451,
+      "top": 147,
+      "width": 112,
+      "height": 104,
+      "shadow": 51
+    },
+    {
+      "name": "spr_storesh1",
+      "left": 565,
+      "top": 147,
+      "width": 111,
+      "height": 104,
+      "shadow": 51
+    },
+    {
+      "name": "spr_ml_awning",
+      "left": 21,
+      "top": 129,
+      "width": 116,
+      "height": 39,
+      "shadow": 0
+    },
+    {
+      "name": "spr_ml_awning",
+      "left": 134,
+      "top": 129,
+      "width": 116,
+      "height": 39,
+      "shadow": 0
+    },
+    {
+      "name": "spr_ml_awning",
+      "left": 449,
+      "top": 129,
+      "width": 116,
+      "height": 39,
+      "shadow": 0
+    },
+    {
+      "name": "spr_ml_awning",
+      "left": 562,
+      "top": 129,
+      "width": 116,
+      "height": 39,
+      "shadow": 0
+    },
+    {
+      "name": "spr_shelfr",
+      "left": 282,
+      "top": 140,
+      "width": 140,
+      "height": 140,
+      "shadow": 65
+    },
+    {
+      "name": "spr_iv_bell",
+      "left": 290,
+      "top": 215,
+      "width": 16,
+      "height": 15,
+      "shadow": 0
+    },
+    {
+      "name": "spr_ml_cup",
+      "left": 349,
+      "top": 213,
+      "width": 19,
+      "height": 16,
+      "shadow": 0
+    },
+    {
+      "name": "spr_fruitbox1",
+      "left": 35,
+      "top": 335,
+      "width": 70,
+      "height": 96,
+      "shadow": 32
+    },
+    {
+      "name": "spr_fruitbox2",
+      "left": 110,
+      "top": 335,
+      "width": 70,
+      "height": 96,
+      "shadow": 32
+    },
+    {
+      "name": "spr_ml_tomatoes",
+      "left": 171,
+      "top": 389,
+      "width": 59,
+      "height": 45,
+      "shadow": 27
+    },
+    {
+      "name": "spr_frozen",
+      "left": 32,
+      "top": 439,
+      "width": 50,
+      "height": 96,
+      "shadow": 23
+    },
+    {
+      "name": "spr_ml_baskets",
+      "left": 209,
+      "top": 487,
+      "width": 42,
+      "height": 42,
+      "shadow": 18
+    },
+    {
+      "name": "spr_iv_bench",
+      "left": 527,
+      "top": 367,
+      "width": 114,
+      "height": 60,
+      "shadow": 54
+    },
+    {
+      "name": "spr_ml_seeds",
+      "left": 547,
+      "top": 335,
+      "width": 74,
+      "height": 50,
+      "shadow": 0
+    },
+    {
+      "name": "spr_ml_apple",
+      "left": 477,
+      "top": 367,
+      "width": 49,
+      "height": 66,
+      "shadow": 23
+    },
+    {
+      "name": "spr_ml_pear",
+      "left": 636,
+      "top": 368,
+      "width": 47,
+      "height": 65,
+      "shadow": 22
+    },
+    {
+      "name": "spr_ml_flowers",
+      "left": 443,
+      "top": 481,
+      "width": 46,
+      "height": 47,
+      "shadow": 20
+    },
+    {
+      "name": "spr_ml_flowers",
+      "left": 110,
+      "top": 459,
+      "width": 46,
+      "height": 47,
+      "shadow": 21
+    },
+    {
+      "name": "spr_iv_bench",
+      "left": 541,
+      "top": 479,
+      "width": 114,
+      "height": 60,
+      "shadow": 54
+    },
+    {
+      "name": "spr_ml_grinder",
+      "left": 551,
+      "top": 452,
+      "width": 34,
+      "height": 46,
+      "shadow": 0
+    },
+    {
+      "name": "spr_ml_beans",
+      "left": 589,
+      "top": 460,
+      "width": 42,
+      "height": 40,
+      "shadow": 0
+    },
+    {
+      "name": "spr_ml_flour",
+      "left": 636,
+      "top": 490,
+      "width": 49,
+      "height": 48,
+      "shadow": 22
+    },
+    {
+      "name": "spr_ml_jam",
+      "left": 34,
+      "top": 70,
+      "width": 64,
+      "height": 62,
+      "shadow": 0
+    }
+  ],
+  "anim": [
+    {
+      "name": "spr_ml_miley_strip24",
+      "n": "miley",
+      "width": 56,
+      "height": 56,
+      "count": 24,
+      "fps": 6,
+      "positions": [
+        [
+          298,
+          170
+        ]
+      ]
+    },
+    {
+      "name": "spr_ml_lamplight_strip12",
+      "n": "lamplight",
+      "width": 90,
+      "height": 90,
+      "count": 12,
+      "fps": 6,
+      "positions": [
+        [
+          197,
+          18
+        ],
+        [
+          420,
+          18
+        ]
+      ]
+    },
+    {
+      "name": "spr_ml_steam_strip12",
+      "n": "steam",
+      "width": 18,
+      "height": 21,
+      "count": 12,
+      "fps": 6,
+      "positions": [
+        [
+          348,
+          195
+        ]
+      ]
+    },
+    {
+      "name": "spr_ml_glass_strip24",
+      "n": "glass",
+      "width": 40,
+      "height": 46,
+      "count": 24,
+      "fps": 6,
+      "positions": [
+        [
+          37,
+          477
+        ]
+      ]
+    },
+    {
+      "name": "spr_ml_dust_strip24",
+      "n": "dust",
+      "width": 72,
+      "height": 44,
+      "count": 24,
+      "fps": 6,
+      "positions": [
+        [
+          137,
+          85
+        ],
+        [
+          494,
+          85
+        ]
+      ]
+    },
+    {
+      "name": "spr_ml_bell_strip12",
+      "n": "bell",
+      "width": 16,
+      "height": 16,
+      "count": 12,
+      "fps": 6,
+      "positions": [
+        [
+          290,
+          210
+        ]
+      ]
+    }
+  ]
+}
