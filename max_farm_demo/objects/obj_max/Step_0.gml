@@ -170,7 +170,7 @@ var soil_here = (nearest_soil != noone && instance_exists(nearest_soil))
 
 // Вводный диалог — один раз когда Макс впервые заходит в огород
 if (!variable_global_exists("garden_intro_shown")) global.garden_intro_shown = false;
-if (!global.garden_intro_shown && nearest_soil != noone) {
+if (!global.garden_intro_shown && nearest_soil != noone && room == rm_farm) {   // грядки persistent — в домах они невидимы, диалог только на ферме
     global.garden_intro_shown = true;
     var _dlg_idx = asset_get_index("obj_ui_dialog_garden_intro");
     if (_dlg_idx != -1) {
@@ -183,7 +183,7 @@ if (!global.garden_intro_shown && nearest_soil != noone) {
 // Диалог-задание посадки: когда Макс подходит к полю после кофе (День 2)
 if (!variable_global_exists("plant_task_shown")) global.plant_task_shown = false;
 if (!variable_global_exists("coffee_made"))      global.coffee_made      = false;
-if (!global.plant_task_shown && global.coffee_made && nearest_soil != noone) {
+if (!global.plant_task_shown && global.coffee_made && nearest_soil != noone && room == rm_farm) {
     var _ptlyr = layer_get_id("Instances");
     if (_ptlyr == -1) _ptlyr = layer;
     var _ptdlg = asset_get_index("obj_ui_dialog_plant_task");
