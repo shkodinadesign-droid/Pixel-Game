@@ -1,0 +1,378 @@
+{
+  "room": "rm_clinic_reception",
+  "canvas": [
+    1366,
+    768
+  ],
+  "offset": [
+    331,
+    96
+  ],
+  "origin": "top_left",
+  "npc": [
+    356,
+    236
+  ],
+  "spawn": [
+    352,
+    497
+  ],
+  "props": [
+    {
+      "name": "spr_leon_window",
+      "left": 24,
+      "top": 41,
+      "width": 99,
+      "height": 82,
+      "shadow": 0
+    },
+    {
+      "name": "spr_leon_window",
+      "left": 356,
+      "top": 43,
+      "width": 99,
+      "height": 82,
+      "shadow": 0
+    },
+    {
+      "name": "spr_leon_sign",
+      "left": 264,
+      "top": 37,
+      "width": 70,
+      "height": 68,
+      "shadow": 0
+    },
+    {
+      "name": "spr_clinic_clock",
+      "left": 484,
+      "top": 46,
+      "width": 43,
+      "height": 45,
+      "shadow": 0
+    },
+    {
+      "name": "spr_clinic_poster_heart",
+      "left": 140,
+      "top": 56,
+      "width": 45,
+      "height": 52,
+      "shadow": 0
+    },
+    {
+      "name": "spr_clinic_poster_wash",
+      "left": 188,
+      "top": 56,
+      "width": 45,
+      "height": 52,
+      "shadow": 0
+    },
+    {
+      "name": "spr_clinic_poster_leaf",
+      "left": 593,
+      "top": 31,
+      "width": 46,
+      "height": 52,
+      "shadow": 0
+    },
+    {
+      "name": "spr_clinic_door",
+      "left": 565,
+      "top": 99,
+      "width": 53,
+      "height": 68,
+      "shadow": 0
+    },
+    {
+      "name": "spr_clinic_door_glass",
+      "left": 630,
+      "top": 99,
+      "width": 53,
+      "height": 68,
+      "shadow": 0
+    },
+    {
+      "name": "spr_leon_lamp",
+      "left": 110,
+      "top": 11,
+      "width": 42,
+      "height": 63,
+      "shadow": 0
+    },
+    {
+      "name": "spr_leon_lamp",
+      "left": 444,
+      "top": 11,
+      "width": 42,
+      "height": 63,
+      "shadow": 0
+    },
+    {
+      "name": "spr_leon_herbs",
+      "left": 256,
+      "top": 107,
+      "width": 87,
+      "height": 56,
+      "shadow": 0
+    },
+    {
+      "name": "spr_clinic_cabinet_a",
+      "left": 159,
+      "top": 148,
+      "width": 69,
+      "height": 76,
+      "shadow": 32
+    },
+    {
+      "name": "spr_clinic_cabinet_b",
+      "left": 473,
+      "top": 148,
+      "width": 69,
+      "height": 76,
+      "shadow": 32
+    },
+    {
+      "name": "spr_clinic_plant_pot",
+      "left": 32,
+      "top": 143,
+      "width": 60,
+      "height": 74,
+      "shadow": 28
+    },
+    {
+      "name": "spr_clinic_plant_palm",
+      "left": 598,
+      "top": 194,
+      "width": 88,
+      "height": 81,
+      "shadow": 36
+    },
+    {
+      "name": "spr_clinic_counter",
+      "left": 250,
+      "top": 208,
+      "width": 204,
+      "height": 74,
+      "shadow": 94
+    },
+    {
+      "name": "spr_leon_drawers",
+      "left": 43,
+      "top": 272,
+      "width": 132,
+      "height": 66,
+      "shadow": 62
+    },
+    {
+      "name": "spr_leon_analyzer",
+      "left": 63,
+      "top": 224,
+      "width": 64,
+      "height": 69,
+      "shadow": 0
+    },
+    {
+      "name": "spr_leon_mortar",
+      "left": 131,
+      "top": 263,
+      "width": 36,
+      "height": 30,
+      "shadow": 0
+    },
+    {
+      "name": "spr_leon_water",
+      "left": 430,
+      "top": 316,
+      "width": 51,
+      "height": 80,
+      "shadow": 22
+    },
+    {
+      "name": "spr_clinic_chair",
+      "left": 494,
+      "top": 336,
+      "width": 47,
+      "height": 49,
+      "shadow": 20
+    },
+    {
+      "name": "spr_clinic_chair",
+      "left": 550,
+      "top": 336,
+      "width": 47,
+      "height": 49,
+      "shadow": 20
+    },
+    {
+      "name": "spr_clinic_chair",
+      "left": 606,
+      "top": 336,
+      "width": 47,
+      "height": 49,
+      "shadow": 20
+    },
+    {
+      "name": "spr_clinic_table",
+      "left": 517,
+      "top": 414,
+      "width": 90,
+      "height": 42,
+      "shadow": 42
+    },
+    {
+      "name": "spr_clinic_bench",
+      "left": 477,
+      "top": 487,
+      "width": 117,
+      "height": 48,
+      "shadow": 54
+    },
+    {
+      "name": "spr_clinic_plant_ficus",
+      "left": 611,
+      "top": 458,
+      "width": 68,
+      "height": 76,
+      "shadow": 28
+    },
+    {
+      "name": "spr_leon_screen",
+      "left": 27,
+      "top": 383,
+      "width": 113,
+      "height": 95,
+      "shadow": 53
+    },
+    {
+      "name": "spr_leon_couch",
+      "left": 36,
+      "top": 461,
+      "width": 126,
+      "height": 72,
+      "shadow": 58
+    },
+    {
+      "name": "spr_leon_cart",
+      "left": 175,
+      "top": 451,
+      "width": 60,
+      "height": 57,
+      "shadow": 26
+    },
+    {
+      "name": "spr_leon_book",
+      "left": 379,
+      "top": 219,
+      "width": 40,
+      "height": 26,
+      "shadow": 0
+    }
+  ],
+  "anim": [
+    {
+      "name": "spr_leon_doctor_strip24",
+      "n": "doctor",
+      "width": 56,
+      "height": 56,
+      "count": 24,
+      "fps": 6,
+      "positions": [
+        [
+          328,
+          181
+        ]
+      ]
+    },
+    {
+      "name": "spr_leon_lamplight_strip12",
+      "n": "lamplight",
+      "width": 80,
+      "height": 80,
+      "count": 12,
+      "fps": 6,
+      "positions": [
+        [
+          91,
+          12
+        ],
+        [
+          425,
+          12
+        ]
+      ]
+    },
+    {
+      "name": "spr_leon_analysis_strip24",
+      "n": "analysis",
+      "width": 64,
+      "height": 90,
+      "count": 24,
+      "fps": 6,
+      "positions": [
+        [
+          63,
+          224
+        ]
+      ]
+    },
+    {
+      "name": "spr_leon_cooler_strip12",
+      "n": "cooler",
+      "width": 24,
+      "height": 22,
+      "count": 12,
+      "fps": 6,
+      "positions": [
+        [
+          436,
+          327
+        ]
+      ]
+    },
+    {
+      "name": "spr_leon_sun_strip24",
+      "n": "sun",
+      "width": 78,
+      "height": 46,
+      "count": 24,
+      "fps": 6,
+      "positions": [
+        [
+          34,
+          66
+        ],
+        [
+          366,
+          66
+        ]
+      ]
+    },
+    {
+      "name": "spr_leon_clock_tick_strip60",
+      "n": "clock_tick",
+      "width": 24,
+      "height": 24,
+      "count": 60,
+      "fps": 1,
+      "positions": [
+        [
+          493,
+          57
+        ]
+      ]
+    },
+    {
+      "name": "spr_leon_bell_strip12",
+      "n": "bell",
+      "width": 16,
+      "height": 16,
+      "count": 12,
+      "fps": 6,
+      "positions": [
+        [
+          287,
+          217
+        ]
+      ]
+    }
+  ]
+}
