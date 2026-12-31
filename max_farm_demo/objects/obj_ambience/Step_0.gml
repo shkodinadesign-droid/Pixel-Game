@@ -67,7 +67,8 @@ if (room == rm_farm) {
 var _night_scene = instance_exists(obj_cutscene_frog_night);   // сцена сама играет сверчков
 var _target = [
     _rain ? (_forest ? 0.30 : (_outdoor ? 0.45 : (_indoor ? 0.14 : 0))) : 0,   // дождь (в доме — приглушённо)
-    (_forest && !_night_scene) ? 0.30 : 0,                                      // сверчки
+    (_forest && !_night_scene) ? 0.30 : ((_outdoor && !_forest && !_rain && !_night_scene && instance_exists(obj_day_controller)
+        && obj_day_controller.hour >= 20) ? 0.22 : 0),                          // сверчки (b106: и ночью на ферме и в городе)
     _forest ? 0.14 : 0                                                          // шум леса — еле слышно
 ];
 for (var s = 0; s < array_length(amb); s++) {
