@@ -1,5 +1,9 @@
 // ===== DIARY STEP =====
 
+// b109: шелест страницы — сменилась вкладка или страница заданий
+if (!variable_instance_exists(id, "sfx_pg")) sfx_pg = [current_tab, quest_page];
+else if (sfx_pg[0] != current_tab || sfx_pg[1] != quest_page) { audio_play_sound(snd_page, 1, false, 0.6); sfx_pg = [current_tab, quest_page]; }
+
 var mx = device_mouse_x_to_gui(0);
 var my = device_mouse_y_to_gui(0);
 

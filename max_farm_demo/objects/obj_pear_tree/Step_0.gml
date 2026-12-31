@@ -26,6 +26,7 @@ if (point_distance(x, y, obj_max.x, obj_max.y) < 96
         if (!variable_global_exists("fruit_states")) global.fruit_states = ds_map_create();
         global.fruit_states[? "pear_" + string(_picked.x) + "_" + string(_picked.y)] = [true, _today];
         inventory_add(ITEM_PEAR, 1);
+        audio_play_sound(snd_item_pickup, 1, false, 0.7);   // b109
         var _hud = instance_find(obj_ui_inventory, 0);
         if (_hud != noone) with (_hud) show_item_pop(spr_pear_icon, "+1");
     }

@@ -10,7 +10,7 @@
   "compression":0,
   "compressionQuality":1,
   "conversionMode":0,
-  "duration":0.153729,
+  "duration":0.138934,
   "exportDir":"",
   "name":"snd_book_open",
   "parent":{
@@ -21,6 +21,6 @@
   "resourceType":"GMSound",
   "resourceVersion":"2.0",
   "sampleRate":44100,
-  "soundFile":"snd_book_open.ogg",
+  "soundFile":"snd_book_open.wav",
   "volume":1.0,
 }

@@ -13,5 +13,5 @@ global.next_spawn_y   = MZ_OUT_SPAWN_Y;
 global.spawn_facing   = "down";
 global.control_locked = true;
 with (obj_max) { direction_facing = "down"; sprite_index = spr_max_idle_down; image_index = 0; }
-audio_play_sound(snd_ui_click, 0, false, 0.6, 0, 0.6);
+sfx_door(room, rm_magic_path);    // b109
 room_goto(rm_magic_path);

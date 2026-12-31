@@ -22,6 +22,6 @@ if (opened || global.control_locked || !instance_exists(obj_max)) exit;
 var _p = instance_find(obj_max, 0);
 var _fx = (_p.bbox_left + _p.bbox_right) * 0.5, _fy = _p.bbox_bottom;
 if (point_distance(x, y, _fx, _fy) < 48 && keyboard_check_pressed(ord("E"))) {
-    opened = true; open_t = 0;
+    opened = true; open_t = 0; audio_play_sound(snd_chest, 2, false, 0.8);   // b109
     array_push(global.forest_chests, chest_key);
 }

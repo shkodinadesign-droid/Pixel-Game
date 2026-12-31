@@ -14,5 +14,5 @@ global.next_spawn_y   = MZ_HUT_SPAWN_Y;
 global.spawn_facing   = "up";
 global.control_locked = true;           // снимет obj_spawn_controller в хижине
 with (obj_max) { direction_facing = "up"; sprite_index = spr_max_idle_up; image_index = 0; }
-audio_play_sound(snd_ui_click, 0, false, 0.6, 0, 0.6);
+sfx_door(room, rm_mazagor_hut);   // b109
 room_goto(rm_mazagor_hut);

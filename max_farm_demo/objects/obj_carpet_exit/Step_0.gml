@@ -8,7 +8,7 @@ if (!variable_global_exists("control_locked") || !global.control_locked) {
             if (room == rm_house_inside) {
                 global.next_spawn_x = 512;
                 global.next_spawn_y = 256;
-                room_goto(rm_farm);
+                sfx_door(room, rm_farm); room_goto(rm_farm);
 
             } else if (room == rm_bakery) {
                 if (variable_global_exists("return_spawn_x") && !is_undefined(global.return_spawn_x)) {
@@ -18,10 +18,10 @@ if (!variable_global_exists("control_locked") || !global.control_locked) {
                     global.next_spawn_x = 752;
                     global.next_spawn_y = 208;
                 }
-                room_goto(rm_farm);
+                sfx_door(room, rm_farm); room_goto(rm_farm);
 
             } else if (room == rm_barn) {
-                room_goto(rm_farm);
+                sfx_door(room, rm_farm); room_goto(rm_farm);
             }
 
         }

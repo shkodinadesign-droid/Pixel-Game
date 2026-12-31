@@ -337,7 +337,7 @@ if (_moved && !global.control_locked) {
     footstep_timer -= 1;
     if (footstep_timer <= 0) {
         footstep_timer = _run ? footstep_interval * 0.6 : footstep_interval;   // бегом — шаги чаще
-        audio_play_sound(footstep_sounds[irandom(array_length(footstep_sounds) - 1)], 1, false, 0.5);
+        max_step(step_surface());   // b109: трава / земля / дерево / камень
     }
 } else {
     footstep_timer = 0;

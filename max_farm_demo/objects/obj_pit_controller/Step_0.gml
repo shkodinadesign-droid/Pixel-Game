@@ -21,7 +21,7 @@ for (var i = 0; i < array_length(gems); i++) {
     if (_mx > g.x - 12 && _mx < g.x + 12 && _feet > g.y - 30 && _feet < g.y + 6) {
         g.got = true; global.pit_gems[$ g.key] = battle_day();
         inventory_add(g.kind, 1);
-        audio_play_sound(snd_harvest, 0, false, 0.6, 0, 1.2);
+        audio_play_sound(snd_item_pickup, 0, false, 0.8);   // b109
         pick_txt = (g.kind == "ruby") ? "+1 Рубинчик" : "+1 Янтарь"; pick_t = 70; pick_x = g.x; pick_y = g.y - 20;
     }
 }

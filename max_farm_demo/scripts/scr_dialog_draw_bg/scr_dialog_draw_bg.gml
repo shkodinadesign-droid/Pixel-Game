@@ -308,6 +308,7 @@ function dialog_draw_simple(_speaker, _lines, _label, _portrait = -1, _pframe = 
     if (!variable_instance_exists(id, "dlg_talk_key") || dlg_talk_key != _key) {
         dlg_talk_key = _key; dlg_talk_t0 = current_time;
         dlg_talk_ms  = clamp(string_length(_all) * 45, 1000, 4000);
+        dlg_tick_n = 0; dlg_emo_done = false;   // b109: звуки речи заново
     }
     // Макс: выражение по смыслу реплики (0 спокойно, 1 радость, 2 задумалась, 3 удивлена, 4 подмигивает) и поза
     // в мире под эту реплику (obj_max: spr_max_gesture, когда она смотрит на игрока)
@@ -316,6 +317,16 @@ function dialog_draw_simple(_speaker, _lines, _label, _portrait = -1, _pframe = 
         _expr = max_expression(_all);
         global.max_talk_t = current_time;
         global.max_talk_gesture = [0, 2, 0, 3, 1][_expr];       // спокойно / руки в стороны / спокойно / чёлка / показывает
+    }
+    // b109: чувство Макс — один раз в начале реплики; «тик» дерева на каждую вторую букву, пока персонаж говорит
+    if (!dlg_emo_done) {
+        dlg_emo_done = true;
+        if (_portrait == spr_max_portrait) { var _emo = max_emo_sound(_all); if (_emo != -1) audio_play_sound(_emo, 8, false, 0.8); }
+    }
+    var _ticks = min(floor((current_time - dlg_talk_t0) / 90), floor(string_length(_all) / 2));
+    if (dlg_tick_n < _ticks && current_time - dlg_talk_t0 < dlg_talk_ms) {
+        dlg_tick_n = _ticks;
+        talk_tick(snd_talk_wood, ["normal", "happy", "normal", "surprised", "happy"][max(0, _expr)], talk_voice(_speaker));
     }
     if (_has_p && _pframe == 0) {
         var _face = scr_dialog_portrait_pixel(_portrait);

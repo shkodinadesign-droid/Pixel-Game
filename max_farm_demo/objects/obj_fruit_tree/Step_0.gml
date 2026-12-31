@@ -5,6 +5,7 @@ if (fruit_count <= 0 || !instance_exists(obj_max)) exit;
 var _dist = point_distance(x, y, obj_max.x, obj_max.y);
 if (_dist < 64 && keyboard_check_pressed(ord("E"))) {
     inventory_add(fruit_item, fruit_count);
+    audio_play_sound(snd_item_pickup, 1, false, 0.7);   // b109
     var _hud = instance_find(obj_ui_inventory, 0);
     if (_hud != noone) {
         var _icon = asset_get_index("spr_" + tree_type + "_icon");

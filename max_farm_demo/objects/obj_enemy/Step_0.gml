@@ -44,6 +44,7 @@ if (field && _m != noone && state != "wander") {
                 loot_txt = "+" + string(coins_won) + " монет";
             } else {
                 inventory_add(def.drop, 1);
+                audio_play_sound(snd_item_pickup, 1, false, 0.7);   // b109
                 loot_txt = "+" + string(coins_won) + " монет" + (is_struct(_info) ? ", " + _info.name : "");
             }
             audio_play_sound(snd_footstep_grass_2, 0, false, 1, 0, 0.8);

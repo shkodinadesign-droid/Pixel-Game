@@ -19,5 +19,5 @@ if (_close) {
     if (_ev != "") forest_on_dialog_finished(_ev);
     exit;
 }
-if (_next) spread += 1;
-else if (_back) spread -= 1;
+if (_next) { spread += 1; audio_play_sound(snd_page, 1, false, 0.6); }   // b109
+else if (_back) { spread -= 1; audio_play_sound(snd_page, 1, false, 0.6); }

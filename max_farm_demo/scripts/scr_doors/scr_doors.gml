@@ -42,6 +42,7 @@ function door_step() {
     global.next_spawn_y   = door_spawn_y;
     global.spawn_facing   = door_dir;                    // Макс смотрит туда, куда шла
     global.control_locked = true;                        // снимет obj_spawn_controller в новой комнате
+    sfx_door(room, door_room);                           // b109: дверь дома
     room_goto(door_room);
     return true;
 }
