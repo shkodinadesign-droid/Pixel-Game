@@ -732,6 +732,7 @@
     {"id":{"name":"snd_letter_open","path":"sounds/snd_letter_open/snd_letter_open.yy",},},
     {"id":{"name":"snd_music_farm","path":"sounds/snd_music_farm/snd_music_farm.yy",},},
     {"id":{"name":"snd_music_island","path":"sounds/snd_music_island/snd_music_island.yy",},},
+    {"id":{"name":"snd_music_cave","path":"sounds/snd_music_cave/snd_music_cave.yy",},},
     {"id":{"name":"snd_music_scary_forest","path":"sounds/snd_music_scary_forest/snd_music_scary_forest.yy",},},
     {"id":{"name":"snd_music_magic_forest","path":"sounds/snd_music_magic_forest/snd_music_magic_forest.yy",},},
     {"id":{"name":"snd_music_main","path":"sounds/snd_music_main/snd_music_main.yy",},},

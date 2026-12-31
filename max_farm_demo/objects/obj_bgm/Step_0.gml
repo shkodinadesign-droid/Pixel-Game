@@ -1,5 +1,5 @@
 // ===== ФОНОВАЯ МУЗЫКА ПО ЗОНАМ (STEP) — b106 =====
-// Зона комнаты: [песня, на улице?]. Комнаты без зоны (ямы, пещеры, испытания) — тишина, там свои звуки.
+// Зона комнаты: [песня, на улице?]. Комнаты без зоны — тишина.
 var _snd = -1, _out = true;
 switch (room) {
     case rm_farm:            _snd = snd_music_farm; break;
@@ -21,6 +21,14 @@ switch (room) {
     case rm_forester_house:
     case rm_mazagor_hut:     _snd = snd_music_magic_forest; _out = false; break;
     case rm_magic_path:      _snd = snd_music_scary_forest; break;
+    // b108: пещеры и испытания — одна песня на всю цепочку
+    case rm_cave:
+    case rm_cave_arena:
+    case rm_trial_2_ice:
+    case rm_trial3_corridor:
+    case rm_trial3_tish:
+    case rm_trial3_sword:
+    case rm_forest_pit:      _snd = snd_music_cave; break;
 }
 
 // Песня заставки ещё затихает — не перебиваем
