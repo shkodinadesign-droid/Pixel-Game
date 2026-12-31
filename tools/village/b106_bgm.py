@@ -99,6 +99,7 @@ if (_playing && fading && audio_sound_get_gain(cur_id) <= 0.01) {
     audio_stop_sound(cur_id);
     cur_id = -1; cur_snd = -1; fading = false;
     wait_t = BGM_GAP;
+    _playing = false;   // остановлена — громкость ниже не трогаем
 }
 
 // Та же зона: улица / помещение — только громкость
